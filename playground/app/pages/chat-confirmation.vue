@@ -29,13 +29,27 @@ function answer(target: Request, approved: boolean) {
   }
 }
 
-function lineProps(target: Request, subject: string, verbs = ['Run', 'Running', 'Ran']) {
-  if (!target.asked) return { text: `Checking ${subject}`, loading: true }
-  if (target.approved === undefined) return { text: `${verbs[0]} ${subject}?` }
-  if (!target.approved) return { text: `Denied ${subject}`, approved: false }
-  if (target.running) return { text: `${verbs[1]} ${subject}`, approved: true, streaming: true }
+// The caller writes every text: the component adds no verb of its own, so each state is a whole sentence
+type Texts = { ask: string, running: string, done: string, denied: string, checking?: string }
 
-  return { text: `${verbs[2]} ${subject}`, approved: true }
+const command = (name: string): Texts => ({ ask: `Run ${name}?`, running: `Running ${name}`, done: `Ran ${name}`, denied: `Denied ${name}`, checking: `Checking ${name}` })
+
+const texts = {
+  clean: command('rm -rf dist'),
+  push: command('git push --force'),
+  email: { ask: 'Send the email to the team?', running: 'Sending the email to the team', done: 'Sent the email to the team', denied: 'Did not send the email to the team' },
+  files: { ask: 'Delete 3 files?', running: 'Deleting 3 files', done: 'Deleted 3 files', denied: 'Kept the 3 files' },
+  config: { ask: 'Read ~/.gitconfig?', running: 'Reading ~/.gitconfig', done: 'Read ~/.gitconfig', denied: 'Did not read ~/.gitconfig' },
+  install: { ask: 'Install lodash?', running: 'Installing lodash', done: 'Installed lodash', denied: 'Did not install lodash' }
+} satisfies Record<string, Texts>
+
+function lineProps(target: Request, text: Texts) {
+  if (!target.asked) return { text: text.checking ?? text.ask, loading: true }
+  if (target.approved === undefined) return { text: text.ask }
+  if (!target.approved) return { text: text.denied, approved: false }
+  if (target.running) return { text: text.running, approved: true, streaming: true }
+
+  return { text: text.done, approved: true }
 }
 
 const scripted = { approve: request(), deny: request() }
@@ -118,7 +132,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
           <UChatConfirmation
             icon="i-lucide-terminal"
             description="The command runs in this project."
-            v-bind="lineProps(scripted.approve, 'rm -rf dist')"
+            v-bind="lineProps(scripted.approve, texts.clean)"
             @respond="answer(scripted.approve, $event)"
           >
             <span>$ rm -rf dist</span>
@@ -131,7 +145,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
           <UChatConfirmation
             icon="i-lucide-terminal"
             description="The command runs in this project."
-            v-bind="lineProps(scripted.deny, 'git push --force')"
+            v-bind="lineProps(scripted.deny, texts.push)"
             @respond="answer(scripted.deny, $event)"
           />
         </UChatTrace>
@@ -142,7 +156,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
           <UChatConfirmation
             icon="i-lucide-terminal"
             description="The command runs in this project."
-            v-bind="lineProps(examples.live, 'rm -rf dist')"
+            v-bind="lineProps(examples.live, texts.clean)"
             @respond="answer(examples.live, $event)"
           >
             <span>$ rm -rf dist</span>
@@ -152,7 +166,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
 
       <ExampleBlock title="With no description and no detail">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation icon="i-lucide-mail" v-bind="lineProps(examples.bare, 'the email to the team', ['Send', 'Sending', 'Sent'])" @respond="answer(examples.bare, $event)" />
+          <UChatConfirmation icon="i-lucide-mail" v-bind="lineProps(examples.bare, texts.email)" @respond="answer(examples.bare, $event)" />
         </UChatTrace>
       </ExampleBlock>
 
@@ -163,7 +177,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
             approve-label="Delete"
             deny-label="Keep"
             description="This cannot be undone."
-            v-bind="lineProps(examples.labels, '3 files', ['Delete', 'Deleting', 'Deleted'])"
+            v-bind="lineProps(examples.labels, texts.files)"
             @respond="answer(examples.labels, $event)"
           />
         </UChatTrace>
@@ -173,7 +187,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
         <UChatTrace class="max-w-sm">
           <UChatConfirmation
             icon="i-lucide-file-text"
-            v-bind="lineProps(examples.actions, '~/.gitconfig', ['Read', 'Reading', 'Read'])"
+            v-bind="lineProps(examples.actions, texts.config)"
             :actions="[
               { label: 'Always allow', onClick: () => answer(examples.actions, true) },
               { label: 'Allow once', color: 'neutral', variant: 'soft', onClick: () => answer(examples.actions, true) },
@@ -185,7 +199,7 @@ onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
 
       <ExampleBlock title="Actions slot, with approve and deny from the slot props">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation icon="i-lucide-package" v-bind="lineProps(examples.slot, 'lodash', ['Install', 'Installing', 'Installed'])" @respond="answer(examples.slot, $event)">
+          <UChatConfirmation icon="i-lucide-package" v-bind="lineProps(examples.slot, texts.install)" @respond="answer(examples.slot, $event)">
             <template #actions="{ approve, deny }">
               <UButton
                 size="xs"
