@@ -589,12 +589,14 @@ interface ChatQuestionnaireQuestion {
   name: string
   text: string
   description?: string
-  options: (string | { label: string, value?: string, description?: string, disabled?: boolean })[]
+  options?: (string | { label: string, value?: string, description?: string, disabled?: boolean })[]
   multiple?: boolean
   other?: boolean
   required?: boolean
 }
 ```
+
+`options` is optional in the type, as in the code, because a question that is still streaming in has none yet. A question with no options and no `other` cannot be answered.
 
 - **Single choice.** The default: a `URadioGroup` with `legend` set to `text`. The answer is the option's `value`, or the string itself for a string option.
 - **Multiple choice.** `multiple: true`: a `UCheckboxGroup`. The answer is an array, in the order of the options.
@@ -702,7 +704,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 1. **All questions at once, or one at a time as in the source?** Recommended: all at once. A model asks one to three questions, a stepper hides the later ones behind clicks, and one form with one Submit maps onto one `addToolOutput`. Do nothing is not an option here, one layout must be picked. One at a time loses because it needs Previous, Next and progress, their four labels and the focus moves between steps, for a case the user story does not have. It can be added later behind a prop without breaking the stacked form.
 2. **Should one single choice question answer on click, as the buttons in discussion 6966 do?** Decided otherwise, see Decision 2 for the batch: Submit is the default and `variant="buttons"` answers on click. The recommendation was: no, always a Submit button. In a radio group the arrow keys select, so a keyboard reader would answer by moving, and an answer cannot be undone once sent. Rendering options as `UButton`s instead of radios avoids that but makes a second control set with its own locked look. Doing nothing, the recommended option, costs the reader one extra click.
 3. **`respond` with a boolean, or `approve` and `deny` as two emits?** Recommended: one `respond`, because it is one SDK call with one boolean. Two emits lose only on that; they read slightly better in a template.
-4. **Should the components lock themselves on the first click, before the props change?** Recommended: no. `addToolApprovalResponse` and `addToolOutput` update the part in the same tick, so the props already lock the component, and a local lock would have to be released again when a response fails. A caller that answers asynchronously sets `disabled` meanwhile. The alternative, an internal flag, loses because it is state the caller cannot see or reset.
+4. **Should the components lock themselves on the first click, before the props change?** Recommended: no. `addToolApprovalResponse` and `addToolOutput` update the part as soon as the SDK's queue is free, so the props lock the component, and a local lock would have to be released again when a response fails. That is not always the same tick (corrected after the Batch 2 review, read from the source of `ai` 7.1.15): both calls run through the chat's serial job executor, which also runs the job of each stream chunk, so the update lands at once when the executor is idle and after the chunk job in progress otherwise. In that gap a second click still emits, which the specs pin. A caller for whom that matters, or who answers asynchronously, sets `disabled` meanwhile. The alternative, an internal flag, loses because it is state the caller cannot see or reset.
 5. **A reason with a denial?** The SDK accepts `reason` in the response and shows it to the model. Recommended: not in this batch. Neither the source nor the `ChatTool` docs collect one, and a caller who wants it can render an input in the `actions` slot and pass it along. Adding an input to every denial loses because it turns one click into a form.
 6. **Is `dismissed` an output or an `output-error`?** Recommended: an output, `{ dismissed: true }`. A skipped question is an answer the model should act on, and `output-error` would render as a failure in every other tool line. The cost is that the tool's `outputSchema` has to allow it.
 7. **`questions` and `options`, or `items` at both levels as `URadioGroup` has?** Recommended: `questions` and `options`, by Decision 2 of Batch 1 (the list is named for what it holds). `options` is the word of the user story's tool schema. `questions` is not: discussion 6966 has one `question`, a string, and the plural is ours because the tool here asks several (corrected after the Batch 2 review, which found this line calling both "the words of the user story's tool schema"). `items` loses because two nested `items` read badly in a tool schema the model has to fill in.
