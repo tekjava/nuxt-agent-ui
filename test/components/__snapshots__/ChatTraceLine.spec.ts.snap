@@ -2,13 +2,17 @@
 
 exports[`ChatTraceLine > renders with a nested trace correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Read package.json<!--v-if--><!--v-if--></span>
+        <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Read package.json</span>
+          <!--v-if-->
+          <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
@@ -20,7 +24,9 @@ exports[`ChatTraceLine > renders with a nested trace correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with chevron leading and icon correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </button>
@@ -31,7 +37,9 @@ exports[`ChatTraceLine > renders with chevron leading and icon correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with chevron leading correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </button>
@@ -43,7 +51,9 @@ exports[`ChatTraceLine > renders with chevron leading correctly 1`] = `
 
 exports[`ChatTraceLine > renders with chevronIcon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:arrow-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -53,7 +63,9 @@ exports[`ChatTraceLine > renders with chevronIcon correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with class correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col my-5"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col my-5"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -62,7 +74,9 @@ exports[`ChatTraceLine > renders with class correctly 1`] = `
 
 exports[`ChatTraceLine > renders with default slot correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -73,7 +87,9 @@ exports[`ChatTraceLine > renders with default slot correctly 1`] = `
 
 exports[`ChatTraceLine > renders with defaultOpen correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -84,7 +100,9 @@ exports[`ChatTraceLine > renders with defaultOpen correctly 1`] = `
 
 exports[`ChatTraceLine > renders with disabled correctly 1`] = `
 "<div data-state="closed" data-disabled="" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-disabled="" disabled="" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+    <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" data-disabled="" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -95,7 +113,9 @@ exports[`ChatTraceLine > renders with disabled correctly 1`] = `
 
 exports[`ChatTraceLine > renders with error and content correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint<!--v-if--><!--v-if--></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -106,7 +126,9 @@ exports[`ChatTraceLine > renders with error and content correctly 1`] = `
 
 exports[`ChatTraceLine > renders with error and errorIcon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint<!--v-if--><!--v-if--></span>
+  <!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -115,7 +137,9 @@ exports[`ChatTraceLine > renders with error and errorIcon correctly 1`] = `
 
 exports[`ChatTraceLine > renders with error correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint<!--v-if--><!--v-if--></span>
+  <!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -124,7 +148,9 @@ exports[`ChatTraceLine > renders with error correctly 1`] = `
 
 exports[`ChatTraceLine > renders with icon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+  <!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -133,7 +159,9 @@ exports[`ChatTraceLine > renders with icon correctly 1`] = `
 
 exports[`ChatTraceLine > renders with loading and loadingIcon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Running pnpm build<!--v-if--><!--v-if--></span>
+  <!--v-if--></span><span data-slot="label" class="truncate">Running pnpm build</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -142,7 +170,18 @@ exports[`ChatTraceLine > renders with loading and loadingIcon correctly 1`] = `
 
 exports[`ChatTraceLine > renders with loading correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Running pnpm build<!--v-if--><!--v-if--></span>
+  <!--v-if--></span><span data-slot="label" class="truncate">Running pnpm build</span>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if--></span>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`ChatTraceLine > renders with long text and suffix correctly 1`] = `
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Edited components/settings/notification-preferences-form.vue and its tests</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">+48 -12</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -151,7 +190,9 @@ exports[`ChatTraceLine > renders with loading correctly 1`] = `
 
 exports[`ChatTraceLine > renders with pending correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test<!--v-if--><!--v-if--></span>
+  <!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -159,9 +200,9 @@ exports[`ChatTraceLine > renders with pending correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with streaming and shimmer correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 72px; --duration: 3s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 72px; --duration: 3s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span></span>
   <!--v-if-->
-  <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -169,9 +210,9 @@ exports[`ChatTraceLine > renders with streaming and shimmer correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with streaming correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 36px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 36px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span></span>
   <!--v-if-->
-  <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -179,8 +220,8 @@ exports[`ChatTraceLine > renders with streaming correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with suffix correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<span data-slot="suffix" class="text-dimmed ms-1 tabular-nums">14s</span>
-  <!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">14s</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -188,7 +229,9 @@ exports[`ChatTraceLine > renders with suffix correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with text correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<!--v-if--><!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+  <!--v-if-->
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
@@ -197,7 +240,8 @@ exports[`ChatTraceLine > renders with text correctly 1`] = `
 
 exports[`ChatTraceLine > renders with to and target correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs<!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span></span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
+    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
     <!--v-if-->
   </a>
   <!--v-if-->
@@ -206,7 +250,9 @@ exports[`ChatTraceLine > renders with to and target correctly 1`] = `
 
 exports[`ChatTraceLine > renders with to correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="/docs" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs<!--v-if--><!--v-if--></span>
+    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if-->
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </a>
@@ -216,7 +262,8 @@ exports[`ChatTraceLine > renders with to correctly 1`] = `
 
 exports[`ChatTraceLine > renders with to, target and externalIcon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs<!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span></span><span class="iconify i-lucide:external-link size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
+    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:external-link size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
     <!--v-if-->
   </a>
   <!--v-if-->
@@ -225,7 +272,8 @@ exports[`ChatTraceLine > renders with to, target and externalIcon correctly 1`] 
 
 exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
-    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs<!--v-if--><span data-slot="externalLabel" class="sr-only"> (ouvre un nouvel onglet)</span></span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
+    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if--><span data-slot="externalLabel" class="sr-only"> (ouvre un nouvel onglet)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
     <!--v-if-->
   </a>
   <!--v-if-->
@@ -233,8 +281,8 @@ exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`]
 `;
 
 exports[`ChatTraceLine > renders with ui correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<span data-slot="suffix" class="text-dimmed ms-1 tabular-nums font-mono">14s</span>
-  <!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums font-mono">14s</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->

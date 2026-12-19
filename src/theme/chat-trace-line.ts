@@ -8,7 +8,7 @@ export default (options: ThemeOptions) => ({
     leadingIcon: 'size-4 shrink-0',
     chevronIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
     label: 'truncate',
-    suffix: 'text-dimmed ms-1 tabular-nums',
+    suffix: 'shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums',
     externalLabel: 'sr-only',
     externalIcon: 'size-4 shrink-0',
     trailingIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',

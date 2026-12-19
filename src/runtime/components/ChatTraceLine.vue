@@ -196,9 +196,10 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
       <span data-slot="label" :class="ui.label({ class: props.ui?.label })">
         <UChatShimmer v-if="props.streaming && props.text" :text="props.text" v-bind="props.shimmer" />
         <template v-else>{{ props.text }}</template>
-        <span v-if="props.suffix" data-slot="suffix" :class="ui.suffix({ class: props.ui?.suffix })">{{ props.suffix }}</span>
-        <span v-if="isExternal() && props.externalLabel" data-slot="externalLabel" :class="ui.externalLabel({ class: props.ui?.externalLabel })">{{ ` ${props.externalLabel}` }}</span>
       </span>
+
+      <span v-if="props.suffix" data-slot="suffix" :class="ui.suffix({ class: props.ui?.suffix })">{{ props.suffix }}</span>
+      <span v-if="isExternal() && props.externalLabel" data-slot="externalLabel" :class="ui.externalLabel({ class: props.ui?.externalLabel })">{{ ` ${props.externalLabel}` }}</span>
 
       <UIcon
         v-if="isExternal()"

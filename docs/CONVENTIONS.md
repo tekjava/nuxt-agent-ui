@@ -97,7 +97,7 @@ The source pattern has eight composed parts. Nuxt UI folds trigger, line and con
 | --- | --- |
 | `Trace` | `UChatTrace`: the list root. Default slot, or `items: ChatTraceItem[]` (line props plus `content`). |
 | `TraceLine`, `TraceTitle` | `UChatTraceLine` with `text`. Truncates. Shimmers while `streaming`. |
-| `TraceDescription` | `suffix`. Sits inside the label as in `ChatTool`, so it truncates with it. |
+| `TraceDescription` | `suffix`. Sits after the label, not inside it, so the text truncates and the suffix stays whole. |
 | `TraceIcon` | `icon`. `loading` shows `loadingIcon` spinning and `error` shows `errorIcon`, both in place of `icon`, as in `ChatTool`. |
 | `status` | Booleans: `loading`, `error`, `streaming`, `pending`. `loading` wins over `error`, and both win over `pending`. |
 | `TraceCollapsible` + `Trigger` + `Content` | Default slot. With a slot the row is a button with `aria-expanded`; `defaultOpen`, `open`, `disabled`, `unmountOnHide`, `update:open`. |
@@ -109,6 +109,7 @@ Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, 
 What `UChatTraceLine` has that `ChatTool` lacks:
 
 - **Link support.** `to`, `target` and `externalIcon` props, an `externalLabel` prop for the sr-only "(opens in a new tab)" text, and theme keys `externalIcon` and `externalLabel`.
+- **A suffix that survives truncation.** In `ChatTool` 4.13.3 the `suffix` span is a child of the `label` span, and `label` is `truncate`, so a long `text` pushes the suffix past the ellipsis and hides it. Here the same two theme keys are used, but `suffix` is a sibling after `label` with `shrink-0 whitespace-nowrap`: the text gives up the width and a count, duration or diff stat is always readable. This is a deliberate improvement and a possible upstream fix for `ChatTool`. The sr-only `externalLabel` follows the suffix for the same reason.
 - **`pending`.** A boolean for work that has not started, with a `pending` variant that dims the trigger. Plan steps need it.
 - **Trigger element.** A row with no slot and no `to` is a `span`, plain text and not a tab stop, where `ChatTool` renders a disabled button. The `interactive` variant holds the hover and focus classes. A slot wins over `to`.
 - **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree. It has `whitespace-pre-wrap` like `ChatTool`, so line breaks in output are kept. The cost is the same as upstream: text written on its own line in a template keeps one leading space, so wrap output in an element or bind it.

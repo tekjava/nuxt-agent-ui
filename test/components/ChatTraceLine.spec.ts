@@ -19,6 +19,7 @@ describe('ChatTraceLine', () => {
     // Props
     ['with text', { props }],
     ['with suffix', { props: { ...props, suffix: '14s' } }],
+    ['with long text and suffix', { props: { text: 'Edited components/settings/notification-preferences-form.vue and its tests', suffix: '+48 -12' } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-terminal' } }],
     ['with streaming', { props: { text: 'Running pnpm build', streaming: true } }],
     ['with streaming and shimmer', { props: { text: 'Running pnpm build', streaming: true, shimmer: { duration: 3, spread: 4 } } }],
@@ -115,6 +116,22 @@ describe('ChatTraceLine', () => {
     expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(true)
   })
 
+  it('truncates a long text and keeps the suffix whole', async () => {
+    const text = 'Edited components/settings/notification-preferences-form.vue and its tests'
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text, suffix: '+48 -12' } })
+    const label = wrapper.find('[data-slot="label"]')
+    const suffix = wrapper.find('[data-slot="suffix"]')
+
+    expect(label.classes()).toContain('truncate')
+    expect(label.text()).toBe(text)
+    expect(label.find('[data-slot="suffix"]').exists()).toBe(false)
+    expect(suffix.element.parentElement).toBe(wrapper.find('[data-slot="trigger"]').element)
+    expect(suffix.element.previousElementSibling).toBe(label.element)
+    expect(suffix.classes()).toEqual(expect.arrayContaining(['shrink-0', 'whitespace-nowrap']))
+    expect(suffix.classes()).not.toContain('truncate')
+    expect(suffix.text()).toBe('+48 -12')
+  })
+
   it('renders a link with to', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Read the pnpm docs', to: '/docs' } })
     const trigger = wrapper.find('[data-slot="trigger"]')
@@ -138,7 +155,8 @@ describe('ChatTraceLine', () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Lire la documentation', to: 'https://pnpm.io', target: '_blank', externalLabel: '(ouvre un nouvel onglet)' } })
 
     expect(wrapper.find('[data-slot="externalLabel"]').text()).toBe('(ouvre un nouvel onglet)')
-    expect(wrapper.find('[data-slot="label"]').text()).toBe('Lire la documentation (ouvre un nouvel onglet)')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Lire la documentation')
+    expect(wrapper.find('[data-slot="trigger"]').text()).toBe('Lire la documentation (ouvre un nouvel onglet)')
   })
 
   it('prefers the collapsible over the link when it has both', async () => {
