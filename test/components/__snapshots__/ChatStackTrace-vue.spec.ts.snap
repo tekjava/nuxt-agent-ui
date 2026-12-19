@@ -54,6 +54,7 @@ exports[`ChatStackTrace > renders with chevron leading correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -114,6 +115,7 @@ exports[`ChatStackTrace > renders with class correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -174,6 +176,7 @@ exports[`ChatStackTrace > renders with defaultOpen false correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -236,6 +239,7 @@ exports[`ChatStackTrace > renders with frameTo correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -285,6 +289,7 @@ exports[`ChatStackTrace > renders with frames correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -345,6 +350,7 @@ exports[`ChatStackTrace > renders with icons correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -405,6 +411,7 @@ exports[`ChatStackTrace > renders with labels correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -465,6 +472,7 @@ exports[`ChatStackTrace > renders with message correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -505,6 +513,7 @@ exports[`ChatStackTrace > renders with one internal frame correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -555,6 +564,7 @@ exports[`ChatStackTrace > renders with only frames of the app correctly 1`] = `
             <!--v-if-->
             <!--v-if-->
           </div>
+          <!--v-if-->
           <!--v-if-->
         </div>
       </div>
@@ -616,6 +626,7 @@ exports[`ChatStackTrace > renders with stack correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -675,6 +686,7 @@ exports[`ChatStackTrace > renders with suffix correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -735,6 +747,7 @@ exports[`ChatStackTrace > renders with text correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>
@@ -795,6 +808,7 @@ exports[`ChatStackTrace > renders with ui correctly 1`] = `
             </div>
             <!--v-if-->
           </div>
+          <!--v-if-->
         </div>
       </div>
     </div>

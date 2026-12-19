@@ -18,6 +18,7 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
   /**
    * The stack as text, in the V8 format: the error, then one `at ...` line per frame.
    * At most 1000 frames are read, and a line longer than 2000 characters is kept as text and cut there.
+   * The frames left out are counted in a last line, see `moreLabel`.
    */
   stack?: string
   /**
@@ -63,6 +64,12 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
    */
   framesLabel?: string
   /**
+   * The text of the last line, shown when `stack` has more frames than are read. `{count}` is replaced with how many were left out.
+   * Holds a singular and a plural form, separated by ` | `.
+   * @defaultValue 'and {count} more frame | and {count} more frames'
+   */
+  moreLabel?: string
+  /**
    * The icon displayed next to the trigger.
    * @defaultValue appConfig.ui.icons.error
    * @IconifyIcon
@@ -107,7 +114,8 @@ const _props = withDefaults(defineProps<ChatStackTraceProps>(), {
   failedLabel: 'Failed: {error}',
   frameLabel: '{name} in {file}:{line}',
   internalLabel: '{count} framework frame | {count} framework frames',
-  framesLabel: 'Framework frames'
+  framesLabel: 'Framework frames',
+  moreLabel: 'and {count} more frame | and {count} more frames'
 })
 const emits = defineEmits<ChatStackTraceEmits>()
 
@@ -148,6 +156,10 @@ const lines = computed(() => appFrames.value.map((frame): ChatTraceLineProps => 
 })))
 
 const internalText = computed(() => fillLabel(props.internalLabel, { count: internalFrames.value.length }, internalFrames.value.length))
+
+// Frames given as a prop are all shown: only the reading of `stack` has a limit
+const omitted = computed(() => props.frames ? 0 : parsed.value.omitted)
+const moreText = computed(() => fillLabel(props.moreLabel, { count: omitted.value }, omitted.value))
 
 const hasBody = computed(() => !!resolvedMessage.value || resolvedFrames.value.length > 0)
 
@@ -216,6 +228,13 @@ const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(internal
               </div>
             </div>
           </UChatTraceLine>
+
+          <UChatTraceLine
+            v-if="omitted"
+            :text="moreText"
+            data-slot="more"
+            :class="ui.more({ class: props.ui?.more })"
+          />
         </UChatTrace>
       </div>
     </template>

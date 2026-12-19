@@ -17,6 +17,10 @@ migrations/
   20260912_init/
   20260920_add_profiles/`
 
+// A recursion that never ends: more frames than the component reads
+const deepStack = `RangeError: Maximum call stack size exceeded
+${Array.from({ length: 1250 }, () => '    at walk (src/tree.ts:14:10)').join('\n')}`
+
 // Two commands: the first succeeds, the second throws
 type Call = { id: string, command: string, state: 'running' | 'done' | 'error' }
 
@@ -124,6 +128,12 @@ const messageOnly = 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-loc
       <ExampleBlock title="Closed from the start">
         <UChatTrace class="max-w-sm">
           <UChatStackTrace :stack="stack" :default-open="false" />
+        </UChatTrace>
+      </ExampleBlock>
+
+      <ExampleBlock title="More frames than are read: the first 1000, then a line that counts the other 250">
+        <UChatTrace class="max-w-sm">
+          <UChatStackTrace :stack="deepStack" :default-open="false" />
         </UChatTrace>
       </ExampleBlock>
 

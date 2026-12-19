@@ -43,11 +43,11 @@ describe('parseStack', () => {
   })
 
   it('returns the whole text as the error when there are no frames', () => {
-    expect(parseStack('ERR_PNPM_OUTDATED_LOCKFILE  Cannot install\nwith a frozen lockfile')).toEqual({ message: 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install\nwith a frozen lockfile', frames: [] })
+    expect(parseStack('ERR_PNPM_OUTDATED_LOCKFILE  Cannot install\nwith a frozen lockfile')).toEqual({ message: 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install\nwith a frozen lockfile', frames: [], omitted: 0 })
   })
 
   it('handles an empty stack and one that starts with a frame', () => {
-    expect(parseStack('')).toEqual({ message: '', frames: [] })
+    expect(parseStack('')).toEqual({ message: '', frames: [], omitted: 0 })
     expect(parseStack('    at main (a.ts:1:1)')).toMatchObject({ message: '', frames: [{ name: 'main' }] })
   })
 
@@ -65,6 +65,34 @@ describe('parseStack', () => {
     expect(parseStack('Error: x\n    at main (a.ts:1:)').frames[0]).toEqual({ text: 'at main (a.ts:1:)', internal: false })
     expect(parseStack('Error: x\n    at (a.ts:1:2)').frames[0]).toEqual({ text: 'at (a.ts:1:2)', internal: false })
     expect(parseStack('Error: x\n    at :1:2').frames[0]).toEqual({ text: 'at :1:2', internal: false })
+  })
+
+  describe('omitted', () => {
+    const frame = (index: number) => `    at step${index} (src/steps.ts:${index + 1}:3)`
+    const stackOf = (count: number) => `Error: x\n${Array.from({ length: count }, (_, index) => frame(index)).join('\n')}`
+
+    it.each([
+      [0, 0],
+      [1, 0],
+      [MAX_FRAMES, 0],
+      [MAX_FRAMES + 1, 1],
+      [MAX_FRAMES + 2, 2],
+      [MAX_FRAMES + 250, 250]
+    ])('is how many frames were left out: %i frames, %i left out', (count, omitted) => {
+      const result = parseStack(stackOf(count))
+
+      expect(result.frames.length).toBe(Math.min(count, MAX_FRAMES))
+      expect(result.omitted).toBe(omitted)
+    })
+
+    it('is 0 for text with no frames', () => {
+      expect(parseStack('Error: x').omitted).toBe(0)
+      expect(parseStack('').omitted).toBe(0)
+    })
+
+    it('does not count empty lines, and counts a line the parser could not have read', () => {
+      expect(parseStack(`${stackOf(MAX_FRAMES)}\n\n   \n    at last (a.ts:1:1)\n\n    not a frame\n`).omitted).toBe(2)
+    })
   })
 
   describe('on hostile input', () => {
@@ -124,6 +152,17 @@ describe('parseStack', () => {
       expect(result.frames.length).toBe(MAX_FRAMES)
       expect(result.frames[0]).toMatchObject({ name: 'step0', line: 1 })
       expect(result.frames.at(-1)).toMatchObject({ name: `step${MAX_FRAMES - 1}`, line: MAX_FRAMES })
+      expect(result.omitted).toBe(100_000 - MAX_FRAMES)
+    })
+
+    it('counts 1 MB hostile lines past the limit without reading them, well under 100 ms', () => {
+      const frames = Array.from({ length: MAX_FRAMES }, () => '    at main (a.ts:1:1)').join('\n')
+      const hostile = `    at ${' ('.repeat(500_000)}:1:1)`
+      const { result, ms } = timed(() => parseStack(`Error: x\n${frames}\n${hostile}\n${hostile}\n${hostile}`))
+
+      expect(ms).toBeLessThan(100)
+      expect(result.frames.length).toBe(MAX_FRAMES)
+      expect(result.omitted).toBe(3)
     })
 
     it('reads a 1 MB error with no frames in it well under 100 ms', () => {
@@ -131,7 +170,7 @@ describe('parseStack', () => {
       const { result, ms } = timed(() => parseStack(message))
 
       expect(ms).toBeLessThan(100)
-      expect(result).toEqual({ message, frames: [] })
+      expect(result).toEqual({ message, frames: [], omitted: 0 })
     })
   })
 })

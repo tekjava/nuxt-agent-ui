@@ -268,4 +268,64 @@ describe('ChatStackTrace', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('more frames than are read', () => {
+    const stackOf = (count: number) => `Error: too deep\n${Array.from({ length: count }, (_, index) => `    at step${index} (src/steps.ts:${index + 1}:3)`).join('\n')}`
+    const more = (wrapper: any) => wrapper.findAll('[data-slot="more"]')
+
+    it('has no last line when every frame is read', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: stackOf(1000) } })
+
+      expect(wrapper.findAll('[data-slot="frame"]').length).toBe(1000)
+      expect(more(wrapper).length).toBe(0)
+    })
+
+    it('ends the list with one plain line that counts the frames left out', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: stackOf(1250) } })
+      const lines = wrapper.find('[data-slot="frames"]').element.children
+
+      expect(wrapper.findAll('[data-slot="frame"]').length).toBe(1000)
+      expect(more(wrapper).length).toBe(1)
+      expect(more(wrapper)[0].text()).toBe('and 250 more frames')
+      expect(lines[lines.length - 1]).toBe(more(wrapper)[0].element)
+      expect(more(wrapper)[0].find('button').exists()).toBe(false)
+      expect(more(wrapper)[0].find('a').exists()).toBe(false)
+    })
+
+    it('uses the singular form for one frame', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: stackOf(1001) } })
+
+      expect(more(wrapper)[0].text()).toBe('and 1 more frame')
+    })
+
+    it('comes after the line of framework frames', async () => {
+      const stack = `${stackOf(999)}\n    at run (node_modules/lib/index.js:1:1)\n    at late (src/late.ts:1:1)`
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack } })
+      const lines = [...wrapper.find('[data-slot="frames"]').element.children]
+
+      expect(lines.at(-2)!.getAttribute('data-slot')).toBe('internal')
+      expect(lines.at(-1)!.getAttribute('data-slot')).toBe('more')
+      expect(more(wrapper)[0].text()).toBe('and 1 more frame')
+    })
+
+    it('takes its text from moreLabel', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: stackOf(1003), moreLabel: '{count} weiterer | {count} weitere' } })
+
+      expect(more(wrapper)[0].text()).toBe('3 weitere')
+    })
+
+    it('takes its class from ui.more', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: stackOf(1001), ui: { more: 'italic' } } })
+
+      expect(more(wrapper)[0].classes()).toContain('italic')
+    })
+
+    it('shows every frame given through frames, with no last line', async () => {
+      const frames = Array.from({ length: 1200 }, (_, index) => ({ text: `at step${index}` }))
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: stackOf(1250), frames } })
+
+      expect(wrapper.findAll('[data-slot="frame"]').length).toBe(1200)
+      expect(more(wrapper).length).toBe(0)
+    })
+  })
 })

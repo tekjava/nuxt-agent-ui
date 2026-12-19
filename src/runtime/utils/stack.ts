@@ -85,23 +85,29 @@ function parseFrame(line: string): StackFrame {
 /**
  * Splits a stack in the V8 format into its error and its frames.
  * The lines before the first one that starts with `at ` are the error, which can span several lines.
- * At most `MAX_FRAMES` frames are read, and the rest is left out.
+ * At most `MAX_FRAMES` frames are read. The lines after them are counted in `omitted` and not read.
  */
-export function parseStack(stack: string): { message: string, frames: StackFrame[] } {
+export function parseStack(stack: string): { message: string, frames: StackFrame[], omitted: number } {
   const lines = stack.split('\n')
   const first = lines.findIndex(line => line.trim().startsWith('at '))
 
   if (first === -1) {
-    return { message: stack.trim(), frames: [] }
+    return { message: stack.trim(), frames: [], omitted: 0 }
   }
 
   const frames: StackFrame[] = []
 
-  for (let index = first; index < lines.length && frames.length < MAX_FRAMES; index++) {
+  let omitted = 0
+
+  for (let index = first; index < lines.length; index++) {
     const line = lines[index]!.trim()
 
-    if (line) frames.push(parseFrame(line))
+    if (!line) continue
+
+    // Past the limit a line is counted by the same test, that it is not empty, and nothing more is done with it
+    if (frames.length < MAX_FRAMES) frames.push(parseFrame(line))
+    else omitted++
   }
 
-  return { message: lines.slice(0, first).join('\n').trim(), frames }
+  return { message: lines.slice(0, first).join('\n').trim(), frames, omitted }
 }
