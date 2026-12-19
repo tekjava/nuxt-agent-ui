@@ -307,9 +307,9 @@ A run handed to a subagent: the line, and under it what it was asked, the tool c
 | `open`, `defaultOpen` (default `true`), `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 
-- **Slots:** `prompt`, `default` (replaces the `items` trace, to compose `UChatTraceLine` or `UChatTerminal` rows), `content({ item, index })` (forwarded to the nested trace), `result`.
+- **Slots:** `prompt`, `default({ open })`, `content({ item, index })` (the detail of one item, forwarded to the nested trace, where the slot has the same name), `result`. The default slot is the tool calls: it replaces the lines rendered from `items`, between the prompt and the result, to compose `UChatTraceLine` or `UChatTerminal` rows. It is not the whole body as in `ChatTool` and `ChatReasoning`, because the body here has four parts in a fixed order and each has its own slot or prop. It receives `{ open }` like theirs.
 - **Emits:** `update:open`.
-- **Theme keys (`chatSubagent`):** `root`, `content`, `badges`, `model`, `tool`, `prompt`, `items`, `result`.
+- **Theme keys (`chatSubagent`):** `root`, `wrapper`, `badges`, `model`, `tool`, `prompt`, `items`, `result`.
 - **Reuses:** `UChatTraceLine` for the run, `UChatTrace` with `items` for the tool calls, Nuxt UI `UBadge`.
 - **Icon keys added:** none. Reused: `success`, `loading`, `error`.
 - **English text:** none.
@@ -395,7 +395,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 ### As built
 
 - **Subagent theme.** Two keys were added to the design, `model` and `tool`, for the badges. `tool` holds `font-mono`, which would otherwise be a class in the template.
-- **`content` as a slot name.** `chatSubagent.content`, like `chatPlan.content`, renders an element with `data-slot="content"` inside the line's body, and the line's own collapsible is `data-slot="content"` too. Select the inner one as `[data-slot="body"] > [data-slot="content"]`.
+- **Subagent `wrapper`.** The element around the whole body was first `chatSubagent.content` with `data-slot="content"`. It was renamed to `wrapper` because the `content` slot is the detail of one item, not that element, and the line's own collapsible is `data-slot="content"` too. A slot and a `ui` key with the same name now mean the same element (`prompt`, `result`). `chatPlan.content` is unchanged: there the slot, the prop and the key all name the text above the steps, though its `data-slot` still repeats the line's.
 - **Queue and a stopped todo.** In the source a todo left in progress keeps its dot icon when the chat stops and only stops shimmering. Here it goes back to the pending icon, by the rule above.
 - **Queue `defaultOpen` as a boolean sets both sections.** A bare `default-open` therefore opens Completed, at mount and when it appears later. The first playground pages passed it on three examples, which read as a bug in the browser review; they no longer do. To open one section, pass `{ todo }` or `{ completed }`.
 - **Queue pending todos are not dimmed.** The source dims pending plan steps but not pending todos, and `UChatQueue` follows it: it does not set `pending` on the line.

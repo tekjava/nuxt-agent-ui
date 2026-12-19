@@ -62,9 +62,10 @@ export interface ChatSubagentSlots {
    */
   prompt?(props?: {}): VNode[]
   /**
-   * The tool calls the subagent made. Replaces the lines rendered from `items`.
+   * The tool calls the subagent made, between the prompt and the result. Replaces the lines rendered from `items`.
+   * It is not the whole body, as the default slot of `UChatTraceLine` is.
    */
-  default?(props?: {}): VNode[]
+  default?(props: { open: boolean }): VNode[]
   /**
    * Render the detail of each item that has a `content`.
    */
@@ -134,8 +135,8 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     @update:open="emits('update:open', $event)"
   >
-    <template v-if="hasBody()" #default>
-      <div data-slot="content" :class="ui.content({ class: props.ui?.content })">
+    <template v-if="hasBody()" #default="{ open: isOpen }">
+      <div data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
         <div v-if="hasBadges()" data-slot="badges" :class="ui.badges({ class: props.ui?.badges })">
           <UBadge
             v-if="props.model"
@@ -165,7 +166,7 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
 
         <UChatTrace v-if="hasItems()" :items="props.items" data-slot="items" :class="ui.items({ class: props.ui?.items })">
           <template v-if="slots.default" #default>
-            <slot />
+            <slot :open="isOpen" />
           </template>
           <template v-if="slots.content" #content="slotProps">
             <slot name="content" v-bind="slotProps" />

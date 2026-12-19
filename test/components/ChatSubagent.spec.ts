@@ -26,8 +26,7 @@ describe('ChatSubagent', () => {
   }
 
   const state = (wrapper: { find: (selector: string) => { attributes: (key: string) => string | undefined } }) => wrapper.find('[data-slot="root"]').attributes('data-state')
-  // The line names its collapsible `content` too, so the subagent content is the one inside the body
-  const inner = '[data-slot="body"] > [data-slot="content"]'
+  const inner = '[data-slot="body"] > [data-slot="wrapper"]'
   const icon = (wrapper: Parameters<typeof iconName>[0]) => iconName(wrapper, '[data-slot="trigger"] [data-slot="leadingIcon"]')
 
   renderEach(ChatSubagent, [
@@ -45,7 +44,7 @@ describe('ChatSubagent', () => {
     ['with only a result', { props: { text: props.text, result: props.result } }],
     ['without content', { props: { text: props.text } }],
     ['with class', { props: { ...props, class: 'max-w-sm' } }],
-    ['with ui', { props: { ...props, ...details, ui: { content: 'gap-2', badges: 'gap-1', model: 'uppercase', tool: 'font-sans', prompt: 'italic', items: 'gap-1', result: 'text-default' } } }],
+    ['with ui', { props: { ...props, ...details, ui: { wrapper: 'gap-2', badges: 'gap-1', model: 'uppercase', tool: 'font-sans', prompt: 'italic', items: 'gap-1', result: 'text-default' } } }],
     // Slots
     ['with prompt slot', { props, slots: { prompt: () => 'Custom prompt' } }],
     ['with default slot', { props: { text: props.text }, slots: { default: () => h(ChatTerminal, { command: 'ls', output: 'README.md' }) } }],
@@ -162,6 +161,27 @@ describe('ChatSubagent', () => {
     expect(content.findAll('[data-slot="label"]').map(label => label.text())).toEqual(['Ran ls public/images'])
     expect(content.find('[data-slot="output"]').text()).toBe('1240 files')
     expect(content.find('[data-slot="result"]').exists()).toBe(true)
+  })
+
+  it('passes open to the default slot', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, {
+      props: { text: props.text, unmountOnHide: false },
+      slots: { default: ({ open }: { open: boolean }) => `open: ${open}` }
+    })
+
+    expect(wrapper.find('[data-slot="items"]').text()).toBe('open: true')
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(wrapper.find('[data-slot="items"]').element.textContent).toBe('open: false')
+  })
+
+  it('names the wrapper of the body wrapper, and leaves content to the line', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, ui: { wrapper: 'gap-5' } } })
+
+    expect(wrapper.findAll('[data-slot="wrapper"]')).toHaveLength(1)
+    expect(wrapper.find('[data-slot="wrapper"]').classes()).toContain('gap-5')
+    expect(wrapper.find('[data-slot="wrapper"]').element.parentElement!.getAttribute('data-slot')).toBe('body')
   })
 
   it('collapses and emits update:open', async () => {

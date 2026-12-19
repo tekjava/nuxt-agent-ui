@@ -342,7 +342,7 @@ const items: ChatTraceItem[] = [
 </template>
 ```
 
-Every part is optional and they render in this order: `model` and `tools` as badges, `prompt`, the tool calls, `result`. The tool calls are `items`, the same items `UChatTrace` takes. Command rows go in the default slot as `UChatTerminal`, so their output gets the terminal block; `items` are for other tool calls, such as a search, a read or a fetch. The `prompt`, `content` (the detail of an item) and `result` slots replace the matching text.
+Every part is optional and they render in this order: `model` and `tools` as badges, `prompt`, the tool calls, `result`. The tool calls are `items`, the same items `UChatTrace` takes. Command rows go in the default slot as `UChatTerminal`, so their output gets the terminal block; `items` are for other tool calls, such as a search, a read or a fetch. The default slot is only that part of the body, not all of it, and receives `{ open }`. The `prompt`, `content` (the detail of an item) and `result` slots replace the matching text. To style the element around all four parts, use `ui.wrapper`.
 
 The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins the loading icon, `streaming` shimmers the text and `error` shows the error icon and color. While the subagent runs, set both `loading` and `streaming`. When it is done the icon is a check, or your `icon`. Write the state in `text` too: "Running", "Ran" or "Failed to run the research agent".
 
