@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ChatTraceItem } from 'nuxt-agent-ui'
+
 const steps = [{
   command: 'grep -rn cacheKey scripts',
   output: 'scripts/optimize-images.ts:14:  const cacheKey = process.env.COMMIT_SHA'
@@ -37,7 +39,18 @@ function replay() {
 
 onBeforeUnmount(() => clearInterval(timer))
 
-const items = steps.map(step => ({ text: `Ran ${step.command}`, icon: 'i-lucide-terminal', content: step.output }))
+// Items are for tool calls other than commands. Commands go in the default slot as terminals
+const items: ChatTraceItem[] = [
+  { text: 'Searched for cacheKey', icon: 'i-lucide-search', suffix: '3 results' },
+  { text: 'Read scripts/optimize-images.ts', icon: 'i-lucide-file-text', suffix: '86 lines' },
+  { text: 'Fetched the build cache docs', icon: 'i-lucide-globe', to: 'https://nuxt.com/docs', target: '_blank' }
+]
+
+const notedItems: ChatTraceItem[] = [
+  { ...items[0]!, content: 'Three matches in two files, all in scripts.' },
+  { ...items[1]!, content: 'The cache key is read from COMMIT_SHA on line 14.' },
+  items[2]!
+]
 </script>
 
 <template>
@@ -80,7 +93,7 @@ const items = steps.map(step => ({ text: `Ran ${step.command}`, icon: 'i-lucide-
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Done, from items">
+      <ExampleBlock title="Done, from items: search, read and fetch calls">
         <UChatTrace class="max-w-sm">
           <UChatSubagent text="Ran the research agent" :items="items" :result="report" />
         </UChatTrace>
@@ -88,12 +101,10 @@ const items = steps.map(step => ({ text: `Ran ${step.command}`, icon: 'i-lucide-
 
       <ExampleBlock title="Running">
         <UChatTrace class="max-w-sm">
-          <UChatSubagent
-            text="Running the research agent"
-            loading
-            streaming
-            :items="[items[0]!, { text: `Running ${steps[1]!.command}`, icon: 'i-lucide-terminal', loading: true, streaming: true }]"
-          />
+          <UChatSubagent text="Running the research agent" loading streaming>
+            <UChatTerminal :command="steps[0]!.command" :output="steps[0]!.output" :exit-code="0" />
+            <UChatTerminal :command="steps[1]!.command" streaming />
+          </UChatSubagent>
         </UChatTrace>
       </ExampleBlock>
 
@@ -111,7 +122,7 @@ const items = steps.map(step => ({ text: `Ran ${step.command}`, icon: 'i-lucide-
             model="anthropic/claude-sonnet-4.5"
             :tools="['runCommand']"
             :prompt="prompt"
-            :items="items.slice(0, 2)"
+            :items="items"
             result="The cache is keyed on the commit SHA."
           />
         </UChatTrace>
@@ -122,7 +133,7 @@ const items = steps.map(step => ({ text: `Ran ${step.command}`, icon: 'i-lucide-
           <UChatSubagent
             text="Failed to run the research agent"
             error
-            :items="[items[0]!, { text: `Failed to run ${steps[1]!.command}`, icon: 'i-lucide-terminal', error: true }]"
+            :items="[items[0]!, { text: 'Failed to read scripts/optimize-images.ts', icon: 'i-lucide-file-text', error: true }]"
           />
         </UChatTrace>
       </ExampleBlock>
@@ -134,7 +145,7 @@ const items = steps.map(step => ({ text: `Ran ${step.command}`, icon: 'i-lucide-
             icon="i-lucide-bot"
             chevron="leading"
             :default-open="false"
-            :items="items"
+            :items="notedItems"
           >
             <template #prompt>
               <span class="text-default">Task.</span> {{ prompt }}

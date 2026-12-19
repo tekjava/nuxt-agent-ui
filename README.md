@@ -321,8 +321,8 @@ With the AI SDK, the command is a tool call and its result only arrives when the
 import type { ChatTraceItem } from 'nuxt-agent-ui'
 
 const items: ChatTraceItem[] = [
-  { text: 'Ran grep -rn cacheKey scripts', icon: 'i-lucide-terminal', content: 'scripts/optimize-images.ts:14' },
-  { text: 'Ran ls public/images | wc -l', icon: 'i-lucide-terminal', content: '1240' }
+  { text: 'Searched for cacheKey', icon: 'i-lucide-search', suffix: '3 results' },
+  { text: 'Read scripts/optimize-images.ts', icon: 'i-lucide-file-text' }
 ]
 </script>
 
@@ -341,7 +341,7 @@ const items: ChatTraceItem[] = [
 </template>
 ```
 
-Every part is optional and they render in this order: `model` and `tools` as badges, `prompt`, the tool calls, `result`. The tool calls are `items`, the same items `UChatTrace` takes. To render them yourself, for example as `UChatTerminal` lines with their output, use the default slot. The `prompt`, `content` (the detail of an item) and `result` slots replace the matching text.
+Every part is optional and they render in this order: `model` and `tools` as badges, `prompt`, the tool calls, `result`. The tool calls are `items`, the same items `UChatTrace` takes. Command rows go in the default slot as `UChatTerminal`, so their output gets the terminal block; `items` are for other tool calls, such as a search, a read or a fetch. The `prompt`, `content` (the detail of an item) and `result` slots replace the matching text.
 
 The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins the loading icon, `streaming` shimmers the text and `error` shows the error icon and color. While the subagent runs, set both `loading` and `streaming`. When it is done the icon is a check, or your `icon`. Write the state in `text` too: "Running", "Ran" or "Failed to run the research agent".
 
