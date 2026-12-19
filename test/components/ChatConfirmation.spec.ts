@@ -45,8 +45,7 @@ describe('ChatConfirmation', () => {
     const description = wrapper.find('[data-slot="description"]')
 
     expect(labels(wrapper)).toEqual(['Approve', 'Deny'])
-    expect(root.classes()).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-default', 'rounded-md', 'p-2']))
-    expect(root.classes()).not.toContain('ring-transparent')
+    expect(root.classes()).toEqual(expect.arrayContaining(['outline', 'outline-offset-8', 'outline-default', 'rounded-md']))
     expect(root.attributes('role')).toBe('group')
     expect(root.attributes('aria-label')).toBe('Run rm -rf dist?')
     expect(root.attributes('aria-describedby')).toBe(description.attributes('id'))
@@ -56,23 +55,36 @@ describe('ChatConfirmation', () => {
   })
 
   it.each([
+    ['waiting', {}],
     ['approved', { approved: true }],
     ['denied', { approved: false }],
     ['failed', { error: true }],
     ['loading', { loading: true }]
-  ])('keeps the same box when %s, with a transparent border, so the line does not move', async (_name, state) => {
-    const box = (classes: string[]) => classes.filter(name => /^-?(?:[pmw]|rounded|ring|border|gap)[a-z]?(?:-|$)/.test(name) && !/^ring-(?:default|transparent)$/.test(name)).sort()
+  ])('takes no space for its edge when %s: no padding, margin, border or ring on the root', async (_name, state) => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
+    const classes = wrapper.find('[data-slot="root"]').classes()
+
+    expect(classes.filter(name => /^-?(?:[pm][a-z]?|border|ring|gap|inset)(?:-|$)/.test(name))).toEqual([])
+    expect(classes).toContain('w-full')
+  })
+
+  it.each([
+    ['approved', { approved: true }],
+    ['denied', { approved: false }],
+    ['failed', { error: true }],
+    ['loading', { loading: true }]
+  ])('draws the edge as an outline only while it waits, and differs in nothing else when %s', async (_name, state) => {
+    const edge = ['outline', 'outline-offset-8', 'outline-default']
     const wrapper = await mountSuspended(ChatConfirmation, { props })
     const root = wrapper.find('[data-slot="root"]')
     const waiting = root.classes()
 
-    expect(box(waiting)).toEqual(['-m-2', 'p-2', 'ring', 'ring-inset', 'rounded-md', 'w-[calc(100%+--spacing(4))]'])
+    expect(waiting).toEqual(expect.arrayContaining(edge))
 
     await wrapper.setProps(state)
 
-    expect(box(root.classes())).toEqual(box(waiting))
-    expect(root.classes()).toContain('ring-transparent')
-    expect(root.classes()).not.toContain('ring-default')
+    expect(root.classes().filter(name => edge.includes(name))).toEqual([])
+    expect(root.classes().filter(name => name !== 'outline-primary/25').sort()).toEqual(waiting.filter(name => !edge.includes(name)).sort())
 
     const mounted = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
 
@@ -80,31 +92,11 @@ describe('ChatConfirmation', () => {
   })
 
   it.each([
-    ['waiting', {}],
-    ['approved', { approved: true }],
-    ['denied', { approved: false }],
-    ['failed', { error: true }],
-    ['loading', { loading: true }]
-  ])('offsets its own padding with a negative margin when %s, so the text lines up with the lines around it', async (_name, state) => {
-    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
-    const classes = wrapper.find('[data-slot="root"]').classes()
-    const padding = classes.filter(name => /^p[a-z]?-/.test(name))
-    const margin = classes.filter(name => /^-?m[a-z]?-/.test(name))
-
-    expect(padding).toEqual(['p-2'])
-    expect(margin).toEqual(['-m-2'])
-    expect(margin[0]).toBe(`-m-${padding[0]!.slice(2)}`)
-    // The negative margin on both sides takes twice the padding off the width, which the width gives back
-    expect(classes).toContain('w-[calc(100%+--spacing(4))]')
-    expect(classes).not.toContain('w-full')
-  })
-
-  it.each([
     ['approved', { approved: true }],
     ['denied', { approved: false }]
   ])('keeps every class that places the text when %s', async (_name, state) => {
     const position = (wrapper: { find: (selector: string) => { classes: () => string[] } }) => ['[data-slot="root"]', line, '[data-slot="trigger"]', '[data-slot="leading"]', '[data-slot="label"]']
-      .map(selector => wrapper.find(selector).classes().filter(name => !/^(?:ring-(?:default|transparent)|text-(?:muted|default|error)|hover:|opacity-)/.test(name)).sort())
+      .map(selector => wrapper.find(selector).classes().filter(name => !/^(?:outline(?:-|$)|text-(?:muted|default|error)|hover:|opacity-)/.test(name)).sort())
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, description: 'The command runs in this project.' } })
     const waiting = position(wrapper)
 
@@ -136,7 +128,7 @@ describe('ChatConfirmation', () => {
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
     expect(wrapper.find('[data-slot="description"]').exists()).toBe(false)
     expect(wrapper.find('button').exists()).toBe(false)
-    expect(root.classes()).not.toContain('ring-default')
+    expect(root.classes()).not.toContain('outline-default')
     expect(root.attributes('role')).toBeUndefined()
     expect(root.attributes('aria-label')).toBeUndefined()
     expect(root.attributes('aria-describedby')).toBeUndefined()
@@ -222,7 +214,7 @@ describe('ChatConfirmation', () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...extra } })
 
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('ring-default')
+    expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('outline-default')
   })
 
   it('passes the state booleans to the line', async () => {
