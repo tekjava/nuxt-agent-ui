@@ -79,7 +79,9 @@ function parseFrame(line: string): StackFrame {
   // `at name (file:line:column)`
   if (rest.endsWith(')')) {
     const open = rest.indexOf(' (')
-    const location = open > 0 ? parseLocation(rest.slice(open + 2, -1)) : undefined
+    const place = open > 0 ? rest.slice(open + 2, -1) : ''
+    // `at name (eval at other (file:line:column), <anonymous>:line:column)` holds two places and no file of its own
+    const location = place && !place.startsWith('eval at ') ? parseLocation(place) : undefined
 
     return location ? { text, name: rest.slice(0, open), ...location, internal } : { text, internal }
   }

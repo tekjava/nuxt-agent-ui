@@ -81,6 +81,19 @@ describe('parseStack', () => {
     expect(parseStack('AssertionError: expected 2\n  received 1\n\n    at check (a.ts:1:1)').message).toBe('AssertionError: expected 2\n  received 1')
   })
 
+  it('keeps an eval frame as its text', () => {
+    const line = 'at evald (eval at <anonymous> (file:///x.mjs:13:7), <anonymous>:1:26)'
+    const nested = 'at eval (eval at run (eval at <anonymous> (file:///x.mjs:13:7)), <anonymous>:1:1)'
+
+    expect(parseStack(`Error: x\n    ${line}`).frames[0]).toEqual({ text: line, internal: false })
+    expect(parseStack(`Error: x\n    ${nested}`).frames[0]).toEqual({ text: nested, internal: false })
+  })
+
+  it('still reads a frame of a function or a file named eval', () => {
+    expect(parseStack('Error: x\n    at eval (src/eval at.ts:1:26)').frames[0]).toMatchObject({ name: 'eval', file: 'src/eval at.ts', line: 1 })
+    expect(parseStack('Error: x\n    at run (eval.ts:1:26)').frames[0]).toMatchObject({ name: 'run', file: 'eval.ts' })
+  })
+
   it('keeps a line of the error that starts with "at " in the error', () => {
     const { message, frames } = parseStack('Error: line one\nat least 3 items are required\nat most 5\n    at check (a.ts:1:1)\n    at main (a.ts:9:1)')
 
