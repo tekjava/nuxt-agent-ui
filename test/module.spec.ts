@@ -21,6 +21,7 @@ describe('module', () => {
   it('registers the components under the default U prefix', async () => {
     expect(componentNames).toContain('UTrace')
     expect(componentNames).toContain('UTraceLine')
+    expect(componentNames).toContain('UPlan')
     expect(UTraceLine).toBeDefined()
 
     const wrapper = await mountSuspended(UTrace, { props: { items: [{ title: 'Ran pnpm install' }] } })

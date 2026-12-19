@@ -109,7 +109,7 @@ Behavior carried over from the source:
 - A link that opens a new tab adds sr-only "(opens in a new tab)".
 - Buttons never sit inside the trigger. Actions render beside it.
 
-Plan is `UPlan`: a `UTraceLine` with `defaultOpen` whose content is a `UTrace` of steps. Props `title`, `steps`, `streaming`, `icon`, `description`; the description defaults to "n of m done".
+Plan is `UPlan`: a `UTraceLine` with `defaultOpen` whose body is an optional `content` text and a `UTrace` of steps. Props `title`, `steps`, `streaming`, `content`, `description` (defaults to "n of m done"), `icon`, `doneIcon`, `runningIcon`, `pendingIcon`. The title and the running step only animate while `streaming`. A pattern built on Trace composes `UTraceLine` and `UTrace` and adds its own small theme (`plan`: `root`, `text`, `steps`, `step`) instead of restyling the line.
 
 ## Tests and docs
 

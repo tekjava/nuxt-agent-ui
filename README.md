@@ -12,7 +12,7 @@ Early and unreleased. The package is not on npm yet.
 | Component | Status |
 | --- | --- |
 | `UTrace`, `UTraceLine` | Available |
-| `UPlan` | Planned |
+| `UPlan` | Available |
 
 ## Install
 
@@ -55,6 +55,39 @@ Then import the styles after Nuxt UI in your main CSS file. Without this line Ta
 
 A line is plain text by default. Give it a `content` prop or a default slot and it expands. Give it a `to` prop and it becomes a link. `status` is `running`, `error` or `pending`, and empty for work that is done. A running line with no `icon` shows a spinner.
 
+### Plan
+
+`UPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running` or `pending`, and the description counts how many are done. Pass `streaming` while the agent is still working.
+
+```vue
+<script setup lang="ts">
+import type { PlanStep } from 'nuxt-agent-ui'
+
+const steps: PlanStep[] = [
+  { title: 'Install the package', status: 'done' },
+  { title: 'Replace the imports', status: 'running' },
+  { title: 'Run the type checker', status: 'pending' }
+]
+</script>
+
+<template>
+  <UTrace>
+    <UPlan title="Plan: migrate the dialog" :steps="steps" streaming />
+  </UTrace>
+</template>
+```
+
+With the AI SDK, stream the plan as a data part with a fixed `id` so it updates in place, then render it from the `#part` slot of `UChatMessages`:
+
+```vue
+<UPlan
+  v-if="part.type === 'data-plan'"
+  :title="part.data.title"
+  :steps="part.data.steps"
+  :streaming="streaming"
+/>
+```
+
 ## Theme
 
 Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props.
@@ -66,6 +99,11 @@ export default defineAppConfig({
     traceLine: {
       slots: {
         description: 'font-mono text-xs'
+      }
+    },
+    plan: {
+      slots: {
+        text: 'text-default'
       }
     }
   }

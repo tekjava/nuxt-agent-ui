@@ -8,8 +8,10 @@ describe('custom prefix', () => {
   it('registers the components under the configured prefix only', () => {
     expect(componentNames).toContain('AgentTrace')
     expect(componentNames).toContain('AgentTraceLine')
+    expect(componentNames).toContain('AgentPlan')
     expect(componentNames).not.toContain('UTrace')
     expect(componentNames).not.toContain('UTraceLine')
+    expect(componentNames).not.toContain('UPlan')
     expect(AgentTraceLine).toBeDefined()
   })
 

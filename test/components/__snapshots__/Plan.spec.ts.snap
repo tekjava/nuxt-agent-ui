@@ -1,0 +1,636 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Plan > renders with chevron leading correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if-->
+    <!--v-if-->
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with class correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col max-w-sm"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with content correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <p data-slot="text" class="mb-3 text-pretty">Move one component at a time so the app keeps building.</p>
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with content slot correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <p data-slot="text" class="mb-3 text-pretty">Custom details</p>
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with defaultOpen false correctly 1`] = `
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with description correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">Half way</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with description slot correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2/4</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with icon correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with step description correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">1 of 1 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">14s</span>
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with step icons correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:play size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:minus size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with step slot correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">1. Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">2. Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">3. Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">4. Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with streaming correctly 1`] = `
+"<div data-state="open" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Plan: migrate to Base UI</span>
+    <!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="running" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Rename asChild to render</span>
+          <!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with title and steps correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with title slot correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Custom title<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <!--v-if-->
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders with ui correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">2 of 4 done</span>
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+      <p data-slot="text" class="mb-3 text-pretty text-default">Details</p>
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-1">
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Replace the Radix imports<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col ps-1" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if--></span>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`Plan > renders without steps correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Plan: migrate to Base UI<!--v-if--></span>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if--></span>
+  <!--v-if-->
+</div>"
+`;
