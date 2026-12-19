@@ -170,6 +170,221 @@ Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, 
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
+## Batch 1: Queue, Task, Subagent, Terminal
+
+Read on 2026-12-19 from the shadcn/ui AI Elements pages as markdown (`queue.md`, `task.md`, `subagent.md`, `terminal.md` under `https://ui.shadcn.com/docs/ai-elements/base/`), the Trace docs page, and the registry sources `trace` and `code-block` in the `base-rhea` style. None of the four has a registry item of its own: each page builds the pattern in its example from the Trace parts, and Terminal and Subagent also use Code Block. This section is a design. Nothing in it is built yet.
+
+Each component follows `UChatPlan`: one component configured by props, built from `UChatTraceLine` and `UChatTrace`, with its own small theme and no restyling of the line.
+
+### What Nuxt UI 4.13.3 already covers
+
+| Pattern | Closest in Nuxt UI | Why it is not enough |
+| --- | --- | --- |
+| Queue | `Timeline`, `Stepper`, `CheckboxGroup` | They list items with a state, but not as trace lines, and none splits a list into two collapsible sections. |
+| Task | `ChatTool` | One collapsible line with `loading` and `error`. It has no list of steps and does not derive its state from them. |
+| Subagent | `ChatTool`, `Badge` | A subagent is a tool call, and `ChatTool` renders its line. It has no nested trace, prompt or result. `Badge` is reused for the model and tools. |
+| Terminal | `ChatTool` (`card` variant has a scrolling body), `ProsePre` | `ChatTool` has no exit code and no code block. `ProsePre` is a code block with a copy button, but its theme file only exists when prose is enabled, so we cannot depend on it. |
+
+Reused from Nuxt UI by all four: `ChatShimmer` (through the line), `Icon`, `Link`, and the icon keys `success`, `loading`, `error` and `chevronDown`.
+
+### How each differs from ChatPlan
+
+| | Plan | Queue | Task | Subagent | Terminal |
+| --- | --- | --- | --- | --- | --- |
+| Root | one line | a trace of up to two lines | one line | one line | one line |
+| List | every step, from the start | every todo, in two sections | each step once taken | tool calls so far | none, an output block |
+| Pending rows | yes | yes | none | none | none |
+| Title | the goal, plus "2 of 4 done" | "2 to do", "1 completed" | what it is doing, then what it did | "Ran the research agent" | "Ran pnpm build" |
+| Starts open | yes | To do yes, Completed no | only while running | yes | once output arrives |
+| A row still running when the chat stops | shown as pending | shown as pending | shown as failed | the caller sets `error` | the caller sets `error` |
+| Per reply | one | one | one or more | one or more | one or more |
+
+Three of the four open themselves while work runs and let the reader's click win afterwards (`open ?? running` in the source). That logic goes in one shared composable, `useAutoOpen`, not in each component.
+
+### UChatQueue
+
+The agent's todo list in two sections. A section with no items is not rendered. An item with a `description` expands, one without stays a plain line.
+
+| Props | |
+| --- | --- |
+| `items` | `ChatQueueItem[]`: `{ text, suffix?, description?, status: 'pending' \| 'running' \| 'done' }`. `pending` and `running` go in To do, `done` in Completed. |
+| `streaming` | The item that is `running` shimmers only while this is true. |
+| `todoLabel`, `completedLabel` | Section titles. `{count}` is replaced. |
+| `todoIcon`, `completedIcon` | Section icons. |
+| `pendingIcon`, `runningIcon`, `doneIcon` | Item icons, the same props and defaults as `UChatPlan`. |
+| `defaultOpen` | `boolean` or `{ todo?: boolean, completed?: boolean }`. Default `{ todo: true, completed: false }`. |
+| `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | Passed to the lines. |
+| `class`, `ui` | |
+
+- **Slots:** `description({ item, index })`.
+- **Emits:** none. See open question 1.
+- **Theme keys (`chatQueue`):** `root`, `section`, `items`, `item`.
+- **Reuses:** `UChatTrace` as the root and inside each section, `UChatTraceLine` for the two section lines and every item.
+- **Icon keys added:** `queueTodo` (`i-lucide-list-todo`), `queueCompleted` (`i-lucide-list-checks`). Reused: `stepPending`, `stepRunning`, `success`.
+- **English text:** `todoLabel` (`'{count} to do'`), `completedLabel` (`'{count} completed'`).
+
+AI SDK: the agent writes the whole list with a tool on each call, so take the last call whose input is not still streaming.
+
+```ts
+const todos = message.parts
+  .filter(part => part.type === 'tool-writeTodos' && part.state !== 'input-streaming')
+  .at(-1)?.input?.todos
+```
+
+| Todo (`content`, `status`) | Item |
+| --- | --- |
+| `content` | `text` |
+| `pending` | `status: 'pending'` |
+| `in_progress` | `status: 'running'` |
+| `completed` | `status: 'done'` |
+| chat is streaming and this is the last message | `streaming` on the component |
+
+### UChatTask
+
+A piece of work whose steps appear as the agent takes them. The task's state comes from its steps.
+
+| Props | |
+| --- | --- |
+| `text`, `suffix` | The caller writes the tense: "Updating the page metadata", then "Updated the page metadata". |
+| `steps` | `ChatTaskStep[]`: `{ text, suffix?, icon?, to?, target?, status?: 'done' \| 'running' \| 'error' }`. `status` defaults to `done`. |
+| `streaming` | A `running` step counts as running only while this is true. Once false it counts as failed, as in the source. |
+| `icon` | Shown when every step is done. |
+| `loadingIcon`, `errorIcon` | Shown while a step runs, and when a step failed. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. With neither `open` nor `defaultOpen`, the task is open while it runs and closes when it is done, until the reader clicks. |
+| `class`, `ui` | |
+
+- **Derived state:** failed when any step is `error`, or is `running` after streaming stopped. Otherwise running when any step is `running`. Otherwise done. Running sets `loading` and `streaming` on the line, failed sets `error`.
+- **Slots:** none.
+- **Emits:** `update:open`.
+- **Theme keys (`chatTask`):** `root`, `steps`, `step`.
+- **Reuses:** `UChatTraceLine` for the task and each step (a step with `to` is a link), `UChatTrace` for the steps.
+- **Icon keys added:** none. Reused: `success`, `loading`, `error`.
+- **English text:** none. The title is the caller's.
+
+AI SDK: stream each task as a data part with its own `id`, so writing it again with one more step updates it in place.
+
+| `data-task` part | Props |
+| --- | --- |
+| `data.title` | `text` |
+| `data.steps[].title`, `.status` | `steps[].text`, `.status` |
+| `id` | `key` |
+| chat is streaming and this is the last message | `streaming` |
+
+### UChatSubagent
+
+A run handed to a subagent: the line, and under it what it was asked, the tool calls it made and what it found.
+
+| Props | |
+| --- | --- |
+| `text`, `suffix` | "Ran the research agent", and how long it took. |
+| `loading`, `error`, `streaming` | The `ChatTool` booleans, passed to the line. |
+| `icon` | Shown when the run is done. |
+| `loadingIcon`, `errorIcon` | As on the line. |
+| `model` | Shown as a badge. |
+| `tools` | `string[]`, shown as badges after the model. |
+| `prompt` | The task the subagent was given. |
+| `items` | `ChatTraceItem[]`: the tool calls, rendered by a nested `UChatTrace`. |
+| `result` | What the subagent reported. |
+| `open`, `defaultOpen` (default `true`), `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
+| `class`, `ui` | |
+
+- **Slots:** `prompt`, `default` (replaces the `items` trace, to compose `UChatTraceLine` or `UChatTerminal` rows), `content({ item, index })` (forwarded to the nested trace), `result`.
+- **Emits:** `update:open`.
+- **Theme keys (`chatSubagent`):** `root`, `content`, `badges`, `prompt`, `items`, `result`.
+- **Reuses:** `UChatTraceLine` for the run, `UChatTrace` with `items` for the tool calls, Nuxt UI `UBadge`.
+- **Icon keys added:** none. Reused: `success`, `loading`, `error`.
+- **English text:** none.
+
+The line does not expand until there is something to show: a prompt, a model, tools, an item or a result.
+
+AI SDK: a subagent is a tool whose `execute` yields its own `UIMessage`. Each yield is a preliminary output, so check `preliminary` before showing "Ran".
+
+| Tool part | Props |
+| --- | --- |
+| `input-streaming`, `input-available`, or `output-available` with `preliminary: true`, while the chat streams | `loading`, `streaming`, `text: 'Running ...'` |
+| `output-available` | `text: 'Ran ...'` |
+| `output-error`, or a running state after the chat stopped | `error`, `text: 'Failed to run ...'` |
+| `input.task` | `prompt` |
+| `output.parts` of type `tool-*` | `items`, each mapped as a tool call |
+| `output.parts` of type `text`, joined | `result` |
+
+### UChatTerminal
+
+A shell command, with its output streaming in underneath.
+
+| Props | |
+| --- | --- |
+| `command` | The command, placed into the title. |
+| `text` | Replaces the title built from `command` and the labels. |
+| `suffix` | For example the duration. |
+| `output` | The output so far, rendered in a `pre`. |
+| `exitCode` | A number other than `0` marks the command as failed. |
+| `streaming` | The command is running: the title shimmers. The terminal icon stays, as in the source. |
+| `error` | The command could not be run. |
+| `icon` | The terminal icon. It is kept on error. |
+| `runningLabel`, `ranLabel`, `exitedLabel`, `failedLabel` | Title templates. `{command}` and `{code}` are replaced. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. With neither `open` nor `defaultOpen`, the line opens when the first output arrives while the command runs, and then stays as the reader leaves it. |
+| `class`, `ui` | |
+
+- **Title:** `runningLabel` while `streaming`, `failedLabel` on `error`, `exitedLabel` when `exitCode` is not `0`, otherwise `ranLabel`.
+- **Slots:** `default` (replaces the output text inside the `pre`).
+- **Emits:** `update:open`.
+- **Theme keys (`chatTerminal`):** `root`, `output`. `output` is the block: monospace, small, wrapped, `max-h-64` with its own scroll, on `bg-muted` with `border-muted` like Nuxt UI's `ProsePre`.
+- **Reuses:** `UChatTraceLine`.
+- **Icon keys added:** `terminal` (`i-lucide-terminal`).
+- **English text:** `runningLabel` (`'Running {command}'`), `ranLabel` (`'Ran {command}'`), `exitedLabel` (`'{command} exited with code {code}'`), `failedLabel` (`'Failed to run {command}'`).
+
+The line does not expand until there is output or a default slot.
+
+AI SDK: the tool result arrives only when the command exits. To stream output, the tool writes a data part with the tool call's id, and the client matches the two.
+
+| Parts | Props |
+| --- | --- |
+| `tool-runCommand` `input.command` | `command` |
+| `input-streaming` or `input-available`, while the chat streams | `streaming` |
+| `output-available` `output.exitCode` | `exitCode` |
+| `output-error`, or a running state after the chat stopped | `error`, with `errorText` as `output` |
+| `data-terminal` part whose `id` is the `toolCallId`, `data.output` | `output` |
+
+### Icon and locale keys for the batch
+
+| Icon key | Default | Used for |
+| --- | --- | --- |
+| `queueTodo` | `i-lucide-list-todo` | The To do section of `UChatQueue`. |
+| `queueCompleted` | `i-lucide-list-checks` | The Completed section of `UChatQueue`. |
+| `terminal` | `i-lucide-terminal` | `UChatTerminal`. |
+
+Locale keys needed on adoption, in the form given under Locale keys:
+
+| Key | Prop today | Default |
+| --- | --- | --- |
+| `chatQueue.todo` | `todoLabel` | `{count} to do` |
+| `chatQueue.completed` | `completedLabel` | `{count} completed` |
+| `chatTerminal.running` | `runningLabel` | `Running {command}` |
+| `chatTerminal.ran` | `ranLabel` | `Ran {command}` |
+| `chatTerminal.exited` | `exitedLabel` | `{command} exited with code {code}` |
+| `chatTerminal.failed` | `failedLabel` | `Failed to run {command}` |
+
+### Where these designs leave the source
+
+- **Icons on error.** The source shows `CircleAlertIcon`. We use Nuxt UI's `icons.error`, which is `i-lucide-circle-x`, as `ChatTool` does.
+- **Chevron and gap.** As for the line (Decision 6): `chevronDown` rotating, `gap-1.5`.
+- **Code Block.** The source renders output in its Code Block component. Nuxt UI has no equivalent that is always available, so `UChatTerminal` has its own `output` block, and a subagent row with output is a `UChatTerminal` in the default slot.
+- **Legacy parts.** The AI SDK Elements wrappers had item actions and attachments on Queue, a file chip on Task, and a status, actions, copy and clear buttons and ANSI colors on Terminal. The shadcn pages keep or drop these in their migration prompts and none is part of the pattern. They are not designed here.
+
+### Open questions
+
+1. **Queue open state.** Two sections cannot share one `open`. The design has `defaultOpen` only, as a boolean or one per section, and no controlled state or emit. The alternative is two models, `v-model:todo-open` and `v-model:completed-open`. Recommended: `defaultOpen` only, until someone needs to control it.
+2. **`items` or `steps`.** Nuxt UI lists take `items`, and `UChatPlan` already uses `steps`. The design uses `items` for Queue (a list of todos) and for Subagent (trace items), and `steps` for Task (like Plan). Recommended as designed.
+3. **Status names.** Items use `pending`, `running`, `done`, the names `UChatPlan` uses, not the source's `in_progress` and `completed`. The mapping is one line for the caller. Recommended as designed.
+4. **A step still running when the chat stops.** Plan shows it as pending and Task shows it as failed. Each follows its own source page, and the reason holds: a plan step that did not run is still to do, a task step that did not finish was cut off. Recommended: keep both.
+5. **Terminal title.** `command` plus four label props, or only `text` with the caller writing "Ran pnpm build". Recommended: both, with `text` winning, because the title rule (running, exit code, failed) is most of what Terminal adds over a plain line.
+6. **Subagent state props.** The source has one `running` state that spins the icon and shimmers the title. `ChatTool` splits it into `loading` and `streaming`. Recommended: keep the two booleans, to match `ChatTool`, and show both in the examples.
+7. **Subagent icon.** The source shows a check when done. A distinct icon (`i-lucide-bot`, a new `subagent` key) would tell a subagent from a task at a glance. Recommended: the check, as in the source, with `icon` as the override.
+8. **Terminal follow output.** The source does not scroll the block to the newest line while output streams. Recommended: leave it out of this batch.
+9. **A failed todo.** The source Queue has no error state. Recommended: none here either.
+10. **Build order.** Queue, Task, Terminal, Subagent, so the Subagent example can nest a `UChatTerminal`.
+
 ## Vue without Nuxt
 
 Read from the `@nuxt/ui` 4.13.3 package installed here (`dist/unplugin.mjs`, `dist/vite.mjs`, `dist/shared/`, `dist/runtime/vue/`) and from the nuxt/ui repository at tag `v4.13.3` (`src/plugins/*.ts`, `src/templates.ts`, `build.config.ts`, `vitest.config.ts`, `playgrounds/vue`). The plugin below is built: `src/vite.ts`, exported as `nuxt-agent-ui/vite`.
