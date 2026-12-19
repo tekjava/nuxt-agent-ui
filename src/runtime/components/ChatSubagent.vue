@@ -1,0 +1,182 @@
+<script lang="ts">
+import type { VNode } from 'vue'
+import type { AppConfig } from '@nuxt/schema'
+import type { ComponentConfig, IconProps } from '@nuxt/ui'
+import theme from '#build/agent-ui/chat-subagent'
+import type { ChatTraceItem } from './ChatTrace.vue'
+import type { ChatTraceLineProps } from './ChatTraceLine.vue'
+
+type ChatSubagent = ComponentConfig<typeof theme, AppConfig, 'chatSubagent'>
+
+export interface ChatSubagentProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer' | 'loading' | 'loadingIcon' | 'error' | 'errorIcon' | 'streaming'> {
+  /**
+   * The text of the run, like "Ran the research agent".
+   */
+  text?: string
+  /**
+   * The suffix text displayed after the main text.
+   */
+  suffix?: string
+  /**
+   * The icon displayed next to the trigger once the run is done.
+   * @defaultValue appConfig.ui.icons.success
+   * @IconifyIcon
+   */
+  icon?: IconProps['name']
+  /**
+   * The model the subagent ran on, displayed as a badge.
+   */
+  model?: string
+  /**
+   * The tools the subagent was given, displayed as badges.
+   */
+  tools?: string[]
+  /**
+   * The task the subagent was given.
+   */
+  prompt?: string
+  /**
+   * The tool calls the subagent made. Use the default slot to compose the lines yourself.
+   */
+  items?: ChatTraceItem[]
+  /**
+   * What the subagent reported.
+   */
+  result?: string
+  /**
+   * Whether the run starts open.
+   * @defaultValue true
+   */
+  defaultOpen?: boolean
+  class?: any
+  ui?: ChatSubagent['slots']
+}
+
+export interface ChatSubagentEmits {
+  'update:open': [value: boolean]
+}
+
+export interface ChatSubagentSlots {
+  /**
+   * The task the subagent was given.
+   */
+  prompt?(props?: {}): VNode[]
+  /**
+   * The tool calls the subagent made. Replaces the lines rendered from `items`.
+   */
+  default?(props?: {}): VNode[]
+  /**
+   * Render the detail of each item that has a `content`.
+   */
+  content?(props: { item: ChatTraceItem, index: number }): VNode[]
+  /**
+   * What the subagent reported.
+   */
+  result?(props?: {}): VNode[]
+}
+</script>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
+import { tv } from '@nuxt/ui/utils/tv'
+import UBadge from '@nuxt/ui/components/Badge.vue'
+import UChatTrace from './ChatTrace.vue'
+import UChatTraceLine from './ChatTraceLine.vue'
+
+const _props = withDefaults(defineProps<ChatSubagentProps>(), {
+  open: undefined,
+  defaultOpen: true,
+  loading: false,
+  error: false,
+  streaming: false,
+  unmountOnHide: false,
+  chevron: 'trailing'
+})
+const emits = defineEmits<ChatSubagentEmits>()
+const slots = defineSlots<ChatSubagentSlots>()
+
+const props = useComponentProps('chatSubagent', _props)
+
+const appConfig = useAppConfig() as ChatSubagent['AppConfig']
+
+// eslint-disable-next-line vue/no-dupe-keys
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatSubagent || {}) })())
+
+const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.success)
+
+// Read on every render, `slots` isn't reactive and a conditional slot can appear later
+const hasBadges = () => !!props.model || !!props.tools?.length
+const hasPrompt = () => !!props.prompt || !!slots.prompt
+const hasItems = () => !!props.items?.length || !!slots.default
+const hasResult = () => !!props.result || !!slots.result
+const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
+</script>
+
+<template>
+  <UChatTraceLine
+    :text="props.text"
+    :suffix="props.suffix"
+    :icon="resolvedIcon"
+    :loading="props.loading"
+    :loading-icon="props.loadingIcon"
+    :error="props.error"
+    :error-icon="props.errorIcon"
+    :streaming="props.streaming"
+    :open="props.open"
+    :default-open="props.defaultOpen"
+    :disabled="props.disabled"
+    :unmount-on-hide="props.unmountOnHide"
+    :chevron="props.chevron"
+    :chevron-icon="props.chevronIcon"
+    :shimmer="props.shimmer"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @update:open="emits('update:open', $event)"
+  >
+    <template v-if="hasBody()" #default>
+      <div data-slot="content" :class="ui.content({ class: props.ui?.content })">
+        <div v-if="hasBadges()" data-slot="badges" :class="ui.badges({ class: props.ui?.badges })">
+          <UBadge
+            v-if="props.model"
+            :label="props.model"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            data-slot="model"
+            :class="ui.model({ class: props.ui?.model })"
+          />
+          <UBadge
+            v-for="tool in props.tools"
+            :key="tool"
+            :label="tool"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            data-slot="tool"
+            :class="ui.tool({ class: props.ui?.tool })"
+          />
+        </div>
+
+        <div v-if="hasPrompt()" data-slot="prompt" :class="ui.prompt({ class: props.ui?.prompt })">
+          <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
+          <slot name="prompt">{{ props.prompt }}</slot>
+        </div>
+
+        <UChatTrace v-if="hasItems()" :items="props.items" data-slot="items" :class="ui.items({ class: props.ui?.items })">
+          <template v-if="slots.default" #default>
+            <slot />
+          </template>
+          <template v-if="slots.content" #content="slotProps">
+            <slot name="content" v-bind="slotProps" />
+          </template>
+        </UChatTrace>
+
+        <div v-if="hasResult()" data-slot="result" :class="ui.result({ class: props.ui?.result })">
+          <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
+          <slot name="result">{{ props.result }}</slot>
+        </div>
+      </div>
+    </template>
+  </UChatTraceLine>
+</template>

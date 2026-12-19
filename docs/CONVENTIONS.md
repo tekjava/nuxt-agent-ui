@@ -171,13 +171,13 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Task (`UChatTask`), Terminal (`UChatTerminal`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
 ## Batch 1: Queue, Task, Subagent, Terminal
 
-Read on 2026-12-19 from the shadcn/ui AI Elements pages as markdown (`queue.md`, `task.md`, `subagent.md`, `terminal.md` under `https://ui.shadcn.com/docs/ai-elements/base/`), the Trace docs page, and the registry sources `trace` and `code-block` in the `base-rhea` style. None of the four has a registry item of its own: each page builds the pattern in its example from the Trace parts, and Terminal and Subagent also use Code Block. This section is a design. Nothing in it is built yet.
+Read on 2026-12-19 from the shadcn/ui AI Elements pages as markdown (`queue.md`, `task.md`, `subagent.md`, `terminal.md` under `https://ui.shadcn.com/docs/ai-elements/base/`), the Trace docs page, and the registry sources `trace` and `code-block` in the `base-rhea` style. None of the four has a registry item of its own: each page builds the pattern in its example from the Trace parts, and Terminal and Subagent also use Code Block. All four are built as designed here, with the changes listed under As built.
 
 Each component follows `UChatPlan`: one component configured by props, built from `UChatTraceLine` and `UChatTrace`, with its own small theme and no restyling of the line.
 
@@ -306,7 +306,7 @@ A run handed to a subagent: the line, and under it what it was asked, the tool c
 
 - **Slots:** `prompt`, `default` (replaces the `items` trace, to compose `UChatTraceLine` or `UChatTerminal` rows), `content({ item, index })` (forwarded to the nested trace), `result`.
 - **Emits:** `update:open`.
-- **Theme keys (`chatSubagent`):** `root`, `content`, `badges`, `prompt`, `items`, `result`.
+- **Theme keys (`chatSubagent`):** `root`, `content`, `badges`, `model`, `tool`, `prompt`, `items`, `result`.
 - **Reuses:** `UChatTraceLine` for the run, `UChatTrace` with `items` for the tool calls, Nuxt UI `UBadge`.
 - **Icon keys added:** none. Reused: `success`, `loading`, `error`.
 - **English text:** none.
@@ -388,6 +388,17 @@ Locale keys needed on adoption, in the form given under Locale keys:
 - **Chevron and gap.** As for the line (Decision 6): `chevronDown` rotating, `gap-1.5`.
 - **Code Block.** The source renders output in its Code Block component. Nuxt UI has no equivalent that is always available, so `UChatTerminal` has its own `output` block, and a subagent row with output is a `UChatTerminal` in the default slot.
 - **Legacy parts.** The AI SDK Elements wrappers had item actions and attachments on Queue, a file chip on Task, and a status, actions, copy and clear buttons and ANSI colors on Terminal. The shadcn pages keep or drop these in their migration prompts and none is part of the pattern. They are not designed here.
+
+### As built
+
+- **Subagent theme.** Two keys were added to the design, `model` and `tool`, for the badges. `tool` holds `font-mono`, which would otherwise be a class in the template.
+- **`content` as a slot name.** `chatSubagent.content`, like `chatPlan.content`, renders an element with `data-slot="content"` inside the line's body, and the line's own collapsible is `data-slot="content"` too. Select the inner one as `[data-slot="body"] > [data-slot="content"]`.
+- **Queue and a stopped todo.** In the source a todo left in progress keeps its dot icon when the chat stops and only stops shimmering. Here it goes back to the pending icon, by the rule above.
+- **Queue pending todos are not dimmed.** The source dims pending plan steps but not pending todos, and `UChatQueue` follows it: it does not set `pending` on the line.
+- **Task step icons.** A failed step shows the error icon, because the line swaps its icon on `error`. The source step has no icon and only turns red.
+- **Terminal output.** A `pre` with `tabindex="0"`, so a scrolling block can be reached from the keyboard, as the source's Code Block does. Text typed in the default slot of a template loses its line breaks to the Vue compiler, so bind it.
+- **`defaultOpen` with `autoOpen`.** As in `ChatReasoning`, a line mounted while its work runs opens even with `defaultOpen` false. Use `autoOpen` false to keep it closed.
+- **Tests.** Each component has one spec that runs in both the `nuxt` and `vue` Vitest projects, with a snapshot file per project. The auto open tests switch to fake timers after mounting, because `mountSuspended` does not resolve under them in the `nuxt` project.
 
 ### Decisions (2026-12-19)
 

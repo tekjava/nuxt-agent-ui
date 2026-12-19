@@ -1,5 +1,6 @@
 export { default as chatPlan } from './chat-plan'
 export { default as chatQueue } from './chat-queue'
+export { default as chatSubagent } from './chat-subagent'
 export { default as chatTask } from './chat-task'
 export { default as chatTerminal } from './chat-terminal'
 export { default as chatTrace } from './chat-trace'

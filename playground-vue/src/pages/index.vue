@@ -91,6 +91,22 @@ onBeforeUnmount(() => clearInterval(timer))
       </UChatTrace>
     </UPageCard>
 
+    <UPageCard title="ChatSubagent" variant="subtle">
+      <UChatTrace>
+        <UChatSubagent
+          :text="streaming ? 'Running the migration agent' : 'Ran the migration agent'"
+          :loading="streaming"
+          :streaming="streaming"
+          model="anthropic/claude-sonnet-4.5"
+          :tools="['runCommand']"
+          prompt="Migrate the dialog to Base UI."
+          :result="streaming ? undefined : 'The dialog now uses Base UI and the type checker passes.'"
+        >
+          <UChatTerminal command="pnpm migrate" :output="output" :streaming="streaming" :exit-code="streaming ? undefined : 0" />
+        </UChatSubagent>
+      </UChatTrace>
+    </UPageCard>
+
     <UPageCard title="ChatTask" variant="subtle">
       <UChatTrace>
         <UChatTask :text="streaming ? 'Migrating the dialog' : 'Migrated the dialog'" :steps="taken" :streaming="streaming" />

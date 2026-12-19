@@ -20,6 +20,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatQueue` | Available |
 | `UChatTask` | Available |
 | `UChatTerminal` | Available |
+| `UChatSubagent` | Available |
 
 ## Install
 
@@ -310,6 +311,43 @@ The output is plain text in a block that scrolls once it is taller than `max-h-6
 A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends, unless the reader toggled it meanwhile. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
 
 With the AI SDK, the command is a tool call and its result only arrives when the command exits. To stream the output, write it from the tool as a data part whose `id` is the tool call id, for example `{ type: 'data-terminal', id: toolCallId, data: { output } }`, and pass the matching part's `output` to the line.
+
+### Subagent
+
+`UChatSubagent` is a line for work the agent hands to a subagent. It opens onto what the subagent was asked, the tool calls it made and what it found.
+
+```vue
+<script setup lang="ts">
+import type { ChatTraceItem } from 'nuxt-agent-ui'
+
+const items: ChatTraceItem[] = [
+  { text: 'Ran grep -rn cacheKey scripts', icon: 'i-lucide-terminal', content: 'scripts/optimize-images.ts:14' },
+  { text: 'Ran ls public/images | wc -l', icon: 'i-lucide-terminal', content: '1240' }
+]
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatSubagent
+      text="Ran the research agent"
+      suffix="48s"
+      model="anthropic/claude-sonnet-4.5"
+      :tools="['runCommand']"
+      prompt="Find out why image optimization reruns on every deploy."
+      :items="items"
+      result="The cache is keyed on the commit SHA."
+    />
+  </UChatTrace>
+</template>
+```
+
+Every part is optional and they render in this order: `model` and `tools` as badges, `prompt`, the tool calls, `result`. The tool calls are `items`, the same items `UChatTrace` takes. To render them yourself, for example as `UChatTerminal` lines with their output, use the default slot. The `prompt`, `content` (the detail of an item) and `result` slots replace the matching text.
+
+The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins the loading icon, `streaming` shimmers the text and `error` shows the error icon and color. While the subagent runs, set both `loading` and `streaming`. When it is done the icon is a check, or your `icon`. Write the state in `text` too: "Running", "Ran" or "Failed to run the research agent".
+
+A subagent starts open and stays open, so its result remains visible. Pass `:default-open="false"` to start closed. The line does not expand until there is something to show.
+
+With the AI SDK, a subagent is a tool whose `execute` yields the subagent's own message as it streams. Each yield is a preliminary output, so the tool part is `output-available` with `preliminary: true` until the final one: treat that as still running. Map `output.parts` of type `tool-*` to the tool calls and join the `text` parts for `result`.
 
 ### With the AI SDK
 

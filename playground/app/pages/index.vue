@@ -30,5 +30,11 @@
       icon="i-lucide-terminal"
       to="/chat-terminal"
     />
+    <UPageCard
+      title="ChatSubagent"
+      description="A subagent run, with its tool calls and result."
+      icon="i-lucide-bot"
+      to="/chat-subagent"
+    />
   </UPageGrid>
 </template>

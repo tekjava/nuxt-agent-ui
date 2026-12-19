@@ -1,0 +1,191 @@
+import { describe, it, expect } from 'vitest'
+import { h } from 'vue'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatSubagent from '../../src/runtime/components/ChatSubagent.vue'
+import ChatTerminal from '../../src/runtime/components/ChatTerminal.vue'
+import type { ChatTraceItem } from '../../src/runtime/components/ChatTrace.vue'
+import { iconName, renderEach } from '../component-render'
+
+describe('ChatSubagent', () => {
+  const items: ChatTraceItem[] = [
+    { text: 'Ran grep -rn cacheKey scripts', icon: 'i-lucide-terminal', content: 'scripts/optimize-images.ts:14:  const cacheKey = process.env.COMMIT_SHA' },
+    { text: 'Ran ls public/images | wc -l', icon: 'i-lucide-terminal' }
+  ]
+
+  const props = {
+    text: 'Ran the research agent',
+    items,
+    result: 'The cache is keyed on the commit SHA.'
+  }
+
+  const details = {
+    model: 'anthropic/claude-sonnet-4.5',
+    tools: ['runCommand', 'readFile'],
+    prompt: 'Find out why image optimization reruns on every deploy.'
+  }
+
+  const state = (wrapper: { find: (selector: string) => { attributes: (key: string) => string | undefined } }) => wrapper.find('[data-slot="root"]').attributes('data-state')
+  // The line names its collapsible `content` too, so the subagent content is the one inside the body
+  const inner = '[data-slot="body"] > [data-slot="content"]'
+  const icon = (wrapper: Parameters<typeof iconName>[0]) => iconName(wrapper, '[data-slot="trigger"] [data-slot="leadingIcon"]')
+
+  renderEach(ChatSubagent, [
+    // Props
+    ['with text, items and result', { props }],
+    ['with suffix', { props: { ...props, suffix: '48s' } }],
+    ['with model, tools and prompt', { props: { ...props, ...details } }],
+    ['with loading and streaming', { props: { text: 'Running the research agent', items, loading: true, streaming: true } }],
+    ['with error', { props: { text: 'Failed to run the research agent', items, error: true } }],
+    ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
+    ['with icon', { props: { ...props, icon: 'i-lucide-bot' } }],
+    ['with loadingIcon', { props: { text: 'Running the research agent', loading: true, loadingIcon: 'i-lucide-loader' } }],
+    ['with errorIcon', { props: { text: 'Failed to run the research agent', error: true, errorIcon: 'i-lucide-circle-alert' } }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
+    ['with only a result', { props: { text: props.text, result: props.result } }],
+    ['without content', { props: { text: props.text } }],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, ...details, ui: { content: 'gap-2', badges: 'gap-1', model: 'uppercase', tool: 'font-sans', prompt: 'italic', items: 'gap-1', result: 'text-default' } } }],
+    // Slots
+    ['with prompt slot', { props, slots: { prompt: () => 'Custom prompt' } }],
+    ['with default slot', { props: { text: props.text }, slots: { default: () => h(ChatTerminal, { command: 'ls', output: 'README.md' }) } }],
+    ['with content slot', { props, slots: { content: ({ item }: { item: ChatTraceItem }) => `Output of: ${item.text}` } }],
+    ['with result slot', { props, slots: { result: () => 'Custom result' } }]
+  ])
+
+  it('starts open and shows the tool calls above the result', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props })
+    const content = wrapper.find(inner)
+
+    expect(state(wrapper)).toBe('open')
+    expect(Array.from(content.element.children).map(child => child.getAttribute('data-slot'))).toEqual(['items', 'result'])
+    expect(content.findAll('[data-slot="label"]').map(label => label.text())).toEqual(items.map(item => item.text))
+    expect(content.find('[data-slot="result"]').text()).toBe('The cache is keyed on the commit SHA.')
+  })
+
+  it('puts the badges and the prompt above the tool calls', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, ...details } })
+    const content = wrapper.find(inner)
+
+    expect(Array.from(content.element.children).map(child => child.getAttribute('data-slot'))).toEqual(['badges', 'prompt', 'items', 'result'])
+    expect(content.find('[data-slot="badges"]').text()).toContain('anthropic/claude-sonnet-4.5')
+    expect(content.find('[data-slot="badges"]').text()).toContain('runCommand')
+    expect(content.find('[data-slot="badges"]').text()).toContain('readFile')
+    expect(content.find('[data-slot="badges"]').element.children).toHaveLength(3)
+    expect(content.find('[data-slot="prompt"]').text()).toBe(details.prompt)
+  })
+
+  it('renders the tools in a monospace font', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: props.text, model: details.model, tools: ['runCommand'] } })
+    const [model, tool] = Array.from(wrapper.find('[data-slot="badges"]').element.children)
+
+    expect(model!.classList.contains('font-mono')).toBe(false)
+    expect(tool!.classList.contains('font-mono')).toBe(true)
+  })
+
+  it('shows the check icon when done', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props })
+
+    expect(icon(wrapper)).toBe('i-lucide-circle-check')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
+  })
+
+  it('spins the loading icon while loading and shimmers while streaming', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the research agent', items, loading: true, streaming: true } })
+
+    expect(icon(wrapper)).toBe('i-lucide-loader-circle')
+    expect(wrapper.find('[data-slot="trigger"] [data-slot="leadingIcon"]').classes()).toContain('animate-spin')
+    expect(wrapper.find('[data-slot="trigger"]').find('[data-slot="base"]').text()).toBe('Running the research agent')
+
+    await wrapper.setProps({ text: 'Ran the research agent', loading: false, streaming: false })
+
+    expect(icon(wrapper)).toBe('i-lucide-circle-check')
+    expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
+  })
+
+  it('shows the error icon and color on error', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Failed to run the research agent', items, error: true } })
+
+    expect(icon(wrapper)).toBe('i-lucide-circle-x')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
+  })
+
+  it('stays open when the run ends', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the research agent', items, loading: true, streaming: true } })
+
+    await wrapper.setProps({ loading: false, streaming: false, result: props.result })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('is a plain line until there is something to show', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the research agent', loading: true } })
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find(inner).exists()).toBe(false)
+
+    await wrapper.setProps({ items: items.slice(0, 1) })
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
+    expect(wrapper.find('[data-slot="result"]').exists()).toBe(false)
+  })
+
+  it('expands an item that has content', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props })
+    const lines = wrapper.findAll('[data-slot="items"] > [data-slot="root"]')
+
+    expect(lines.map(line => line.find('[data-slot="trigger"]').element.tagName)).toEqual(['BUTTON', 'SPAN'])
+
+    await lines[0]!.find('[data-slot="trigger"]').trigger('click')
+
+    expect(lines[0]!.find('[data-slot="body"]').text()).toBe(items[0]!.content)
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('forwards the content slot to the items', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, {
+      props,
+      slots: { content: ({ item, index }: { item: ChatTraceItem, index: number }) => `${index}: ${item.text}` }
+    })
+
+    expect(wrapper.find('[data-slot="items"] [data-slot="body"]').text()).toBe('0: Ran grep -rn cacheKey scripts')
+  })
+
+  it('replaces the items with the default slot', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, {
+      props,
+      slots: { default: () => h(ChatTerminal, { command: 'ls public/images', output: '1240 files', exitCode: 0 }) }
+    })
+    const content = wrapper.find(inner)
+
+    expect(content.findAll('[data-slot="label"]').map(label => label.text())).toEqual(['Ran ls public/images'])
+    expect(content.find('[data-slot="output"]').text()).toBe('1240 files')
+    expect(content.find('[data-slot="result"]').exists()).toBe(true)
+  })
+
+  it('collapses and emits update:open', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('is controlled by the open prop', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, open: false } })
+
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ open: true })
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, ...details } })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})
