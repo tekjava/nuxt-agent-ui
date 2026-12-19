@@ -81,7 +81,7 @@ onBeforeUnmount(() => clearInterval(timer))
     </UPageCard>
 
     <UPageCard title="ChatQueue" variant="subtle">
-      <UChatQueue :items="todos" :streaming="streaming" default-open />
+      <UChatQueue :items="todos" :streaming="streaming" />
     </UPageCard>
 
     <UPageCard title="ChatTerminal" variant="subtle">

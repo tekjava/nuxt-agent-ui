@@ -68,7 +68,7 @@ const describedItems: ChatQueueItem[] = [
 
     <ThemePanels>
       <ExampleBlock title="Streaming">
-        <UChatQueue :items="items" :streaming="streaming" default-open class="max-w-sm" />
+        <UChatQueue :items="items" :streaming="streaming" class="max-w-sm" />
       </ExampleBlock>
 
       <ExampleBlock title="In progress">
@@ -80,6 +80,10 @@ const describedItems: ChatQueueItem[] = [
       </ExampleBlock>
 
       <ExampleBlock title="Descriptions">
+        <UChatQueue :items="describedItems" class="max-w-sm" />
+      </ExampleBlock>
+
+      <ExampleBlock title="default-open: both sections start open">
         <UChatQueue :items="describedItems" default-open class="max-w-sm" />
       </ExampleBlock>
 
@@ -99,7 +103,6 @@ const describedItems: ChatQueueItem[] = [
         <UChatQueue
           :items="itemsAt(2)"
           streaming
-          default-open
           todo-label="{count} remaining"
           completed-label="{count} finished"
           todo-icon="i-lucide-list"

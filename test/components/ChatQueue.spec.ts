@@ -72,6 +72,50 @@ describe('ChatQueue', () => {
     expect(section(wrapper, 'completed').attributes('data-state')).toBe('open')
   })
 
+  it('keeps Completed closed when it appears after mount', async () => {
+    const pending = items.map(item => ({ ...item, status: 'pending' as const }))
+    const wrapper = await mountSuspended(ChatQueue, { props: { items: pending, streaming: true } })
+
+    expect(section(wrapper, 'completed').exists()).toBe(false)
+
+    await wrapper.setProps({ items: [{ ...pending[0]!, status: 'done' as const }, ...pending.slice(1)] })
+
+    expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
+    expect(section(wrapper, 'todo').attributes('data-state')).toBe('open')
+  })
+
+  it('keeps Completed closed when every todo is done and To do goes away', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true } })
+
+    await wrapper.setProps({ items: items.map(item => ({ ...item, status: 'done' as const })), streaming: false })
+
+    expect(section(wrapper, 'todo').exists()).toBe(false)
+    expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
+  })
+
+  it('keeps Completed closed when defaultOpen only names To do', async () => {
+    const pending = items.map(item => ({ ...item, status: 'pending' as const }))
+    const wrapper = await mountSuspended(ChatQueue, { props: { items, defaultOpen: { todo: true } } })
+    const later = await mountSuspended(ChatQueue, { props: { items: pending, defaultOpen: { todo: true } } })
+
+    await later.setProps({ items })
+
+    expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
+    expect(section(later, 'completed').attributes('data-state')).toBe('closed')
+  })
+
+  it('opens a Completed section that appears after mount when defaultOpen says so', async () => {
+    const pending = items.map(item => ({ ...item, status: 'pending' as const }))
+    const named = await mountSuspended(ChatQueue, { props: { items: pending, defaultOpen: { completed: true } } })
+    const both = await mountSuspended(ChatQueue, { props: { items: pending, defaultOpen: true } })
+
+    await named.setProps({ items })
+    await both.setProps({ items })
+
+    expect(section(named, 'completed').attributes('data-state')).toBe('open')
+    expect(section(both, 'completed').attributes('data-state')).toBe('open')
+  })
+
   it('does not render a section with no todos', async () => {
     const wrapper = await mountSuspended(ChatQueue, { props: { items: items.slice(1) } })
 

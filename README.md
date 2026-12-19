@@ -225,7 +225,7 @@ const steps: ChatPlanStep[] = [
 
 ### Queue
 
-`UChatQueue` is the agent's todo list in two sections, To do and Completed. Each todo is `pending`, `running` or `done`, and moves to Completed when it is done. A section with no todos is not rendered. To do starts open and Completed starts closed: change that with `default-open`, a boolean for both or `{ todo, completed }` for each. A todo with a `description` expands to show it.
+`UChatQueue` is the agent's todo list in two sections, To do and Completed. Each todo is `pending`, `running` or `done`, and moves to Completed when it is done. A section with no todos is not rendered. To do starts open and Completed starts closed, also when Completed only appears later, with the first todo that is done. Change that with `default-open`: `{ todo, completed }` sets each section, and a boolean sets both, so a bare `default-open` opens Completed too. A todo with a `description` expands to show it.
 
 ```vue
 <script setup lang="ts">
