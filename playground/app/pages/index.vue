@@ -24,5 +24,11 @@
       icon="i-lucide-circle-check"
       to="/chat-task"
     />
+    <UPageCard
+      title="ChatTerminal"
+      description="A command the agent runs, with its output as it streams."
+      icon="i-lucide-terminal"
+      to="/chat-terminal"
+    />
   </UPageGrid>
 </template>

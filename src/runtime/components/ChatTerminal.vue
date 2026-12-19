@@ -1,0 +1,165 @@
+<script lang="ts">
+import type { VNode } from 'vue'
+import type { AppConfig } from '@nuxt/schema'
+import type { ComponentConfig, IconProps } from '@nuxt/ui'
+import theme from '#build/agent-ui/chat-terminal'
+import type { ChatTraceLineProps } from './ChatTraceLine.vue'
+import type { AutoOpenProps } from '../composables/useAutoOpen'
+
+type ChatTerminal = ComponentConfig<typeof theme, AppConfig, 'chatTerminal'>
+
+export interface ChatTerminalProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer'>, Pick<AutoOpenProps, 'autoOpen' | 'autoCloseDelay'> {
+  /**
+   * The command, placed into the text through the label props.
+   */
+  command?: string
+  /**
+   * The text content to display. Replaces the text built from `command` and the label props.
+   */
+  text?: string
+  /**
+   * The suffix text displayed after the main text.
+   */
+  suffix?: string
+  /**
+   * The output of the command so far.
+   */
+  output?: string
+  /**
+   * The exit code of the command. Any code other than `0` marks the command as failed.
+   */
+  exitCode?: number
+  /**
+   * Whether the command is running.
+   * @defaultValue false
+   */
+  streaming?: boolean
+  /**
+   * Whether the command could not be run.
+   * @defaultValue false
+   */
+  error?: boolean
+  /**
+   * The icon displayed next to the trigger. It is kept when the command failed.
+   * @defaultValue appConfig.ui.icons.terminal
+   * @IconifyIcon
+   */
+  icon?: IconProps['name']
+  /**
+   * The text while the command runs. `{command}` is replaced.
+   * @defaultValue 'Running {command}'
+   */
+  runningLabel?: string
+  /**
+   * The text once the command exited with code `0`, or with no exit code. `{command}` is replaced.
+   * @defaultValue 'Ran {command}'
+   */
+  ranLabel?: string
+  /**
+   * The text once the command exited with another code. `{command}` and `{code}` are replaced.
+   * @defaultValue '{command} exited with code {code}'
+   */
+  exitedLabel?: string
+  /**
+   * The text when the command could not be run. `{command}` is replaced.
+   * @defaultValue 'Failed to run {command}'
+   */
+  failedLabel?: string
+  class?: any
+  ui?: ChatTerminal['slots']
+}
+
+export interface ChatTerminalEmits {
+  'update:open': [value: boolean]
+}
+
+export interface ChatTerminalSlots {
+  /**
+   * The output of the command.
+   */
+  default?(props?: {}): VNode[]
+}
+</script>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
+import { tv } from '@nuxt/ui/utils/tv'
+import { useAutoOpen } from '../composables/useAutoOpen'
+import UChatTraceLine from './ChatTraceLine.vue'
+
+const _props = withDefaults(defineProps<ChatTerminalProps>(), {
+  open: undefined,
+  defaultOpen: undefined,
+  autoOpen: true,
+  autoCloseDelay: 500,
+  exitCode: undefined,
+  streaming: false,
+  error: false,
+  unmountOnHide: false,
+  chevron: 'trailing',
+  runningLabel: 'Running {command}',
+  ranLabel: 'Ran {command}',
+  exitedLabel: '{command} exited with code {code}',
+  failedLabel: 'Failed to run {command}'
+})
+const emits = defineEmits<ChatTerminalEmits>()
+const slots = defineSlots<ChatTerminalSlots>()
+
+const props = useComponentProps('chatTerminal', _props)
+
+const appConfig = useAppConfig() as ChatTerminal['AppConfig']
+
+// eslint-disable-next-line vue/no-dupe-keys
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTerminal || {}) })())
+
+const hasExited = computed(() => props.exitCode !== undefined && props.exitCode !== 0)
+const isError = computed(() => !props.streaming && (props.error || hasExited.value))
+
+const label = computed(() => {
+  if (props.streaming) return props.runningLabel
+  if (props.error) return props.failedLabel
+  if (hasExited.value) return props.exitedLabel
+
+  return props.ranLabel
+})
+const resolvedText = computed(() => {
+  if (props.text !== undefined) return props.text
+  if (props.command === undefined) return undefined
+
+  return label.value.replace('{command}', props.command).replace('{code}', String(props.exitCode))
+})
+
+const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.terminal)
+
+// Read on every render, `slots` isn't reactive and a conditional default slot can appear later
+const hasOutput = () => !!props.output || !!slots.default
+
+// The line opens once there is output to show, not as soon as the command starts
+const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && hasOutput(), value => emits('update:open', value))
+</script>
+
+<template>
+  <UChatTraceLine
+    :text="resolvedText"
+    :suffix="props.suffix"
+    :icon="resolvedIcon"
+    :error="isError"
+    :error-icon="resolvedIcon"
+    :streaming="props.streaming"
+    :open="open"
+    :disabled="props.disabled"
+    :unmount-on-hide="props.unmountOnHide"
+    :chevron="props.chevron"
+    :chevron-icon="props.chevronIcon"
+    :shimmer="props.shimmer"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @update:open="onUpdateOpen"
+  >
+    <template v-if="hasOutput()" #default>
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
+      <pre data-slot="output" dir="ltr" tabindex="0" :class="ui.output({ class: props.ui?.output })"><slot>{{ props.output }}</slot></pre>
+    </template>
+  </UChatTraceLine>
+</template>

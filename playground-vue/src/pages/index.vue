@@ -22,6 +22,9 @@ const todos = computed<ChatQueueItem[]>(() => steps.value.map(({ text, status })
 // A task only lists the steps taken so far
 const taken = computed<ChatTaskStep[]>(() => steps.value.filter(step => step.status !== 'pending').map(({ text, status }) => ({ text, status: status === 'running' ? 'running' : 'done' })))
 
+// One more line of output for each step that is done
+const output = computed(() => steps.value.filter(step => step.status === 'done').map(step => ` ✓ ${step.text}`).join('\n'))
+
 let timer: ReturnType<typeof setInterval> | undefined
 
 function replay() {
@@ -79,6 +82,13 @@ onBeforeUnmount(() => clearInterval(timer))
 
     <UPageCard title="ChatQueue" variant="subtle">
       <UChatQueue :items="todos" :streaming="streaming" default-open />
+    </UPageCard>
+
+    <UPageCard title="ChatTerminal" variant="subtle">
+      <UChatTrace>
+        <UChatTerminal command="pnpm migrate" :output="output" :streaming="streaming" :exit-code="streaming ? undefined : 0" />
+        <UChatTerminal command="pnpm lint" output="2 problems (2 errors, 0 warnings)" :exit-code="1" />
+      </UChatTrace>
     </UPageCard>
 
     <UPageCard title="ChatTask" variant="subtle">

@@ -19,6 +19,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatPlan` | Available |
 | `UChatQueue` | Available |
 | `UChatTask` | Available |
+| `UChatTerminal` | Available |
 
 ## Install
 
@@ -281,6 +282,35 @@ A task opens when it starts running and closes half a second after it is done, u
 
 With the AI SDK, stream each task as a data part with its own `id`, for example `{ type: 'data-task', id: 'update', data: { text, steps } }`. Writing the part again with one more step updates the task in place.
 
+### Terminal
+
+`UChatTerminal` is a shell command the agent runs. The line shows the command and the output streams in underneath.
+
+```vue
+<template>
+  <UChatTrace>
+    <UChatTerminal command="pnpm test" :output="output" :streaming="running" :exit-code="exitCode" />
+  </UChatTrace>
+</template>
+```
+
+The text is built from `command` and the state:
+
+| State | Text | Prop for the text |
+| --- | --- | --- |
+| `streaming` | Running pnpm test | `running-label` |
+| `exit-code` is `0`, or not set | Ran pnpm test | `ran-label` |
+| `exit-code` is another number | pnpm test exited with code 1 | `exited-label` |
+| `error`: the command could not be run | Failed to run pnpm test | `failed-label` |
+
+The last two also turn the line to the error color. The terminal icon stays in every state. `{command}` and `{code}` are replaced in the label props, and `text` replaces the built text altogether.
+
+The output is plain text in a block that scrolls once it is taller than `max-h-64`. ANSI colors are not interpreted. Use the default slot to render the output yourself: it sits inside the same block, so bind multi-line text instead of typing it in the template, where Vue collapses line breaks. The line does not expand until there is output.
+
+A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends, unless the reader toggled it meanwhile. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
+
+With the AI SDK, the command is a tool call and its result only arrives when the command exits. To stream the output, write it from the tool as a data part whose `id` is the tool call id, for example `{ type: 'data-terminal', id: toolCallId, data: { output } }`, and pass the matching part's `output` to the line.
+
 ### With the AI SDK
 
 Stream the plan as a data part with a fixed `id` so it updates in place, then render it from the `#part` slot of `UChatMessages`. Parts the slot does not render keep their default output. This needs the `ai` package, which Nuxt UI's chat components also use.
@@ -330,7 +360,7 @@ const messages = shallowRef<Message[]>([{
 
 ## Theme
 
-Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo` and `queueCompleted`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
+Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted` and `terminal`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
 
 ```ts
 // app/app.config.ts

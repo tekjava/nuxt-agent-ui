@@ -3,6 +3,7 @@ export default {
   plan: 'i-lucide-route',
   queueTodo: 'i-lucide-list-todo',
   queueCompleted: 'i-lucide-list-checks',
+  terminal: 'i-lucide-terminal',
   stepRunning: 'i-lucide-circle-dot',
   stepPending: 'i-lucide-circle'
 }

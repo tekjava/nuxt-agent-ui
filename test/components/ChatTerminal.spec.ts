@@ -1,0 +1,240 @@
+import { afterEach, describe, it, expect, vi } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatTerminal from '../../src/runtime/components/ChatTerminal.vue'
+import { iconName, renderEach } from '../component-render'
+
+describe('ChatTerminal', () => {
+  const output = '> acme-chat@0.1.0 lint\n> eslint .'
+
+  const props = {
+    command: 'pnpm lint',
+    output
+  }
+
+  const state = (wrapper: { find: (selector: string) => { attributes: (key: string) => string | undefined } }) => wrapper.find('[data-slot="root"]').attributes('data-state')
+  const label = (wrapper: { find: (selector: string) => { text: () => string } }) => wrapper.find('[data-slot="label"]').text()
+  const icon = (wrapper: Parameters<typeof iconName>[0]) => iconName(wrapper, '[data-slot="leadingIcon"]')
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  renderEach(ChatTerminal, [
+    // Props
+    ['with command and output', { props }],
+    ['with defaultOpen', { props: { ...props, defaultOpen: true } }],
+    ['with streaming', { props: { ...props, streaming: true } }],
+    ['with streaming and no output', { props: { command: props.command, streaming: true } }],
+    ['with exitCode 0', { props: { ...props, exitCode: 0, defaultOpen: true } }],
+    ['with exitCode 1', { props: { ...props, exitCode: 1, defaultOpen: true } }],
+    ['with error', { props: { command: props.command, error: true, output: 'spawn pnpm ENOENT', defaultOpen: true } }],
+    ['with text', { props: { ...props, text: 'Linted the project' } }],
+    ['with suffix', { props: { ...props, suffix: '3s' } }],
+    ['with labels', { props: { ...props, exitCode: 2, exitedLabel: '{command} a quitté avec le code {code}' } }],
+    ['with icon', { props: { ...props, icon: 'i-lucide-square-terminal' } }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
+    ['with autoOpen false', { props: { ...props, streaming: true, autoOpen: false } }],
+    ['without output', { props: { command: props.command } }],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, defaultOpen: true, ui: { output: 'max-h-32' } } }],
+    // Slots
+    ['with default slot', { props: { command: props.command, defaultOpen: true }, slots: { default: () => 'Custom output' } }]
+  ])
+
+  it('builds the text from the command and its state', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    expect(wrapper.find('[data-slot="label"] [data-slot="base"]').text()).toBe('Running pnpm lint')
+
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
+
+    expect(label(wrapper)).toBe('Ran pnpm lint')
+    expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
+
+    await wrapper.setProps({ exitCode: 1 })
+
+    expect(label(wrapper)).toBe('pnpm lint exited with code 1')
+
+    await wrapper.setProps({ exitCode: undefined, error: true })
+
+    expect(label(wrapper)).toBe('Failed to run pnpm lint')
+  })
+
+  it('reads as ran when it has no exit code', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props })
+
+    expect(label(wrapper)).toBe('Ran pnpm lint')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
+  })
+
+  it('fills the label props', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, {
+      props: { ...props, streaming: true, runningLabel: 'Exécution de {command}', ranLabel: '{command} exécutée', exitedLabel: '{command} a quitté avec le code {code}', failedLabel: 'Impossible de lancer {command}' }
+    })
+
+    expect(label(wrapper)).toBe('Exécution de pnpm lint')
+
+    await wrapper.setProps({ streaming: false })
+    expect(label(wrapper)).toBe('pnpm lint exécutée')
+
+    await wrapper.setProps({ exitCode: 127 })
+    expect(label(wrapper)).toBe('pnpm lint a quitté avec le code 127')
+
+    await wrapper.setProps({ error: true })
+    expect(label(wrapper)).toBe('Impossible de lancer pnpm lint')
+  })
+
+  it('lets text replace the built text', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, exitCode: 1, text: 'Linted the project' } })
+
+    expect(label(wrapper)).toBe('Linted the project')
+  })
+
+  it('marks a non-zero exit code as failed and keeps the terminal icon', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, exitCode: 1 } })
+
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
+    expect(icon(wrapper)).toBe('i-lucide-terminal')
+  })
+
+  it('marks error as failed and keeps the terminal icon', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, error: true } })
+
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
+    expect(icon(wrapper)).toBe('i-lucide-terminal')
+  })
+
+  it('is not failed while it runs', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true, error: true, exitCode: 1 } })
+
+    expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
+    expect(icon(wrapper)).toBe('i-lucide-terminal')
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).not.toContain('animate-spin')
+  })
+
+  it('renders the output in a focusable pre and keeps its line breaks', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+    const pre = wrapper.find('[data-slot="body"] [data-slot="output"]')
+
+    expect(pre.element.tagName).toBe('PRE')
+    expect(pre.element.textContent).toBe(output)
+    expect(pre.attributes('tabindex')).toBe('0')
+    expect(wrapper.find('[data-slot="body"]').element.textContent).toBe(output)
+  })
+
+  it('is a plain line until there is output', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, streaming: true } })
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="output"]').exists()).toBe(false)
+
+    await wrapper.setProps({ output })
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
+  })
+
+  it('opens when the first output arrives while the command runs', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, streaming: true } })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    await wrapper.setProps({ output })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('stays closed when output arrives after the command ended', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command } })
+
+    await wrapper.setProps({ output, exitCode: 0 })
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('does not open by itself with autoOpen false', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true, autoOpen: false } })
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('closes after autoCloseDelay once the command ends', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
+
+    vi.advanceTimersByTime(499)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+
+    vi.advanceTimersByTime(1)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
+  })
+
+  it('stays open with autoCloseDelay 0', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true, autoCloseDelay: 0 } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, exitCode: 1 })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('does not close by itself when the reader toggled it while it ran', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('toggles on click and emits update:open', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('is controlled by the open prop', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, open: true } })
+
+    expect(state(wrapper)).toBe('open')
+
+    await wrapper.setProps({ open: false })
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('renders no text without command or text', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { output } })
+
+    expect(label(wrapper)).toBe('')
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, exitCode: 1, defaultOpen: true } })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})

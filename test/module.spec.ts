@@ -24,6 +24,7 @@ describe('module', () => {
     expect(componentNames).toContain('UChatPlan')
     expect(componentNames).toContain('UChatQueue')
     expect(componentNames).toContain('UChatTask')
+    expect(componentNames).toContain('UChatTerminal')
     expect(UChatTraceLine).toBeDefined()
 
     const wrapper = await mountSuspended(UChatTrace, { props: { items: [{ text: 'Ran pnpm install' }] } })

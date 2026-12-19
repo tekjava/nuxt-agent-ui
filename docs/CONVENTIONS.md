@@ -138,6 +138,7 @@ Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nux
 | `stepPending` | `i-lucide-circle` | A plan step or a todo that has not started. |
 | `queueTodo` | `i-lucide-list-todo` | The To do section of `UChatQueue`. |
 | `queueCompleted` | `i-lucide-list-checks` | The Completed section of `UChatQueue`. |
+| `terminal` | `i-lucide-terminal` | `UChatTerminal`. |
 
 The module adds them to `nuxt.options.appConfig.ui.icons` without overwriting a value the app already set. It mutates that object in place on purpose: Nuxt UI keeps a reference to it and generates the `appConfig.ui.icons` key union in `.nuxt/types/ui.d.ts` from its keys, so our keys are typed and autocompleted with no separate declaration file. Replacing the object instead of mutating it drops them from the union.
 
@@ -170,7 +171,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Task (`UChatTask`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Task (`UChatTask`), Terminal (`UChatTerminal`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
