@@ -701,7 +701,7 @@ A source is `{ url, title, suffix, icon }`, all optional. The component does the
 - A `url` that appears more than once is shown once, so the count and the rows agree.
 - A source without a `title` shows the hostname of its `url`.
 - A source with no `url` is a plain line, not a link.
-- Only `http:` and `https:` addresses, and relative ones, become links. The list comes from the model and its tools, so anything else, such as a `javascript:` address, is shown as text.
+- Only `http:` and `https:` addresses become links, and relative ones that start with `/`, `./`, `../`, `?` or `#`. Other text, such as `docs.example.com/install` with no scheme, is shown as it is, not linked. The list comes from the model and its tools, so anything else, such as a `javascript:` address, is shown as text.
 - With no sources it renders nothing.
 
 The title is the `label` prop, `'Used {count} source | Used {count} sources'`: the first form is used for one source and the second otherwise. `text` replaces it. Links open in a new tab (`target`, default `_blank`) and say so to screen readers through `external-label`. The line starts closed; `default-open`, `open` and `update:open` work as on a trace line.

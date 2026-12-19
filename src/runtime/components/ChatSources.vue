@@ -91,10 +91,15 @@ const appConfig = useAppConfig() as ChatSources['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatSources || {}) })())
 
-// The list comes from the model and its tools, so only web addresses become links
+const RELATIVE = ['/', './', '../', '?', '#']
+
+// The list comes from the model and its tools, so only web addresses become links.
+// A relative address has to look like one: read against a base, any text at all would be an address of the app
 function isLink(url: string) {
+  if (RELATIVE.some(start => url.startsWith(start))) return true
+
   try {
-    return ['http:', 'https:'].includes(new URL(url, 'http://localhost').protocol)
+    return ['http:', 'https:'].includes(new URL(url).protocol)
   } catch {
     return false
   }

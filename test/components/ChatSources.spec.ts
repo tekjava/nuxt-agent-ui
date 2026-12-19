@@ -142,12 +142,57 @@ describe('ChatSources', () => {
     const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: 'not a url' }] } })
 
     expect(items(wrapper)[0].find('[data-slot="label"]').text()).toBe('not a url')
+    expect(wrapper.find('a').exists()).toBe(false)
   })
 
-  it('links a relative url', async () => {
-    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: '/docs/install', title: 'Install' }] } })
+  it.each([
+    ['not a url'],
+    ['docs.astro.build/install'],
+    ['www.example.com'],
+    ['localhost:3000/docs'],
+    ['install.html'],
+    [' '],
+    [' /docs/install'],
+    ['.hidden'],
+    ['..'],
+    ['\\\\host\\share']
+  ])('does not link text that is not an address: %j', async (url) => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url, title: 'Click me' }] } })
 
-    expect(items(wrapper)[0].find('[data-slot="trigger"]').attributes('href')).toBe('/docs/install')
+    expect(items(wrapper)[0].find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('a').exists()).toBe(false)
+    expect(wrapper.html()).not.toContain('href')
+  })
+
+  it.each([
+    ['/docs/install'],
+    ['./install'],
+    ['../install'],
+    ['?page=2'],
+    ['#install'],
+    ['//example.com/docs'],
+    ['https://example.com'],
+    ['HTTP://EXAMPLE.COM/docs']
+  ])('links %s', async (url) => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url, title: 'Install' }] } })
+    const trigger = items(wrapper)[0].find('[data-slot="trigger"]')
+
+    expect(trigger.element.tagName).toBe('A')
+    // The router of the `vue` project writes a relative address out against the current route
+    expect(new URL(trigger.attributes('href')!, 'http://localhost/').href).toBe(new URL(url, 'http://localhost/').href)
+  })
+
+  it.each([
+    [' javascript:alert(1)'],
+    ['\tjavascript:alert(1)'],
+    ['java\nscript:alert(1)'],
+    ['\u0001javascript:alert(1)'],
+    ['blob:https://example.com/1']
+  ])('does not link %j', async (url) => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url, title: 'Click me' }] } })
+
+    expect(wrapper.find('a').exists()).toBe(false)
+    expect(wrapper.html()).not.toContain('href')
   })
 
   it('takes source parts of the AI SDK as they are', async () => {
