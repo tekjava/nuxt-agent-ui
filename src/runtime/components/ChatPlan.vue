@@ -167,9 +167,8 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
   >
     <template v-if="hasBody()" #default>
       <p v-if="hasText()" data-slot="text" :class="ui.text({ class: props.ui?.text })">
-        <slot name="content">
-          {{ props.content }}
-        </slot>
+        <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
+        <slot name="content">{{ props.content }}</slot>
       </p>
 
       <UChatTrace v-if="total" data-slot="steps" :class="ui.steps({ class: props.ui?.steps })">

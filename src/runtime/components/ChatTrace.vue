@@ -69,9 +69,8 @@ function getLineProps(item: ChatTraceItem): ChatTraceLineProps {
     <slot>
       <UChatTraceLine v-for="(item, index) in props.items" :key="index" v-bind="getLineProps(item)">
         <template v-if="item.content !== undefined" #default>
-          <slot name="content" :item="item" :index="index">
-            {{ item.content }}
-          </slot>
+          <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
+          <slot name="content" :item="item" :index="index">{{ item.content }}</slot>
         </template>
       </UChatTraceLine>
     </slot>

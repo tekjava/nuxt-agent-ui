@@ -106,7 +106,7 @@ What `UChatTraceLine` has that `ChatTool` lacks:
 - **Link support.** `to`, `target` and `externalIcon` props, an `externalLabel` prop for the sr-only "(opens in a new tab)" text, and theme keys `externalIcon` and `externalLabel`.
 - **`pending`.** A boolean for work that has not started, with a `pending` variant that dims the trigger. Plan steps need it.
 - **Trigger element.** A row with no slot and no `to` is a `span`, plain text and not a tab stop, where `ChatTool` renders a disabled button. The `interactive` variant holds the hover and focus classes. A slot wins over `to`.
-- **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree.
+- **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree. It has `whitespace-pre-wrap` like `ChatTool`, so line breaks in output are kept. The cost is the same as upstream: text written on its own line in a template keeps one leading space, so wrap output in an element or bind it.
 
 What `ChatTool` has that `UChatTraceLine` lacks: `variant` (`inline`, `card`), `actions` and its auto-open on actions.
 
