@@ -52,7 +52,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.trace || {}) })(
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Primitive :as="props.as" data-slot="root" data-trace="" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot>
       <UTraceLine v-for="(item, index) in props.items" :key="index" v-bind="item">
         <template v-if="item.content !== undefined && !!slots.content" #default>

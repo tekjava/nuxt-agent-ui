@@ -6,9 +6,9 @@ exports[`Plan > renders with chevron leading correctly 1`] = `
     <!--v-if-->
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -49,9 +49,9 @@ exports[`Plan > renders with class correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -92,9 +92,9 @@ exports[`Plan > renders with content correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <p data-slot="text" class="mb-3 text-pretty">Move one component at a time so the app keeps building.</p>
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -135,9 +135,9 @@ exports[`Plan > renders with content slot correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <p data-slot="text" class="mb-3 text-pretty">Custom details</p>
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -178,9 +178,9 @@ exports[`Plan > renders with defaultOpen false correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -221,9 +221,9 @@ exports[`Plan > renders with description correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -264,9 +264,9 @@ exports[`Plan > renders with description slot correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -307,9 +307,9 @@ exports[`Plan > renders with icon correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -350,9 +350,9 @@ exports[`Plan > renders with step description correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run the type checker<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">14s</span>
           <!--v-if-->
@@ -371,9 +371,9 @@ exports[`Plan > renders with step icons correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -414,9 +414,9 @@ exports[`Plan > renders with step slot correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">1. Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -458,9 +458,9 @@ exports[`Plan > renders with streaming correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -502,9 +502,9 @@ exports[`Plan > renders with title and steps correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -545,9 +545,9 @@ exports[`Plan > renders with title slot correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <!--v-if-->
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->
@@ -588,9 +588,9 @@ exports[`Plan > renders with ui correctly 1`] = `
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">
+    <div data-slot="body" class="mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1">
       <p data-slot="text" class="mb-3 text-pretty text-default">Details</p>
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-1">
+      <div data-slot="steps" data-trace="" class="flex w-full min-w-0 flex-col gap-1">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1" data-step-status="done"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Install @base-ui/react<!--v-if--></span>
           <!--v-if-->

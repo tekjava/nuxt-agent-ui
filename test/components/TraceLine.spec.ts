@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import Trace from '../../src/runtime/components/Trace.vue'
 import TraceLine from '../../src/runtime/components/TraceLine.vue'
 import { renderEach } from '../component-render'
 
@@ -35,6 +36,7 @@ describe('TraceLine', () => {
     ['with ui', { props: { ...props, description: '14s', ui: { description: 'font-mono' } } }],
     // Slots
     ['with default slot', { props, slots: { default: () => 'Line output' } }],
+    ['with a nested trace', { props: { ...props, defaultOpen: true }, slots: { default: () => h(Trace, { items: [{ title: 'Read package.json' }] }) } }],
     ['with leading slot', { props, slots: { leading: () => 'L' } }],
     ['with title slot', { slots: { title: () => 'Custom title' } }],
     ['with description slot', { props, slots: { description: () => 'Custom description' } }],
@@ -191,6 +193,22 @@ describe('TraceLine', () => {
     const wrapper = await mountSuspended(TraceLine, { props: { title: 'Run pnpm test', status: 'pending' } })
 
     expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+  })
+
+  it('only scopes the guide line to content that holds a nested trace', async () => {
+    const text = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } })
+    const textBody = text.find('[data-slot="body"]')
+
+    expect(textBody.classes()).not.toContain('border-s')
+    expect(textBody.classes()).toContain('has-[>[data-trace]]:border-s')
+    expect(textBody.element.matches(':has(> [data-trace])')).toBe(false)
+
+    const nested = await mountSuspended(TraceLine, {
+      props: { ...props, defaultOpen: true },
+      slots: { default: () => h(Trace, { items: [{ title: 'Read package.json' }] }) }
+    })
+
+    expect(nested.find('[data-slot="body"]').element.matches(':has(> [data-trace])')).toBe(true)
   })
 
   it('hides the leading icon from assistive tech', async () => {
