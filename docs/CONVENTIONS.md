@@ -483,7 +483,7 @@ Read on 2026-12-19:
 - The legacy AI SDK Elements Confirmation, docs and registry source (`https://registry.ai-sdk.dev/confirmation.json`), for the seven `Confirmation*` parts the shadcn page migrates away from.
 - Nuxt UI 4.13.3 `ChatTool`: `dist/runtime/components/ChatTool.vue`, its theme, and the docs page sections Actions and With approval flow.
 - AI SDK v7 docs: Chatbot Tool Usage, the `useChat` and `UIMessage` references, Tools and Tool Calling, and the 6.x to 7.0 migration guide.
-- The user story, nuxt/ui discussion 6966, "Interactive UI options in AI chat". Its accepted answer hand-builds a question from a client-side tool with no `execute`, `UButton`s rendered from the `tool-askUser` part, `addToolOutput` on click, and `disabled` plus a `solid` variant once the part is `output-available`. `UChatQuestionnaire` is that answer as one component.
+- The user story, nuxt/ui discussion 6966, "Interactive UI options in AI chat". Its accepted answer hand-builds a question from a client-side tool with no `execute`, `UButton`s rendered from the `tool-askUser` part, `addToolOutput` on click, and `disabled` plus a `solid` variant once the part is `output-available`. `UChatQuestionnaire` is that answer as one component, with the differences listed under Where the Questionnaire leaves discussion 6966.
 
 ### What Nuxt UI 4.13.3 already covers
 
@@ -682,6 +682,21 @@ No icon key is added by the batch.
 - **Answers are an object.** The source reads native `FormData`. Here the answers are a `v-model` object and the payload of `submit`, because the next call is `addToolOutput` with that object.
 - **Not designed.** The source's controlled active item, resume, conditional items, custom progress and external validation. They belong to a survey, not to a question in a chat.
 
+### Where the Questionnaire leaves discussion 6966
+
+The user story is the answer marked as accepted in nuxt/ui discussion 6966, read again on 2026-12-19. It is the only comment there. `UChatQuestionnaire` keeps its flow: a client-side tool named `askUser` with no `execute`, `addToolOutput` with the answer, `lastAssistantMessageIsCompleteWithToolCalls`, and buttons that lock with the chosen one `solid`. It differs in these points.
+
+| | Discussion 6966 | Here | Why |
+| --- | --- | --- | --- |
+| Tool input | `{ question, options }`: one question, a string, and 2 to 6 string options | `{ questions: [{ name, text, options, multiple?, other? }] }` | The source this batch ports, shadcn's Questionnaire, asks several questions in one call, and one tool call that asks three things is one turn, not three. An array needs a key for each answer, hence `name`, and `text` is the word every component here uses for its main string. One question is an array of one. |
+| Tool output | `{ choice }`, a string. Several choices are prose only there: "return `{ choices: string[] }`" | `{ answers }`, keyed by question `name`, each a string or an array, or `{ dismissed: true }` | The output has to hold an answer for each question, and a skip has to reach the model as a result and not as an error. `choice` and `choices` would be two shapes for one field. |
+| Answer on click | Always | `variant="buttons"`, for one single choice question with no free text. Submit is the default | See Decision 2 for the batch: a sent answer cannot be undone, and a radio group selects as the arrow keys move. |
+| Slot | `#content`, with a loop over `message.parts` and a branch for text parts | `#part` | `#part` gives one part and leaves the parts it does not render to their default output, so the example needs no text branch of its own. |
+| States | Renders in `input-available` and `output-available` only | Also `input-streaming` (`loading`, the questions appear as they stream) and `output-error` (`error` with `errorLabel`) | In the other states the discussion's template renders nothing, so a question that is still streaming or whose answer failed is invisible. |
+| Unchosen buttons | `outline` in the default color, which is `primary` | `outline` in `neutral` | The chosen button is `solid` in the control color. With the others in the same color only the fill tells them apart, and once locked every button is disabled and dimmed. Neutral leaves the color to the answer. |
+| After the answer | Every button `disabled`, the chosen one `solid` | The same, and the others are dimmed further and the chosen one keeps full contrast | Disabled buttons all look alike at Nuxt UI's `opacity-75`. |
+| Free text, required and optional questions, Skip | None | `other`, `required`, `dismissible` | From shadcn's Questionnaire, not from the discussion. |
+
 ### Open questions, with a recommendation for each
 
 1. **All questions at once, or one at a time as in the source?** Recommended: all at once. A model asks one to three questions, a stepper hides the later ones behind clicks, and one form with one Submit maps onto one `addToolOutput`. Do nothing is not an option here, one layout must be picked. One at a time loses because it needs Previous, Next and progress, their four labels and the focus moves between steps, for a case the user story does not have. It can be added later behind a prop without breaking the stacked form.
@@ -690,7 +705,7 @@ No icon key is added by the batch.
 4. **Should the components lock themselves on the first click, before the props change?** Recommended: no. `addToolApprovalResponse` and `addToolOutput` update the part in the same tick, so the props already lock the component, and a local lock would have to be released again when a response fails. A caller that answers asynchronously sets `disabled` meanwhile. The alternative, an internal flag, loses because it is state the caller cannot see or reset.
 5. **A reason with a denial?** The SDK accepts `reason` in the response and shows it to the model. Recommended: not in this batch. Neither the source nor the `ChatTool` docs collect one, and a caller who wants it can render an input in the `actions` slot and pass it along. Adding an input to every denial loses because it turns one click into a form.
 6. **Is `dismissed` an output or an `output-error`?** Recommended: an output, `{ dismissed: true }`. A skipped question is an answer the model should act on, and `output-error` would render as a failure in every other tool line. The cost is that the tool's `outputSchema` has to allow it.
-7. **`questions` and `options`, or `items` at both levels as `URadioGroup` has?** Recommended: `questions` and `options`, the words of the user story's tool schema, by Decision 2 of Batch 1 (the list is named for what it holds). `items` loses because two nested `items` read badly in a tool schema the model has to fill in.
+7. **`questions` and `options`, or `items` at both levels as `URadioGroup` has?** Recommended: `questions` and `options`, by Decision 2 of Batch 1 (the list is named for what it holds). `options` is the word of the user story's tool schema. `questions` is not: discussion 6966 has one `question`, a string, and the plural is ours because the tool here asks several (corrected after the Batch 2 review, which found this line calling both "the words of the user story's tool schema"). `items` loses because two nested `items` read badly in a tool schema the model has to fill in.
 8. **Should Confirmation keep its border after the answer?** Recommended: no, as in the source, where the answered call is a plain line. A caller who wants the card for good sets `ui.root`.
 
 ### Decisions for the batch (2026-12-19)
