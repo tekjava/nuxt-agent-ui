@@ -75,8 +75,8 @@ function parseFrame(line: string): StackFrame {
     return location ? { text, name: rest.slice(0, open), ...location, internal } : { text, internal }
   }
 
-  // `at file:line:column`
-  const location = parseLocation(rest)
+  // `at file:line:column`, or `at async file:line:column` after an await at the top of a module
+  const location = parseLocation(rest.startsWith('async ') ? rest.slice(6) : rest)
 
   // A line in any other form is kept as it is, so nothing of the stack is lost
   return location ? { text, ...location, internal } : { text, internal }

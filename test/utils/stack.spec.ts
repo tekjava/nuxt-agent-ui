@@ -24,6 +24,16 @@ describe('parseStack', () => {
     expect(parseStack('Error: x\n    at file:///app/server.mjs:12:7').frames[0]).toEqual({ text: 'at file:///app/server.mjs:12:7', file: 'file:///app/server.mjs', line: 12, column: 7, internal: false })
   })
 
+  it('leaves async out of the file of a frame with no function name', () => {
+    expect(parseStack('Error: x\n    at async file:///app/server.mjs:12:7').frames[0]).toEqual({ text: 'at async file:///app/server.mjs:12:7', file: 'file:///app/server.mjs', line: 12, column: 7, internal: false })
+    expect(parseStack('Error: x\n    at async C:\\app\\server.mjs:12:7').frames[0]).toMatchObject({ file: 'C:\\app\\server.mjs', line: 12 })
+  })
+
+  it('keeps async in the name of a frame that has one, and in a file that is only named async', () => {
+    expect(parseStack('Error: x\n    at async run (src/run.ts:3:5)').frames[0]).toMatchObject({ name: 'async run', file: 'src/run.ts' })
+    expect(parseStack('Error: x\n    at async.ts:3:5').frames[0]).toMatchObject({ file: 'async.ts', line: 3 })
+  })
+
   it('reads names with spaces and dots, and a Windows path', () => {
     const { frames } = parseStack('Error: x\n    at new Client (src/client.ts:3:5)\n    at async Promise.all (index 0)\n    at Object.<anonymous> (C:\\app\\src\\payment.test.ts:58:22)')
 
