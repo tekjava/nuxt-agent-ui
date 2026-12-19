@@ -2,7 +2,7 @@
 
 exports[`ChatPlan > renders with a failed step correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">1 of 3 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">1 of 3 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -41,7 +41,7 @@ exports[`ChatPlan > renders with a failed step correctly 1`] = `
 `;
 
 exports[`ChatPlan > renders with chevron leading correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -90,7 +90,7 @@ exports[`ChatPlan > renders with chevron leading correctly 1`] = `
 
 exports[`ChatPlan > renders with class correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col max-w-sm"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -138,7 +138,7 @@ exports[`ChatPlan > renders with class correctly 1`] = `
 
 exports[`ChatPlan > renders with content correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -188,7 +188,7 @@ exports[`ChatPlan > renders with content correctly 1`] = `
 
 exports[`ChatPlan > renders with content slot correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -238,7 +238,7 @@ exports[`ChatPlan > renders with content slot correctly 1`] = `
 
 exports[`ChatPlan > renders with defaultOpen false correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -286,7 +286,7 @@ exports[`ChatPlan > renders with defaultOpen false correctly 1`] = `
 
 exports[`ChatPlan > renders with icon correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -334,7 +334,7 @@ exports[`ChatPlan > renders with icon correctly 1`] = `
 
 exports[`ChatPlan > renders with progressLabel correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 sur 4</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 sur 4</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -382,7 +382,7 @@ exports[`ChatPlan > renders with progressLabel correctly 1`] = `
 
 exports[`ChatPlan > renders with step icons correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Plan: migrate to Base UI</span></span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">1 of 3 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Plan: migrate to Base UI</span></span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">1 of 3 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -422,7 +422,7 @@ exports[`ChatPlan > renders with step icons correctly 1`] = `
 
 exports[`ChatPlan > renders with step suffix correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">1 of 1 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">1 of 1 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -431,7 +431,7 @@ exports[`ChatPlan > renders with step suffix correctly 1`] = `
       <!--v-if-->
       <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">14s</span>
+          <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">14s</span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
@@ -445,7 +445,7 @@ exports[`ChatPlan > renders with step suffix correctly 1`] = `
 
 exports[`ChatPlan > renders with streaming correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Plan: migrate to Base UI</span></span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Plan: migrate to Base UI</span></span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -493,7 +493,7 @@ exports[`ChatPlan > renders with streaming correctly 1`] = `
 
 exports[`ChatPlan > renders with suffix correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">Half way</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">Half way</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -541,7 +541,7 @@ exports[`ChatPlan > renders with suffix correctly 1`] = `
 
 exports[`ChatPlan > renders with text and steps correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -589,7 +589,7 @@ exports[`ChatPlan > renders with text and steps correctly 1`] = `
 
 exports[`ChatPlan > renders with ui correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:route size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">2 of 4 done</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Plan: migrate to Base UI</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 of 4 done</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>

@@ -129,6 +129,8 @@ describe('ChatTraceLine', () => {
     expect(suffix.element.previousElementSibling).toBe(label.element)
     expect(suffix.classes()).toEqual(expect.arrayContaining(['shrink-0', 'whitespace-nowrap']))
     expect(suffix.classes()).not.toContain('truncate')
+    expect(suffix.classes().filter(name => /^m[sexy]?-/.test(name))).toEqual([])
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('gap-1.5')
     expect(suffix.text()).toBe('+48 -12')
   })
 

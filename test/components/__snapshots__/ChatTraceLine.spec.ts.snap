@@ -180,7 +180,7 @@ exports[`ChatTraceLine > renders with loading correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with long text and suffix correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Edited components/settings/notification-preferences-form.vue and its tests</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">+48 -12</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Edited components/settings/notification-preferences-form.vue and its tests</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">+48 -12</span>
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
@@ -220,7 +220,7 @@ exports[`ChatTraceLine > renders with streaming correctly 1`] = `
 `;
 
 exports[`ChatTraceLine > renders with suffix correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">14s</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">14s</span>
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
@@ -281,7 +281,7 @@ exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`]
 `;
 
 exports[`ChatTraceLine > renders with ui correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums font-mono">14s</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums font-mono">14s</span>
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>

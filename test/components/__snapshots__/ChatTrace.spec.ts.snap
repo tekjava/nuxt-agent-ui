@@ -3,7 +3,7 @@
 exports[`ChatTrace > renders with as correctly 1`] = `
 "<section data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">8 results</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
@@ -43,7 +43,7 @@ exports[`ChatTrace > renders with as correctly 1`] = `
 exports[`ChatTrace > renders with class correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2 max-w-sm">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">8 results</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
@@ -83,7 +83,7 @@ exports[`ChatTrace > renders with class correctly 1`] = `
 exports[`ChatTrace > renders with content slot correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">8 results</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
@@ -135,7 +135,7 @@ exports[`ChatTrace > renders with default slot correctly 1`] = `
 exports[`ChatTrace > renders with items correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">8 results</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
@@ -175,7 +175,7 @@ exports[`ChatTrace > renders with items correctly 1`] = `
 exports[`ChatTrace > renders with ui correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-1">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed ms-0.5 tabular-nums">8 results</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
