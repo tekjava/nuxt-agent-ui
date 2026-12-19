@@ -76,6 +76,14 @@ Then import the styles after Nuxt UI in your main CSS file. Without this line Ta
 
 The examples below use Lucide icons, as Nuxt UI does. Install `@iconify-json/lucide` so they are served from your app.
 
+pnpm 11 stops the install of a Nuxt app with `ERR_PNPM_IGNORED_BUILDS` until you say which dependencies may run their build scripts. With Nuxt 4.7 and Nuxt UI 4.13 it asks about `esbuild`, which Nuxt needs, and `vue-demi`, a dependency of Nuxt UI that does not need its script. Neither comes from this package. Answer once in `pnpm-workspace.yaml`:
+
+```yaml
+allowBuilds:
+  esbuild: true
+  vue-demi: false
+```
+
 ### Vue (Vite)
 
 The components also work in a plain Vue app, without Nuxt, through a Vite plugin used next to Nuxt UI's own. Set up Nuxt UI for Vue first, following its [Vue installation guide](https://ui.nuxt.com/docs/getting-started/installation/vue), then add the three things marked below.
@@ -85,7 +93,7 @@ pnpm add @nuxt/ui tailwindcss vue-router nuxt-agent-ui
 pnpm add -D @iconify-json/lucide
 ```
 
-Before the npm release, replace `nuxt-agent-ui` with the path to the tarball, as above. pnpm 11 stops the install until you say whether `vue-demi`, a dependency of Nuxt UI, may run its build script. Answer in `pnpm-workspace.yaml` with `allowBuilds: { vue-demi: false }`.
+Before the npm release, replace `nuxt-agent-ui` with the path to the tarball, as above. pnpm 11 stops the install until you say whether `vue-demi`, a dependency of Nuxt UI, may run its build script. Answer in `pnpm-workspace.yaml` with `allowBuilds: { vue-demi: false }`. A Vite 8 app is asked about `vue-demi` only; a Nuxt app is also asked about `esbuild`, see above.
 
 **1. The plugin.** Wrap the options you pass to `ui()` in `withAgentUi()` and add `agentUi()` after it. `withAgentUi()` registers the components for auto-import and adds the default icons to `ui.icons`. `agentUi()` writes the theme files Tailwind scans.
 
@@ -289,6 +297,18 @@ With the AI SDK, stream each task as a data part with its own `id`, for example 
 `UChatTerminal` is a shell command the agent runs. The line shows the command and the output streams in underneath.
 
 ```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const output = ref('> acme-chat@0.1.0 test\n> vitest run')
+const running = ref(true)
+const exitCode = ref<number>()
+
+// When the command exits:
+// running.value = false
+// exitCode.value = 0
+</script>
+
 <template>
   <UChatTrace>
     <UChatTerminal command="pnpm test" :output="output" :streaming="running" :exit-code="exitCode" />
