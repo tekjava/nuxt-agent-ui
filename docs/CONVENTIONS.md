@@ -195,11 +195,21 @@ Reused from Nuxt UI by all four: `ChatShimmer` (through the line), `Icon`, `Link
 | List | every step, from the start | every todo, in two sections | each step once taken | tool calls so far | none, an output block |
 | Pending rows | yes | yes | none | none | none |
 | Title | the goal, plus "2 of 4 done" | "2 to do", "1 completed" | what it is doing, then what it did | "Ran the research agent" | "Ran pnpm build" |
-| Starts open | yes | To do yes, Completed no | only while running | yes | once output arrives |
+| Starts open | yes | To do yes, Completed no | while running, closing after it | yes | once output arrives, closing after the command |
 | A row still running when the chat stops | shown as pending | shown as pending | shown as failed | the caller sets `error` | the caller sets `error` |
+
+The stopped row rule is ours in both cases, not the source's. Plan and Queue have a pending state, so a step that stopped before it finished goes back to pending. Task has no pending state, so a stopped step can only read as done or failed, and it shows as failed.
 | Per reply | one | one | one or more | one or more | one or more |
 
-Three of the four open themselves while work runs and let the reader's click win afterwards (`open ?? running` in the source). That logic goes in one shared composable, `useAutoOpen`, not in each component.
+Task and Terminal open themselves while work runs (`open ?? running` in the source). That logic is one shared composable, `src/runtime/composables/useAutoOpen.ts`, and both components expose it under the prop names and meanings of Nuxt UI's `ChatReasoning` 4.13.3, read from `dist/runtime/components/ChatReasoning.vue`:
+
+- `autoOpen` (default `true`): open when the work starts.
+- `autoCloseDelay` (default `500`): milliseconds to wait before closing when the work ends. `0` disables closing. Skipped when the reader toggled the line while the work ran.
+- `defaultOpen` sets the first state only. Without it the line starts open when the work is already running and `autoOpen` is on.
+- `open` makes the line controlled. `update:open` is emitted for the reader's clicks and for the automatic changes alike, as `ChatReasoning` does.
+- A new run resets the reader's toggle, and cancels a close that was still waiting.
+
+Subagent does not use it. The source starts a subagent open and leaves it open so the result stays visible, which is a plain `defaultOpen`.
 
 ### UChatQueue
 
@@ -247,10 +257,11 @@ A piece of work whose steps appear as the agent takes them. The task's state com
 | --- | --- |
 | `text`, `suffix` | The caller writes the tense: "Updating the page metadata", then "Updated the page metadata". |
 | `steps` | `ChatTaskStep[]`: `{ text, suffix?, icon?, to?, target?, status?: 'done' \| 'running' \| 'error' }`. `status` defaults to `done`. |
-| `streaming` | A `running` step counts as running only while this is true. Once false it counts as failed, as in the source. |
+| `streaming` | A `running` step counts as running only while this is true. Once false it counts as failed. |
 | `icon` | Shown when every step is done. |
 | `loadingIcon`, `errorIcon` | Shown while a step runs, and when a step failed. |
-| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. With neither `open` nor `defaultOpen`, the task is open while it runs and closes when it is done, until the reader clicks. |
+| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`. The work is running while a step runs. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 
 - **Derived state:** failed when any step is `error`, or is `running` after streaming stopped. Otherwise running when any step is `running`. Otherwise done. Running sets `loading` and `streaming` on the line, failed sets `error`.
@@ -323,7 +334,8 @@ A shell command, with its output streaming in underneath.
 | `error` | The command could not be run. |
 | `icon` | The terminal icon. It is kept on error. |
 | `runningLabel`, `ranLabel`, `exitedLabel`, `failedLabel` | Title templates. `{command}` and `{code}` are replaced. |
-| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. With neither `open` nor `defaultOpen`, the line opens when the first output arrives while the command runs, and then stays as the reader leaves it. |
+| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`. The work is running once `streaming` is true and there is output to show. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 
 - **Title:** `runningLabel` while `streaming`, `failedLabel` on `error`, `exitedLabel` when `exitCode` is not `0`, otherwise `ranLabel`.
@@ -372,18 +384,19 @@ Locale keys needed on adoption, in the form given under Locale keys:
 - **Code Block.** The source renders output in its Code Block component. Nuxt UI has no equivalent that is always available, so `UChatTerminal` has its own `output` block, and a subagent row with output is a `UChatTerminal` in the default slot.
 - **Legacy parts.** The AI SDK Elements wrappers had item actions and attachments on Queue, a file chip on Task, and a status, actions, copy and clear buttons and ANSI colors on Terminal. The shadcn pages keep or drop these in their migration prompts and none is part of the pattern. They are not designed here.
 
-### Open questions
+### Decisions (2026-12-19)
 
-1. **Queue open state.** Two sections cannot share one `open`. The design has `defaultOpen` only, as a boolean or one per section, and no controlled state or emit. The alternative is two models, `v-model:todo-open` and `v-model:completed-open`. Recommended: `defaultOpen` only, until someone needs to control it.
-2. **`items` or `steps`.** Nuxt UI lists take `items`, and `UChatPlan` already uses `steps`. The design uses `items` for Queue (a list of todos) and for Subagent (trace items), and `steps` for Task (like Plan). Recommended as designed.
-3. **Status names.** Items use `pending`, `running`, `done`, the names `UChatPlan` uses, not the source's `in_progress` and `completed`. The mapping is one line for the caller. Recommended as designed.
-4. **A step still running when the chat stops.** Plan shows it as pending and Task shows it as failed. Each follows its own source page, and the reason holds: a plan step that did not run is still to do, a task step that did not finish was cut off. Recommended: keep both.
-5. **Terminal title.** `command` plus four label props, or only `text` with the caller writing "Ran pnpm build". Recommended: both, with `text` winning, because the title rule (running, exit code, failed) is most of what Terminal adds over a plain line.
-6. **Subagent state props.** The source has one `running` state that spins the icon and shimmers the title. `ChatTool` splits it into `loading` and `streaming`. Recommended: keep the two booleans, to match `ChatTool`, and show both in the examples.
-7. **Subagent icon.** The source shows a check when done. A distinct icon (`i-lucide-bot`, a new `subagent` key) would tell a subagent from a task at a glance. Recommended: the check, as in the source, with `icon` as the override.
-8. **Terminal follow output.** The source does not scroll the block to the newest line while output streams. Recommended: leave it out of this batch.
-9. **A failed todo.** The source Queue has no error state. Recommended: none here either.
+1. **Queue open state.** `defaultOpen` only, as a boolean or one per section. No controlled state or emit until someone needs it. Two sections cannot share one `open`.
+2. **`items` or `steps`.** `items` for Queue (a list of todos) and for Subagent (trace items), `steps` for Task, as Plan has.
+3. **Status names.** `pending`, `running`, `done`, the names `UChatPlan` uses, not the source's `in_progress` and `completed`.
+4. **A step still running when the chat stops.** Pending in Plan and Queue, failed in Task. The reason is the one given under the comparison table: only Plan and Queue have a pending state to fall back to.
+5. **Terminal title.** `command` plus four label props, with `text` winning, because the title rule (running, exit code, failed) is most of what Terminal adds over a plain line.
+6. **Subagent state props.** `loading` and `streaming` stay two booleans, to match `ChatTool`. The source has one running state for both.
+7. **Subagent icon.** The check when done, as in the source, with `icon` as the override. No `subagent` icon key.
+8. **Terminal follow output.** Not built. The source does not scroll the block to the newest line either.
+9. **A failed todo.** None. The source Queue has no error state.
 10. **Build order.** Queue, Task, Terminal, Subagent, so the Subagent example can nest a `UChatTerminal`.
+11. **Open while running.** `autoOpen` and `autoCloseDelay`, with `ChatReasoning`'s names, meanings and defaults, on every component that uses `useAutoOpen`: Task and Terminal.
 
 ## Vue without Nuxt
 
