@@ -298,6 +298,19 @@ app.mount('#app')
 5. **Router.** Tested from a tarball in a fresh `create-vite` app both ways: with `vue-router` and Nuxt UI's default mode, and with `router: false` and no `vue-router` installed. The README documents both.
 6. **Not built.** `nuxt-agent-ui/unplugin`, component detection (`experimental.componentDetection`), and the theme options listed under Deferred 3 and 4.
 
+## Theme reload in dev
+
+Nuxt UI 4.13.3 does this in `src/templates.ts` behind `process.argv.includes('--uiDev')`, which its `dev` scripts pass and its `build.config.ts` replaces with `false`. With the flag, a theme template is not the inlined JSON but an import of the theme source file, evaluated in the app, so Vite's module graph reaches `src/theme/*.ts` and an edit is a normal HMR update. It is a tool for working on the library. A published build has no such path, and Nuxt UI has no test for it.
+
+We do the same with our own flag, `--agentUiDev`, so that Nuxt UI's flag and ours never switch each other on:
+
+- `getTemplates` reads the flag. With it, `agent-ui/<name>.ts` imports `src/theme/<name>` and exports the evaluated theme, typed by the inlined JSON, which is kept in the file for its type.
+- `agent-ui.css` gains a second `@source` line for `src/theme`, so a class added while the server runs is generated. The inlined JSON only holds the classes from startup.
+- Both the Nuxt module and the Vite plugin get this from the shared `getTemplates`. `pnpm dev` and `pnpm dev:vue` pass the flag. Vite rejects unknown options, so there it goes after `--`.
+- `build.config.ts` replaces the check with `false`, and `dist` has no trace of it.
+
+Checked by hand on 2026-12-19 in both setups: with the dev server running, changing `gap-2` to `gap-7` in `src/theme/chat-trace.ts` sent an HMR update for `ChatTrace.vue` and the CSS, the served CSS gained `gap-7`, and in Nuxt the server rendered page carried the new class with no restart.
+
 ## Decisions (2026-12-19)
 
 1. **app.config key.** `ui.chatTrace`, `ui.chatTraceLine` and `ui.chatPlan`. The type augmentation works: the playground typecheck accepts valid slots and rejects unknown slots and wrong value types. No `agentUi` fallback key is needed.
@@ -323,5 +336,5 @@ Known gaps, left out on purpose so the first components stay small. Each one is 
 1. **Items following Timeline's item pattern.** `Timeline` items carry `slot`, `class` and a per-item `ui`, and the component exposes each part as a slot (`indicator`, `title`, `description`) plus a dynamic `#[item.slot]-<part>` variant. `UChatTrace` items are line props plus `content`, with one `content` slot for all items. Per-item slots, `class` and `ui` are not built, so an item cannot yet render custom content of its own or be restyled alone.
 2. **`UChatPlan` forwarding `ui` and slots to its line.** The plan's `ui` covers only its own keys (`root`, `content`, `steps`, `step`). The trigger, label, suffix and icons of the header line and of each step line can only be themed through `app.config.ts` `chatTraceLine`, which changes every line in the app. The plan also exposes only its `content` slot, not a slot per step.
 3. **Nuxt UI theme options.** `ui.theme.transitions` is passed to our theme files. `ui.theme.prefix` (a Tailwind class prefix) and `ui.theme.unstyled` are not applied, so an app using either gets unprefixed or still styled components from this module. `ui.theme.defaultVariants` has nothing to act on until a component has a `color` or `size` variant. The README states this limit.
-4. **Upstream `templates.ts` parity.** Nuxt UI's `src/templates.ts` runs every theme through `applyDefaultVariants`, `applyUnstyled` and `applyPrefixToObject`, re-evaluates themes in dev, and narrows the Tailwind sources under `experimental.componentDetection`. Ours writes the theme files, an index, the `@source` CSS file and the `#build/ui` type augmentation, and nothing else. Item 3 is fixed by closing this gap, not by patching components.
+4. **Upstream `templates.ts` parity.** Nuxt UI's `src/templates.ts` runs every theme through `applyDefaultVariants`, `applyUnstyled` and `applyPrefixToObject`, imports themes from source in dev, and narrows the Tailwind sources under `experimental.componentDetection`. Ours writes the theme files, an index, the `@source` CSS file and the `#build/ui` type augmentation, and has the dev import (see Theme reload in dev), and nothing else. Item 3 is fixed by closing this gap, not by patching components.
 5. **Import paths for a move into Nuxt UI.** The components import Nuxt UI through its public package paths (`@nuxt/ui/utils/tv`, `@nuxt/ui/composables/useComponentProps`, `@nuxt/ui/components/Icon.vue`, types from `@nuxt/ui`) and their themes from `#build/agent-ui/<name>`. Inside Nuxt UI these become relative imports (`../utils/tv`, `./Icon.vue`, `../types`) and `#build/ui/<name>`, the icon defaults move from `src/icons.ts` to `src/theme/icons.ts`, and the string props take their defaults from `useLocale` (see Locale keys). The change is mechanical but has not been scripted or tried.

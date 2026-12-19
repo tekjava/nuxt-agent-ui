@@ -2,9 +2,11 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { afterAll, describe, it, expect } from 'vitest'
 import agentUi, { AgentUIResolver, withAgentUi } from '../../src/vite'
 import icons from '../../src/icons'
+import { getTemplates } from '../../src/templates'
 
 describe('withAgentUi', () => {
   it('adds the default icons without overwriting the ones the app set', () => {
@@ -105,5 +107,30 @@ describe('plugin', () => {
 
     expect(resolveId('#build/agent-ui/chat-plan')).toBe('virtual:nuxt-agent-ui-templates/agent-ui/chat-plan.ts')
     expect(resolveId('#build/ui/button')).toBeUndefined()
+  })
+})
+
+describe('theme templates in development', () => {
+  const contents = (filename: string) => getTemplates({ theme: { transitions: true } }).find(template => template.filename === filename)!.getContents!({} as any)
+
+  it('inlines the themes without the --agentUiDev flag', async () => {
+    expect(await contents('agent-ui/chat-trace.ts')).toMatch(/^export default \{/)
+    expect(await contents('agent-ui.css')).toBe('@source "./agent-ui";\n')
+  })
+
+  it('imports the themes from source with the --agentUiDev flag', async () => {
+    process.argv.push('--agentUiDev')
+
+    try {
+      const theme = await contents('agent-ui/chat-trace-line.ts')
+      const source = fileURLToPath(new URL('../../src/theme', import.meta.url))
+
+      expect(theme).toContain(`import template from ${JSON.stringify(`${source}/chat-trace-line`)}`)
+      expect(theme).toContain('export default result as typeof theme')
+      expect(theme).toContain('"transition-colors"')
+      expect(await contents('agent-ui.css')).toBe(`@source "./agent-ui";\n@source ${JSON.stringify(source)};\n`)
+    } finally {
+      process.argv.pop()
+    }
   })
 })

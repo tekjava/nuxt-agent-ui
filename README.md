@@ -336,6 +336,8 @@ just dev-vue  # run the plain Vue playground
 just check    # lint, typecheck, tests, module build and Vue playground build
 ```
 
+Both playgrounds reload when you edit a file in `src/theme`, with no restart.
+
 See [docs/CONVENTIONS.md](docs/CONVENTIONS.md) for naming, props, slots and theme rules.
 
 ## Credits

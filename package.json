@@ -28,9 +28,9 @@
   ],
   "scripts": {
     "prepack": "nuxt-module-build build",
-    "dev": "pnpm dev:prepare && nuxt dev playground",
+    "dev": "pnpm dev:prepare && nuxt dev playground --agentUiDev",
     "dev:build": "nuxt build playground",
-    "dev:vue": "pnpm dev:prepare && pnpm --filter ./playground-vue dev",
+    "dev:vue": "pnpm dev:prepare && pnpm --filter ./playground-vue dev -- --agentUiDev",
     "dev:vue:build": "pnpm --filter ./playground-vue build",
     "dev:vue:typecheck": "pnpm --filter ./playground-vue typecheck",
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt prepare playground && nuxt prepare test/nuxt && nuxt prepare test/fixtures/prefix",
