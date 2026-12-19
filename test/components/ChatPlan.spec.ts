@@ -70,6 +70,14 @@ describe('ChatPlan', () => {
     expect(wrapper.find('[data-slot="suffix"]').text()).toBe('2 sur 4 terminées')
   })
 
+  it('fills a placeholder every time it appears and leaves unknown ones in place', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, progressLabel: '{done}/{total} ({done} done, {left} left)' } })
+    const total = props.steps.length
+    const done = props.steps.filter(step => step.status === 'done').length
+
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe(`${done}/${total} (${done} done, {left} left)`)
+  })
+
   it('lets the suffix prop replace the count', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { ...props, suffix: 'Half way' } })
 

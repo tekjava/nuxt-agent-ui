@@ -116,6 +116,7 @@ import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
+import { fillLabel } from '../utils/label'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -145,7 +146,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatPlan || {}) 
 const total = computed(() => props.steps?.length ?? 0)
 const done = computed(() => props.steps?.filter(step => step.status === 'done').length ?? 0)
 const isStreaming = computed(() => props.streaming && done.value < total.value)
-const progress = computed(() => props.progressLabel.replace('{done}', String(done.value)).replace('{total}', String(total.value)))
+const progress = computed(() => fillLabel(props.progressLabel, { done: done.value, total: total.value }))
 const resolvedSuffix = computed(() => props.suffix ?? (total.value ? progress.value : undefined))
 
 const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.plan)

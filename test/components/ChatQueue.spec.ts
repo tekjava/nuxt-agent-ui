@@ -232,6 +232,12 @@ describe('ChatQueue', () => {
     expect(section(wrapper, 'completed').findAll('[data-slot="item"]')).toHaveLength(4)
   })
 
+  it('fills {count} every time it appears and leaves unknown placeholders in place', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, todoLabel: '{count} of {total}, {count} left' } })
+
+    expect(section(wrapper, 'todo').find('[data-slot="label"]').text()).toBe('3 of {total}, 3 left')
+  })
+
   it('fills the labels with the counts', async () => {
     const wrapper = await mountSuspended(ChatQueue, { props: { ...props, todoLabel: '{count} à faire', completedLabel: '{count} terminée' } })
 

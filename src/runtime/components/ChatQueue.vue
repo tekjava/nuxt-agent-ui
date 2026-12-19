@@ -120,6 +120,7 @@ import { computed, ref } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
+import { fillLabel } from '../utils/label'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -173,12 +174,12 @@ const sections = computed(() => {
   const completed = entries.filter(({ item }) => item.status === 'done')
   return [{
     key: 'todo' as const,
-    text: props.todoLabel.replace('{count}', String(todo.length)),
+    text: fillLabel(props.todoLabel, { count: todo.length }),
     icon: props.todoIcon || appConfig.ui.icons?.queueTodo,
     entries: todo
   }, {
     key: 'completed' as const,
-    text: props.completedLabel.replace('{count}', String(completed.length)),
+    text: fillLabel(props.completedLabel, { count: completed.length }),
     icon: props.completedIcon || appConfig.ui.icons?.queueCompleted,
     entries: completed
   }].filter(section => section.entries.length > 0)
