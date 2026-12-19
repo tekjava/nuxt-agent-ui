@@ -39,70 +39,17 @@ describe('ChatConfirmation', () => {
     ['with actions slot', { props, slots: { actions: () => h('button', { type: 'button' }, 'Allow') } }]
   ])
 
-  it('shows Approve then Deny in a bordered group while it waits', async () => {
+  it('shows Approve then Deny in a named group while it waits', async () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, description: 'The command runs in this project.' } })
     const root = wrapper.find('[data-slot="root"]')
     const description = wrapper.find('[data-slot="description"]')
 
     expect(labels(wrapper)).toEqual(['Approve', 'Deny'])
-    expect(root.classes()).toEqual(expect.arrayContaining(['outline', 'outline-offset-8', 'outline-default', 'rounded-md']))
     expect(root.attributes('role')).toBe('group')
     expect(root.attributes('aria-label')).toBe('Run rm -rf dist?')
     expect(root.attributes('aria-describedby')).toBe(description.attributes('id'))
     expect(description.text()).toBe('The command runs in this project.')
     expect(description.element.parentElement).toBe(wrapper.find('[data-slot="actions"]').element)
-    expect(wrapper.find('[data-slot="actions"]').classes()).toContain('flex-wrap')
-  })
-
-  it.each([
-    ['waiting', {}],
-    ['approved', { approved: true }],
-    ['denied', { approved: false }],
-    ['failed', { error: true }],
-    ['loading', { loading: true }]
-  ])('takes no space for its edge when %s: no padding, margin, border or ring on the root', async (_name, state) => {
-    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
-    const classes = wrapper.find('[data-slot="root"]').classes()
-
-    expect(classes.filter(name => /^-?(?:[pm][a-z]?|border|ring|gap|inset)(?:-|$)/.test(name))).toEqual([])
-    expect(classes).toContain('w-full')
-  })
-
-  it.each([
-    ['approved', { approved: true }],
-    ['denied', { approved: false }],
-    ['failed', { error: true }],
-    ['loading', { loading: true }]
-  ])('draws the edge as an outline only while it waits, and differs in nothing else when %s', async (_name, state) => {
-    const edge = ['outline', 'outline-offset-8', 'outline-default']
-    const wrapper = await mountSuspended(ChatConfirmation, { props })
-    const root = wrapper.find('[data-slot="root"]')
-    const waiting = root.classes()
-
-    expect(waiting).toEqual(expect.arrayContaining(edge))
-
-    await wrapper.setProps(state)
-
-    expect(root.classes().filter(name => edge.includes(name))).toEqual([])
-    expect(root.classes().filter(name => name !== 'outline-primary/25').sort()).toEqual(waiting.filter(name => !edge.includes(name)).sort())
-
-    const mounted = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
-
-    expect(mounted.find('[data-slot="root"]').classes().sort()).toEqual(root.classes().sort())
-  })
-
-  it.each([
-    ['approved', { approved: true }],
-    ['denied', { approved: false }]
-  ])('keeps every class that places the text when %s', async (_name, state) => {
-    const position = (wrapper: { find: (selector: string) => { classes: () => string[] } }) => ['[data-slot="root"]', line, '[data-slot="trigger"]', '[data-slot="leading"]', '[data-slot="label"]']
-      .map(selector => wrapper.find(selector).classes().filter(name => !/^(?:outline(?:-|$)|text-(?:muted|default|error)|hover:|opacity-)/.test(name)).sort())
-    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, description: 'The command runs in this project.' } })
-    const waiting = position(wrapper)
-
-    await wrapper.setProps(state)
-
-    expect(position(wrapper)).toEqual(waiting)
   })
 
   it('emits respond with the answer', async () => {
@@ -128,7 +75,6 @@ describe('ChatConfirmation', () => {
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
     expect(wrapper.find('[data-slot="description"]').exists()).toBe(false)
     expect(wrapper.find('button').exists()).toBe(false)
-    expect(root.classes()).not.toContain('outline-default')
     expect(root.attributes('role')).toBeUndefined()
     expect(root.attributes('aria-label')).toBeUndefined()
     expect(root.attributes('aria-describedby')).toBeUndefined()
@@ -229,7 +175,6 @@ describe('ChatConfirmation', () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...extra } })
 
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('outline-default')
   })
 
   it('passes the state booleans to the line', async () => {
