@@ -1,0 +1,1174 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ChatQuestionnaire > renders a free text option correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:__other__" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="__other__">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:__other__" data-slot="label" class="block font-medium text-default">Other</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <div data-slot="other" class="relative inline-flex items-center w-full"><input type="text" placeholder="Type your answer" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-default ring ring-inset ring-accented outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary md:text-sm" autocomplete="off" aria-label="Other" aria-describedby="v-0-legend-0" data-slot="base" value="">
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders a multiple choice with a description correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="What should I read first?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-1:source" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-1:source" data-slot="label" class="block font-medium text-default">Source files</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-1:tests" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-1:tests" data-slot="label" class="block font-medium text-default">Tests</label>
+            <p data-slot="description" class="text-muted">The existing specs.</p>
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-1:docs" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-1:docs" data-slot="label" class="block font-medium text-default">Docs</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders a single choice correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders answered correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default cursor-not-allowed">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default cursor-not-allowed">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-100 disabled:opacity-100">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="true" disabled="" data-state="checked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-active="" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it"><span data-state="checked" data-disabled="" data-slot="indicator" class="flex items-center justify-center size-full after:bg-default after:rounded-full bg-primary after:size-1.5"></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default cursor-not-allowed">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-5" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-1">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
+        <div data-slot="item" class="relative flex items-start flex-row opacity-100 disabled:opacity-100">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:source" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked" aria-disabled="true" data-disabled="" disabled="" data-reka-collection-item="" tabindex="-1" data-orientation="vertical"><span data-state="checked" data-disabled="" style="pointer-events: none;" data-slot="indicator" class="flex items-center justify-center size-full text-inverted bg-primary"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="icon" class="shrink-0 size-3.5"></svg></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:source" data-slot="label" class="block font-medium text-default cursor-not-allowed">Source files</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:tests" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" aria-disabled="true" data-disabled="" disabled="" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:tests" data-slot="label" class="block font-medium text-default cursor-not-allowed">Tests</label>
+            <p data-slot="description" class="text-muted cursor-not-allowed">The existing specs.</p>
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row opacity-100 disabled:opacity-100">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:docs" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked" aria-disabled="true" data-disabled="" disabled="" data-reka-collection-item="" tabindex="-1" data-orientation="vertical"><span data-state="checked" data-disabled="" style="pointer-events: none;" data-slot="indicator" class="flex items-center justify-center size-full text-inverted bg-primary"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="icon" class="shrink-0 size-3.5"></svg></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:docs" data-slot="label" class="block font-medium text-default cursor-not-allowed">Docs</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="sr-only">Answered</p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders answered with free text correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default cursor-not-allowed">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default cursor-not-allowed">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default cursor-not-allowed">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-100 disabled:opacity-100">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:__other__" role="radio" type="button" aria-checked="true" disabled="" data-state="checked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-active="" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="__other__"><span data-state="checked" data-disabled="" data-slot="indicator" class="flex items-center justify-center size-full after:bg-default after:rounded-full bg-primary after:size-1.5"></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:__other__" data-slot="label" class="block font-medium text-default cursor-not-allowed">Other</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <div data-slot="other" class="relative inline-flex items-center w-full"><input type="text" placeholder="Type your answer" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-default ring ring-inset ring-accented outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary md:text-sm" disabled="" autocomplete="off" aria-label="Other" aria-describedby="v-0-legend-0" data-slot="base" value="Ask me before each file">
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="sr-only">Answered</p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders dismissed correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default cursor-not-allowed">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default cursor-not-allowed">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default cursor-not-allowed">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="not-sr-only text-muted">Skipped</p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders several questions correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-5" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-1">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:source" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:source" data-slot="label" class="block font-medium text-default">Source files</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:tests" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:tests" data-slot="label" class="block font-medium text-default">Tests</label>
+            <p data-slot="description" class="text-muted">The existing specs.</p>
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:docs" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:docs" data-slot="label" class="block font-medium text-default">Docs</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with actions slot correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit">Send</button></div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with class correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3 my-5">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with color and size correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-0.5">
+        <legend data-slot="legend" class="mb-1 text-xs block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-xs">
+          <div data-slot="container" class="flex items-center h-4"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-3 outline-inverted/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-inverted" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-xs">
+          <div data-slot="container" class="flex items-center h-4"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-3 outline-inverted/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-inverted" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-xs">
+          <div data-slot="container" class="flex items-center h-4"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-3 outline-inverted/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-inverted" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-inverted hover:bg-inverted/90 active:bg-inverted/90 disabled:bg-inverted aria-disabled:bg-inverted outline-inverted/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with defaultValue correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="true" data-state="checked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-active="" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it"><span data-state="checked" data-slot="indicator" class="flex items-center justify-center size-full after:bg-default after:rounded-full bg-primary after:size-1.5"></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-5" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-1">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:source" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:source" data-slot="label" class="block font-medium text-default">Source files</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:tests" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical"><span data-state="checked" style="pointer-events: none;" data-slot="indicator" class="flex items-center justify-center size-full text-inverted bg-primary"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="icon" class="shrink-0 size-3.5"></svg></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:tests" data-slot="label" class="block font-medium text-default">Tests</label>
+            <p data-slot="description" class="text-muted">The existing specs.</p>
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-5:docs" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-5:docs" data-slot="label" class="block font-medium text-default">Docs</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with description slot correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span><span data-slot="description" class="block font-normal text-muted"><em>Pick one.</em></span></legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with disabled correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-75">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default cursor-not-allowed">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-75">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default cursor-not-allowed">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-75">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default cursor-not-allowed">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button><button type="button" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+      <!--v-if--><span data-slot="label" class="truncate">Skip</span>
+      <!--v-if-->
+    </button></div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with dismissible correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+      <!--v-if--><span data-slot="label" class="truncate">Skip</span>
+      <!--v-if-->
+    </button></div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with error correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default cursor-not-allowed">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default cursor-not-allowed">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-100 disabled:opacity-100">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="true" disabled="" data-state="checked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-active="" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it"><span data-state="checked" data-disabled="" data-slot="indicator" class="flex items-center justify-center size-full after:bg-default after:rounded-full bg-primary after:size-1.5"></span></button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default cursor-not-allowed">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="not-sr-only text-error">The answer could not be sent</p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with labels correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:__other__" role="radio" type="button" aria-checked="false" data-state="unchecked" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="__other__">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:__other__" data-slot="label" class="block font-medium text-default">Autre</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <div data-slot="other" class="relative inline-flex items-center w-full"><input type="text" placeholder="Votre réponse" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-default ring ring-inset ring-accented outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary md:text-sm" autocomplete="off" aria-label="Autre" aria-describedby="v-0-legend-0" data-slot="base" value="">
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="actions" class="flex items-center justify-end gap-1.5"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Envoyer</span>
+      <!--v-if-->
+    </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+      <!--v-if--><span data-slot="label" class="truncate">Passer</span>
+      <!--v-if-->
+    </button></div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with loading correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+        <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-legend-0">How should I approach this refactor?</span>
+          <!--v-if-->
+        </legend>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Smallest safe change" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Smallest safe change">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Smallest safe change" data-slot="label" class="block font-medium text-default cursor-not-allowed">Smallest safe change</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:One module at a time" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="One module at a time">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:One module at a time" data-slot="label" class="block font-medium text-default cursor-not-allowed">One module at a time</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="flex items-start flex-row text-sm opacity-50 disabled:opacity-50">
+          <div data-slot="container" class="flex items-center h-5"><button id="v-1:Rewrite it" role="radio" type="button" aria-checked="false" disabled="" data-state="unchecked" data-disabled="" required="false" data-reka-collection-item="" tabindex="-1" data-orientation="vertical" data-slot="base" class="rounded-full ring ring-inset ring-accented overflow-hidden size-4 cursor-not-allowed outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" value="Rewrite it">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2">
+            <!--v-if--><label for="v-1:Rewrite it" data-slot="label" class="block font-medium text-default cursor-not-allowed">Rewrite it</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with ui correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="What should I read first?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <div id="v-1" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
+      <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
+        <legend data-slot="legend" class="mb-1 block font-medium text-default text-base"><span id="v-0-legend-0">What should I read first?</span><span data-slot="description" class="block font-normal text-muted italic">Select all that apply.</span></legend>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-1:source" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-1:source" data-slot="label" class="block font-medium text-default">Source files</label>
+            <!--v-if-->
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-1:tests" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-1:tests" data-slot="label" class="block font-medium text-default">Tests</label>
+            <p data-slot="description" class="text-muted">The existing specs.</p>
+          </div>
+        </div>
+        <div data-slot="item" class="relative flex items-start flex-row">
+          <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-1:docs" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+              <!---->
+            </button>
+            <!--v-if-->
+          </div>
+          <div data-slot="wrapper" class="w-full ms-2 text-sm">
+            <!--v-if--><label for="v-1:docs" data-slot="label" class="block font-medium text-default">Docs</label>
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="actions" class="flex items-center gap-1.5 justify-start"><button type="submit" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Submit</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with variant buttons answered correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div role="group" aria-labelledby="v-0-legend-0" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <p id="v-0-legend-0" data-slot="legend" class="block font-medium text-default">How should I approach this refactor?
+      <!--v-if-->
+    </p>
+    <div data-slot="options" class="flex flex-wrap gap-2"><button type="button" disabled="" data-slot="option" aria-pressed="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted opacity-50 disabled:opacity-50">
+        <!--v-if--><span data-slot="label" class="truncate">Smallest safe change</span>
+        <!--v-if-->
+      </button><button type="button" disabled="" data-slot="option" aria-pressed="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted opacity-50 disabled:opacity-50">
+        <!--v-if--><span data-slot="label" class="truncate">One module at a time</span>
+        <!--v-if-->
+      </button><button type="button" disabled="" data-slot="option" aria-pressed="true" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3 opacity-100 disabled:opacity-100">
+        <!--v-if--><span data-slot="label" class="truncate">Rewrite it</span>
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="sr-only">Answered</p>
+</form>"
+`;
+
+exports[`ChatQuestionnaire > renders with variant buttons correctly 1`] = `
+"<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
+  <div role="group" aria-labelledby="v-0-legend-0" data-slot="question" class="flex min-w-0 flex-col gap-2">
+    <p id="v-0-legend-0" data-slot="legend" class="block font-medium text-default">How should I approach this refactor?
+      <!--v-if-->
+    </p>
+    <div data-slot="options" class="flex flex-wrap gap-2"><button type="button" data-slot="option" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted">
+        <!--v-if--><span data-slot="label" class="truncate">Smallest safe change</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="option" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted">
+        <!--v-if--><span data-slot="label" class="truncate">One module at a time</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="option" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2.5 py-1.5 text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted">
+        <!--v-if--><span data-slot="label" class="truncate">Rewrite it</span>
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <p role="status" data-slot="status" class="sr-only"></p>
+</form>"
+`;

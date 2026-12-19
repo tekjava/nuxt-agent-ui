@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { ChatPlanStep, ChatQueueItem, ChatTaskStep } from 'nuxt-agent-ui'
+import type { ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatTaskStep } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -38,6 +38,30 @@ function respond(value: boolean) {
   approved.value = value
 
   if (value) replay()
+}
+
+const questions: ChatQuestionnaireQuestion[] = [{
+  name: 'scope',
+  text: 'Which dialogs should I migrate?',
+  options: ['Only this one', 'Every dialog in the app'],
+  other: true
+}, {
+  name: 'checks',
+  text: 'What should I run afterwards?',
+  multiple: true,
+  options: ['Type checker', 'Unit tests', 'Linter']
+}]
+
+const answers = ref<ChatQuestionnaireAnswers>({})
+const answered = ref(false)
+const choice = ref<ChatQuestionnaireAnswers>({})
+const chosen = ref(false)
+
+function askAgain() {
+  answers.value = {}
+  answered.value = false
+  choice.value = {}
+  chosen.value = false
 }
 
 let timer: ReturnType<typeof setInterval> | undefined
@@ -134,6 +158,26 @@ onBeforeUnmount(() => clearInterval(timer))
         class="self-start"
         :disabled="approved === undefined || streaming"
         @click="approved = undefined"
+      />
+    </UPageCard>
+
+    <UPageCard title="ChatQuestionnaire" variant="subtle">
+      <UChatQuestionnaire v-model="answers" :questions="questions" :answered="answered" @submit="answered = true" />
+      <UChatQuestionnaire
+        v-model="choice"
+        variant="buttons"
+        :questions="[{ name: 'start', text: 'Start the migration now?', options: ['Yes', 'After the release'] }]"
+        :answered="chosen"
+        @submit="chosen = true"
+      />
+      <UButton
+        label="Ask again"
+        size="xs"
+        color="neutral"
+        variant="subtle"
+        class="self-start"
+        :disabled="!answered && !chosen"
+        @click="askAgain"
       />
     </UPageCard>
 

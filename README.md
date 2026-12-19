@@ -22,6 +22,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatTerminal` | Available |
 | `UChatSubagent` | Available |
 | `UChatConfirmation` | Available |
+| `UChatQuestionnaire` | Available |
 
 ## Install
 
@@ -477,6 +478,166 @@ function confirmation(part: any, streaming: boolean) {
 ```
 
 `approved` is read from the state as well as from `part.approval`, because the AI SDK reference only shows `approval` on the two approval states.
+
+### Questionnaire
+
+`UChatQuestionnaire` asks one or more questions with fixed options. The reader answers once, and the form then locks with the chosen options still marked.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ChatQuestionnaireAnswers, ChatQuestionnaireQuestion } from 'nuxt-agent-ui'
+
+const questions: ChatQuestionnaireQuestion[] = [{
+  name: 'approach',
+  text: 'How should I approach this refactor?',
+  options: ['Make the smallest safe change', 'Refactor one module at a time'],
+  other: true
+}, {
+  name: 'context',
+  text: 'What should I read first?',
+  description: 'Select all that apply.',
+  multiple: true,
+  options: [{ label: 'Source files', value: 'source' }, { label: 'Tests', value: 'tests' }]
+}]
+
+const answers = ref<ChatQuestionnaireAnswers>({})
+const answered = ref(false)
+</script>
+
+<template>
+  <UChatQuestionnaire v-model="answers" :questions="questions" :answered="answered" @submit="answered = true" />
+</template>
+```
+
+A question is `{ name, text, description?, options, multiple?, other?, required? }`. An option is a string, or `{ label, value?, description?, disabled? }`.
+
+| Question | Control | Answer |
+| --- | --- | --- |
+| Default | `URadioGroup` | The option's `value`, or the string itself |
+| `multiple: true` | `UCheckboxGroup` | An array, in the order of the options |
+| `other: true` | A last option, "Other", with a `UInput` under the group | The typed text, in place of an option, or last in the array |
+
+The answers are one object keyed by question `name`, bound with `v-model` and passed to the `submit` event. Typing in the input chooses the Other option. An empty text is not an answer. Submit is disabled until every question has an answer, except those with `required: false`. `dismissible` adds a Skip button, which emits `dismiss`.
+
+| State | Prop | What shows |
+| --- | --- | --- |
+| Waiting | none | Enabled controls and the buttons |
+| Answered | `answered` | Locked controls, the chosen options marked and the others dimmed |
+| Skipped | `dismissed` | Locked controls, and "Skipped" |
+| Failed | `error` | Locked controls, and "The answer could not be sent" in the error color |
+| Streaming in | `loading` | The questions received so far, locked |
+
+In every state but waiting the controls are disabled and the buttons are removed, so an answer cannot be changed. A locked answer that is none of the options is shown as the typed answer, which is how an old message gets its Other text back from the stored answers alone. `disabled` disables everything without changing the state. Every text is a prop: `submit-label`, `dismiss-label`, `other-label`, `other-placeholder`, `answered-label`, `dismissed-label`, `error-label`. `color` and `size` go to the controls and the buttons. The `description` slot replaces a question's description, and the `actions` slot replaces the buttons and receives `{ submit, dismiss, valid }`.
+
+#### Answer on click
+
+`variant="buttons"` renders the options of one single choice question as buttons, and a click is the answer: `submit` is emitted at once, with no Submit button. After the answer the buttons are disabled and the chosen one stays filled. It applies to exactly one question with no `multiple` and no `other`. Anything else falls back to the form, so the variant can stay set whatever the model asks.
+
+```vue
+<template>
+  <UChatQuestionnaire
+    variant="buttons"
+    :questions="[{ name: 'timing', text: 'When should the work begin?', options: ['Start now', 'Next cycle'] }]"
+    :answered="answered"
+    @submit="answered = true"
+  />
+</template>
+```
+
+Prefer the form when an answer has consequences: a click on a button cannot be taken back.
+
+#### With the AI SDK
+
+The question is a client-side tool: it has an `inputSchema` and no `execute`, so the call waits in the browser until `addToolOutput` gives it a result. The input uses the field names of the `questions` prop, so it is bound as it is.
+
+```ts
+// shared/utils/tools.ts
+import { tool } from 'ai'
+import type { InferUITools, UIDataTypes, UIMessage } from 'ai'
+import { z } from 'zod'
+
+export const tools = {
+  askUser: tool({
+    description: 'Ask the user one or more questions with fixed options. Use it instead of listing options in plain text.',
+    inputSchema: z.object({
+      questions: z.array(z.object({
+        name: z.string().describe('A short unique key for the answer'),
+        text: z.string().describe('The question'),
+        options: z.array(z.string()).min(2).max(6),
+        multiple: z.boolean().optional().describe('Allow several options'),
+        other: z.boolean().optional().describe('Allow a typed answer')
+      })).min(1)
+    }),
+    outputSchema: z.object({
+      answers: z.record(z.string(), z.union([z.string(), z.array(z.string())])).optional(),
+      dismissed: z.boolean().optional()
+    })
+    // no `execute`: the output comes from the reader
+  })
+}
+
+export type ChatMessage = UIMessage<unknown, UIDataTypes, InferUITools<typeof tools>>
+```
+
+```ts
+// server/api/chat.post.ts
+import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse } from 'ai'
+import { tools } from '#shared/utils/tools'
+
+export default defineEventHandler(async (event) => {
+  const { messages } = await readBody(event)
+
+  const result = streamText({
+    model: 'anthropic/claude-sonnet-5.5',
+    messages: await convertToModelMessages(messages),
+    tools
+  })
+
+  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) })
+})
+```
+
+```vue
+<script setup lang="ts">
+import { useChat } from '@ai-sdk/vue'
+import { lastAssistantMessageIsCompleteWithToolCalls } from 'ai'
+import type { ChatQuestionnaireQuestion } from 'nuxt-agent-ui'
+import type { ChatMessage } from '#shared/utils/tools'
+
+const { messages, status, addToolOutput } = useChat<ChatMessage>({
+  // send again once every tool call of the last message has an output
+  sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls
+})
+
+// While the input streams it is partial: keep the questions that are complete
+function complete(questions: Partial<ChatQuestionnaireQuestion>[] = []) {
+  return questions.filter((question): question is ChatQuestionnaireQuestion => !!question?.name && !!question.text && !!question.options?.length)
+}
+</script>
+
+<template>
+  <UChatMessages :messages="messages" :status="status">
+    <template #part="{ part }">
+      <UChatQuestionnaire
+        v-if="part.type === 'tool-askUser'"
+        :questions="complete(part.input?.questions)"
+        :model-value="part.output?.answers"
+        :loading="part.state === 'input-streaming'"
+        :answered="part.state === 'output-available' && !part.output.dismissed"
+        :dismissed="part.state === 'output-available' && part.output.dismissed"
+        :error="part.state === 'output-error'"
+        :error-label="part.errorText"
+        dismissible
+        @submit="addToolOutput({ tool: 'askUser', toolCallId: part.toolCallId, output: { answers: $event } })"
+        @dismiss="addToolOutput({ tool: 'askUser', toolCallId: part.toolCallId, output: { dismissed: true } })"
+      />
+    </template>
+  </UChatMessages>
+</template>
+```
+
+The part stays `input-available` until the reader answers, also after the chat has stopped streaming. That is a question still waiting, not a failure. A skipped questionnaire is sent as an output, `{ dismissed: true }`, and not as an error, so the model can act on it. Add `variant="buttons"` for the one click flow.
 
 ### With the AI SDK
 

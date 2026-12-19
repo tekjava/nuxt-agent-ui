@@ -186,7 +186,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
@@ -569,6 +569,7 @@ One or more questions with fixed options, answered once. It is a form built from
 | Props | |
 | --- | --- |
 | `questions` | `ChatQuestionnaireQuestion[]`, see below. |
+| `variant` | `form` (default) or `buttons`. See Answer on click. |
 | `modelValue`, `defaultValue` | The answers, `Record<string, string \| string[]>`, keyed by question `name`. Works with `v-model`. A single choice is a string, a multiple choice an array. |
 | `answered` | The answers were sent: every control is locked and the chosen options stay marked. |
 | `dismissed` | The reader skipped the questions: locked, nothing marked. |
@@ -577,7 +578,7 @@ One or more questions with fixed options, answered once. It is a form built from
 | `disabled` | Locks the controls and the buttons without changing the state. |
 | `dismissible` | Shows the Skip button. Default `false`. |
 | `submitLabel`, `dismissLabel`, `otherLabel`, `otherPlaceholder`, `answeredLabel`, `dismissedLabel`, `errorLabel` | English text, see below. |
-| `color`, `size` | Passed to the groups, the input and the Submit button. |
+| `color`, `size` | Passed to the groups, the input and the buttons. `size` defaults to `md`, the size whose text is `text-sm`, like the lines. |
 | `class`, `ui` | |
 
 ```ts
@@ -594,8 +595,9 @@ interface ChatQuestionnaireQuestion {
 
 - **Single choice.** The default: a `URadioGroup` with `legend` set to `text`. The answer is the option's `value`, or the string itself for a string option.
 - **Multiple choice.** `multiple: true`: a `UCheckboxGroup`. The answer is an array, in the order of the options.
-- **Free text.** `other: true` adds a last option labelled `otherLabel`, with a `UInput` under it. Choosing it enables and focuses the input, and typing in the input chooses it. The answer is the typed text itself: for a single choice it replaces the option value, for a multiple choice it is the last entry of the array. An empty text does not count as an answer. Shown locked, a value that matches no option is the free text: that is how an old message gets its Other option back from the stored answer alone.
-- **`required`** defaults to `true`. Submit is disabled until every required question has an answer.
+- **Free text.** `other: true` adds a last option labelled `otherLabel`, with a `UInput` under it. The input sits under the group and is always enabled while the form waits: typing in it chooses the option, and choosing the option with the pointer focuses the input. Choosing it with the arrow keys does not move the focus, because in a radio group the arrows select as they pass. Text typed before another option was chosen is kept in the input but is not part of the answer. The answer is the typed text itself: for a single choice it replaces the option value, for a multiple choice it is the last entry of the array. An empty text does not count as an answer. Shown locked, a value that matches no option is the free text: that is how an old message gets its Other option back from the stored answer alone.
+- **`required`** defaults to `true`. Submit is disabled until every required question has an answer. It is not passed to the Nuxt UI group, which would add an asterisk to every legend: say in `description` that a question is optional.
+- **Answer on click.** `variant="buttons"` renders the options of one single choice question as `UButton`s in a `role="group"` named by the question, with no Submit: a click sets the answer and emits `update:modelValue` and `submit` at once. Unchosen buttons are `neutral` `outline`. Once locked every button is disabled, the chosen one is `solid` in `color` with `aria-pressed="true"`, and the others are dimmed with `aria-pressed="false"`. It applies to exactly one question with no `multiple` and no `other`; anything else renders the form, so a caller can leave the variant set whatever the model asks. Skip still shows with `dismissible`. Option descriptions are not shown in this variant.
 - **States.**
 
 | State | Props | What shows |
@@ -608,12 +610,12 @@ interface ChatQuestionnaireQuestion {
 - **What locks.** In every state but waiting the groups and the input are `disabled`, which takes them out of the tab order, and the buttons are removed. Each chosen option keeps its mark and full contrast, the others are dimmed, and a free text answer stays readable in its disabled input. An answer cannot be changed after it is sent. As for Confirmation, the component holds no lock of its own.
 - **Slots:** `description({ question, index })`, and `actions({ submit, dismiss, valid })`, which replaces the buttons.
 - **Emits:** `update:modelValue`, `submit: [answers: Record<string, string | string[]>]`, `dismiss: []`.
-- **Theme keys (`chatQuestionnaire`):** `root` (the `form`), `question`, `description`, `other`, `actions`, `status`. Variants `answered`, `dismissed` and `error`. `actions` has the classes of the line's `actions`.
+- **Theme keys (`chatQuestionnaire`):** `root` (the `form`), `question` (the wrapper of one question), `legend` (its text), `description`, `options` (the group, or the row of buttons), `option` (one option), `other` (the input), `actions`, `status`. Variants: `variant` (`form`, `buttons`), `locked` (`chosen`, `other`, set on each `option` once locked), `dismissed` and `error` (which make `status` visible). `actions` has the classes of the line's `actions` without the top padding, since the form's gap spaces it.
 - **Reuses:** `URadioGroup`, `UCheckboxGroup`, `UInput`, `UButton`.
 - **Icon keys added:** none.
 - **English text:** `submitLabel` (`'Submit'`), `dismissLabel` (`'Skip'`), `otherLabel` (`'Other'`), `otherPlaceholder` (`'Type your answer'`), `answeredLabel` (`'Answered'`), `dismissedLabel` (`'Skipped'`), `errorLabel` (`'The answer could not be sent'`).
 - **Keyboard.** All from the Nuxt UI controls and the native form: Tab moves between the groups, the input and the buttons; arrow keys move and select inside a radio group; Space toggles a checkbox; Enter in the free text input submits the form when it is valid. Submit is a `type="submit"` button. Nothing is focused when the questions appear.
-- **Screen readers.** The root is a `form` with an accessible name from the first question's text. Each question is the `fieldset` and `legend` that the Nuxt UI group renders, with `description` tied to it by `aria-describedby`. The free text input is named by `otherLabel`, not by its placeholder. `status` is a `role="status"` element that receives `answeredLabel`, `dismissedLabel` or `errorLabel` when the state changes after mount. As for Confirmation, when the buttons are removed while one has focus, focus moves to the root.
+- **Screen readers.** The root is a `form` with an accessible name from the first question's text. Each question is the `fieldset` and `legend` that the Nuxt UI group renders. `description` is inside the legend, after the text, so it is read with the question: the groups have no hook for `aria-describedby` on their fieldset. The free text input is named by `otherLabel`, not by its placeholder, and described by the question's text. `status` is a `role="status"` element that holds `answeredLabel` (hidden visually), `dismissedLabel` or `errorLabel`. When the form locks while the focus is inside it, on a control that is now disabled or a button that is now gone, focus moves to the form, which gets `tabindex="-1"` until it loses focus.
 
 AI SDK v7: a client-side tool, declared with an `inputSchema`, an `outputSchema` and no `execute`. The call arrives as a `tool-askUser` part and stays `input-available` until the client calls `addToolOutput`, also after the chat stopped, which is waiting and not a failure. With `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls` the chat continues once the output is added.
 
@@ -645,7 +647,7 @@ askUser: tool({
 | `@submit="answers => ..."` | `addToolOutput({ tool: 'askUser', toolCallId: part.toolCallId, output: { answers } })` |
 | `@dismiss` | `addToolOutput({ tool: 'askUser', toolCallId: part.toolCallId, output: { dismissed: true } })` |
 
-A chat that uses both patterns needs both `sendAutomaticallyWhen` helpers. The v7 docs show each alone and do not show them combined; the option is typed as a function of `{ messages }`, so the README example will pass one that returns true when either helper does. This is not typechecked here, since `ai` is not installed.
+A chat that uses both patterns needs both `sendAutomaticallyWhen` helpers. The v7 docs show each alone and do not show them combined. The README passes one predicate that returns true when either helper does, see Decision 3 for the batch.
 
 ### Locale keys for the batch
 
@@ -682,7 +684,7 @@ No icon key is added by the batch.
 ### Open questions, with a recommendation for each
 
 1. **All questions at once, or one at a time as in the source?** Recommended: all at once. A model asks one to three questions, a stepper hides the later ones behind clicks, and one form with one Submit maps onto one `addToolOutput`. Do nothing is not an option here, one layout must be picked. One at a time loses because it needs Previous, Next and progress, their four labels and the focus moves between steps, for a case the user story does not have. It can be added later behind a prop without breaking the stacked form.
-2. **Should one single choice question answer on click, as the buttons in discussion 6966 do?** Recommended: no, always a Submit button. In a radio group the arrow keys select, so a keyboard reader would answer by moving, and an answer cannot be undone once sent. Rendering options as `UButton`s instead of radios avoids that but makes a second control set with its own locked look. Doing nothing, the recommended option, costs the reader one extra click.
+2. **Should one single choice question answer on click, as the buttons in discussion 6966 do?** Decided otherwise, see Decision 2 for the batch: Submit is the default and `variant="buttons"` answers on click. The recommendation was: no, always a Submit button. In a radio group the arrow keys select, so a keyboard reader would answer by moving, and an answer cannot be undone once sent. Rendering options as `UButton`s instead of radios avoids that but makes a second control set with its own locked look. Doing nothing, the recommended option, costs the reader one extra click.
 3. **`respond` with a boolean, or `approve` and `deny` as two emits?** Recommended: one `respond`, because it is one SDK call with one boolean. Two emits lose only on that; they read slightly better in a template.
 4. **Should the components lock themselves on the first click, before the props change?** Recommended: no. `addToolApprovalResponse` and `addToolOutput` update the part in the same tick, so the props already lock the component, and a local lock would have to be released again when a response fails. A caller that answers asynchronously sets `disabled` meanwhile. The alternative, an internal flag, loses because it is state the caller cannot see or reset.
 5. **A reason with a denial?** The SDK accepts `reason` in the response and shows it to the model. Recommended: not in this batch. Neither the source nor the `ChatTool` docs collect one, and a caller who wants it can render an input in the `actions` slot and pass it along. Adding an input to every denial loses because it turns one click into a form.
@@ -694,7 +696,7 @@ No icon key is added by the batch.
 
 1. **Open questions.** All eight recommendations were accepted, with one change to question 2, below.
 2. **Answer on click.** Submit stays the default. `UChatQuestionnaire` also gets a mode for one question with a single choice that renders the options as buttons and answers on click, the flow of discussion 6966. The buttons lock and the chosen one stays marked after the answer, like every other control.
-3. **Both flows in one chat.** The README example combines the approval and the client-side tool conditions of `sendAutomaticallyWhen` in one predicate, and the predicate has a test. The AI SDK docs do not show the combination.
+3. **Both flows in one chat.** The README example combines the approval and the client-side tool conditions of `sendAutomaticallyWhen` in one predicate, and the predicate has a test. The AI SDK docs do not show the combination. Done in the commit after `UChatQuestionnaire`.
 
 ### As built for the batch
 
@@ -703,6 +705,11 @@ No icon key is added by the batch.
 - **`actions` prop and `disabled`.** The default buttons get `disabled` from the component. A caller's own `actions` get it too. Markup in the `actions` slot does not: the caller disables it.
 - **Focus after the answer.** When the buttons are removed while one has focus, focus goes to the trigger if the line has a default slot, and otherwise to `root`, which gets `tabindex="-1"` until it loses focus again, and shows the focus ring meanwhile.
 - **`update:open`.** Forwarded with reka-ui's `useEmitAsProps`, as in the other components built on the line, so Confirmation has one more `reka-ui` import for a v5 port to replace.
+- **Questionnaire: the free text option is a value of its own inside the component.** The Other option is an item of the group with a reserved value, `__other__`, that never leaves the component: the answers carry the typed text. An option whose own value is `__other__` would clash with it.
+- **Questionnaire: locked look.** A locked group is `disabled`, which Nuxt UI dims to `opacity-75`. The `option` key then sets `opacity-100` on a chosen option and `opacity-50` on the others, through each item's `class`. The variant is named `locked` with the values `chosen` and `other`, not a boolean, because tailwind-variants applies the `false` side of a boolean variant when it is not set, which dimmed every option of a waiting form.
+- **Questionnaire: `status` is a computed text.** Unlike Confirmation's it is not held back at mount, because `dismissedLabel` and `errorLabel` are visible text that an old message must show. A live region that is already filled when it mounts is not announced.
+- **Questionnaire: questions that stream in.** When the number of questions changes, the answers given so far are kept and the new question starts empty.
+- **Questionnaire: keyboard and pointer.** The form notes on `keydown` and `pointerdown` which of the two the reader last used, to decide whether choosing Other moves the focus. Tested in happy-dom with synthetic events only.
 - **Not reviewed in a browser.** The browser used for the Batch 1 review does not start in this environment without turning off its sandbox, which is not allowed here. Layout, focus ring and the live region were checked through the tests and the rendered markup only.
 
 ## Vue without Nuxt

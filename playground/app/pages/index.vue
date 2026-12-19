@@ -42,5 +42,11 @@
       icon="i-lucide-shield-question"
       to="/chat-confirmation"
     />
+    <UPageCard
+      title="ChatQuestionnaire"
+      description="Questions with options, answered once and then locked."
+      icon="i-lucide-list-checks"
+      to="/chat-questionnaire"
+    />
   </UPageGrid>
 </template>

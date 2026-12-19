@@ -1,5 +1,6 @@
 export * from '../components/ChatConfirmation.vue'
 export * from '../components/ChatPlan.vue'
+export * from '../components/ChatQuestionnaire.vue'
 export * from '../components/ChatQueue.vue'
 export * from '../components/ChatSubagent.vue'
 export * from '../components/ChatTask.vue'

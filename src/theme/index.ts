@@ -1,5 +1,6 @@
 export { default as chatConfirmation } from './chat-confirmation'
 export { default as chatPlan } from './chat-plan'
+export { default as chatQuestionnaire } from './chat-questionnaire'
 export { default as chatQueue } from './chat-queue'
 export { default as chatSubagent } from './chat-subagent'
 export { default as chatTask } from './chat-task'
