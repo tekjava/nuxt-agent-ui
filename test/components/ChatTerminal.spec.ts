@@ -141,7 +141,6 @@ describe('ChatTerminal', () => {
 
     expect(pre.element.tagName).toBe('PRE')
     expect(pre.element.textContent).toBe(output)
-    expect(pre.attributes('tabindex')).toBe('0')
     expect(wrapper.find('[data-slot="body"]').element.textContent).toBe(output)
   })
 
@@ -155,6 +154,66 @@ describe('ChatTerminal', () => {
     expect(classes).not.toContain('whitespace-pre-wrap')
     expect(classes).not.toContain('wrap-break-word')
     expect(wrapper.find('[data-slot="output"]').element.textContent).toBe(`${'x'.repeat(400)}\nshort`)
+  })
+
+  describe('focusing the output', () => {
+    // happy-dom has no layout, so the scroll metrics are set by hand
+    function size(el: Element, { scrollHeight = 100, clientHeight = 100, scrollWidth = 300, clientWidth = 300 }) {
+      Object.defineProperty(el, 'scrollHeight', { configurable: true, get: () => scrollHeight })
+      Object.defineProperty(el, 'clientHeight', { configurable: true, get: () => clientHeight })
+      Object.defineProperty(el, 'scrollWidth', { configurable: true, get: () => scrollWidth })
+      Object.defineProperty(el, 'clientWidth', { configurable: true, get: () => clientWidth })
+    }
+
+    it('is not a tab stop and has no role while it does not scroll', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+      const pre = wrapper.find('[data-slot="output"]')
+
+      expect(pre.attributes('tabindex')).toBeUndefined()
+      expect(pre.attributes('role')).toBeUndefined()
+      expect(pre.attributes('aria-label')).toBeUndefined()
+    })
+
+    it('becomes a named, focusable region once it scrolls down', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+      const pre = wrapper.find('[data-slot="output"]')
+
+      size(pre.element, { scrollHeight: 500 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await wrapper.vm.$nextTick()
+
+      expect(pre.attributes('tabindex')).toBe('0')
+      expect(pre.attributes('role')).toBe('region')
+      expect(pre.attributes('aria-label')).toBe('Command output')
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+    })
+
+    it('becomes focusable when only a long line scrolls sideways, and takes outputLabel', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true, outputLabel: 'Sortie de la commande' } })
+      const pre = wrapper.find('[data-slot="output"]')
+
+      size(pre.element, { scrollWidth: 900 })
+      await wrapper.setProps({ output: `${output} ${'x'.repeat(200)}` })
+      await wrapper.vm.$nextTick()
+
+      expect(pre.attributes('tabindex')).toBe('0')
+      expect(pre.attributes('aria-label')).toBe('Sortie de la commande')
+    })
+
+    it('stops being a tab stop when it no longer scrolls', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+      const pre = wrapper.find('[data-slot="output"]')
+
+      size(pre.element, { scrollHeight: 500 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await wrapper.vm.$nextTick()
+      size(pre.element, {})
+      await wrapper.setProps({ output })
+      await wrapper.vm.$nextTick()
+
+      expect(pre.attributes('tabindex')).toBeUndefined()
+      expect(pre.attributes('role')).toBeUndefined()
+    })
   })
 
   describe('following the output', () => {

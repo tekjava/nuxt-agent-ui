@@ -65,6 +65,11 @@ export interface ChatTerminalProps extends Pick<ChatTraceLineProps, 'open' | 'de
    * @defaultValue 'Failed to run {command}'
    */
   failedLabel?: string
+  /**
+   * The accessible name of the output block when it scrolls and can take focus.
+   * @defaultValue 'Command output'
+   */
+  outputLabel?: string
   class?: any
   ui?: ChatTerminal['slots']
 }
@@ -80,7 +85,7 @@ export interface ChatTerminalSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUpdate, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUpdate, onMounted, onUpdated, ref, useTemplateRef, watch } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
@@ -103,7 +108,8 @@ const _props = withDefaults(defineProps<ChatTerminalProps>(), {
   runningLabel: 'Running {command}',
   ranLabel: 'Ran {command}',
   exitedLabel: '{command} exited with code {code}',
-  failedLabel: 'Failed to run {command}'
+  failedLabel: 'Failed to run {command}',
+  outputLabel: 'Command output'
 })
 const emits = defineEmits<ChatTerminalEmits>()
 const slots = defineSlots<ChatTerminalSlots>()
@@ -149,6 +155,29 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!pr
 const outputRef = useTemplateRef<HTMLElement>('outputRef')
 const { style: scrollShadowStyle } = useScrollShadow(outputRef)
 
+// A block that scrolls must be reachable from the keyboard, and one that does not must not be a tab stop
+const isScrollable = ref(false)
+
+function measure() {
+  const el = outputRef.value
+
+  isScrollable.value = !!el && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
+}
+
+onMounted(measure)
+onUpdated(measure)
+
+// The block has no size while the line is closed, and its width follows the page
+watch(outputRef, (el, _, onCleanup) => {
+  if (!el || typeof ResizeObserver === 'undefined') return
+
+  const observer = new ResizeObserver(measure)
+  observer.observe(el)
+  onCleanup(() => observer.disconnect())
+}, { flush: 'post' })
+
+const scrollAttrs = computed(() => isScrollable.value ? { 'tabindex': 0, 'role': 'region', 'aria-label': props.outputLabel } : {})
+
 // Follows the newest line while the reader is near the bottom, as `ChatReasoning` does with its text
 watch(() => props.output, () => {
   if (!props.streaming || !outputRef.value) return
@@ -183,7 +212,7 @@ watch(() => props.output, () => {
   >
     <template v-if="hasOutput()" #default>
       <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
-      <pre ref="outputRef" data-slot="output" dir="ltr" tabindex="0" :class="ui.output({ class: props.ui?.output })" :style="scrollShadowStyle"><slot>{{ props.output }}</slot></pre>
+      <pre ref="outputRef" data-slot="output" dir="ltr" v-bind="scrollAttrs" :class="ui.output({ class: props.ui?.output })" :style="scrollShadowStyle"><slot>{{ props.output }}</slot></pre>
     </template>
   </UChatTraceLine>
 </template>

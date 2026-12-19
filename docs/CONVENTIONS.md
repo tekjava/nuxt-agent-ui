@@ -379,7 +379,7 @@ A shell command, with its output streaming in underneath.
 - **Theme keys (`chatTerminal`):** `root`, `output`. `output` is the block: monospace, small, not wrapped (`whitespace-pre`), scrolling both ways inside itself with `max-h-64`, on `bg-muted` with `border-muted` like Nuxt UI's `ProsePre`.
 - **Reuses:** `UChatTraceLine`.
 - **Icon keys added:** `terminal` (`i-lucide-terminal`).
-- **English text:** `runningLabel` (`'Running {command}'`), `ranLabel` (`'Ran {command}'`), `exitedLabel` (`'{command} exited with code {code}'`), `failedLabel` (`'Failed to run {command}'`).
+- **English text:** `runningLabel` (`'Running {command}'`), `ranLabel` (`'Ran {command}'`), `exitedLabel` (`'{command} exited with code {code}'`), `failedLabel` (`'Failed to run {command}'`), `outputLabel` (`'Command output'`, the accessible name of the block when it scrolls).
 
 The line does not expand until there is output or a default slot.
 
@@ -422,6 +422,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 | `chatTerminal.ran` | `ranLabel` | `Ran {command}` |
 | `chatTerminal.exited` | `exitedLabel` | `{command} exited with code {code}` |
 | `chatTerminal.failed` | `failedLabel` | `Failed to run {command}` |
+| `chatTerminal.output` | `outputLabel` | `Command output` |
 
 ### Where these designs leave the source
 
@@ -442,7 +443,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 - **Emits, one way.** Every component built on the line declares its emits as `export interface ChatXEmits extends ChatTraceLineEmits {}` and turns them into listeners with reka-ui's `useEmitAsProps(emits)`, as `ChatPlan` did first. Plan and Subagent bind the listeners on the line (`v-bind="listeners"`). Task and Terminal cannot bind them, because `useAutoOpen` sits between the line's `update:open` and the component's own, so they hand `listeners['onUpdate:open']` to the composable as its emit. Queue is the exception: it emits `update:modelValue`, which the line does not have.
 - **Label placeholders.** Terminal fills `{command}` and `{code}` in one pass with a regex and a replacer function (`src/runtime/utils/label.ts`), as the `translate` of Nuxt UI's locale does. The command is inserted as it is, so `$$`, `$&` or a literal `{code}` in it are kept, and a placeholder with no value stays in place. Plan's `progressLabel` and Queue's `todoLabel` and `completedLabel` use the same helper, so every label prop fills its placeholders the same way, each as often as it appears.
 - **Terminal output does not wrap.** Changed after the browser review: the block is `whitespace-pre` with `overflow-auto`, so columns of output stay aligned and a long line scrolls sideways. `ProsePre` in 4.13.3 has `overflow-x-auto` but also `whitespace-pre-wrap wrap-break-word`, so it wraps; here we differ from it on purpose.
-- **Terminal output.** A `pre` with `tabindex="0"`, so a scrolling block can be reached from the keyboard, as the source's Code Block does. Text typed in the default slot of a template loses its line breaks to the Vue compiler, so bind it.
+- **Terminal output.** A `pre`. It is a tab stop only while it scrolls, in either direction: then it gets `tabindex="0"`, `role="region"` and an `aria-label` from the `outputLabel` prop (`'Command output'`), so a keyboard reader can reach and scroll it and a screen reader hears what it is. A block that fits is not focusable, as `ChatTool`'s card body is not. Whether it scrolls is measured after each render and when the block is resized. Text typed in the default slot of a template loses its line breaks to the Vue compiler, so bind it.
 - **`defaultOpen` with `autoOpen`.** As in `ChatReasoning`, a line mounted while its work runs opens even with `defaultOpen` false. Use `autoOpen` false to keep it closed.
 - **`disabled` and the automatic changes.** `disabled` stops the reader from toggling the line and nothing else: a disabled Task or Terminal still opens with its work and closes after it, as a disabled `ChatReasoning` does, where `disabled` goes to the collapsible and the open state is still set from `streaming`. Tested on both.
 - **Composable spec.** `useAutoOpen` has its own spec in `test/composables`, where Nuxt UI keeps its composable specs, mounted through a small harness component. The component specs keep the cases that depend on how each component defines running and failed. Keyboard toggling is tested as far as happy-dom allows: the trigger is a native `button` with `aria-expanded`, which is what makes Enter and Space work in a browser; the key press itself is not simulated.
