@@ -37,9 +37,18 @@ const open = ref(true)
         <UChatTrace class="max-w-sm">
           <UChatTraceLine text="Ran pnpm install" icon="i-lucide-circle-check" />
           <UChatTraceLine text="Failed to run pnpm lint" icon="i-lucide-terminal" error />
-          <UChatTraceLine text="Running pnpm build" icon="i-lucide-terminal" loading streaming />
-          <UChatTraceLine text="Writing the changelog" icon="i-lucide-file-pen" streaming />
           <UChatTraceLine text="Run pnpm test" icon="i-lucide-circle" pending />
+        </UChatTrace>
+      </ExampleBlock>
+
+      <ExampleBlock title="Loading and streaming">
+        <p class="max-w-sm text-xs text-muted">
+          The two props are independent. <code>loading</code> swaps the icon for a spinner. <code>streaming</code> shimmers the text and keeps the icon.
+        </p>
+        <UChatTrace class="max-w-sm">
+          <UChatTraceLine text="Loading only: spinner, no shimmer" icon="i-lucide-terminal" loading />
+          <UChatTraceLine text="Streaming only: shimmer, no spinner" icon="i-lucide-file-pen" streaming />
+          <UChatTraceLine text="Loading and streaming: spinner and shimmer" icon="i-lucide-terminal" loading streaming />
         </UChatTrace>
       </ExampleBlock>
 
