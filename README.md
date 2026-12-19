@@ -57,7 +57,7 @@ A line is plain text by default. Give it a `content` prop or a default slot and 
 
 ### Plan
 
-`UPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running` or `pending`, and the description counts how many are done. Pass `streaming` while the agent is still working.
+`UPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running` or `pending`, and the description counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished.
 
 ```vue
 <script setup lang="ts">

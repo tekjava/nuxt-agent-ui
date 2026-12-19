@@ -76,17 +76,31 @@ describe('Plan', () => {
     ])
   })
 
-  it('only animates while streaming', async () => {
+  it('renders a running step as pending when not streaming', async () => {
     const wrapper = await mountSuspended(Plan, { props })
+    const step = wrapper.findAll('[data-slot="step"]')[2]!
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBeUndefined()
-    expect(wrapper.findAll('[data-slot="step"]')[2]!.attributes('data-status')).toBeUndefined()
+    expect(step.attributes('data-step-status')).toBe('pending')
+    expect(step.attributes('data-status')).toBe('pending')
+    expect(step.find('[data-slot="line"]').classes()).toContain('opacity-60')
+    expect(step.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle')
+    expect(step.find('[data-slot="leadingIcon"]').classes()).not.toContain('i-lucide:circle-dot')
     expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="description"]').text()).toBe('2 of 4 done')
+  })
+
+  it('shows the running step again when streaming resumes', async () => {
+    const wrapper = await mountSuspended(Plan, { props })
 
     await wrapper.setProps({ streaming: true })
 
+    const step = wrapper.findAll('[data-slot="step"]')[2]!
+
     expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBe('running')
-    expect(wrapper.findAll('[data-slot="step"]')[2]!.attributes('data-status')).toBe('running')
+    expect(step.attributes('data-step-status')).toBe('running')
+    expect(step.attributes('data-status')).toBe('running')
+    expect(step.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle-dot')
     expect(wrapper.findAll('[data-slot="base"]')).toHaveLength(2)
   })
 

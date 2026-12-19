@@ -78,7 +78,7 @@ const darkModeSteps: PlanStep[] = [
         </UTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Stopped">
+      <ExampleBlock title="Stopped: the running step shows as pending">
         <UTrace class="max-w-sm">
           <UPlan title="Plan: migrate to Base UI" :steps="stepsAt(2)" />
         </UTrace>

@@ -23,7 +23,7 @@ exports[`Plan > renders with chevron leading correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -66,7 +66,7 @@ exports[`Plan > renders with class correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -109,7 +109,7 @@ exports[`Plan > renders with content correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -152,7 +152,7 @@ exports[`Plan > renders with content slot correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -195,7 +195,7 @@ exports[`Plan > renders with defaultOpen false correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -238,7 +238,7 @@ exports[`Plan > renders with description correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -281,7 +281,7 @@ exports[`Plan > renders with description slot correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -324,7 +324,7 @@ exports[`Plan > renders with icon correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -388,7 +388,7 @@ exports[`Plan > renders with step icons correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:play size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:minus size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -431,7 +431,7 @@ exports[`Plan > renders with step slot correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">3. Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -519,7 +519,7 @@ exports[`Plan > renders with title and steps correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -562,7 +562,7 @@ exports[`Plan > renders with title slot correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
@@ -605,7 +605,7 @@ exports[`Plan > renders with ui correctly 1`] = `
           <!--v-if--></span>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1" data-step-status="running"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+        <div data-state="closed" data-slot="step" data-status="pending" class="flex w-full min-w-0 flex-col ps-1" data-step-status="pending"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Rename asChild to render<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->

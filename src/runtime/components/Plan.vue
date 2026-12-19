@@ -35,7 +35,7 @@ export interface PlanProps extends Pick<TraceLineProps, 'open' | 'disabled' | 'u
    */
   steps?: PlanStep[]
   /**
-   * Whether the plan is still being worked on. The title and the running step only animate while streaming.
+   * Whether the plan is still being worked on. When `false`, a step left `running` is displayed as pending.
    * @defaultValue false
    */
   streaming?: boolean
@@ -127,18 +127,24 @@ const resolvedDescription = computed(() => props.description ?? (total.value ? `
 const hasText = () => !!props.content || !!slots.content
 const hasBody = () => hasText() || total.value > 0
 
+// A step left `running` once the plan stopped streaming never finished, so it reads as pending
+function getStepState(step: PlanStep) {
+  return step.status === 'running' && !props.streaming ? 'pending' : step.status
+}
+
 function getStepIcon(step: PlanStep) {
-  if (step.status === 'done') return props.doneIcon
-  if (step.status === 'running') return props.runningIcon
+  const state = getStepState(step)
+
+  if (state === 'done') return props.doneIcon
+  if (state === 'running') return props.runningIcon
 
   return props.pendingIcon
 }
 
 function getStepStatus(step: PlanStep) {
-  if (step.status === 'pending') return 'pending'
-  if (step.status === 'running' && props.streaming) return 'running'
+  const state = getStepState(step)
 
-  return undefined
+  return state === 'done' ? undefined : state
 }
 </script>
 
@@ -183,7 +189,7 @@ function getStepStatus(step: PlanStep) {
           :status="getStepStatus(step)"
           :shimmer="props.shimmer"
           data-slot="step"
-          :data-step-status="step.status"
+          :data-step-status="getStepState(step)"
           :class="ui.step({ class: props.ui?.step })"
         >
           <template v-if="!!slots.step" #title>
