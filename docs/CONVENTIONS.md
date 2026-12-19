@@ -129,7 +129,7 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 3. **Component names.** `UTrace` and `UPlan`, with the `agentUi.prefix` option for renaming.
 4. **Status API.** One `status` prop with `running`, `error`, `pending`. `ChatTool` has no status-like prop (it uses `loading`, `error`, `streaming` booleans), so the source values stand.
 5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
-6. **Chevron.** Follow Nuxt UI: `icons.chevronDown` rotating 180, with a `chevron: 'leading' | 'trailing'` prop.
+6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme), not the source: `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. The source uses a right chevron that turns down and `gap-2`.
 7. **i18n.** English prop defaults for now. `useLocale` messages cannot be extended from outside Nuxt UI.
 8. **Vue without Nuxt.** Out of scope for the first four phases.
 9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
