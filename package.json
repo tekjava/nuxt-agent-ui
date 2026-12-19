@@ -1,0 +1,52 @@
+{
+  "name": "nuxt-agent-ui",
+  "version": "0.0.0",
+  "description": "Agent interface components for Nuxt UI: traces, plans and more.",
+  "author": "tekjava",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    }
+  },
+  "main": "./dist/module.mjs",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepack": "nuxt-module-build build",
+    "dev": "pnpm dev:prepare && nuxt dev playground",
+    "dev:build": "nuxt build playground",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt prepare playground && nuxt prepare test/nuxt",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest watch"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1"
+  },
+  "peerDependencies": {
+    "@nuxt/ui": "^4.13.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxt/module-builder": "^1.0.3",
+    "@nuxt/schema": "^4.7.1",
+    "@nuxt/test-utils": "^4.3.3",
+    "@nuxt/ui": "^4.13.1",
+    "@types/node": "^24.0.0",
+    "@vue/test-utils": "^2.4.6",
+    "eslint": "^10.12.0",
+    "happy-dom": "^20.14.6",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.12"
+  },
+  "packageManager": "pnpm@11.1.1"
+}

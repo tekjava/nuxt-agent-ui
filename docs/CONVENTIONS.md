@@ -1,0 +1,135 @@
+# Conventions
+
+Research snapshot: nuxt/ui `v4` branch at 4.13.1 (commit a1c8e47, 2026-12-18) and the shadcn/ui AI Elements docs read as markdown on 2026-12-19. Every rule below was read from that source, not assumed.
+
+## Project rules
+
+- No em dashes or en dashes anywhere: files, comments, commits, docs.
+- "shadcn" never appears in the package name, logo or component names. Credit lives in LICENSE and README only.
+- Conventional commits, one logical change per commit, `just check` green before each commit.
+- No explanatory comments unless the logic is not obvious.
+
+## Naming
+
+- Component files are PascalCase in `src/runtime/components/` (`Trace.vue`). Theme files are kebab-case in `src/theme/` (`trace.ts`). The app.config key is camelCase (`trace`).
+- Nuxt UI registers with `addComponentsDir({ path, pathPrefix: false, prefix: options.prefix })`, default prefix `U`. This module has its own `agentUi.prefix` option, also defaulting to `U`, so tags read `<UTrace>` next to `<UChatTool>` and a consumer can rename ours if Nuxt UI ever ships the same name.
+- Each component exports `<Name>Props`, `<Name>Emits` and `<Name>Slots` from a plain `<script lang="ts">` block above `<script setup>`.
+- Every rendered element carries `data-slot="<slot name>"`, matching its theme slot key.
+
+## Props and slots
+
+Nuxt UI prefers one component configured by props, with named slots as escape hatches, over many small composed parts. Follow that.
+
+- Text content is a string prop (`text`, `title`, `description`, `suffix`), each with a same-named slot where override makes sense.
+- Icons are Iconify names typed `IconProps['name']` and tagged `@IconifyIcon` in JSDoc. Defaults come from `appConfig.ui.icons` (`loading`, `error`, `chevronDown`), never hardcoded in the template.
+- Booleans default to `false` with `@defaultValue` in JSDoc. Chat components use `loading`, `error`, `streaming`.
+- Collapsible components extend `Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'>` from reka-ui, declare `open: undefined` in `withDefaults`, and emit `update:open`.
+- Every component ends its props with `class?: any` and `ui?: <Name>['slots']`.
+- Lists take an `items` array plus per-item slots. Action rows take `actions?: ButtonProps[]` and an `actions` slot.
+- Slots are typed `name?(props: {...}): VNode[]`. The default slot of a collapsible is its body, and the trigger only becomes interactive when that slot exists (`hasContent`).
+- `defineOptions({ inheritAttrs: false })` and bind `$attrs` on the root when the root is a reka-ui primitive.
+- Streaming text renders through `UChatShimmer` (`shimmer` prop passes `duration` and `spread`).
+
+## Theme file shape
+
+```ts
+import type { ModuleOptions } from '../module'
+
+export default (options: Required<ModuleOptions>) => ({
+  slots: { root: '', trigger: ['...', options.theme.transitions && 'transition-colors'] },
+  variants: { status: { running: '', error: { trigger: 'text-error' }, pending: { root: 'opacity-60' } } },
+  compoundVariants: [],
+  defaultVariants: {}
+})
+```
+
+- A theme is a tailwind-variants config: `slots`, `variants`, `compoundVariants`, `defaultVariants`. It is either a plain object or a function of module options, so it can read `options.theme.colors` and `options.theme.transitions`.
+- Nuxt UI writes each theme to `.nuxt/ui/<kebab>.ts` as a build template (`write: true`), and components import it as `#build/ui/<kebab>`. Tailwind sees the classes through `@source "./ui";` in the generated `#build/ui.css`.
+- In the component: `type Trace = ComponentConfig<typeof theme, AppConfig, 'trace'>`, then `const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.trace || {}) })({ ...variants }))`, and each element uses `ui.slot({ class: props.ui?.slot })`. Root also merges `props.class`.
+- Override order, weakest to strongest: theme file, `app.config.ts` `ui.<name>`, the `ui` prop, the `class` prop (root only). `useComponentProps('<name>', props)` adds `UTheme` and `defaultVariants` from app.config to the prop defaults.
+- Use Nuxt UI semantic tokens only, never raw palette classes. Mapping from the source pattern:
+
+| shadcn/ui token | Nuxt UI class |
+| --- | --- |
+| `text-muted-foreground` | `text-muted` |
+| `text-muted-foreground/70` | `text-dimmed` |
+| `hover:text-foreground` | `hover:text-default` |
+| `text-destructive` | `text-error` |
+| `border-l` | `border-s border-default` |
+| `focus-visible:ring-3 ring-ring/30` | `outline-primary/25 focus-visible:outline-3` |
+| `rounded-lg` | `rounded-sm` (driven by `--ui-radius`) |
+| `ml-*`, `pl-*`, `text-left` | `ms-*`, `ps-*`, `text-start` (RTL safe) |
+| `shimmer` utility | `UChatShimmer` |
+| collapsible height transition | `animate-[collapsible-down_200ms_var(--ease-out)]` and `collapsible-up` |
+
+Light and dark need no extra classes: the semantic tokens resolve through `--ui-*` CSS variables.
+
+## Message data contract
+
+Nuxt UI Chat components consume the Vercel AI SDK `UIMessage` directly (peer dependency `ai` `^6 || ^7`). They define no message type of their own.
+
+- `ChatMessageProps<TMetadata, TDataParts, TTools> extends UIMessage<...>`: `id`, `role`, `parts`, optional `metadata`. `content` is deprecated in favor of `parts`.
+- `UChatMessages` and `UChatMessage` expose a `#part="{ part, index, message }"` slot. Parts the slot does not render fall back to the default text output.
+- Part types rendered in the Nuxt UI examples: `text`, `reasoning` (`state: 'streaming' | 'done'`), `tool-<name>` (`toolCallId`, `state`, `input`, `output`, `errorText`), `source-url`, `file`, `data-<name>`.
+- Tool states: `input-streaming`, `input-available`, `approval-requested`, `approval-responded`, `output-available`, `output-error`, `output-denied`.
+- Helpers live in `@nuxt/ui/utils/ai`: `isPartStreaming(part, streaming)`, `isToolStreaming(part, streaming)`, `isToolApprovalPending(part)`, `getTextFromMessage(message)`.
+
+Our components stay presentational: they take plain props, not parts. Each docs page and playground page shows the part to props mapping. Plan uses a custom data part streamed with a fixed id so it updates in place:
+
+```ts
+type PlanData = { title: string, steps: { title: string, status: 'done' | 'running' | 'pending' }[] }
+// part: { type: 'data-plan', id: 'plan', data: PlanData }
+```
+
+## How Trace maps onto Nuxt UI
+
+The source pattern has eight composed parts. Nuxt UI's `ChatTool` already folds trigger, line and content into one component, so we do the same and ship two components.
+
+| Source part | Here |
+| --- | --- |
+| `Trace` | `UTrace`: the list root. Default slot, or `items: TraceLineProps[]`. |
+| `TraceLine` | `UTraceLine`: one row. `status?: 'running' \| 'error' \| 'pending'`. |
+| `TraceIcon` before the title | `icon` prop, `leading` slot. `aria-hidden`. |
+| `TraceTitle` | `title` prop and slot. Truncates. Shimmers while `status` is `running`. |
+| `TraceDescription` | `description` prop and slot. Does not truncate, `tabular-nums`. |
+| `TraceIcon` after the title | `trailingIcon` prop, `trailing` slot. |
+| `TraceCollapsible` + `Trigger` + `Content` | Default slot of `UTraceLine`. With a slot the row becomes a button with `aria-expanded`; `defaultOpen`, `open`, `unmountOnHide` and `update:open` as in `ChatTool`. |
+| Line wrapped in an anchor | `to` and `target` props, rendered through `ULink`. |
+| Nested `Trace` inside content | A `UTrace` in the default slot. Content is indented with a start border. |
+
+Behavior carried over from the source:
+
+- A row with no slot and no `to` is a `span`: plain text, not a tab stop.
+- Status is also written in the title ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
+- `pending` dims the row, `error` colors it, `running` shimmers the title and stops under reduced motion.
+- A link that opens a new tab adds sr-only "(opens in a new tab)".
+- Buttons never sit inside the trigger. Actions render beside it.
+
+Plan is `UPlan`: a `UTraceLine` with `defaultOpen` whose content is a `UTrace` of steps. Props `title`, `steps`, `streaming`, `icon`, `description`; the description defaults to "n of m done".
+
+## Tests and docs
+
+- Tests mirror Nuxt UI: Vitest, `mountSuspended` from `@nuxt/test-utils/runtime`, a `renderEach` table of prop and slot cases snapshotting HTML, behavior tests on `data-slot` and `data-state`, and one `vitest-axe` accessibility test per component.
+- Docs pages follow the Nuxt UI component page: frontmatter (`title`, `description`, `category`, `links`), then `## Usage` with one `###` per prop using `::component-code`, `## Examples` using `::component-example`, `## API` (`### Props`, `### Slots`, `### Emits`), `## Theme`, `## Changelog`. Until a docs site exists, the playground pages follow the same section order.
+
+## Patterns on the source list
+
+Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
+
+Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
+
+## Decisions (2026-12-19)
+
+1. **app.config key.** Try `ui.trace` with a type augmentation first. If the playground typecheck fails, use `agentUi.trace` and record the reason here.
+2. **Tailwind scanning.** One extra `@import "nuxt-agent-ui";` line is accepted. It is documented in the README install section once the CSS entry exists (Phase 3).
+3. **Component names.** `UTrace` and `UPlan`, with the `agentUi.prefix` option for renaming.
+4. **Status API.** One `status` prop with `running`, `error`, `pending`. `ChatTool` has no status-like prop (it uses `loading`, `error`, `streaming` booleans), so the source values stand.
+5. **Chevron.** Follow Nuxt UI: `icons.chevronDown` rotating 180, with a `chevron: 'leading' | 'trailing'` prop.
+6. **i18n.** English prop defaults for now. `useLocale` messages cannot be extended from outside Nuxt UI.
+7. **Vue without Nuxt.** Out of scope for the first four phases.
+8. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
+
+## Open questions
+
+1. **Overlap with ChatTool.** `UTraceLine` with a slot does much of what `UChatTool` does. Fine for a library that mirrors the source, but upstream may prefer extending `ChatTool`. Worth raising with the Nuxt UI team before proposing adoption.
+2. **Peer warnings.** `@nuxt/module-builder` 1.0.4 declares a TypeScript 5 peer while the official module starter installs TypeScript 6. The build passes. Revisit when module-builder updates its peer range.
