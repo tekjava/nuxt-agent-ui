@@ -265,6 +265,62 @@ describe('ChatTerminal', () => {
     expect(state(wrapper)).toBe('open')
   })
 
+  it('opens when the command fails without having shown output', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, streaming: true } })
+
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    await wrapper.setProps({ streaming: false, error: true, output: 'spawn pnpm ENOENT' })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.find('[data-slot="output"]').text()).toBe('spawn pnpm ENOENT')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('opens again when the failure arrives after the close fired', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false })
+    vi.advanceTimersByTime(500)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ exitCode: 1 })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false], [true]])
+  })
+
+  it('does not open on failure with autoOpen false', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true, autoOpen: false } })
+
+    await wrapper.setProps({ streaming: false, exitCode: 1 })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('does not open on failure once the reader closed it', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ streaming: false, exitCode: 1 })
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('follows defaultOpen when it is mounted already failed', async () => {
+    const closed = await mountSuspended(ChatTerminal, { props: { ...props, exitCode: 1 } })
+    const open = await mountSuspended(ChatTerminal, { props: { ...props, exitCode: 1, defaultOpen: true } })
+
+    expect(state(closed)).toBe('closed')
+    expect(closed.emitted('update:open')).toBeUndefined()
+    expect(state(open)).toBe('open')
+  })
+
   it('cancels a waiting close when the exit code arrives after the command ended', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
 

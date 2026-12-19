@@ -4,7 +4,7 @@ export interface AutoOpenProps {
   open?: boolean
   defaultOpen?: boolean
   /**
-   * Whether to automatically open when the work starts.
+   * Whether to automatically open when the work starts, and when it fails.
    * @defaultValue true
    */
   autoOpen?: boolean
@@ -19,7 +19,7 @@ export interface AutoOpenProps {
 /**
  * The open state of a collapsible that follows work in progress, with the behavior of
  * Nuxt UI's `ChatReasoning`: `active` plays the part of its `streaming` prop.
- * Unlike `ChatReasoning`, which has no error state, it stays open when the work `failed`.
+ * Unlike `ChatReasoning`, which has no error state, it opens and stays open when the work `failed`.
  * Unlike `ChatReasoning`, which forgets the user's toggle at the next run, a toggle ends the
  * automatic opening and closing for the life of the component.
  */
@@ -54,10 +54,16 @@ export function useAutoOpen(props: AutoOpenProps, active: () => boolean, emit: (
     }
   }, { immediate: true })
 
-  // The failure can be known after the work ended, while a close is still waiting
+  // The failure can come without the work ever being active, or after the close already fired
   watch(failed, (hasFailed) => {
-    if (hasFailed) {
-      clearAutoClose()
+    if (!hasFailed) {
+      return
+    }
+
+    clearAutoClose()
+
+    if (props.autoOpen && !userToggled && !internalOpen.value) {
+      setOpen(true)
     }
   })
 

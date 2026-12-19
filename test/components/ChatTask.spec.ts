@@ -243,6 +243,34 @@ describe('ChatTask', () => {
     expect(state(wrapper)).toBe('open')
   })
 
+  it('opens when a step fails on a task that was closed', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props })
+
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ steps: failed })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('opens again when a failure arrives after the close fired', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Updating the page metadata', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ steps: done, streaming: false })
+    vi.advanceTimersByTime(500)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ steps: failed })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false], [true]])
+  })
+
   it('still lets the reader close a failed task', async () => {
     const wrapper = await mountSuspended(ChatTask, { props: { text: 'Updating the page metadata', steps: running, streaming: true } })
 
