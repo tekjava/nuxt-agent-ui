@@ -106,7 +106,7 @@ export default defineAppConfig({
     },
     chatPlan: {
       slots: {
-        text: 'text-default'
+        content: 'text-default'
       }
     }
   }

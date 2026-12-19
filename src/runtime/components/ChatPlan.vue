@@ -129,8 +129,8 @@ const resolvedDoneIcon = computed(() => props.doneIcon || appConfig.ui.icons?.su
 const resolvedRunningIcon = computed(() => props.runningIcon || appConfig.ui.icons?.stepRunning)
 const resolvedPendingIcon = computed(() => props.pendingIcon || appConfig.ui.icons?.stepPending)
 
-const hasText = () => !!props.content || !!slots.content
-const hasBody = () => hasText() || total.value > 0
+const hasContent = () => !!props.content || !!slots.content
+const hasBody = () => hasContent() || total.value > 0
 
 // A step left `running` once the plan stopped streaming never finished, so it reads as pending
 function getStepState(step: ChatPlanStep) {
@@ -166,10 +166,10 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
     @update:open="emits('update:open', $event)"
   >
     <template v-if="hasBody()" #default>
-      <p v-if="hasText()" data-slot="text" :class="ui.text({ class: props.ui?.text })">
+      <div v-if="hasContent()" data-slot="content" :class="ui.content({ class: props.ui?.content })">
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
         <slot name="content">{{ props.content }}</slot>
-      </p>
+      </div>
 
       <UChatTrace v-if="total" data-slot="steps" :class="ui.steps({ class: props.ui?.steps })">
         <UChatTraceLine

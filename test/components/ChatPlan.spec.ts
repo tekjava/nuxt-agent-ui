@@ -42,7 +42,7 @@ describe('ChatPlan', () => {
     ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
     ['without steps', { props: { text: props.text } }],
     ['with class', { props: { ...props, class: 'max-w-sm' } }],
-    ['with ui', { props: { ...props, content: 'Details', ui: { text: 'text-default', steps: 'gap-1', step: 'ps-1' } } }],
+    ['with ui', { props: { ...props, content: 'Details', ui: { content: 'text-default', steps: 'gap-1', step: 'ps-1' } } }],
     // Slots
     ['with content slot', { props, slots: { content: () => 'Custom details' } }]
   ])
@@ -143,8 +143,11 @@ describe('ChatPlan', () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { ...props, content: 'Move one component at a time.' } })
     const body = wrapper.find('[data-slot="body"]')
 
-    expect(body.element.firstElementChild?.getAttribute('data-slot')).toBe('text')
-    expect(body.find('[data-slot="text"]').text()).toBe('Move one component at a time.')
+    const content = body.element.firstElementChild!
+
+    expect(content.tagName).toBe('DIV')
+    expect(content.getAttribute('data-slot')).toBe('content')
+    expect(content.textContent).toBe('Move one component at a time.')
     expect(body.find('[data-slot="steps"]').exists()).toBe(true)
   })
 
