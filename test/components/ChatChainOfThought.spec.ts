@@ -62,7 +62,6 @@ describe('ChatChainOfThought', () => {
   describe('title', () => {
     it('says the chain is working while it streams', async () => {
       expect(title(await mountSuspended(ChatChainOfThought, { props: { steps: running, streaming: true } }))).toBe('Working')
-      expect(title(await mountSuspended(ChatChainOfThought, { props: { streaming: true } }))).toBe('Working')
     })
 
     it('counts the steps once it is done, in the singular for one', async () => {
@@ -109,11 +108,36 @@ describe('ChatChainOfThought', () => {
       expect(steps[1]!.find('[data-slot="base"]').text()).toBe('Searching the web for next.js image cache key')
     })
 
-    it('is running with no steps yet, and does not expand', async () => {
-      const wrapper = await mountSuspended(ChatChainOfThought, { props: { streaming: true } })
+    it.each([
+      ['no steps prop', {}],
+      ['an empty list', { steps: [] }],
+      ['an empty list while streaming', { steps: [], streaming: true }],
+      ['an empty list and a text', { steps: [], text: 'Researched' }],
+      ['an empty list and defaultOpen', { steps: [], defaultOpen: true }]
+    ])('renders nothing with %s', async (_name, props) => {
+      const wrapper = await mountSuspended(ChatChainOfThought, { props })
 
+      expect(wrapper.find('[data-slot="root"]').exists()).toBe(false)
+      expect(wrapper.text()).toBe('')
+      expect(wrapper.html()).not.toContain('Finished')
+    })
+
+    it('appears, running and open, when the first step arrives', async () => {
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: [] as ChatChainOfThoughtStep[], streaming: true } })
+
+      await wrapper.setProps({ steps: running.slice(1) })
+
+      expect(title(wrapper)).toBe('Working')
       expect(icon(wrapper)).toBe('i-lucide-loader-circle')
-      expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+      expect(state(wrapper)).toBe('open')
+    })
+
+    it('goes away again when its steps do', async () => {
+      const wrapper = await mountSuspended(ChatChainOfThought, { props })
+
+      await wrapper.setProps({ steps: [] })
+
+      expect(wrapper.find('[data-slot="root"]').exists()).toBe(false)
     })
 
     it('goes on past a failed step: still running while it streams', async () => {
@@ -231,7 +255,7 @@ describe('ChatChainOfThought', () => {
 
   describe('open state', () => {
     it('opens when the chain starts streaming and emits update:open', async () => {
-      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: [] } })
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: done } })
 
       expect(state(wrapper)).toBe('closed')
 
@@ -373,7 +397,7 @@ describe('ChatChainOfThought', () => {
     })
 
     it('still opens and closes with its work when disabled', async () => {
-      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: [], disabled: true } })
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: done, disabled: true } })
 
       await wrapper.setProps({ steps: running, streaming: true })
 

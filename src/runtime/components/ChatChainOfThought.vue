@@ -154,6 +154,7 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value =
 
 <template>
   <UChatTraceLine
+    v-if="lines.length"
     :text="resolvedText"
     :suffix="props.suffix"
     :icon="resolvedIcon"
@@ -171,7 +172,7 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value =
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     @update:open="onUpdateOpen"
   >
-    <template v-if="lines.length" #default>
+    <template #default>
       <UChatTrace data-slot="steps" :class="ui.steps({ class: props.ui?.steps })">
         <UChatTraceLine
           v-for="(line, index) in lines"

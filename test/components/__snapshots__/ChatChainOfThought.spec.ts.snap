@@ -895,15 +895,4 @@ exports[`ChatChainOfThought > renders with ui correctly 1`] = `
 </div>"
 `;
 
-exports[`ChatChainOfThought > renders without steps correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-  <!--v-if--></span><span data-slot="label" class="truncate">Finished 0 steps</span>
-  <!--v-if-->
-  <!--v-if-->
-  <!--v-if-->
-  <!--v-if-->
-  <!--v-if--></span>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
+exports[`ChatChainOfThought > renders without steps correctly 1`] = `"<!--v-if-->"`;

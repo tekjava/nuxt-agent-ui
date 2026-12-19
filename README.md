@@ -778,6 +778,8 @@ The title comes from three label props, and `text` replaces it:
 
 `{count}` and `{failed}` are replaced, and a label can hold a singular and a plural form separated by ` | `.
 
+With no steps it renders nothing, also while `streaming`: the chain appears with its first step.
+
 It differs from `UChatTask` in one rule: a chain goes on past a failed step. While `streaming` is true it reads as running whatever its steps say, and only once it is false does a failed step turn the line to the error color. As in a task, a step still `running` when `streaming` ends is shown as failed.
 
 It opens when `streaming` starts and closes half a second after it ends, unless a step failed, in which case it stays open. `auto-open`, `auto-close-delay`, `default-open`, `open` and `update:open` work as on `UChatTask`. Steps keep their own open state while the chain is closed.
