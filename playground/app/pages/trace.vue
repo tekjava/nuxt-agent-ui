@@ -96,7 +96,7 @@ const open = ref(true)
 
       <ExampleBlock title="Whole turn">
         <UTrace class="max-w-sm">
-          <UTraceLine title="Worked for 38 seconds" icon="i-lucide-brain" default-open>
+          <UTraceLine title="Worked for 38 seconds, 1 command failed" icon="i-lucide-brain" status="error" default-open>
             <UTrace>
               <UTraceLine title="Thought for 4 seconds" icon="i-lucide-brain" content="CI installs with a frozen lockfile, so I should check what the last commit changed, then reproduce the install." />
               <UTraceLine title="Ran git diff --stat HEAD~1" icon="i-lucide-terminal" description="1 file" content="package.json | 2 +-" />
