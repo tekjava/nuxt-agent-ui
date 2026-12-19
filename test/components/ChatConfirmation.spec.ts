@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -125,12 +125,12 @@ describe('ChatConfirmation', () => {
   })
 
   it.each([
-    ['approved', true, 'Approved'],
-    ['denied', false, 'Denied']
-  ])('removes the buttons, the border and the description once %s, and announces it', async (_name, approved, announced) => {
+    ['approved', { approved: true, text: 'Ran rm -rf dist' }],
+    ['denied', { approved: false, text: 'Denied rm -rf dist' }]
+  ])('removes the buttons, the border and the description once %s', async (_name, state) => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, description: 'The command runs in this project.' } })
 
-    await wrapper.setProps({ approved })
+    await wrapper.setProps(state)
 
     const root = wrapper.find('[data-slot="root"]')
 
@@ -141,25 +141,127 @@ describe('ChatConfirmation', () => {
     expect(root.attributes('role')).toBeUndefined()
     expect(root.attributes('aria-label')).toBeUndefined()
     expect(root.attributes('aria-describedby')).toBeUndefined()
-    expect(wrapper.find('[data-slot="status"]').attributes('role')).toBe('status')
-    expect(wrapper.find('[data-slot="status"]').classes()).toContain('sr-only')
-    expect(wrapper.find('[data-slot="status"]').text()).toBe(announced)
   })
 
-  it('announces nothing when it is mounted already answered', async () => {
-    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, approved: true } })
+  describe('announcement', () => {
+    const status = (wrapper: { find: (selector: string) => { text: () => string } }) => wrapper.find('[data-slot="status"]').text()
 
-    expect(wrapper.find('[data-slot="status"]').text()).toBe('')
-  })
+    afterEach(() => {
+      vi.useRealTimers()
+    })
 
-  it('uses approvedLabel and deniedLabel for the announcement', async () => {
-    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, approvedLabel: 'Autorisé', deniedLabel: '' } })
+    it('has an empty, visually hidden live region while it waits', async () => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props })
+      const region = wrapper.find('[data-slot="status"]')
 
-    await wrapper.setProps({ approved: true })
-    expect(wrapper.find('[data-slot="status"]').text()).toBe('Autorisé')
+      expect(region.attributes('role')).toBe('status')
+      expect(region.classes()).toContain('sr-only')
+      expect(region.text()).toBe('')
+    })
 
-    await wrapper.setProps({ approved: false })
-    expect(wrapper.find('[data-slot="status"]').text()).toBe('')
+    it.each([
+      ['approve', { approved: true, text: 'Running rm -rf dist', streaming: true }, 'Running rm -rf dist'],
+      ['deny', { approved: false, text: 'Denied rm -rf dist' }, 'Denied rm -rf dist'],
+      ['deny, in the caller\'s own words', { approved: false, text: 'Did not send the email to the team' }, 'Did not send the email to the team']
+    ])('holds the text the line shows after %s, and nothing in front of it', async (_name, state, text) => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props })
+
+      await wrapper.setProps(state)
+      await nextTick()
+
+      expect(status(wrapper)).toBe(text)
+      expect(wrapper.find('[data-slot="label"]').text()).toBe(text)
+      expect(wrapper.find('[data-slot="statusLabel"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="root"]').attributes('aria-label')).toBeUndefined()
+    })
+
+    it.each([
+      ['approve', { approved: true, text: 'Ran rm -rf dist' }],
+      ['deny', { approved: false, text: 'Denied rm -rf dist' }]
+    ])('does not add approvedLabel or deniedLabel to a line that has text, after %s', async (_name, state) => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, approvedLabel: 'APPROVED-LABEL', deniedLabel: 'DENIED-LABEL' } })
+
+      await wrapper.setProps(state)
+      await nextTick()
+
+      expect(wrapper.text()).not.toContain('APPROVED-LABEL')
+      expect(wrapper.text()).not.toContain('DENIED-LABEL')
+    })
+
+    it('leaves the answer once in the page: the copy in the live region is removed after three seconds', async () => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props })
+      const count = () => wrapper.text().split('Denied rm -rf dist').length - 1
+
+      vi.useFakeTimers()
+
+      await wrapper.setProps({ approved: false, text: 'Denied rm -rf dist' })
+      await nextTick()
+
+      expect(count()).toBe(2)
+
+      vi.advanceTimersByTime(2999)
+      await nextTick()
+
+      expect(status(wrapper)).toBe('Denied rm -rf dist')
+
+      vi.advanceTimersByTime(1)
+      await nextTick()
+
+      expect(status(wrapper)).toBe('')
+      expect(count()).toBe(1)
+    })
+
+    it('does not announce later changes of the text, such as Running to Ran', async () => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props })
+
+      vi.useFakeTimers()
+
+      await wrapper.setProps({ approved: true, text: 'Running rm -rf dist', streaming: true })
+      await nextTick()
+      await wrapper.setProps({ text: 'Ran rm -rf dist', streaming: false })
+      await nextTick()
+
+      expect(status(wrapper)).toBe('Running rm -rf dist')
+
+      vi.advanceTimersByTime(3000)
+      await nextTick()
+
+      expect(status(wrapper)).toBe('')
+    })
+
+    it('announces nothing when it is mounted already answered', async () => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props: { text: 'Denied rm -rf dist', approved: false } })
+
+      await nextTick()
+
+      expect(status(wrapper)).toBe('')
+    })
+
+    it('falls back to approvedLabel and deniedLabel only when the line has no text', async () => {
+      const approved = await mountSuspended(ChatConfirmation, { props: {}, slots: { default: () => 'rm -rf dist' } })
+      const denied = await mountSuspended(ChatConfirmation, { props: { deniedLabel: 'Refusé' } })
+      const silent = await mountSuspended(ChatConfirmation, { props: { deniedLabel: '' } })
+
+      await approved.setProps({ approved: true })
+      await denied.setProps({ approved: false })
+      await silent.setProps({ approved: false })
+      await nextTick()
+
+      expect(status(approved)).toBe('Approved')
+      expect(status(denied)).toBe('Refusé')
+      expect(status(silent)).toBe('')
+    })
+
+    it('clears the region when the request is asked again', async () => {
+      const wrapper = await mountSuspended(ChatConfirmation, { props })
+
+      await wrapper.setProps({ approved: false, text: 'Denied rm -rf dist' })
+      await nextTick()
+      await wrapper.setProps({ approved: undefined, text: 'Run rm -rf dist?' })
+      await nextTick()
+
+      expect(status(wrapper)).toBe('')
+    })
   })
 
   it('does not color a denial as an error and keeps the icon', async () => {

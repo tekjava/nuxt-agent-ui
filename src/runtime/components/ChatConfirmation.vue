@@ -32,12 +32,12 @@ export interface ChatConfirmationProps extends Pick<ChatTraceLineProps, 'suffix'
    */
   denyLabel?: string
   /**
-   * The text announced to screen readers when the request is approved.
+   * The text announced to screen readers when the request is approved and the line has no `text` to announce.
    * @defaultValue 'Approved'
    */
   approvedLabel?: string
   /**
-   * The text announced to screen readers when the request is denied.
+   * The text announced to screen readers when the request is denied and the line has no `text` to announce.
    * @defaultValue 'Denied'
    */
   deniedLabel?: string
@@ -65,7 +65,7 @@ export interface ChatConfirmationSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
@@ -142,11 +142,27 @@ watch(isWaiting, async (waiting) => {
   root.value?.focus()
 }, { flush: 'pre' })
 
+const STATUS_DURATION = 3000
+
 const status = ref('')
 
+let statusTimer: ReturnType<typeof setTimeout> | undefined
+
+// The answer is announced once, with the text the line now shows, which already says what happened.
+// The copy is then removed, or a screen reader would meet the same sentence twice when reading the page
 watch(() => props.approved, (approved) => {
-  status.value = approved === undefined ? '' : approved ? props.approvedLabel : props.deniedLabel
+  clearTimeout(statusTimer)
+  status.value = ''
+
+  if (approved === undefined) return
+
+  status.value = props.text || (approved ? props.approvedLabel : props.deniedLabel)
+  statusTimer = setTimeout(() => {
+    status.value = ''
+  }, STATUS_DURATION)
 })
+
+onBeforeUnmount(() => clearTimeout(statusTimer))
 </script>
 
 <template>
