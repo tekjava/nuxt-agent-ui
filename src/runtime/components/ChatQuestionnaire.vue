@@ -221,6 +221,9 @@ const selection = ref<Record<string, string | string[] | undefined>>({})
 const typed = ref<Record<string, string>>({})
 
 function read(value: ChatQuestionnaireAnswers | undefined) {
+  // A skipped questionnaire has no answer, whatever was chosen before the skip
+  if (props.dismissed) value = undefined
+
   const nextSelection: typeof selection.value = {}
   const nextTyped: typeof typed.value = {}
 
@@ -285,6 +288,12 @@ read(props.modelValue ?? props.defaultValue)
 watch(() => props.modelValue, (value) => {
   if (value !== undefined && !isSame(value, answers.value)) read(value)
 }, { deep: true })
+// Once locked, what is marked is the answer that was sent and nothing else,
+// so the form looks the same right after the answer as when the message is loaded again
+watch(() => props.dismissed, () => read(props.modelValue ?? props.defaultValue))
+watch(() => props.answered, (answered) => {
+  if (answered) read(props.modelValue ?? answers.value)
+})
 watch(() => list.value.length, () => read(props.modelValue ?? (isSame(undefined, answers.value) ? props.defaultValue : answers.value)))
 
 function update() {

@@ -530,7 +530,7 @@ The answers are one object keyed by question `name`, bound with `v-model` and pa
 | --- | --- | --- |
 | Waiting | none | Enabled controls and the buttons |
 | Answered | `answered` | Locked controls, the chosen options marked and the others dimmed. A screen reader hears `answered-label` once |
-| Skipped | `dismissed` | Locked controls, and "Skipped" |
+| Skipped | `dismissed` | Locked controls with nothing marked, whatever was chosen before, and "Skipped" |
 | Failed | `error` | Locked controls, and "The answer could not be sent" in the error color |
 | Streaming in | `loading` | The questions received so far, locked |
 

@@ -6,7 +6,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import UCheckboxGroup from '@nuxt/ui/components/CheckboxGroup.vue'
 import URadioGroup from '@nuxt/ui/components/RadioGroup.vue'
 import ChatQuestionnaire from '../../src/runtime/components/ChatQuestionnaire.vue'
-import type { ChatQuestionnaireQuestion } from '../../src/runtime/components/ChatQuestionnaire.vue'
+import type { ChatQuestionnaireAnswers, ChatQuestionnaireQuestion } from '../../src/runtime/components/ChatQuestionnaire.vue'
 import { renderEach } from '../component-render'
 
 describe('ChatQuestionnaire', () => {
@@ -298,6 +298,99 @@ describe('ChatQuestionnaire', () => {
 
     expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
     expect(wrapper.find('[data-slot="status"]').classes()).toContain('text-muted')
+  })
+
+  describe('what is marked once locked', () => {
+    const both = { questions: [{ ...single, other: true }, { ...multiple, other: true }] }
+    const marks = (wrapper: VueWrapper) => [checked(wrapper), checked(wrapper, 'checkbox'), wrapper.findAll('input[type="text"]').map(input => (input.element as HTMLInputElement).value)]
+
+    it('marks nothing after a choice and then a skip, as when it is mounted skipped', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: both })
+      const fresh = await mountSuspended(ChatQuestionnaire, { props: { ...both, dismissed: true } })
+
+      await radios(wrapper)[1]!.trigger('click')
+      await checkboxes(wrapper)[0]!.trigger('click')
+      await checkboxes(wrapper).at(-1)!.trigger('click')
+      await wrapper.findAll('input[type="text"]').at(-1)!.setValue('The changelog')
+
+      expect(checked(wrapper)).toContain('true')
+
+      await wrapper.setProps({ dismissed: true })
+
+      expect(checked(wrapper)).not.toContain('true')
+      expect(checked(wrapper, 'checkbox')).not.toContain('true')
+      expect(marks(wrapper)).toEqual(marks(fresh))
+      expect(wrapper.findAll('[data-slot="item"]').every(item => item.classes().includes('opacity-50'))).toBe(true)
+    })
+
+    it('marks nothing after a skip when the answers are a model that still holds the choice', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, modelValue: {} as ChatQuestionnaireAnswers } })
+
+      await radios(wrapper)[1]!.trigger('click')
+      await wrapper.setProps({ modelValue: { approach: 'One module at a time' }, dismissed: true })
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
+
+      await wrapper.setProps({ modelValue: { approach: 'Rewrite it' } })
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
+    })
+
+    it('marks nothing when it is mounted skipped with answers', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, modelValue: { approach: 'Rewrite it' }, dismissed: true } })
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
+    })
+
+    it('marks the choice again when the skip is taken back', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, modelValue: { approach: 'Rewrite it' }, dismissed: true } })
+
+      await wrapper.setProps({ dismissed: false })
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'true'])
+    })
+
+    it('unmarks Other when it was ticked with nothing typed, as the answer that was sent does not hold it', async () => {
+      const questions = [{ ...multiple, other: true }]
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions } })
+
+      await checkboxes(wrapper)[0]!.trigger('click')
+      await checkboxes(wrapper).at(-1)!.trigger('click')
+      await wrapper.trigger('submit')
+
+      const sent = last(wrapper, 'submit')![0] as ChatQuestionnaireAnswers
+
+      expect(sent).toEqual({ context: ['source'] })
+      expect(checked(wrapper, 'checkbox').at(-1)).toBe('true')
+
+      await wrapper.setProps({ answered: true, modelValue: sent })
+
+      const fresh = await mountSuspended(ChatQuestionnaire, { props: { questions, answered: true, modelValue: sent } })
+
+      expect(checked(wrapper, 'checkbox').at(-1)).toBe('false')
+      expect(marks(wrapper)).toEqual(marks(fresh))
+    })
+
+    it('settles on its own answers when it is answered without a model', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...multiple, other: true }] } })
+
+      await checkboxes(wrapper)[1]!.trigger('click')
+      await checkboxes(wrapper).at(-1)!.trigger('click')
+      await wrapper.setProps({ answered: true })
+
+      expect(checked(wrapper, 'checkbox')).toEqual(['false', 'true', 'false', 'false'])
+    })
+
+    it('keeps a typed answer marked once answered', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, other: true }] } })
+
+      await radios(wrapper).at(-1)!.trigger('click')
+      await otherInput(wrapper).setValue('Ask me first')
+      await wrapper.setProps({ answered: true, modelValue: { approach: 'Ask me first' } })
+
+      expect(checked(wrapper).at(-1)).toBe('true')
+      expect((otherInput(wrapper).element as HTMLInputElement).value).toBe('Ask me first')
+    })
   })
 
   it('shows errorLabel in the error color, also over dismissed', async () => {
