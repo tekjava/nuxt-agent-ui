@@ -933,41 +933,59 @@ The counts are built from `count-label`, `failed-count-label` and `skipped-count
 - A run with a failed test starts open, down to the failure: the run, the suite that holds it and the failed test. A run where everything passed starts closed. Results that arrive later with a failure open the run then. `auto-open` set to `false` turns both off, `default-open` decides the first state when you give it, and once the reader opens or closes the run it stays as they left it. Nothing closes it by itself.
 - A suite opens when its first failure streams in, in place: the reader's focus and what they opened under it are kept. A suite the reader has opened or closed stays as they left it. Suites are known by `name`, so give each a name of its own.
 
-With the AI SDK, run the tests as a tool whose output has the shape of the props, `{ suites: [{ name, tests: [{ name, status, error }] }] }`, and bind it as it is:
+With the AI SDK, run the tests as a tool whose output has the shape of the props, `{ suites: [{ name, tests: [{ name, status, error }] }] }`. The states of the part map to the props in one function:
 
 ```vue
 <script setup lang="ts">
 import { useChat } from '@ai-sdk/vue'
-import type { UIDataTypes, UIMessage } from 'ai'
-import { isToolStreaming } from '@nuxt/ui/utils/ai'
+import type { ToolUIPart, UIDataTypes, UIMessage } from 'ai'
 import type { ChatTestSuite } from 'nuxt-agent-ui'
 
-type ChatMessage = UIMessage<unknown, UIDataTypes, {
+type RunTests = {
   runTests: {
     input: { command: string }
     output: { suites: ChatTestSuite[] }
   }
-}>
+}
 
-const { messages, status } = useChat<ChatMessage>()
+const { messages, status } = useChat<UIMessage<unknown, UIDataTypes, RunTests>>()
+
+function testResults(part: ToolUIPart<RunTests>, streaming: boolean) {
+  const { command = 'the tests' } = part.input ?? {}
+
+  // A preliminary output holds the results so far, and the run goes on
+  if (part.state === 'output-available') return { command, suites: part.output.suites, streaming: streaming && part.preliminary === true }
+  if (part.state === 'output-error') return { command, error: true }
+  if (part.state === 'output-denied' || part.approval?.approved === false) return { command, text: `Denied ${command}` }
+  // Waiting for the reader is not a run, and not a failure
+  if (part.state === 'approval-requested') return { command, text: `Waiting to run ${command}` }
+  if (streaming) return { command, streaming: true }
+  if (part.state === 'approval-responded') return { command, text: `Approved ${command}` }
+
+  // The chat stopped while the tests ran: no results will come
+  return { command, error: true }
+}
 </script>
 
 <template>
   <UChatMessages :messages="messages" :status="status">
     <template #part="{ part, streaming }">
-      <UChatTestResults
-        v-if="part.type === 'tool-runTests'"
-        :command="part.input?.command"
-        :suites="part.state === 'output-available' ? part.output.suites : undefined"
-        :streaming="isToolStreaming(part, streaming)"
-        :error="part.state === 'output-error' || (part.state !== 'output-available' && !streaming)"
-      />
+      <UChatTestResults v-if="part.type === 'tool-runTests'" v-bind="testResults(part, streaming)" />
     </template>
   </UChatMessages>
 </template>
 ```
 
-`error` is for a run that never produced results: the tool threw, or the chat stopped while it ran. Failed tests are not an error of the run, they are its output.
+| State of the part | Shown as |
+| --- | --- |
+| `input-streaming`, `input-available`, and `approval-responded` once approved, while the chat streams | Running pnpm test |
+| `output-available` with `preliminary: true`, while the chat streams | The results so far, still running |
+| `output-available` | Ran 5 tests, 1 failed |
+| `output-error`, or a running state after the chat stopped | Failed to run pnpm test |
+| `approval-requested` | Waiting to run pnpm test, not running and not failed |
+| `output-denied`, or an approval answered with no | Denied pnpm test |
+
+`error` is for a run that never produced results: the tool threw, or the chat stopped while it ran. Failed tests are not an error of the run, they are its output. A run that waits for the reader's approval is neither, so it gets a `text` of its own. Render a `UChatConfirmation` for that state if the reader answers in the chat.
 
 ### With the AI SDK
 

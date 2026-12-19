@@ -6,8 +6,10 @@ import type { DeepPartial, ToolUIPart } from 'ai'
 import { isToolStreaming } from '@nuxt/ui/utils/ai'
 import ChatConfirmation from '../src/runtime/components/ChatConfirmation.vue'
 import type { ChatQuestionnaireQuestion } from '../src/runtime/components/ChatQuestionnaire.vue'
+import ChatTestResults from '../src/runtime/components/ChatTestResults.vue'
+import type { ChatTestSuite } from '../src/runtime/components/ChatTestResults.vue'
 
-// The two mapping functions of the README examples, as they are written there
+// The mapping functions of the README examples, as they are written there
 
 function confirmation(part: ToolUIPart, streaming: boolean) {
   const { command = 'the command' } = (part.input ?? {}) as { command?: string }
@@ -41,6 +43,29 @@ function toErrorText(error: unknown, dev: boolean) {
   return dev ? (error.stack ?? error.message) : error.message
 }
 
+type RunTests = {
+  runTests: {
+    input: { command: string }
+    output: { suites: ChatTestSuite[] }
+  }
+}
+
+function testResults(part: ToolUIPart<RunTests>, streaming: boolean) {
+  const { command = 'the tests' } = part.input ?? {}
+
+  // A preliminary output holds the results so far, and the run goes on
+  if (part.state === 'output-available') return { command, suites: part.output.suites, streaming: streaming && part.preliminary === true }
+  if (part.state === 'output-error') return { command, error: true }
+  if (part.state === 'output-denied' || part.approval?.approved === false) return { command, text: `Denied ${command}` }
+  // Waiting for the reader is not a run, and not a failure
+  if (part.state === 'approval-requested') return { command, text: `Waiting to run ${command}` }
+  if (streaming) return { command, streaming: true }
+  if (part.state === 'approval-responded') return { command, text: `Approved ${command}` }
+
+  // The chat stopped while the tests ran: no results will come
+  return { command, error: true }
+}
+
 const source = readFileSync(resolve(process.cwd(), 'test/readmeMappings.spec.ts'), 'utf8')
 const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8')
 
@@ -53,7 +78,7 @@ function written(name: string) {
 const part = (state: string, extra: object = {}) => ({ type: 'tool-runCommand', toolCallId: 'call-1', state, input: { command: 'rm -rf dist' }, ...extra }) as unknown as ToolUIPart
 
 describe('the mapping functions of the README', () => {
-  it.each(['confirmation', 'complete', 'toErrorText'])('%s is the function the README shows', (name) => {
+  it.each(['confirmation', 'complete', 'toErrorText', 'testResults'])('%s is the function the README shows', (name) => {
     expect(written(name).split('\n').length).toBeGreaterThan(4)
     expect(readme).toContain(written(name))
   })
@@ -183,6 +208,73 @@ describe('the mapping functions of the README', () => {
       expect(section).toContain('exposes the file paths of your server')
       expect(section).toContain('only in development')
       expect(section.indexOf('exposes the file paths of your server')).toBeLessThan(section.indexOf('function toErrorText('))
+    })
+  })
+
+  describe('testResults', () => {
+    const suites: ChatTestSuite[] = [{ name: 'cart.test.ts', tests: [{ name: 'adds an item', status: 'passed' }, { name: 'removes an item', status: 'failed', error: 'Expected 0' }] }]
+    const run = (state: string, extra: object = {}) => ({ type: 'tool-runTests', toolCallId: 'call-1', state, input: { command: 'pnpm test' }, ...extra }) as unknown as ToolUIPart<RunTests>
+    const approval = (approved?: boolean) => ({ approval: { id: 'approval-1', approved } })
+
+    async function title(part: ToolUIPart<RunTests>, streaming: boolean) {
+      const wrapper = await mountSuspended(ChatTestResults, { props: testResults(part, streaming) })
+      const trigger = wrapper.find('[data-slot="trigger"]')
+
+      return { text: trigger.find('[data-slot="label"]').text(), failed: trigger.classes().includes('text-error'), running: wrapper.find('[data-slot="root"]').html().includes('animate-') }
+    }
+
+    it.each([
+      ['input-streaming', {}, true, { command: 'pnpm test', streaming: true }],
+      ['input-available', {}, true, { command: 'pnpm test', streaming: true }],
+      ['approval-responded', approval(true), true, { command: 'pnpm test', streaming: true }],
+      ['approval-responded', approval(true), false, { command: 'pnpm test', text: 'Approved pnpm test' }],
+      ['approval-requested', approval(), true, { command: 'pnpm test', text: 'Waiting to run pnpm test' }],
+      ['approval-requested', approval(), false, { command: 'pnpm test', text: 'Waiting to run pnpm test' }],
+      ['approval-responded', approval(false), true, { command: 'pnpm test', text: 'Denied pnpm test' }],
+      ['approval-responded', approval(false), false, { command: 'pnpm test', text: 'Denied pnpm test' }],
+      ['output-denied', approval(false), false, { command: 'pnpm test', text: 'Denied pnpm test' }],
+      ['output-denied', approval(false), true, { command: 'pnpm test', text: 'Denied pnpm test' }],
+      ['output-error', { errorText: 'spawn ENOENT' }, false, { command: 'pnpm test', error: true }],
+      ['output-error', { errorText: 'spawn ENOENT' }, true, { command: 'pnpm test', error: true }],
+      ['input-streaming', {}, false, { command: 'pnpm test', error: true }],
+      ['input-available', {}, false, { command: 'pnpm test', error: true }],
+      ['output-available', { output: { suites } }, false, { command: 'pnpm test', suites, streaming: false }],
+      ['output-available', { output: { suites } }, true, { command: 'pnpm test', suites, streaming: false }],
+      ['output-available', { output: { suites }, preliminary: true }, true, { command: 'pnpm test', suites, streaming: true }],
+      ['output-available', { output: { suites }, preliminary: true }, false, { command: 'pnpm test', suites, streaming: false }]
+    ])('maps %s %j, streaming %s', (state, extra, streaming, props) => {
+      expect(testResults(run(state, extra), streaming)).toEqual(props)
+    })
+
+    it('does not read a run that waits for the reader as failed, streaming or not', async () => {
+      for (const streaming of [true, false]) {
+        expect(await title(run('approval-requested', approval()), streaming)).toMatchObject({ text: 'Waiting to run pnpm test', failed: false })
+      }
+    })
+
+    it('does not read a denied run as failed', async () => {
+      expect(await title(run('output-denied', approval(false)), false)).toMatchObject({ text: 'Denied pnpm test', failed: false })
+    })
+
+    it('reads a preliminary output as still running, with the results so far under it', async () => {
+      const wrapper = await mountSuspended(ChatTestResults, { props: testResults(run('output-available', { output: { suites }, preliminary: true }), true) })
+
+      expect(wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()).toBe('Running pnpm test')
+      expect(wrapper.findAll('[data-slot="suite"]').length).toBe(1)
+    })
+
+    it('reads the final output as the counts', async () => {
+      expect(await title(run('output-available', { output: { suites } }), false)).toMatchObject({ text: 'Ran 2 tests, 1 failed', failed: true })
+    })
+
+    it('reads a tool that threw, and a run cut off by a stop, as failed to run', async () => {
+      expect(await title(run('output-error', { errorText: 'spawn ENOENT' }), false)).toMatchObject({ text: 'Failed to run pnpm test', failed: true })
+      expect(await title(run('input-available'), false)).toMatchObject({ text: 'Failed to run pnpm test', failed: true })
+    })
+
+    it('has words for the command while the input still streams', () => {
+      expect(testResults(run('input-streaming', { input: undefined }), true)).toEqual({ command: 'the tests', streaming: true })
+      expect(testResults(run('input-streaming', { input: {} }), true)).toEqual({ command: 'the tests', streaming: true })
     })
   })
 })
