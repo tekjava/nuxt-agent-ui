@@ -53,35 +53,25 @@ const open = ref(true)
 
       <ExampleBlock title="Collapsible">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine text="Ran node --version" icon="i-lucide-terminal">
-            v24.18.0
-          </UChatTraceLine>
+          <UChatTraceLine text="Ran node --version" icon="i-lucide-terminal">v24.18.0</UChatTraceLine>
           <UChatTraceLine text="Ran pnpm --version" icon="i-lucide-terminal" default-open>
             <pre class="rounded-md bg-elevated/50 px-3 py-2 font-mono text-xs/5 text-default ring ring-default">$ pnpm --version
 11.1.1</pre>
           </UChatTraceLine>
-          <UChatTraceLine text="Failed to run pnpm install --frozen-lockfile" error>
-            ERR_PNPM_OUTDATED_LOCKFILE Cannot install with frozen-lockfile because pnpm-lock.yaml is not up to date with package.json
-          </UChatTraceLine>
+          <UChatTraceLine text="Failed to run pnpm install --frozen-lockfile" error>ERR_PNPM_OUTDATED_LOCKFILE Cannot install with frozen-lockfile because pnpm-lock.yaml is not up to date with package.json</UChatTraceLine>
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Leading chevron">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine text="Ran node --version" icon="i-lucide-terminal" chevron="leading">
-            v24.18.0
-          </UChatTraceLine>
-          <UChatTraceLine text="Thought for 4 seconds" chevron="leading">
-            CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree.
-          </UChatTraceLine>
+          <UChatTraceLine text="Ran node --version" icon="i-lucide-terminal" chevron="leading">v24.18.0</UChatTraceLine>
+          <UChatTraceLine text="Thought for 4 seconds" chevron="leading">CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree.</UChatTraceLine>
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Controlled">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine v-model:open="open" text="Ran git status" icon="i-lucide-terminal">
-            nothing to commit, working tree clean
-          </UChatTraceLine>
+          <UChatTraceLine v-model:open="open" text="Ran git status" icon="i-lucide-terminal">nothing to commit, working tree clean</UChatTraceLine>
         </UChatTrace>
         <UButton
           :label="open ? 'Close' : 'Open'"
@@ -108,12 +98,8 @@ const open = ref(true)
         <UChatTrace class="max-w-sm">
           <UChatTraceLine text="Worked for 38 seconds, 1 command failed" error default-open>
             <UChatTrace>
-              <UChatTraceLine text="Thought for 4 seconds" icon="i-lucide-brain">
-                CI installs with a frozen lockfile, so I should check what the last commit changed, then reproduce the install.
-              </UChatTraceLine>
-              <UChatTraceLine text="Ran git diff --stat HEAD~1" icon="i-lucide-terminal" suffix="1 file">
-                package.json | 2 +-
-              </UChatTraceLine>
+              <UChatTraceLine text="Thought for 4 seconds" icon="i-lucide-brain">CI installs with a frozen lockfile, so I should check what the last commit changed, then reproduce the install.</UChatTraceLine>
+              <UChatTraceLine text="Ran git diff --stat HEAD~1" icon="i-lucide-terminal" suffix="1 file">package.json | 2 +-</UChatTraceLine>
               <UChatTraceLine text="Failed to run pnpm install --frozen-lockfile" error />
               <UChatTraceLine text="Running pnpm install" loading streaming />
               <UChatTraceLine text="Commit the lockfile" icon="i-lucide-circle" pending />

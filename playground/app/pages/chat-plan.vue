@@ -132,9 +132,7 @@ const darkModeSteps: ChatPlanStep[] = [
         <UChatTrace class="max-w-sm">
           <UChatTraceLine text="Read components/ui/dialog.tsx" icon="i-lucide-file-text" />
           <UChatPlan text="Plan: migrate to Base UI" :steps="stepsAt(1)" streaming />
-          <UChatTraceLine text="Ran pnpm add @base-ui/react" icon="i-lucide-terminal" suffix="3s">
-            Done in 3.1s using pnpm v11.1.1
-          </UChatTraceLine>
+          <UChatTraceLine text="Ran pnpm add @base-ui/react" icon="i-lucide-terminal" suffix="3s">Done in 3.1s using pnpm v11.1.1</UChatTraceLine>
         </UChatTrace>
       </ExampleBlock>
     </ThemePanels>

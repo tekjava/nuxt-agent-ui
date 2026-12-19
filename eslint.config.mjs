@@ -21,4 +21,10 @@ export default createConfigForNuxt({
   'vue/max-attributes-per-line': ['error', { singleline: 5 }],
   '@typescript-eslint/no-empty-object-type': 'off',
   '@typescript-eslint/no-explicit-any': 'off'
+}).append({
+  // Line bodies use `whitespace-pre-wrap`, so demo text must sit on the tag line
+  files: ['playground/**/*.vue'],
+  rules: {
+    'vue/singleline-html-element-content-newline': 'off'
+  }
 })
