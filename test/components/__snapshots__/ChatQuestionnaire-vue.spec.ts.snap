@@ -263,7 +263,7 @@ exports[`ChatQuestionnaire > renders answered correctly 1`] = `
     <!--v-if-->
   </div>
   <!--v-if-->
-  <p role="status" data-slot="status" class="sr-only">Answered</p>
+  <p role="status" data-slot="status" class="sr-only"></p>
 </form>"
 `;
 
@@ -326,7 +326,7 @@ exports[`ChatQuestionnaire > renders answered with free text correctly 1`] = `
     </div>
   </div>
   <!--v-if-->
-  <p role="status" data-slot="status" class="sr-only">Answered</p>
+  <p role="status" data-slot="status" class="sr-only"></p>
 </form>"
 `;
 
@@ -1147,7 +1147,7 @@ exports[`ChatQuestionnaire > renders with variant buttons answered correctly 1`]
       </button></div>
   </div>
   <!--v-if-->
-  <p role="status" data-slot="status" class="sr-only">Answered</p>
+  <p role="status" data-slot="status" class="sr-only"></p>
 </form>"
 `;
 

@@ -116,7 +116,7 @@ export interface ChatQuestionnaireProps {
    */
   otherPlaceholder?: string
   /**
-   * The text announced to screen readers once the answers were sent.
+   * The text announced to screen readers, once, when the answers are sent.
    * @defaultValue 'Answered'
    */
   answeredLabel?: string
@@ -155,7 +155,7 @@ export interface ChatQuestionnaireSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -380,12 +380,34 @@ const id = useId()
 const legendId = (index: number) => `${id}-legend-${index}`
 const hasDescription = (question: ChatQuestionnaireQuestion) => !!question.description || !!slots.description
 
+const STATUS_DURATION = 3000
+
+const announcement = ref('')
+
+let statusTimer: ReturnType<typeof setTimeout> | undefined
+
+// Announced once when the answers are sent, then removed, so it is not read again with the page.
+// A questionnaire that mounts already answered has nothing to announce
+watch(() => props.answered, (answered) => {
+  clearTimeout(statusTimer)
+  announcement.value = ''
+
+  if (!answered) return
+
+  announcement.value = props.answeredLabel
+  statusTimer = setTimeout(() => {
+    announcement.value = ''
+  }, STATUS_DURATION)
+})
+
+onBeforeUnmount(() => clearTimeout(statusTimer))
+
+// Skipped and failed are states the reader has to see, so their text stays
 const status = computed(() => {
   if (props.error) return props.errorLabel
   if (props.dismissed) return props.dismissedLabel
-  if (props.answered) return props.answeredLabel
 
-  return ''
+  return announcement.value
 })
 
 const root = useTemplateRef<HTMLFormElement>('root')
