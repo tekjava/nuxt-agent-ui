@@ -602,6 +602,72 @@ We do the same with our own flag, `--agentUiDev`, so that Nuxt UI's flag and our
 
 Checked by hand on 2026-12-19 in both setups: with the dev server running, changing `gap-2` to `gap-7` in `src/theme/chat-trace.ts` sent an HMR update for `ChatTrace.vue` and the CSS, the served CSS gained `gap-7`, and in Nuxt the server rendered page carried the new class with no restart.
 
+## Nuxt UI v5
+
+Read on 2026-12-19. Nothing in this repository changes for it yet: this section records what a port would touch.
+
+Sources:
+
+- Discussion [nuxt/ui#7534](https://github.com/nuxt/ui/discussions/7534), "Reka UI or UI SDK for Nuxt UI v5?", opened 2026-12-01 by the maintainer.
+- Draft PR [nuxt/ui#7621](https://github.com/nuxt/ui/pull/7621), "feat(components)!: build on UI SDK", branch `v5-ui-sdk` into `v5`, opened 2026-12-15. Read at commit 65281e8.
+- The preview docs page for ChatTool, `https://ui-git-v5-ui-sdk-nuxt-js.vercel.app/docs/components/chat-tool`.
+- `src/runtime/components/ChatTool.vue` on the branches `v5-ui-sdk` (65281e8) and `v5` (1af2ed8), and the theme `src/runtime/theme/chat-tool.ts` on `v5-ui-sdk`.
+
+### Where the decision stands
+
+It is a proposal, not a decision. The discussion opens with "Nothing is decided yet", and the PR calls itself "a draft for discussion, not a decision". On 2026-12-16 the maintainer proposed a compromise in the discussion: v4 stays on Reka UI and keeps being maintained, with Reka UI v3 landing in a minor, and v5 moves to UI SDK together with the other breaking changes on the roadmap, with a codemod (`npx @nuxt/ui migrate`). He added the same day that going back to Reka UI is still possible if the alphas do not work out. UI SDK is `@ui-sdk/core` and `@ui-sdk/vue`, at `0.1.0-beta.25` on the PR branch.
+
+What this means here: this module targets Nuxt UI 4 and Reka UI, and under the proposal that target stays supported. A v5 version would be a port of `UChatTraceLine`, since every other component is built on it.
+
+### ChatTool on the v5 preview
+
+Compared with `ChatTool` 4.13.3, whose props `UChatTraceLine` mirrors:
+
+- **Unchanged props:** `text`, `suffix`, `icon`, `loading`, `loadingIcon`, `error`, `errorIcon`, `streaming`, `variant`, `chevron`, `chevronIcon`, `shimmer`, `actions`, `open`, `defaultOpen`, `disabled`, `ui`.
+- **`unmountOnHide` is gone.** Two props replace it. `hiddenUntilFound` (default `true`) keeps the closed panel in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. `keepMounted` (default `false`) keeps the closed panel in the page with `display: none`, and only matters with `hiddenUntilFound` false. With both false the closed panel is unmounted. So the v4 default, mounted while closed, becomes mounted and findable, and `unmountOnHide: true` becomes `hiddenUntilFound: false`.
+- **New props:** `controller`, an object from `createCollapsibleController()` with `isOpen`, `setOpen`, `open`, `close`, `toggle` and `focus`, also exposed on the template ref; and `debug`, which logs every state change with its reason in development.
+- **`disabled`** stops the trigger from opening or closing the panel, and the trigger stays focusable. In v4, and here, a disabled trigger is a `button` with the `disabled` attribute, which is not focusable.
+- **New emits:** `openChange(open, details)`, before `update:open`, with `details.reason` and `details.cancel()`, and `openChangeComplete(open)` after the animation. `update:open` is unchanged.
+- **Theme key `content` is renamed `panel`.** Its classes change with it: `h-(--collapsible-panel-height) overflow-y-clip transition-[height] ... data-starting-style:h-0 data-ending-style:h-0`, a height transition measured by UI SDK, in place of the `collapsible-down` and `collapsible-up` keyframes on `data-[state=...]`. The other keys keep their names.
+- **State attributes.** No `data-state` anywhere in the theme. Open is `data-open` (`group-data-open:rotate-180`), and disabled is `data-disabled` (`data-disabled:cursor-default`) where v4 uses the `disabled:` variant.
+- **Markup.** The trigger is always UI SDK's `CollapsibleTrigger`, disabled when there is no default slot. `data-slot` values are prefixed with the component name (`chat-tool-label`, `chat-tool-body`); that prefix is already on the `v5` branch, before UI SDK.
+
+### The suffix truncation bug
+
+Not fixed. On both `v5-ui-sdk` (65281e8) and `v5` (1af2ed8) the `suffix` span is still a child of the `label` span in `ChatTool.vue`, and `label` is still `truncate` in the theme (`suffix` is `text-faint ms-1`), exactly as in 4.13.3. A long `text` still pushes the suffix past the ellipsis. Our layout, with `suffix` as a sibling after `label` (see "A suffix that survives truncation" above), stays a difference from Nuxt UI in v5, and is still worth proposing upstream.
+
+### What a v5 port would touch in this repository
+
+**The Reka UI Collapsible, in one file.** `src/runtime/components/ChatTraceLine.vue` imports `CollapsibleRoot`, `CollapsibleTrigger`, `CollapsibleContent` and `Primitive` from `reka-ui`, and takes its open state props from `CollapsibleRootProps`. A port swaps these for `Collapsible`, `CollapsibleTrigger` and `CollapsiblePanel` from `@ui-sdk/vue/collapsible`. Three things in that file do not map one to one:
+
+- The trigger is a `Primitive` that becomes a `CollapsibleTrigger`, a `ULink` or a plain `span` depending on whether the line has content or `to`. In v5 ChatTool the trigger is always a `CollapsibleTrigger`. The link and plain line cases need their own answer.
+- The slot prop `open` comes from `v-slot="{ open }"` on the root. In v5 it is `state.open`.
+- A line with no content renders no `CollapsibleContent` at all (`v-if="hasContent()"`). v5 ChatTool always renders the panel.
+
+**Other `reka-ui` imports.** `Primitive` in `ChatTrace.vue` for the `as` prop, and `useEmitAsProps` in `ChatPlan.vue` (Nuxt UI's branch has its own `useForwardProps`). The `reka-ui` peer dependency pinned to `2.11.0` in `package.json`, with its paragraph in the README, would be replaced by the UI SDK packages.
+
+**The `content` theme keys.**
+
+- `content` in `src/theme/chat-trace-line.ts`, with `data-slot="content"` and `ui.content` in `ChatTraceLine.vue`, becomes `panel`. This is the collapsible itself, the same element as ChatTool's.
+- `content` in `src/theme/chat-plan.ts` and `ChatPlan.vue` is a different thing, the text above the steps, with a prop and a slot of the same name. It does not have to change, and after the rename its `data-slot` no longer repeats the line's.
+- `ui.content` overrides in an app's `app.config.ts` under `chatTraceLine` break with the rename. The README theme example uses `chatPlan.content`, which is the Plan key.
+- Tests select `[data-slot="content"]` once in `ChatTraceLine.spec.ts` and once in `ChatTask.spec.ts` (for `aria-controls`).
+
+**`unmountOnHide`.** A prop on all six collapsible components: declared in `ChatTraceLine.vue` and passed through by `ChatPlan`, `ChatQueue`, `ChatSubagent`, `ChatTask` and `ChatTerminal`. It becomes `hiddenUntilFound` and `keepMounted` on each. The tests that cover it are in the Queue, Subagent, Task and Terminal specs, the prop tables in this document name it, and the README does not mention it. Two behaviors depend on the closed body staying mounted and need a second look: the Terminal's follow output, which reads the scroll position of the `pre`, and `hidden="until-found"` opening a line by itself, which is one more automatic change next to `useAutoOpen` and the reader's toggle.
+
+**`data-state` selectors.**
+
+- Themes: only `src/theme/chat-trace-line.ts`. `group-data-[state=open]:` four times, for the chevron rotation (`chevronIcon`, `trailingIcon`) and the icon swap (`leadingIcon` and `chevronIcon` under `alone: false`), all of which become `group-data-open:`. `data-[state=open]:` and `data-[state=closed]:` three times on `content`, for the two animations and `overflow-hidden`, replaced by the `panel` height transition. No other theme file has a state selector.
+- The keyframes `collapsible-down` and `collapsible-up` those classes name come from Nuxt UI's `keyframes.css` and read `--reka-collapsible-content-height`. They go with them.
+- `disabled:cursor-default` and `disabled:hover:text-*` on the trigger become `data-disabled:` variants, since the v5 trigger is not natively disabled.
+- Tests read the `data-state` attribute of the root to know whether a line is open: 22 times across `ChatPlan.spec.ts` (4), `ChatQueue.spec.ts` (10), `ChatTraceLine.spec.ts` (5), `ChatSubagent.spec.ts`, `ChatTask.spec.ts` and `ChatTerminal.spec.ts` (1 each, in a `state()` helper that most of their tests call). All of them would read `data-open` or the trigger's `aria-expanded`.
+- Every snapshot of a collapsible line contains `data-state`: the Plan, Queue, Subagent, Task, Terminal, Trace and TraceLine snapshot files of both test projects, and `test/vue/__snapshots__/app-vue.spec.ts.snap`. They are regenerated, not edited.
+- `data-slot` values would also gain a component prefix if we follow v5 (`trigger` to `chat-trace-line-trigger`), which touches nearly every selector in the specs. That is a v5 convention, separate from UI SDK.
+
+**Disabled.** Three tests assert the `disabled` attribute on the trigger (Subagent, Task, Terminal specs). In v5 the trigger stays focusable and carries `data-disabled`.
+
+**Not touched.** `useAutoOpen` only sets `open` and listens to `update:open`, which both survive. The label helper, the icons, the templates, the Vite plugin and the theme reload do not depend on Reka UI. The Vite plugin wraps `@nuxt/ui/vite`, whose v5 shape was not read.
+
 ## Decisions (2026-12-19)
 
 1. **app.config key.** `ui.chatTrace`, `ui.chatTraceLine` and `ui.chatPlan`. The type augmentation works: the playground typecheck accepts valid slots and rejects unknown slots and wrong value types. No `agentUi` fallback key is needed.
