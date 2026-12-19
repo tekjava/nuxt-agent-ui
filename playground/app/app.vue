@@ -1,10 +1,21 @@
+<script setup lang="ts">
+const items = [
+  { label: 'Trace', to: '/trace' },
+  { label: 'Plan', to: '/plan' }
+]
+</script>
+
 <template>
   <UApp>
-    <UHeader title="nuxt-agent-ui" :toggle="false">
-      <UNavigationMenu :items="[{ label: 'Trace', to: '/trace' }, { label: 'Plan', to: '/plan' }]" />
+    <UHeader title="nuxt-agent-ui">
+      <UNavigationMenu :items="items" />
 
       <template #right>
         <UColorModeButton />
+      </template>
+
+      <template #body>
+        <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
       </template>
     </UHeader>
 
