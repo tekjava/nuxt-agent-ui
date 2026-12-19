@@ -656,16 +656,20 @@ Each flow has its own `sendAutomaticallyWhen` helper, and a chat that uses both 
 
 ```ts
 import { useChat } from '@ai-sdk/vue'
-import { lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls } from 'ai'
+import { isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls } from 'ai'
 import type { UIMessage } from 'ai'
 
-const { messages, status, addToolOutput, addToolApprovalResponse } = useChat({
-  sendAutomaticallyWhen: ({ messages }: { messages: UIMessage[] }) =>
-    lastAssistantMessageIsCompleteWithToolCalls({ messages }) || lastAssistantMessageIsCompleteWithApprovalResponses({ messages })
-})
+function sendAutomaticallyWhen({ messages }: { messages: UIMessage[] }) {
+  // The tool call helper does not count a call the server denied by itself as settled, so it is given the messages without those
+  const withoutDenied = messages.map(message => ({ ...message, parts: message.parts.filter(part => !(isToolUIPart(part) && part.state === 'output-denied')) }))
+
+  return lastAssistantMessageIsCompleteWithToolCalls({ messages: withoutDenied }) || lastAssistantMessageIsCompleteWithApprovalResponses({ messages })
+}
+
+const { messages, status, addToolOutput, addToolApprovalResponse } = useChat({ sendAutomaticallyWhen })
 ```
 
-When the last step of a message holds both a question and an approval, the chat is sent only once both are answered: with one still waiting, neither helper returns true. This predicate is tested in `test/sendAutomaticallyWhen.spec.ts` against `ai` 7.1.15, with a message for each combination.
+When the last step of a message holds both a question and an approval, the chat is sent only once both are answered: with one still waiting, neither helper returns true. A call that the server denied by itself, with `toolApproval` set to deny, is in the state `output-denied`. The tool call helper does not accept that state, so a question answered next to such a call would never be sent, which is why it is left out of the messages that helper sees. A step that holds nothing but such a denial is not sent again. This predicate is tested in `test/sendAutomaticallyWhen.spec.ts` against `ai` 7.1.15, with a message for each combination.
 
 ### With the AI SDK
 
