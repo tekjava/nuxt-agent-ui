@@ -24,6 +24,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatConfirmation` | Available |
 | `UChatQuestionnaire` | Available |
 | `UChatSources` | Available |
+| `UChatChainOfThought` | Available |
 
 ## Install
 
@@ -732,6 +733,69 @@ function getSources(message: UIMessage) {
 ```
 
 The `#part` slot runs once per part, so the example renders the list at the last source part of the message and nothing at the others.
+
+### Chain of Thought
+
+`UChatChainOfThought` is a summary line that opens into the steps the agent took before it answered. It is for tool calls. The model's reasoning text is still Nuxt UI's `UChatReasoning`, which has a fixed title and a text body and cannot show steps.
+
+```vue
+<script setup lang="ts">
+import type { ChatChainOfThoughtStep } from 'nuxt-agent-ui'
+
+const steps: ChatChainOfThoughtStep[] = [
+  { text: 'Read the build log for dpl_8Kx2', content: 'install    41s\ncompile    38s\nimages   3m 52s' },
+  { text: 'Searched the web for next.js image cache key', suffix: '2 results' },
+  { text: 'Searching the code for cacheKey', status: 'running' }
+]
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatChainOfThought :steps="steps" streaming />
+  </UChatTrace>
+</template>
+```
+
+A step is a `UChatTask` step, `{ text, suffix, icon, to, target, status }`, plus `content` and `defaultOpen`. A step with `content` expands onto it, and the `content` slot replaces the text with your own markup, for result links, badges or a `UChatTerminal`. The slot is only rendered for steps that have `content`. Write each step's `text` in the tense of its status: "Searching ...", "Searched ...", "Failed to search ...".
+
+The title comes from three label props, and `text` replaces it:
+
+| State | Title | Prop |
+| --- | --- | --- |
+| `streaming` | Working | `running-label` |
+| done | Finished 3 steps | `done-label` |
+| done, with a failed step | Finished 3 steps, 1 failed | `failed-label` |
+
+`{count}` and `{failed}` are replaced, and a label can hold a singular and a plural form separated by ` | `.
+
+It differs from `UChatTask` in one rule: a chain goes on past a failed step. While `streaming` is true it reads as running whatever its steps say, and only once it is false does a failed step turn the line to the error color. As in a task, a step still `running` when `streaming` ends is shown as failed.
+
+It opens when `streaming` starts and closes half a second after it ends, unless a step failed, in which case it stays open. `auto-open`, `auto-close-delay`, `default-open`, `open` and `update:open` work as on `UChatTask`. Steps keep their own open state while the chain is closed.
+
+With the AI SDK, each tool part of a message is a step, and the chain runs from the first tool part until the reply text starts:
+
+```ts
+import { isToolUIPart } from 'ai'
+import type { UIMessage } from 'ai'
+import type { ChatChainOfThoughtStep } from 'nuxt-agent-ui'
+
+function getSteps(message: UIMessage): ChatChainOfThoughtStep[] {
+  return message.parts.filter(isToolUIPart).map((part) => {
+    const name = part.type.replace(/^tool-/, '')
+
+    if (part.state === 'output-available') return { text: `Ran ${name}`, content: JSON.stringify(part.output, null, 2) }
+    if (part.state === 'output-error') return { text: `Failed to run ${name}`, status: 'error', content: part.errorText }
+    if (part.state === 'output-denied') return { text: `Denied ${name}` }
+
+    return { text: `Running ${name}`, status: 'running' }
+  })
+}
+
+// `streaming`: the chat is streaming, this is the last message and it has no text yet
+function isThinking(message: UIMessage, isLast: boolean, status: string) {
+  return (status === 'submitted' || status === 'streaming') && isLast && !message.parts.some(part => part.type === 'text' && part.text)
+}
+```
 
 ### With the AI SDK
 

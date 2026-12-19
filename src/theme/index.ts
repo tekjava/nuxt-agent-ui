@@ -1,3 +1,4 @@
+export { default as chatChainOfThought } from './chat-chain-of-thought'
 export { default as chatConfirmation } from './chat-confirmation'
 export { default as chatPlan } from './chat-plan'
 export { default as chatQuestionnaire } from './chat-questionnaire'

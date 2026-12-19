@@ -1,3 +1,4 @@
+export * from '../components/ChatChainOfThought.vue'
 export * from '../components/ChatConfirmation.vue'
 export * from '../components/ChatPlan.vue'
 export * from '../components/ChatQuestionnaire.vue'

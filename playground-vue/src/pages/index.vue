@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatSource, ChatTaskStep } from 'nuxt-agent-ui'
+import type { ChatChainOfThoughtStep, ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatSource, ChatTaskStep } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -51,6 +51,9 @@ const questions: ChatQuestionnaireQuestion[] = [{
   multiple: true,
   options: ['Type checker', 'Unit tests', 'Linter']
 }]
+
+// A chain lists the steps taken so far, and a step that is done opens onto its detail
+const thoughts = computed<ChatChainOfThoughtStep[]>(() => taken.value.map(step => step.status === 'done' ? { ...step, content: `Done: ${step.text}` } : step))
 
 // The sources arrive one by one, and the repeated address is shown once
 const cited: ChatSource[] = [
@@ -188,6 +191,12 @@ onBeforeUnmount(() => clearInterval(timer))
         :disabled="!answered && !chosen"
         @click="askAgain"
       />
+    </UPageCard>
+
+    <UPageCard title="ChatChainOfThought" variant="subtle">
+      <UChatTrace>
+        <UChatChainOfThought :steps="thoughts" :streaming="streaming" />
+      </UChatTrace>
     </UPageCard>
 
     <UPageCard title="ChatSources" variant="subtle">

@@ -54,5 +54,11 @@
       icon="i-lucide-globe"
       to="/chat-sources"
     />
+    <UPageCard
+      title="ChatChainOfThought"
+      description="A summary that opens into the steps the agent took."
+      icon="i-lucide-list-tree"
+      to="/chat-chain-of-thought"
+    />
   </UPageGrid>
 </template>

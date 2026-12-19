@@ -187,7 +187,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
@@ -746,7 +746,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 
 ## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
 
-Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label, `UChatSources`. What differs in the code is under As built for the batch.
+Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label, `UChatSources`, `UChatChainOfThought`. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -1042,6 +1042,10 @@ The Vite section's list of our icon keys grows by these six.
 - **Sources, as designed, with three points made exact.** A relative `url` is a link: the address is read against a base, so `/docs/install` resolves to `http:` and is linked, and only an address with another scheme (`javascript:`, `data:`, `file:`, `mailto:`) is shown as text. The spec has a case for each. The hostname fallback needs an absolute address; a relative one without a title shows the address itself. And the `ChatSource` type names only `url`, `title`, `suffix` and `icon`, but a `source-url` part binds as it is, because its other fields are ignored; a `source-document` part needs its `filename` mapped to `suffix` by the caller, as the README example does.
 - **Sources in the `#part` slot.** The slot runs once per part, so the README renders the list at the last source part of a message. The Nuxt UI docs example renders it at the first; the last is used here so the list sits where the last source arrived.
 - **Sources playground.** Every example opens and closes, and the links work. The one example that does not respond, the disabled line, carries the Static badge.
+- **Chain of Thought: a step expands when it has `content`.** The design said a step expands "with `content`, or for which the `content` slot renders". A slot cannot be asked whether it will render something, so the rule is the one `UChatTrace` already has for its items: a step whose `content` is not `undefined` expands, and the `content` slot replaces how that content is shown. A caller with rich detail sets `content` to any string, a key or the raw output, and renders from it in the slot, as the playground does.
+- **Chain of Thought: step icons.** A done step shows its own `icon`, or else the chain's. A running step shows the spinner and an error step the error icon, whatever its `icon` is, by the line's rule. The chain's `chevron` and `chevronIcon` are passed to the steps, which can expand here, where Task steps cannot.
+- **Chain of Thought: no steps yet.** With `streaming` and no steps the line reads "Working" with the spinner and is plain text, not a button, until the first step arrives.
+- **Chain of Thought playground.** The Replay example streams three tool calls and then the reply, with a result list, badges and a log in the `content` slot. Examples that hold one state for good, such as Running, carry the Static badge with the reason; their lines still open and close.
 
 ## Vue without Nuxt
 

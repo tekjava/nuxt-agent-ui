@@ -8,7 +8,8 @@ const items = [
   { label: 'ChatSubagent', to: '/chat-subagent' },
   { label: 'ChatConfirmation', to: '/chat-confirmation' },
   { label: 'ChatQuestionnaire', to: '/chat-questionnaire' },
-  { label: 'ChatSources', to: '/chat-sources' }
+  { label: 'ChatSources', to: '/chat-sources' },
+  { label: 'ChatChainOfThought', to: '/chat-chain-of-thought' }
 ]
 </script>
 
