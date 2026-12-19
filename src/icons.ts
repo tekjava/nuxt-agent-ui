@@ -1,6 +1,8 @@
 // Default icons added to `appConfig.ui.icons`, next to the ones Nuxt UI ships
 export default {
   plan: 'i-lucide-route',
+  queueTodo: 'i-lucide-list-todo',
+  queueCompleted: 'i-lucide-list-checks',
   stepRunning: 'i-lucide-circle-dot',
   stepPending: 'i-lucide-circle'
 }

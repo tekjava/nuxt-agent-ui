@@ -17,6 +17,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | --- | --- |
 | `UChatTrace`, `UChatTraceLine` | Available |
 | `UChatPlan` | Available |
+| `UChatQueue` | Available |
 
 ## Install
 
@@ -219,6 +220,36 @@ const steps: ChatPlanStep[] = [
 </template>
 ```
 
+### Queue
+
+`UChatQueue` is the agent's todo list in two sections, To do and Completed. Each todo is `pending`, `running` or `done`, and moves to Completed when it is done. A section with no todos is not rendered. To do starts open and Completed starts closed: change that with `default-open`, a boolean for both or `{ todo, completed }` for each. A todo with a `description` expands to show it.
+
+```vue
+<script setup lang="ts">
+import type { ChatQueueItem } from 'nuxt-agent-ui'
+
+const items: ChatQueueItem[] = [
+  { text: 'Add a dark variant to the theme tokens', status: 'done' },
+  { text: 'Read the theme from a cookie', status: 'running' },
+  { text: 'Check contrast on the charts', status: 'pending', description: 'Six charts use the old palette.' }
+]
+</script>
+
+<template>
+  <UChatQueue :items="items" streaming />
+</template>
+```
+
+It is its own trace, so it needs no `UChatTrace` around it, and it can also sit inside one next to other lines. Pass `streaming` while the agent is still working. Once it is false, a todo still marked `running` is shown as pending. The section titles are the `todo-label` and `completed-label` props, with `{count}` replaced.
+
+With the AI SDK, the agent usually writes the whole list with a tool on every call. Render the last call whose input has finished streaming, and map its statuses onto `pending`, `running` and `done`.
+
+```ts
+const todos = message.parts
+  .filter(part => part.type === 'tool-writeTodos' && part.state !== 'input-streaming')
+  .at(-1)?.input?.todos
+```
+
 ### With the AI SDK
 
 Stream the plan as a data part with a fixed `id` so it updates in place, then render it from the `#part` slot of `UChatMessages`. Parts the slot does not render keep their default output. This needs the `ai` package, which Nuxt UI's chat components also use.
@@ -268,7 +299,7 @@ const messages = shallowRef<Message[]>([{
 
 ## Theme
 
-Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning` and `stepPending`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
+Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo` and `queueCompleted`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
 
 ```ts
 // app/app.config.ts

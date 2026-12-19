@@ -12,5 +12,11 @@
       icon="i-lucide-route"
       to="/chat-plan"
     />
+    <UPageCard
+      title="ChatQueue"
+      description="The agent's todo list, split into what is left and what is done."
+      icon="i-lucide-list-todo"
+      to="/chat-queue"
+    />
   </UPageGrid>
 </template>

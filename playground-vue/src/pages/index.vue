@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { ChatPlanStep } from 'nuxt-agent-ui'
+import type { ChatPlanStep, ChatQueueItem } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -16,6 +16,8 @@ const steps = computed<ChatPlanStep[]>(() => titles.map((text, index) => ({
   text,
   status: index < current.value ? 'done' : index === current.value ? 'running' : 'pending'
 })))
+
+const todos = computed<ChatQueueItem[]>(() => steps.value.map(({ text, status }) => ({ text, status: status === 'error' ? 'pending' : status })))
 
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -41,8 +43,19 @@ onBeforeUnmount(() => clearInterval(timer))
   <div class="flex flex-col gap-8">
     <UPageHeader
       title="Vue without Nuxt"
-      description="A plain Vue and Vite app using @nuxt/ui/vite and nuxt-agent-ui/vite."
-    />
+      description="A plain Vue and Vite app using @nuxt/ui/vite and nuxt-agent-ui/vite. Replay runs the streaming examples."
+    >
+      <template #links>
+        <UButton
+          label="Replay"
+          icon="i-lucide-rotate-ccw"
+          color="neutral"
+          variant="subtle"
+          :disabled="streaming"
+          @click="replay"
+        />
+      </template>
+    </UPageHeader>
 
     <UPageCard title="ChatTrace" variant="subtle">
       <UChatTrace>
@@ -59,17 +72,10 @@ onBeforeUnmount(() => clearInterval(timer))
       <UChatTrace>
         <UChatPlan text="Plan: migrate the dialog" :steps="steps" :streaming="streaming" />
       </UChatTrace>
+    </UPageCard>
 
-      <div>
-        <UButton
-          label="Replay"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="outline"
-          :disabled="streaming"
-          @click="replay"
-        />
-      </div>
+    <UPageCard title="ChatQueue" variant="subtle">
+      <UChatQueue :items="todos" :streaming="streaming" default-open />
     </UPageCard>
   </div>
 </template>

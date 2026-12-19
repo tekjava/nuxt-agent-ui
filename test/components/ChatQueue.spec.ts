@@ -1,0 +1,174 @@
+import { describe, it, expect } from 'vitest'
+import type { DOMWrapper } from '@vue/test-utils'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatQueue from '../../src/runtime/components/ChatQueue.vue'
+import type { ChatQueueItem } from '../../src/runtime/components/ChatQueue.vue'
+import { iconName, renderEach } from '../component-render'
+
+describe('ChatQueue', () => {
+  const items: ChatQueueItem[] = [
+    { text: 'Add a dark variant to the theme tokens', status: 'done' },
+    { text: 'Read the theme from a cookie', status: 'running' },
+    { text: 'Add a toggle to the settings page', status: 'pending' },
+    { text: 'Check contrast on the charts', status: 'pending', description: 'Six charts use the old palette.' }
+  ]
+
+  const props = { items }
+
+  const section = (wrapper: { find: (selector: string) => DOMWrapper<Element> }, key: string) => wrapper.find(`[data-section="${key}"]`)
+  const icon = (line: DOMWrapper<Element>) => iconName(line, '[data-slot="leadingIcon"]')
+
+  renderEach(ChatQueue, [
+    // Props
+    ['with items', { props }],
+    ['with streaming', { props: { ...props, streaming: true } }],
+    ['with todoLabel and completedLabel', { props: { ...props, todoLabel: '{count} à faire', completedLabel: '{count} terminées' } }],
+    ['with defaultOpen true', { props: { ...props, defaultOpen: true } }],
+    ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
+    ['with defaultOpen per section', { props: { ...props, defaultOpen: { todo: false, completed: true } } }],
+    ['with item suffix', { props: { items: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }], defaultOpen: true } }],
+    ['with section icons', { props: { ...props, todoIcon: 'i-lucide-list', completedIcon: 'i-lucide-check-check' } }],
+    ['with item icons', { props: { ...props, streaming: true, defaultOpen: true, pendingIcon: 'i-lucide-minus', runningIcon: 'i-lucide-play', doneIcon: 'i-lucide-check' } }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
+    ['with only todos', { props: { items: items.slice(1) } }],
+    ['with only completed', { props: { items: items.slice(0, 1) } }],
+    ['without items', {}],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, ui: { section: 'ps-1', items: 'gap-1', item: 'ps-2' } } }],
+    // Slots
+    ['with description slot', { props, slots: { description: ({ item }: { item: ChatQueueItem }) => `About: ${item.text}` } }]
+  ])
+
+  it('splits the todos into a To do and a Completed section', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: true } })
+
+    expect(wrapper.findAll('[data-slot="section"]')).toHaveLength(2)
+    expect(section(wrapper, 'todo').find('[data-slot="label"]').text()).toBe('3 to do')
+    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('1 completed')
+    expect(section(wrapper, 'todo').findAll('[data-slot="item"]')).toHaveLength(3)
+    expect(section(wrapper, 'completed').findAll('[data-slot="item"]')).toHaveLength(1)
+  })
+
+  it('starts with To do open and Completed closed', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props })
+
+    expect(section(wrapper, 'todo').attributes('data-state')).toBe('open')
+    expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
+  })
+
+  it('opens or closes both sections with a boolean defaultOpen', async () => {
+    const open = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: true } })
+    const closed = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: false } })
+
+    expect(open.findAll('[data-slot="section"]').map(line => line.attributes('data-state'))).toEqual(['open', 'open'])
+    expect(closed.findAll('[data-slot="section"]').map(line => line.attributes('data-state'))).toEqual(['closed', 'closed'])
+  })
+
+  it('sets defaultOpen for one section and keeps the default of the other', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: { completed: true } } })
+
+    expect(section(wrapper, 'todo').attributes('data-state')).toBe('open')
+    expect(section(wrapper, 'completed').attributes('data-state')).toBe('open')
+  })
+
+  it('does not render a section with no todos', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { items: items.slice(1) } })
+
+    expect(section(wrapper, 'todo').exists()).toBe(true)
+    expect(section(wrapper, 'completed').exists()).toBe(false)
+
+    await wrapper.setProps({ items: items.slice(0, 1) })
+
+    expect(section(wrapper, 'todo').exists()).toBe(false)
+    expect(section(wrapper, 'completed').exists()).toBe(true)
+  })
+
+  it('renders nothing but the root without items', async () => {
+    const wrapper = await mountSuspended(ChatQueue)
+
+    expect(wrapper.find('[data-slot="root"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="section"]').exists()).toBe(false)
+  })
+
+  it('maps each status onto an icon while streaming', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultOpen: true } })
+
+    expect(section(wrapper, 'todo').findAll('[data-slot="item"]').map(icon)).toEqual(['i-lucide-circle-dot', 'i-lucide-circle', 'i-lucide-circle'])
+    expect(section(wrapper, 'completed').findAll('[data-slot="item"]').map(icon)).toEqual(['i-lucide-circle-check'])
+    expect(iconName(section(wrapper, 'todo'), '[data-slot="leadingIcon"]')).toBe('i-lucide-list-todo')
+    expect(iconName(section(wrapper, 'completed'), '[data-slot="leadingIcon"]')).toBe('i-lucide-list-checks')
+  })
+
+  it('shimmers the running todo only while streaming', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true } })
+    const running = () => section(wrapper, 'todo').findAll('[data-slot="item"]')[0]!
+
+    expect(running().find('[data-slot="base"]').text()).toBe('Read the theme from a cookie')
+    expect(wrapper.findAll('[data-slot="base"]')).toHaveLength(1)
+
+    await wrapper.setProps({ streaming: false })
+
+    expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
+    expect(icon(running())).toBe('i-lucide-circle')
+    expect(running().find('[data-slot="label"]').text()).toBe('Read the theme from a cookie')
+  })
+
+  it('does not dim pending todos', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props })
+
+    expect(wrapper.findAll('[data-slot="item"] [data-slot="trigger"]').some(trigger => trigger.classes().includes('opacity-60'))).toBe(false)
+  })
+
+  it('moves a todo to Completed when it is done', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: true } })
+
+    await wrapper.setProps({ items: items.map(item => ({ ...item, status: 'done' as const })) })
+
+    expect(section(wrapper, 'todo').exists()).toBe(false)
+    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('4 completed')
+    expect(section(wrapper, 'completed').findAll('[data-slot="item"]')).toHaveLength(4)
+  })
+
+  it('fills the labels with the counts', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, todoLabel: '{count} à faire', completedLabel: '{count} terminée' } })
+
+    expect(section(wrapper, 'todo').find('[data-slot="label"]').text()).toBe('3 à faire')
+    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('1 terminée')
+  })
+
+  it('expands a todo that has a description and leaves the others as plain lines', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props })
+    const todos = section(wrapper, 'todo').findAll('[data-slot="item"]')
+
+    expect(todos.map(todo => todo.find('[data-slot="trigger"]').element.tagName)).toEqual(['SPAN', 'SPAN', 'BUTTON'])
+
+    await todos[2]!.find('[data-slot="trigger"]').trigger('click')
+
+    expect(todos[2]!.attributes('data-state')).toBe('open')
+    expect(todos[2]!.find('[data-slot="body"]').text()).toBe('Six charts use the old palette.')
+  })
+
+  it('passes the item and its index in items to the description slot', async () => {
+    const wrapper = await mountSuspended(ChatQueue, {
+      props: { ...props, unmountOnHide: false },
+      slots: { description: ({ item, index }: { item: ChatQueueItem, index: number }) => `${index}: ${item.description}` }
+    })
+
+    expect(wrapper.find('[data-slot="item"] [data-slot="body"]').text()).toBe('3: Six charts use the old palette.')
+  })
+
+  it('collapses a section when its line is clicked', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props })
+
+    await section(wrapper, 'todo').find('[data-slot="trigger"]').trigger('click')
+
+    expect(section(wrapper, 'todo').attributes('data-state')).toBe('closed')
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultOpen: true } })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})
