@@ -186,7 +186,54 @@ messages: {
 ## Tests and docs
 
 - Tests mirror Nuxt UI: Vitest, `mountSuspended` from `@nuxt/test-utils/runtime`, a `renderEach` table of prop and slot cases snapshotting HTML, behavior tests on `data-slot` and `data-state`, and one `vitest-axe` accessibility test per component.
-- Docs pages follow the Nuxt UI component page: frontmatter (`title`, `description`, `category`, `links`), then `## Usage` with one `###` per prop using `::component-code`, `## Examples` using `::component-example`, `## API` (`### Props`, `### Slots`, `### Emits`), `## Theme`, `## Changelog`. Until a docs site exists, the playground pages follow the same section order.
+- Docs pages follow the article structure of the shadcn/ui AI Elements docs, built with Nuxt UI components. See Docs page format.
+
+## Docs page format
+
+Decided on 2026-12-19. This replaces the earlier rule, under which a docs page followed the Nuxt UI component page (frontmatter with `category` and `links`, `## Usage` with one `###` per prop using `::component-code`, `## Examples`, `## API`, `## Theme`, `## Changelog`) and the playground pages kept that section order.
+
+No docs site exists yet and none is built by this decision. It fixes the shape of a page for when one is.
+
+**The structure is the source's.** A docs page mirrors a shadcn/ui AI Elements article, as read from the pages listed under each batch (`sources.md`, `test-results.md` and the others). In order:
+
+1. **Title.** The pattern's name, "Sources", with the tag, `UChatSources`, in the text.
+2. **Description.** One line, the sentence the source page has in its frontmatter: "Displays the links the agent used for a reply."
+3. **Framework tabs, Nuxt and Vue.** One choice for the whole page, kept across pages. It switches every block that differs between the two setups: the install steps and the config file. Component usage is the same in both and is written once.
+4. **Preview with a code view.** The live example first, with a Replay control where the example streams, and a tab or toggle that shows its code. It stands above the intro, as on the source pages.
+5. **Intro paragraph.** What the pattern is and what it is built with, two or three sentences.
+6. **Installation.** With package manager tabs (pnpm, npm, yarn, bun), then the config lines for the chosen framework.
+7. **Usage.** The smallest example, then one subsection for each thing the component does, named for the thing and not for the prop: "Frame links", "Suites", "Open state".
+8. **AI SDK.** The part to props mapping, as a table and one example, with the server side where it matters.
+9. **Accessibility.** What the component does for keyboard and screen reader users, and what is left to the caller.
+10. **API Reference.** Props, slots, emits, then the theme keys and the app.config example.
+
+**The layout is the source's.** The article is a center column, and an "On This Page" outline of its headings is on the right, following the scroll position. Navigation between pages is on the left.
+
+**Everything on the page is a Nuxt UI component.** The structure is taken from the source, the building blocks are not: no shadcn/ui component, class or token is used. All of the following were checked to exist in `@nuxt/ui` 4.13.3:
+
+| Part of the page | Nuxt UI component |
+| --- | --- |
+| Center column and right rail | `UPage` with its `right` slot, `UPageBody` |
+| Title and description | `UPageHeader` |
+| "On This Page" outline | `UContentToc` in the `right` slot, with `title` set to "On This Page" |
+| Left navigation, previous and next | `UContentNavigation`, `UContentSurround` |
+| Framework tabs | `UTabs` |
+| Package manager tabs | The prose code group (`ProseCodeGroup`), synced across the page |
+| Preview with a code view | The prose code preview (`ProseCodePreview`) around the live example and its code |
+| Code blocks | `ProsePre` |
+| API tables | The prose table and field components (`ProseTable`, `ProseFieldGroup`, `ProseField`) |
+
+The prose components only exist when prose is enabled, which a docs site built on Nuxt Content does. That limit applies to the docs site alone: the components of this module still depend on none of them, for the reason given for Terminal.
+
+What follows from the decision, and what does not change:
+
+- **Sections the source has and we leave out.** "Migrating from AI SDK Elements" has no place here: there is no earlier wrapper to migrate from. The source's "API Reference" is a link to Trace; ours is a real reference, because each pattern here is a component with props of its own.
+- **Sections the earlier rule had.** Theme moves under API Reference. Changelog is dropped from the page. One `###` per prop is replaced by one subsection per behavior, with the full prop list in API Reference.
+- **"Where these designs leave the source"** stays in this document. On a docs page, a difference from the source that a reader would trip over goes where it applies, in Usage or Accessibility.
+- **The credit rule still holds.** "shadcn" appears in LICENSE and README only, so a docs page does not name it, in text or in class names. The structure is mirrored, not attributed on each page.
+- **The README** keeps its own shape, one section per component. It is not a docs page.
+- **The playground pages are not changed by this.** They are the review surface, a grid of examples in a light and a dark panel, and no longer stand in for a docs page. The earlier sentence that they follow the docs section order is withdrawn.
+- **Not decided here:** the docs framework, the URL scheme, whether the framework choice is stored per reader, and how the preview's code view is produced from the example's source. They belong to the commit that builds the site.
 
 ## Patterns on the source list
 
@@ -1289,6 +1336,7 @@ Not fixed. On both `v5-ui-sdk` (65281e8) and `v5` (1af2ed8) the `suffix` span is
 7. **i18n.** Visible and announced strings are props with English defaults (`externalLabel`, `progressLabel`), because `useLocale` messages cannot be extended from outside Nuxt UI. See Locale keys for what adoption needs.
 8. **Vue without Nuxt.** Supported through the `nuxt-agent-ui/vite` plugin, used next to `@nuxt/ui/vite`. See Vue without Nuxt. This replaces the earlier decision that it was out of scope.
 9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
+10. **Docs page format.** Docs pages mirror the article structure of the shadcn/ui AI Elements docs, in a center column with an "On This Page" outline on the right, and are built with Nuxt UI components only. See Docs page format. This replaces the rule that a docs page follows the Nuxt UI component page.
 
 ## Open questions
 
