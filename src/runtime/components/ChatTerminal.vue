@@ -67,7 +67,8 @@ export interface ChatTerminalProps extends Pick<ChatTraceLineProps, 'open' | 'de
   failedLabel?: string
   /**
    * The accessible name of the output block when it scrolls and can take focus.
-   * @defaultValue 'Command output'
+   * `{command}` is replaced with the command, or with `text` when there is no command.
+   * @defaultValue 'Output of {command}'
    */
   outputLabel?: string
   class?: any
@@ -109,7 +110,7 @@ const _props = withDefaults(defineProps<ChatTerminalProps>(), {
   ranLabel: 'Ran {command}',
   exitedLabel: '{command} exited with code {code}',
   failedLabel: 'Failed to run {command}',
-  outputLabel: 'Command output'
+  outputLabel: 'Output of {command}'
 })
 const emits = defineEmits<ChatTerminalEmits>()
 const slots = defineSlots<ChatTerminalSlots>()
@@ -180,7 +181,7 @@ watch(outputRef, (el, _, onCleanup) => {
   onCleanup(() => observer.disconnect())
 }, { flush: 'post' })
 
-const scrollAttrs = computed(() => isScrollable.value ? { 'tabindex': 0, 'role': 'region', 'aria-label': props.outputLabel } : {})
+const scrollAttrs = computed(() => isScrollable.value ? { 'tabindex': 0, 'role': 'region', 'aria-label': fillLabel(props.outputLabel, { command: props.command ?? props.text ?? '' }).trim() } : {})
 
 // Follows the newest line while the reader is near the bottom, as `ChatReasoning` does with its text.
 // The last lines often arrive in the same update that ends `streaming`, so that update is followed too.

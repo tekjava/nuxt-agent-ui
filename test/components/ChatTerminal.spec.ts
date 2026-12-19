@@ -185,7 +185,7 @@ describe('ChatTerminal', () => {
 
       expect(pre.attributes('tabindex')).toBe('0')
       expect(pre.attributes('role')).toBe('region')
-      expect(pre.attributes('aria-label')).toBe('Command output')
+      expect(pre.attributes('aria-label')).toBe('Output of pnpm lint')
       expect(await axe(wrapper.element)).toHaveNoViolations()
     })
 
@@ -199,6 +199,33 @@ describe('ChatTerminal', () => {
 
       expect(pre.attributes('tabindex')).toBe('0')
       expect(pre.attributes('aria-label')).toBe('Sortie de la commande')
+    })
+
+    it('names each scrolling block after its own command, whatever the command contains', async () => {
+      const command = 'echo $& {code} {command}'
+      const wrapper = await mountSuspended(ChatTerminal, { props: { command, output, defaultOpen: true, outputLabel: 'Sortie de {command}' } })
+      const pre = wrapper.find('[data-slot="outputBody"]')
+
+      size(pre.element, { scrollHeight: 500 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await wrapper.vm.$nextTick()
+
+      expect(pre.attributes('aria-label')).toBe(`Sortie de ${command}`)
+
+      await wrapper.setProps({ command: 'pnpm build' })
+
+      expect(pre.attributes('aria-label')).toBe('Sortie de pnpm build')
+    })
+
+    it('names the block after text when there is no command', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { text: 'Checked the Node version', output, defaultOpen: true } })
+      const pre = wrapper.find('[data-slot="outputBody"]')
+
+      size(pre.element, { scrollHeight: 500 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await wrapper.vm.$nextTick()
+
+      expect(pre.attributes('aria-label')).toBe('Output of Checked the Node version')
     })
 
     it('stops being a tab stop when it no longer scrolls', async () => {
