@@ -297,6 +297,55 @@ describe('ChatTerminal', () => {
       expect(el.scrollTop).toBe(500)
     })
 
+    // The block grows with its text here, 100 px a line in a block 100 px tall
+    function grow(el: Element) {
+      Object.defineProperty(el, 'scrollHeight', { configurable: true, get: () => (el.textContent ?? '').split('\n').length * 100 })
+      Object.defineProperty(el, 'clientHeight', { configurable: true, get: () => 100 })
+      el.scrollTop = el.scrollHeight - 100
+    }
+
+    it('ends at the bottom when the last lines arrive in the update that ends streaming', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+      const el = wrapper.find('[data-slot="outputBody"]').element
+
+      grow(el)
+
+      expect(el.scrollTop).toBe(100)
+
+      await wrapper.setProps({ output: `${output}\nline 3` })
+      await settle(wrapper)
+
+      expect(el.scrollTop).toBe(300)
+
+      await wrapper.setProps({ output: `${output}\nline 3\nline 4\nTests  15 passed (15)`, streaming: false, exitCode: 0 })
+      await settle(wrapper)
+
+      expect(el.scrollHeight).toBe(500)
+      expect(el.scrollTop).toBe(500)
+    })
+
+    it('does not move when streaming ends with no new output', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+      const el = wrapper.find('[data-slot="outputBody"]').element
+
+      measure(el, { scrollTop: 380 })
+      await wrapper.setProps({ streaming: false, exitCode: 0 })
+      await settle(wrapper)
+
+      expect(el.scrollTop).toBe(380)
+    })
+
+    it('does not follow the last update either when the reader scrolled up', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+      const el = wrapper.find('[data-slot="outputBody"]').element
+
+      measure(el, { scrollTop: 200 })
+      await wrapper.setProps({ output: `${output}\nline`, streaming: false, exitCode: 0 })
+      await settle(wrapper)
+
+      expect(el.scrollTop).toBe(200)
+    })
+
     it('leaves the scroll position alone when the reader scrolled up', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
       const el = wrapper.find('[data-slot="outputBody"]').element

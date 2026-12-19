@@ -182,9 +182,11 @@ watch(outputRef, (el, _, onCleanup) => {
 
 const scrollAttrs = computed(() => isScrollable.value ? { 'tabindex': 0, 'role': 'region', 'aria-label': props.outputLabel } : {})
 
-// Follows the newest line while the reader is near the bottom, as `ChatReasoning` does with its text
-watch(() => props.output, () => {
-  if (!props.streaming || !outputRef.value) return
+// Follows the newest line while the reader is near the bottom, as `ChatReasoning` does with its text.
+// The last lines often arrive in the same update that ends `streaming`, so that update is followed too.
+// The distance is read here, before the DOM has the new output, and the scroll happens after it has
+watch([() => props.output, () => props.streaming], ([output, streaming], [previousOutput, wasStreaming]) => {
+  if (output === previousOutput || !(streaming || wasStreaming) || !outputRef.value) return
 
   const el = outputRef.value
   const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
