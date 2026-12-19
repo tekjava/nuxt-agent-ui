@@ -17,6 +17,7 @@ export interface ChatStackTraceFrame extends StackFrame {
 export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon'> {
   /**
    * The stack as text, in the V8 format: the error, then one `at ...` line per frame.
+   * At most 1000 frames are read, and a line longer than 2000 characters is kept as text and cut there.
    */
   stack?: string
   /**

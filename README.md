@@ -823,7 +823,7 @@ const stack = `TypeError: Cannot read properties of undefined (reading 'email')
 </template>
 ```
 
-Pass the stack as text and the component reads it: the lines before the first `at ...` line are the error, and each later line is a frame. A frame is internal when it mentions `node_modules` or `node:`. A line it cannot read is kept as it is, so nothing is lost. For a stack in another format, pass `message` and `frames` yourself: a frame is `{ text, name, file, line, column, internal, to }`.
+Pass the stack as text and the component reads it: the lines before the first `at ...` line are the error, and each later line is a frame. A frame is internal when it mentions `node_modules` or `node:`. A line it cannot read is kept as it is. The stack is text from a tool, so the reading is bounded: at most 1000 frames are read, and a line longer than 2000 characters is kept as text and cut there. For a stack in another format, pass `message` and `frames` yourself: a frame is `{ text, name, file, line, column, internal, to }`.
 
 - The title is `failed-label`, `'Failed: {error}'`, with the first line of the error. `text` replaces it. The title truncates, which is why the body repeats the error in full.
 - A frame of yours reads `'{name} in {file}:{line}'`, the `frame-label` prop. It is plain text unless you give it a target: return one from `frame-to`, for example ``:frame-to="frame => `vscode://file/${root}/${frame.file}:${frame.line}`"``, or set `to` on a frame.

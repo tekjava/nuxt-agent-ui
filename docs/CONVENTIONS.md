@@ -1118,6 +1118,12 @@ The Vite section's list of our icon keys grows by these six.
   - The other five blocks passed unchanged.
 - **Browser review.** Not done by the agent, for the reason given under As built for Batch 2: its browser does not start here without turning off its sandbox, which is not allowed. Tried again for this batch: Chrome exits with "No usable sandbox". The components were verified through the tests, the snapshots of both projects, the two playground builds, and the server-rendered markup of the four new playground pages, fetched from a running dev server, where each title reads as designed. They were not looked at.
 
+### Fixes after the Batch 3 review
+
+The review read the branch at commit 51e3806. Its findings are fixed one per commit, and each entry below says what was wrong and what the code does now.
+
+- **The stack parser is linear, with two limits.** The parser matched each frame with `/^at (.+?) \((.+):(\d+):(\d+)\)$/`. A lazy group followed by a greedy one backtracks quadratically on a line that starts with `at ` and repeats ` (`: the review measured 64 seconds for a 1 MB line, and the stack is tool and model text read while rendering, on the server too. `src/runtime/utils/stack.ts` now has no regular expression over a frame. It reads `file:line:column` from the end of the line with `lastIndexOf`, checks the two numbers character by character, and takes the name as what stands before the first ` (`. Two limits apply before anything is read: a line longer than `MAX_FRAME_LENGTH` (2000 characters) is not parsed and only its start is kept, followed by `...`, and at most `MAX_FRAMES` (1000) frames are read, the rest being left out. Both are exported constants, not props. What is lost by them: the tail of an absurdly long line and the frames past the thousandth, which no reader opens a chat to read. Every parser test from before still passes unchanged, and `test/utils/stack.spec.ts` gained cases that time 1 MB of five hostile shapes, a thousand hostile lines just under the limit, 100,000 frames and a 1 MB error, each under 100 ms.
+
 ## Vue without Nuxt
 
 Read from the `@nuxt/ui` 4.13.3 package installed here (`dist/unplugin.mjs`, `dist/vite.mjs`, `dist/shared/`, `dist/runtime/vue/`) and from the nuxt/ui repository at tag `v4.13.3` (`src/plugins/*.ts`, `src/templates.ts`, `build.config.ts`, `vitest.config.ts`, `playgrounds/vue`). The plugin below is built: `src/vite.ts`, exported as `nuxt-agent-ui/vite`.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseStack } from '../../src/runtime/utils/stack'
+import { MAX_FRAMES, MAX_FRAME_LENGTH, parseStack } from '../../src/runtime/utils/stack'
 
 describe('parseStack', () => {
   const stack = `TypeError: Cannot read properties of undefined (reading 'email')
@@ -53,5 +53,85 @@ describe('parseStack', () => {
 
   it('skips empty lines between frames and handles CRLF', () => {
     expect(parseStack('Error: x\r\n    at a (a.ts:1:1)\r\n\r\n    at b (b.ts:2:2)\r\n').frames.map(frame => frame.name)).toEqual(['a', 'b'])
+  })
+
+  it('reads a path that holds colons and parentheses', () => {
+    expect(parseStack('Error: x\n    at run (webpack-internal:///(rsc)/./app/page.tsx:12:7)').frames[0]).toMatchObject({ name: 'run', file: 'webpack-internal:///(rsc)/./app/page.tsx', line: 12, column: 7 })
+    expect(parseStack('Error: x\n    at http://localhost:3000/_nuxt/app.js:10:5').frames[0]).toMatchObject({ file: 'http://localhost:3000/_nuxt/app.js', line: 10, column: 5 })
+  })
+
+  it('keeps a frame whose line or column is not a number as its text', () => {
+    expect(parseStack('Error: x\n    at main (a.ts:one:2)').frames[0]).toEqual({ text: 'at main (a.ts:one:2)', internal: false })
+    expect(parseStack('Error: x\n    at main (a.ts:1:)').frames[0]).toEqual({ text: 'at main (a.ts:1:)', internal: false })
+    expect(parseStack('Error: x\n    at (a.ts:1:2)').frames[0]).toEqual({ text: 'at (a.ts:1:2)', internal: false })
+    expect(parseStack('Error: x\n    at :1:2').frames[0]).toEqual({ text: 'at :1:2', internal: false })
+  })
+
+  describe('on hostile input', () => {
+    function timed<T>(run: () => T) {
+      const start = performance.now()
+      const result = run()
+
+      return { result, ms: performance.now() - start }
+    }
+
+    it.each([
+      ['a line of " (" repeated', `at ${' ('.repeat(500_000)}`],
+      ['a line of " (" repeated that ends like a frame', `at ${' ('.repeat(500_000)}:1:1)`],
+      ['a line of ":" repeated', `at ${':'.repeat(1_000_000)}`],
+      ['a line of ":1" repeated', `at a (${':1'.repeat(500_000)})`],
+      ['a line of spaces', `at ${' '.repeat(1_000_000)}x`]
+    ])('reads 1 MB of %s well under 100 ms', (_name, line) => {
+      expect(line.length).toBeGreaterThanOrEqual(1_000_000)
+
+      const { result, ms } = timed(() => parseStack(`Error: x\n    ${line}\n    at main (a.ts:1:1)`))
+
+      expect(ms).toBeLessThan(100)
+      expect(result.frames.length).toBe(2)
+      expect(result.frames[1]).toMatchObject({ name: 'main', file: 'a.ts' })
+    })
+
+    it('reads 1,000 hostile lines that are each just under the limit well under 100 ms', () => {
+      const line = `at ${' ('.repeat((MAX_FRAME_LENGTH - 10) / 2)}:1:1)`
+      const { result, ms } = timed(() => parseStack(`Error: x\n${Array.from({ length: MAX_FRAMES }, () => `    ${line}`).join('\n')}`))
+
+      expect(line.length).toBeLessThanOrEqual(MAX_FRAME_LENGTH)
+      expect(ms).toBeLessThan(100)
+      expect(result.frames.length).toBe(MAX_FRAMES)
+    })
+
+    it('does not read a line longer than the limit, and keeps only its start', () => {
+      const long = `at main (${'a'.repeat(MAX_FRAME_LENGTH)}.ts:1:1)`
+      const [frame] = parseStack(`Error: x\n    ${long}`).frames
+
+      expect(frame!.name).toBeUndefined()
+      expect(frame!.file).toBeUndefined()
+      expect(frame!.text).toBe(`${long.slice(0, MAX_FRAME_LENGTH)}...`)
+    })
+
+    it('reads a line of exactly the limit', () => {
+      const file = 'a'.repeat(MAX_FRAME_LENGTH - 'at main (:1:1)'.length)
+      const [frame] = parseStack(`Error: x\n    at main (${file}:1:1)`).frames
+
+      expect(frame).toMatchObject({ name: 'main', file, line: 1, column: 1 })
+    })
+
+    it('reads 100,000 frames well under 100 ms, and keeps the first ones up to the limit', () => {
+      const stack = `Error: x\n${Array.from({ length: 100_000 }, (_, index) => `    at step${index} (src/steps.ts:${index + 1}:3)`).join('\n')}`
+      const { result, ms } = timed(() => parseStack(stack))
+
+      expect(ms).toBeLessThan(100)
+      expect(result.frames.length).toBe(MAX_FRAMES)
+      expect(result.frames[0]).toMatchObject({ name: 'step0', line: 1 })
+      expect(result.frames.at(-1)).toMatchObject({ name: `step${MAX_FRAMES - 1}`, line: MAX_FRAMES })
+    })
+
+    it('reads a 1 MB error with no frames in it well under 100 ms', () => {
+      const message = 'at'.repeat(500_000)
+      const { result, ms } = timed(() => parseStack(message))
+
+      expect(ms).toBeLessThan(100)
+      expect(result).toEqual({ message, frames: [] })
+    })
   })
 })

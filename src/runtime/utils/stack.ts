@@ -16,31 +16,76 @@ export interface StackFrame {
   internal?: boolean
 }
 
-const NAMED_FRAME = /^at (.+?) \((.+):(\d+):(\d+)\)$/
-const BARE_FRAME = /^at (.+):(\d+):(\d+)$/
+/**
+ * A stack is text from a tool or a model, read while rendering, on the server too.
+ * Both limits keep the work, and what is rendered, bounded whatever the text is.
+ */
+export const MAX_FRAME_LENGTH = 2000
+export const MAX_FRAMES = 1000
+
 const INTERNAL = /node_modules|\bnode:/
 
-function parseFrame(text: string): StackFrame {
+function isDigits(text: string) {
+  if (!text.length) return false
+
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index)
+
+    if (code < 48 || code > 57) return false
+  }
+
+  return true
+}
+
+// Reads `file:line:column` from its end, so the time it takes grows with the length of the text and no faster
+function parseLocation(location: string) {
+  const columnAt = location.lastIndexOf(':')
+  const lineAt = columnAt > 0 ? location.lastIndexOf(':', columnAt - 1) : -1
+
+  if (lineAt <= 0) return undefined
+
+  const line = location.slice(lineAt + 1, columnAt)
+  const column = location.slice(columnAt + 1)
+
+  if (!isDigits(line) || !isDigits(column)) return undefined
+
+  return { file: location.slice(0, lineAt), line: Number(line), column: Number(column) }
+}
+
+function parseFrame(line: string): StackFrame {
+  // A line too long to be a frame is not read, and only its start is kept
+  if (line.length > MAX_FRAME_LENGTH) {
+    const text = `${line.slice(0, MAX_FRAME_LENGTH)}...`
+
+    return { text, internal: INTERNAL.test(text) }
+  }
+
+  const text = line
   const internal = INTERNAL.test(text)
-  const named = text.match(NAMED_FRAME)
 
-  if (named) {
-    return { text, name: named[1], file: named[2], line: Number(named[3]), column: Number(named[4]), internal }
+  if (!text.startsWith('at ')) return { text, internal }
+
+  const rest = text.slice(3)
+
+  // `at name (file:line:column)`
+  if (rest.endsWith(')')) {
+    const open = rest.indexOf(' (')
+    const location = open > 0 ? parseLocation(rest.slice(open + 2, -1)) : undefined
+
+    return location ? { text, name: rest.slice(0, open), ...location, internal } : { text, internal }
   }
 
-  const bare = text.match(BARE_FRAME)
-
-  if (bare) {
-    return { text, file: bare[1], line: Number(bare[2]), column: Number(bare[3]), internal }
-  }
+  // `at file:line:column`
+  const location = parseLocation(rest)
 
   // A line in any other form is kept as it is, so nothing of the stack is lost
-  return { text, internal }
+  return location ? { text, ...location, internal } : { text, internal }
 }
 
 /**
  * Splits a stack in the V8 format into its error and its frames.
  * The lines before the first one that starts with `at ` are the error, which can span several lines.
+ * At most `MAX_FRAMES` frames are read, and the rest is left out.
  */
 export function parseStack(stack: string): { message: string, frames: StackFrame[] } {
   const lines = stack.split('\n')
@@ -50,8 +95,13 @@ export function parseStack(stack: string): { message: string, frames: StackFrame
     return { message: stack.trim(), frames: [] }
   }
 
-  return {
-    message: lines.slice(0, first).join('\n').trim(),
-    frames: lines.slice(first).map(line => line.trim()).filter(Boolean).map(parseFrame)
+  const frames: StackFrame[] = []
+
+  for (let index = first; index < lines.length && frames.length < MAX_FRAMES; index++) {
+    const line = lines[index]!.trim()
+
+    if (line) frames.push(parseFrame(line))
   }
+
+  return { message: lines.slice(0, first).join('\n').trim(), frames }
 }
