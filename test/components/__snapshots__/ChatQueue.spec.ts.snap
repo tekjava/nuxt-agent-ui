@@ -2,7 +2,7 @@
 
 exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -44,7 +44,7 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -71,7 +71,7 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
 
 exports[`ChatQueue > renders with chevron leading correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">3 to do</span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
@@ -113,7 +113,7 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">1 completed</span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
@@ -140,7 +140,7 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
 
 exports[`ChatQueue > renders with class correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2 max-w-sm">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -182,7 +182,7 @@ exports[`ChatQueue > renders with class correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -209,7 +209,7 @@ exports[`ChatQueue > renders with class correctly 1`] = `
 
 exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -251,7 +251,7 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
       </div>
     </div>
   </div>
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -278,7 +278,7 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
 
 exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -320,7 +320,7 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
       </div>
     </div>
   </div>
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -347,7 +347,7 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
 
 exports[`ChatQueue > renders with description slot correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -389,7 +389,7 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -416,7 +416,7 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
 
 exports[`ChatQueue > renders with item icons correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -458,7 +458,7 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -485,7 +485,7 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
 
 exports[`ChatQueue > renders with item suffix correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -511,7 +511,7 @@ exports[`ChatQueue > renders with item suffix correctly 1`] = `
 
 exports[`ChatQueue > renders with items correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -553,7 +553,7 @@ exports[`ChatQueue > renders with items correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -580,7 +580,7 @@ exports[`ChatQueue > renders with items correctly 1`] = `
 
 exports[`ChatQueue > renders with modelValue correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -622,7 +622,7 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -649,7 +649,7 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
 
 exports[`ChatQueue > renders with only completed correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -676,7 +676,7 @@ exports[`ChatQueue > renders with only completed correctly 1`] = `
 
 exports[`ChatQueue > renders with only todos correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -723,7 +723,7 @@ exports[`ChatQueue > renders with only todos correctly 1`] = `
 
 exports[`ChatQueue > renders with section icons correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -765,7 +765,7 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:check-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:check-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -792,7 +792,7 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
 
 exports[`ChatQueue > renders with streaming correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -834,7 +834,7 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
@@ -861,7 +861,7 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
 
 exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 à faire</span>
       <!--v-if-->
       <!--v-if-->
@@ -903,7 +903,7 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 terminées</span>
       <!--v-if-->
       <!--v-if-->
@@ -930,7 +930,7 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
 
 exports[`ChatQueue > renders with ui correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col ps-1" data-section="todo"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col ps-1"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-todo size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
@@ -972,7 +972,7 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
       </div>
     </div>
   </div>
-  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col ps-1" data-section="completed"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col ps-1"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:list-checks size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->

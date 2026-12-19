@@ -198,7 +198,6 @@ const sections = computed(() => {
       :chevron="props.chevron"
       :chevron-icon="props.chevronIcon"
       data-slot="section"
-      :data-section="section.key"
       :class="ui.section({ class: props.ui?.section })"
       @update:open="setOpen(section.key, $event)"
     >

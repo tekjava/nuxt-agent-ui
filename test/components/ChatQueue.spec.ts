@@ -16,7 +16,9 @@ describe('ChatQueue', () => {
 
   const props = { items }
 
-  const section = (wrapper: { find: (selector: string) => DOMWrapper<Element> }, key: string) => wrapper.find(`[data-section="${key}"]`)
+  // Both sections are `data-slot="section"`, so a section is told apart by its icon
+  const sectionIcons: Record<string, string> = { todo: 'i-lucide-list-todo', completed: 'i-lucide-list-checks' }
+  const section = (wrapper: { find: (selector: string) => DOMWrapper<Element>, findAll: (selector: string) => DOMWrapper<Element>[] }, key: string) => wrapper.findAll('[data-slot="section"]').find(line => icon(line) === sectionIcons[key]) ?? wrapper.find('[data-slot="missing"]')
   const both: ChatQueueSection[] = ['todo', 'completed']
   const states = (wrapper: { findAll: (selector: string) => DOMWrapper<Element>[] }) => wrapper.findAll('[data-slot="section"]').map(line => line.attributes('data-state'))
   const icon = (line: DOMWrapper<Element>) => iconName(line, '[data-slot="leadingIcon"]')
