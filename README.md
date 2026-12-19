@@ -204,7 +204,7 @@ The expanded content keeps line breaks (`whitespace-pre-wrap`, as in `UChatTool`
 
 ### Plan
 
-`UChatPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running`, `pending` or `error`, and the suffix counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished.
+`UChatPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running`, `pending` or `error`, and the suffix counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished. Screen readers hear the status after each step, "(done)", "(in progress)", "(not started)" or "(failed)", from the `done-label`, `running-label`, `pending-label` and `error-label` props.
 
 ```vue
 <script setup lang="ts">
@@ -244,7 +244,7 @@ const items: ChatQueueItem[] = [
 </template>
 ```
 
-It is its own trace, so it needs no `UChatTrace` around it, and it can also sit inside one next to other lines. Pass `streaming` while the agent is still working. Once it is false, a todo still marked `running` is shown as pending. The section titles are the `todo-label` and `completed-label` props, with `{count}` replaced.
+It is its own trace, so it needs no `UChatTrace` around it, and it can also sit inside one next to other lines. Pass `streaming` while the agent is still working. Once it is false, a todo still marked `running` is shown as pending. The section titles are the `todo-label` and `completed-label` props, with `{count}` replaced. Screen readers hear the status after each todo, "(not started)", "(in progress)" or "(done)", from the `pending-label`, `running-label` and `done-label` props.
 
 With the AI SDK, the agent usually writes the whole list with a tool on every call. Render the last call whose input has finished streaming, and map its statuses onto `pending`, `running` and `done`.
 

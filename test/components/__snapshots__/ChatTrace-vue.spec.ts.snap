@@ -2,13 +2,15 @@
 
 exports[`ChatTrace > renders with as correctly 1`] = `
 "<section data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+      <!--v-if-->
       <!--v-if-->
       <!--v-if-->
       <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -23,10 +25,12 @@ exports[`ChatTrace > renders with as correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -38,13 +42,15 @@ exports[`ChatTrace > renders with as correctly 1`] = `
 
 exports[`ChatTrace > renders with class correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2 max-w-sm">
-  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+      <!--v-if-->
       <!--v-if-->
       <!--v-if-->
       <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -59,10 +65,12 @@ exports[`ChatTrace > renders with class correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -74,13 +82,15 @@ exports[`ChatTrace > renders with class correctly 1`] = `
 
 exports[`ChatTrace > renders with content slot correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+      <!--v-if-->
       <!--v-if-->
       <!--v-if-->
       <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -95,10 +105,12 @@ exports[`ChatTrace > renders with content slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -114,6 +126,7 @@ exports[`ChatTrace > renders with default slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
@@ -122,13 +135,15 @@ exports[`ChatTrace > renders with default slot correctly 1`] = `
 
 exports[`ChatTrace > renders with items correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
-  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+      <!--v-if-->
       <!--v-if-->
       <!--v-if-->
       <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -143,10 +158,12 @@ exports[`ChatTrace > renders with items correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -158,13 +175,15 @@ exports[`ChatTrace > renders with items correctly 1`] = `
 
 exports[`ChatTrace > renders with ui correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-1">
-  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Searched for minimumReleaseAge</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">8 results</span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+      <!--v-if-->
       <!--v-if-->
       <!--v-if-->
       <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -179,10 +198,12 @@ exports[`ChatTrace > renders with ui correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->

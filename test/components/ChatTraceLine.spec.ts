@@ -153,6 +153,22 @@ describe('ChatTraceLine', () => {
     expect(iconName(wrapper, '[data-slot="externalIcon"]')).toBe('i-lucide-arrow-up-right')
   })
 
+  it('announces statusLabel after the text without showing it', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Read the theme from a cookie', statusLabel: '(in progress)', suffix: '2s' } })
+    const status = wrapper.find('[data-slot="statusLabel"]')
+
+    expect(status.text()).toBe('(in progress)')
+    expect(status.classes()).toContain('sr-only')
+    expect(wrapper.find('[data-slot="trigger"]').element.textContent).toBe('Read the theme from a cookie (in progress)2s')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Read the theme from a cookie')
+  })
+
+  it('renders no statusLabel element without the prop', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Read the theme from a cookie' } })
+
+    expect(wrapper.find('[data-slot="statusLabel"]').exists()).toBe(false)
+  })
+
   it('uses externalLabel for the new tab text', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Lire la documentation', to: 'https://pnpm.io', target: '_blank', externalLabel: '(ouvre un nouvel onglet)' } })
 

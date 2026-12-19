@@ -84,6 +84,21 @@ export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide'
    * @IconifyIcon
    */
   doneIcon?: IconProps['name']
+  /**
+   * The text announced to screen readers after a todo that has not started.
+   * @defaultValue '(not started)'
+   */
+  pendingLabel?: string
+  /**
+   * The text announced to screen readers after the todo that is running.
+   * @defaultValue '(in progress)'
+   */
+  runningLabel?: string
+  /**
+   * The text announced to screen readers after a todo that is done.
+   * @defaultValue '(done)'
+   */
+  doneLabel?: string
   class?: any
   ui?: ChatQueue['slots']
 }
@@ -113,7 +128,10 @@ const _props = withDefaults(defineProps<ChatQueueProps>(), {
   unmountOnHide: false,
   chevron: 'trailing',
   todoLabel: '{count} to do',
-  completedLabel: '{count} completed'
+  completedLabel: '{count} completed',
+  pendingLabel: '(not started)',
+  runningLabel: '(in progress)',
+  doneLabel: '(done)'
 })
 const emits = defineEmits<ChatQueueEmits>()
 defineSlots<ChatQueueSlots>()
@@ -142,11 +160,11 @@ function setOpen(key: ChatQueueSection, value: boolean) {
 function getLine(item: ChatQueueItem): ChatTraceLineProps {
   const line = { text: item.text, suffix: item.suffix }
 
-  if (item.status === 'done') return { ...line, icon: resolvedDoneIcon.value }
+  if (item.status === 'done') return { ...line, icon: resolvedDoneIcon.value, statusLabel: props.doneLabel }
   // A todo left `running` once the list stopped streaming never finished, so it reads as pending
-  if (item.status === 'running' && props.streaming) return { ...line, icon: resolvedRunningIcon.value, streaming: true }
+  if (item.status === 'running' && props.streaming) return { ...line, icon: resolvedRunningIcon.value, streaming: true, statusLabel: props.runningLabel }
 
-  return { ...line, icon: resolvedPendingIcon.value }
+  return { ...line, icon: resolvedPendingIcon.value, statusLabel: props.pendingLabel }
 }
 
 const sections = computed(() => {

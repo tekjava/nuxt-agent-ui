@@ -54,6 +54,10 @@ export interface ChatTraceLineProps extends Pick<CollapsibleRootProps, 'defaultO
    */
   pending?: boolean
   /**
+   * The text announced to screen readers after the text, for a state that only the icon shows.
+   */
+  statusLabel?: string
+  /**
    * Turns the line into a link. Ignored when the line has a default slot.
    */
   to?: LinkProps['to']
@@ -198,6 +202,7 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
         <template v-else>{{ props.text }}</template>
       </span>
 
+      <span v-if="props.statusLabel" data-slot="statusLabel" :class="ui.statusLabel({ class: props.ui?.statusLabel })">{{ ` ${props.statusLabel}` }}</span>
       <span v-if="props.suffix" data-slot="suffix" :class="ui.suffix({ class: props.ui?.suffix })">{{ props.suffix }}</span>
       <span v-if="isExternal() && props.externalLabel" data-slot="externalLabel" :class="ui.externalLabel({ class: props.ui?.externalLabel })">{{ ` ${props.externalLabel}` }}</span>
 

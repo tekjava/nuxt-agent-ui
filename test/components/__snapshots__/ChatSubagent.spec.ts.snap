@@ -6,6 +6,7 @@ exports[`ChatSubagent > renders with chevron leading correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
@@ -15,6 +16,7 @@ exports[`ChatSubagent > renders with chevron leading correctly 1`] = `
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -27,6 +29,7 @@ exports[`ChatSubagent > renders with chevron leading correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -48,6 +51,7 @@ exports[`ChatSubagent > renders with class correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -60,6 +64,7 @@ exports[`ChatSubagent > renders with class correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -70,6 +75,7 @@ exports[`ChatSubagent > renders with class correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -91,6 +97,7 @@ exports[`ChatSubagent > renders with content slot correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -103,6 +110,7 @@ exports[`ChatSubagent > renders with content slot correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -113,6 +121,7 @@ exports[`ChatSubagent > renders with content slot correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -134,6 +143,7 @@ exports[`ChatSubagent > renders with default slot correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -144,6 +154,7 @@ exports[`ChatSubagent > renders with default slot correctly 1`] = `
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
               <!--v-if--></span><span data-slot="label" class="truncate">Ran ls</span>
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -167,6 +178,7 @@ exports[`ChatSubagent > renders with defaultOpen false correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -179,6 +191,7 @@ exports[`ChatSubagent > renders with defaultOpen false correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -189,6 +202,7 @@ exports[`ChatSubagent > renders with defaultOpen false correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -210,6 +224,7 @@ exports[`ChatSubagent > renders with error correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Failed to run the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -222,6 +237,7 @@ exports[`ChatSubagent > renders with error correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -232,6 +248,7 @@ exports[`ChatSubagent > renders with error correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -252,6 +269,7 @@ exports[`ChatSubagent > renders with errorIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -260,6 +278,7 @@ exports[`ChatSubagent > renders with errorIcon correctly 1`] = `
 exports[`ChatSubagent > renders with icon correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:bot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -274,6 +293,7 @@ exports[`ChatSubagent > renders with icon correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -284,6 +304,7 @@ exports[`ChatSubagent > renders with icon correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -305,6 +326,7 @@ exports[`ChatSubagent > renders with loading and streaming correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 52px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running the research agent</span></span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -317,6 +339,7 @@ exports[`ChatSubagent > renders with loading and streaming correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -327,6 +350,7 @@ exports[`ChatSubagent > renders with loading and streaming correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -347,6 +371,7 @@ exports[`ChatSubagent > renders with loadingIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -355,6 +380,7 @@ exports[`ChatSubagent > renders with loadingIcon correctly 1`] = `
 exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -375,6 +401,7 @@ exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -385,6 +412,7 @@ exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -404,6 +432,7 @@ exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
 exports[`ChatSubagent > renders with only a result correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -428,6 +457,7 @@ exports[`ChatSubagent > renders with prompt slot correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -442,6 +472,7 @@ exports[`ChatSubagent > renders with prompt slot correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -452,6 +483,7 @@ exports[`ChatSubagent > renders with prompt slot correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -473,6 +505,7 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -485,6 +518,7 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -495,6 +529,7 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -513,7 +548,8 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
 
 exports[`ChatSubagent > renders with suffix correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">48s</span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">48s</span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
@@ -527,6 +563,7 @@ exports[`ChatSubagent > renders with suffix correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -537,6 +574,7 @@ exports[`ChatSubagent > renders with suffix correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -558,6 +596,7 @@ exports[`ChatSubagent > renders with text, items and result correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -570,6 +609,7 @@ exports[`ChatSubagent > renders with text, items and result correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -580,6 +620,7 @@ exports[`ChatSubagent > renders with text, items and result correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -601,6 +642,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
     <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -619,6 +661,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
               <!--v-if--></span><span data-slot="label" class="truncate">Ran grep -rn cacheKey scripts</span>
               <!--v-if-->
               <!--v-if-->
+              <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -629,6 +672,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
+            <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -648,6 +692,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
 exports[`ChatSubagent > renders without content correctly 1`] = `
 "<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
   <!--v-if--></span><span data-slot="label" class="truncate">Ran the research agent</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->

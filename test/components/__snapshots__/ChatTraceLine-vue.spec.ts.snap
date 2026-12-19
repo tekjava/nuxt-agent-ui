@@ -5,12 +5,14 @@ exports[`ChatTraceLine > renders with a nested trace correctly 1`] = `
     <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
         <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Read package.json</span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -29,6 +31,7 @@ exports[`ChatTraceLine > renders with chevron leading and icon correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
@@ -38,6 +41,7 @@ exports[`ChatTraceLine > renders with chevron leading and icon correctly 1`] = `
 
 exports[`ChatTraceLine > renders with chevron leading correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="chevronIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg></span><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -54,6 +58,7 @@ exports[`ChatTraceLine > renders with chevronIcon correctly 1`] = `
     <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -67,6 +72,7 @@ exports[`ChatTraceLine > renders with class correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -75,6 +81,7 @@ exports[`ChatTraceLine > renders with class correctly 1`] = `
 exports[`ChatTraceLine > renders with default slot correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -90,6 +97,7 @@ exports[`ChatTraceLine > renders with defaultOpen correctly 1`] = `
     <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
@@ -103,6 +111,7 @@ exports[`ChatTraceLine > renders with disabled correctly 1`] = `
     <!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
     <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" data-disabled="" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
@@ -113,6 +122,7 @@ exports[`ChatTraceLine > renders with disabled correctly 1`] = `
 
 exports[`ChatTraceLine > renders with error and content correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="trailingIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none"></svg>
@@ -128,6 +138,7 @@ exports[`ChatTraceLine > renders with error and errorIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -135,6 +146,7 @@ exports[`ChatTraceLine > renders with error and errorIcon correctly 1`] = `
 
 exports[`ChatTraceLine > renders with error correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -148,6 +160,7 @@ exports[`ChatTraceLine > renders with icon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -155,6 +168,7 @@ exports[`ChatTraceLine > renders with icon correctly 1`] = `
 
 exports[`ChatTraceLine > renders with loading and loadingIcon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0 animate-spin"></svg><!--v-if--></span><span data-slot="label" class="truncate">Running pnpm build</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -168,13 +182,15 @@ exports[`ChatTraceLine > renders with loading correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
 `;
 
 exports[`ChatTraceLine > renders with long text and suffix correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Edited components/settings/notification-preferences-form.vue and its tests</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">+48 -12</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Edited components/settings/notification-preferences-form.vue and its tests</span>
+  <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">+48 -12</span>
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
@@ -184,6 +200,7 @@ exports[`ChatTraceLine > renders with long text and suffix correctly 1`] = `
 
 exports[`ChatTraceLine > renders with pending correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
+  <!--v-if-->
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -197,6 +214,7 @@ exports[`ChatTraceLine > renders with streaming and shimmer correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -207,13 +225,15 @@ exports[`ChatTraceLine > renders with streaming correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
 `;
 
 exports[`ChatTraceLine > renders with suffix correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">14s</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+  <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">14s</span>
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
@@ -226,6 +246,7 @@ exports[`ChatTraceLine > renders with text correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
+  <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
 </div>"
@@ -234,6 +255,7 @@ exports[`ChatTraceLine > renders with text correctly 1`] = `
 exports[`ChatTraceLine > renders with to and target correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if-->
     <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="externalIcon" class="size-4 shrink-0"></svg>
     <!--v-if-->
   </a>
@@ -248,6 +270,7 @@ exports[`ChatTraceLine > renders with to correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
+    <!--v-if-->
   </a>
   <!--v-if-->
 </div>"
@@ -256,6 +279,7 @@ exports[`ChatTraceLine > renders with to correctly 1`] = `
 exports[`ChatTraceLine > renders with to, target and externalIcon correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if-->
     <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="externalIcon" class="size-4 shrink-0"></svg>
     <!--v-if-->
   </a>
@@ -266,6 +290,7 @@ exports[`ChatTraceLine > renders with to, target and externalIcon correctly 1`] 
 exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs</span>
+    <!--v-if-->
     <!--v-if--><span data-slot="externalLabel" class="sr-only"> (ouvre un nouvel onglet)</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="externalIcon" class="size-4 shrink-0"></svg>
     <!--v-if-->
   </a>
@@ -274,7 +299,8 @@ exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`]
 `;
 
 exports[`ChatTraceLine > renders with ui correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums font-mono">14s</span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install</span>
+  <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums font-mono">14s</span>
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>

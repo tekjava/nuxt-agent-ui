@@ -86,6 +86,33 @@ describe('ChatPlan', () => {
     expect(wrapper.find('[data-step-status]').exists()).toBe(false)
   })
 
+  it('announces the status of each step to screen readers', async () => {
+    const wrapper = await mountSuspended(ChatPlan, {
+      props: {
+        text: 'Plan',
+        streaming: true,
+        steps: [
+          { text: 'One', status: 'done' as const },
+          { text: 'Two', status: 'error' as const },
+          { text: 'Three', status: 'running' as const },
+          { text: 'Four', status: 'pending' as const }
+        ]
+      }
+    })
+    const labels = () => wrapper.findAll('[data-slot="step"] [data-slot="statusLabel"]').map(label => label.text())
+
+    expect(labels()).toEqual(['(done)', '(failed)', '(in progress)', '(not started)'])
+    expect(wrapper.findAll('[data-slot="statusLabel"]').every(label => label.classes().includes('sr-only'))).toBe(true)
+
+    await wrapper.setProps({ streaming: false })
+
+    expect(labels()).toEqual(['(done)', '(failed)', '(not started)', '(not started)'])
+
+    await wrapper.setProps({ doneLabel: '(terminée)', errorLabel: '(échouée)', pendingLabel: '' })
+
+    expect(labels()).toEqual(['(terminée)', '(échouée)'])
+  })
+
   it('renders a failed step with the error icon and color', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: failed } })
     const step = wrapper.findAll('[data-slot="step"]')[1]!

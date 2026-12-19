@@ -76,6 +76,26 @@ export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabl
    * @IconifyIcon
    */
   pendingIcon?: IconProps['name']
+  /**
+   * The text announced to screen readers after a step that is done.
+   * @defaultValue '(done)'
+   */
+  doneLabel?: string
+  /**
+   * The text announced to screen readers after the step that is running.
+   * @defaultValue '(in progress)'
+   */
+  runningLabel?: string
+  /**
+   * The text announced to screen readers after a step that has not started.
+   * @defaultValue '(not started)'
+   */
+  pendingLabel?: string
+  /**
+   * The text announced to screen readers after a step that failed.
+   * @defaultValue '(failed)'
+   */
+  errorLabel?: string
   class?: any
   ui?: ChatPlan['slots']
 }
@@ -105,7 +125,11 @@ const _props = withDefaults(defineProps<ChatPlanProps>(), {
   streaming: false,
   unmountOnHide: false,
   chevron: 'trailing',
-  progressLabel: '{done} of {total} done'
+  progressLabel: '{done} of {total} done',
+  doneLabel: '(done)',
+  runningLabel: '(in progress)',
+  pendingLabel: '(not started)',
+  errorLabel: '(failed)'
 })
 const emits = defineEmits<ChatPlanEmits>()
 const slots = defineSlots<ChatPlanSlots>()
@@ -137,11 +161,11 @@ const lines = computed(() => (props.steps ?? []).map((step): ChatTraceLineProps 
   const state = step.status === 'running' && !props.streaming ? 'pending' : step.status
   const line = { text: step.text, suffix: step.suffix }
 
-  if (state === 'done') return { ...line, icon: resolvedDoneIcon.value }
-  if (state === 'running') return { ...line, icon: resolvedRunningIcon.value, streaming: true }
-  if (state === 'error') return { ...line, error: true, errorIcon: props.errorIcon }
+  if (state === 'done') return { ...line, icon: resolvedDoneIcon.value, statusLabel: props.doneLabel }
+  if (state === 'running') return { ...line, icon: resolvedRunningIcon.value, streaming: true, statusLabel: props.runningLabel }
+  if (state === 'error') return { ...line, error: true, errorIcon: props.errorIcon, statusLabel: props.errorLabel }
 
-  return { ...line, icon: resolvedPendingIcon.value, pending: true }
+  return { ...line, icon: resolvedPendingIcon.value, pending: true, statusLabel: props.pendingLabel }
 }))
 </script>
 

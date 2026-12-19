@@ -6,13 +6,14 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -20,7 +21,7 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -28,7 +29,7 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -47,13 +48,14 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -74,12 +76,13 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -87,14 +90,14 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
           </div>
-          <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+          <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if-->
@@ -115,12 +118,13 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -140,13 +144,14 @@ exports[`ChatQueue > renders with class correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -154,7 +159,7 @@ exports[`ChatQueue > renders with class correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -162,7 +167,7 @@ exports[`ChatQueue > renders with class correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -181,13 +186,14 @@ exports[`ChatQueue > renders with class correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -207,13 +213,14 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -221,7 +228,7 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -229,7 +236,7 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -248,13 +255,14 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -274,13 +282,14 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -288,7 +297,7 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -296,7 +305,7 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -315,13 +324,14 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -341,13 +351,14 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -355,7 +366,7 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -363,7 +374,7 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -382,13 +393,14 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -408,13 +420,14 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:play size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 56px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Read the theme from a cookie</span></span>
+            <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 56px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Read the theme from a cookie</span></span><span data-slot="statusLabel" class="sr-only"> (in progress)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -422,7 +435,7 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:minus size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -430,7 +443,7 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:minus size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -449,13 +462,14 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -475,13 +489,14 @@ exports[`ChatQueue > renders with item suffix correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">14s</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (done)</span><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">14s</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
@@ -500,13 +515,14 @@ exports[`ChatQueue > renders with items correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -514,7 +530,7 @@ exports[`ChatQueue > renders with items correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -522,7 +538,7 @@ exports[`ChatQueue > renders with items correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -541,13 +557,14 @@ exports[`ChatQueue > renders with items correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -567,13 +584,14 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -581,7 +599,7 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -589,7 +607,7 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -608,13 +626,14 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -634,13 +653,14 @@ exports[`ChatQueue > renders with only completed correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -660,13 +680,14 @@ exports[`ChatQueue > renders with only todos correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -674,7 +695,7 @@ exports[`ChatQueue > renders with only todos correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -682,7 +703,7 @@ exports[`ChatQueue > renders with only todos correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -706,13 +727,14 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -720,7 +742,7 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -728,7 +750,7 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -747,13 +769,14 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -773,13 +796,14 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 56px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Read the theme from a cookie</span></span>
+            <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 56px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Read the theme from a cookie</span></span><span data-slot="statusLabel" class="sr-only"> (in progress)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -787,7 +811,7 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -795,7 +819,7 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -814,13 +838,14 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -840,13 +865,14 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 à faire</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -854,7 +880,7 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -862,7 +888,7 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -881,13 +907,14 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 terminées</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-2">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -907,13 +934,14 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">3 to do</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-1">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col ps-2"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Read the theme from a cookie</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -921,7 +949,7 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col ps-2"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
@@ -929,7 +957,7 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col ps-2"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span>
+              <!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
               <!--v-if-->
               <!--v-if-->
               <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
@@ -948,13 +976,14 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
       <!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
       <!--v-if-->
+      <!--v-if-->
       <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
     </button>
     <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-2" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
       <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
         <div data-slot="items" class="flex w-full min-w-0 flex-col gap-1">
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col ps-2"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span>
+            <!--v-if--></span><span data-slot="label" class="truncate">Add a dark variant to the theme tokens</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->

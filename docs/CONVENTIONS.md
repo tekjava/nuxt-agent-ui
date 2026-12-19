@@ -119,6 +119,7 @@ What `ChatTool` has that `UChatTraceLine` lacks: `variant` (`inline`, `card`), `
 Behavior carried over from the source:
 
 - State is also written in the text ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
+- Where the caller's text cannot carry the state, a visually hidden label does. The rows of `UChatQueue` and the steps of `UChatPlan` keep one text through every status, and the icon that shows the status is hidden from screen readers, so each row ends with a `statusLabel`: "(not started)", "(in progress)", "(done)" or "(failed)". `statusLabel` is a prop of `UChatTraceLine`, rendered like `externalLabel` in an `sr-only` span after the text. Queue and Plan set it from `pendingLabel`, `runningLabel`, `doneLabel` and, on Plan, `errorLabel`. An empty string removes it. A row follows the same stopped rule as its icon: a step left running reads "(not started)" once streaming stopped. Task steps need none, because the caller writes their state in the text.
 - Buttons never sit inside the trigger.
 
 `UChatPlan` is a `UChatTraceLine` with `defaultOpen` whose body is an optional `content` and a `UChatTrace` of steps. Props `text`, `suffix` (defaults to `progressLabel`, "n of m done"), `content`, `steps`, `streaming`, `icon`, `doneIcon`, `runningIcon`, `pendingIcon`, `errorIcon`. A step is `{ text, suffix?, status }` with `status` one of `done`, `running`, `pending`, `error`, mapped onto line props: `done` sets the done icon, `running` sets the running icon and `streaming`, `pending` sets the pending icon and `pending`, `error` sets `error`. When the plan is not `streaming`, a step still marked `running` renders as pending. A pattern built on Trace composes `UChatTraceLine` and `UChatTrace` and adds its own small theme (`chatPlan`: `root`, `content`, `steps`, `step`) instead of restyling the line.
@@ -149,7 +150,11 @@ Nuxt UI resolves strings with `useLocale().t('<component>.<key>')` from `src/run
 ```ts
 messages: {
   chatPlan: {
-    progress: '{done} of {total} done'
+    progress: '{done} of {total} done',
+    done: '(done)',
+    running: '(in progress)',
+    pending: '(not started)',
+    error: '(failed)'
   },
   chatTraceLine: {
     external: '(opens in a new tab)'
@@ -240,7 +245,7 @@ The agent's todo list in two sections. A section with no items is not rendered. 
 - **Theme keys (`chatQueue`):** `root`, `section`, `items`, `item`.
 - **Reuses:** `UChatTrace` as the root and inside each section, `UChatTraceLine` for the two section lines and every item.
 - **Icon keys added:** `queueTodo` (`i-lucide-list-todo`), `queueCompleted` (`i-lucide-list-checks`). Reused: `stepPending`, `stepRunning`, `success`.
-- **English text:** `todoLabel` (`'{count} to do'`), `completedLabel` (`'{count} completed'`).
+- **English text:** `todoLabel` (`'{count} to do'`), `completedLabel` (`'{count} completed'`), and the status of each todo for screen readers: `pendingLabel` (`'(not started)'`), `runningLabel` (`'(in progress)'`), `doneLabel` (`'(done)'`).
 
 AI SDK: the agent writes the whole list with a tool on each call, so take the last call whose input is not still streaming.
 
@@ -381,6 +386,13 @@ Locale keys needed on adoption, in the form given under Locale keys:
 | --- | --- | --- |
 | `chatQueue.todo` | `todoLabel` | `{count} to do` |
 | `chatQueue.completed` | `completedLabel` | `{count} completed` |
+| `chatQueue.pending` | `pendingLabel` | `(not started)` |
+| `chatQueue.running` | `runningLabel` | `(in progress)` |
+| `chatQueue.done` | `doneLabel` | `(done)` |
+| `chatPlan.done` | `doneLabel` | `(done)` |
+| `chatPlan.running` | `runningLabel` | `(in progress)` |
+| `chatPlan.pending` | `pendingLabel` | `(not started)` |
+| `chatPlan.error` | `errorLabel` | `(failed)` |
 | `chatTerminal.running` | `runningLabel` | `Running {command}` |
 | `chatTerminal.ran` | `ranLabel` | `Ran {command}` |
 | `chatTerminal.exited` | `exitedLabel` | `{command} exited with code {code}` |

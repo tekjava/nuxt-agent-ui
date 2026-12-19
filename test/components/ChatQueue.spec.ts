@@ -186,6 +186,28 @@ describe('ChatQueue', () => {
     expect(running().find('[data-slot="label"]').text()).toBe('Read the theme from a cookie')
   })
 
+  it('announces the status of each todo to screen readers', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultValue: both } })
+    const status = (key: string) => section(wrapper, key).findAll('[data-slot="item"]').map(item => item.find('[data-slot="statusLabel"]').text())
+
+    expect(status('completed')).toEqual(['(done)'])
+    expect(status('todo')).toEqual(['(in progress)', '(not started)', '(not started)'])
+    expect(wrapper.findAll('[data-slot="statusLabel"]').every(label => label.classes().includes('sr-only'))).toBe(true)
+    expect(wrapper.findAll('[data-slot="section"] > [data-slot="trigger"] [data-slot="statusLabel"]')).toHaveLength(0)
+  })
+
+  it('announces a todo left running as not started once streaming stopped', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props })
+
+    expect(section(wrapper, 'todo').findAll('[data-slot="statusLabel"]').map(label => label.text())).toEqual(['(not started)', '(not started)', '(not started)'])
+  })
+
+  it('takes the status labels as props and drops an empty one', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultValue: both, pendingLabel: '(pas commencée)', runningLabel: '(en cours)', doneLabel: '' } })
+
+    expect(wrapper.findAll('[data-slot="statusLabel"]').map(label => label.text())).toEqual(['(en cours)', '(pas commencée)', '(pas commencée)'])
+  })
+
   it('does not dim pending todos', async () => {
     const wrapper = await mountSuspended(ChatQueue, { props })
 
