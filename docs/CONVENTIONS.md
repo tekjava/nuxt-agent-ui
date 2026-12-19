@@ -745,7 +745,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 
 ## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
 
-Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`. What differs in the code is under As built for the batch.
+Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -1037,6 +1037,7 @@ The Vite section's list of our icon keys grows by these six.
 ### As built for the batch
 
 - **`useScrollBlock`.** `src/runtime/composables/useScrollBlock.ts` takes the element and a function that returns the accessible name, and returns `style` (the scroll shadow), `attrs` (`tabindex`, `role` and `aria-label`, only while the block scrolls) and `isScrollable`. `ChatTerminal.vue` lost its measuring, its `ResizeObserver` and its `useScrollShadow` call to it, and kept the template ref and the follow output watcher. No Terminal test and no Terminal snapshot was edited: `test/components/ChatTerminal.spec.ts` passes unchanged in both projects. The composable has its own spec in `test/composables`.
+- **Two form labels.** `fillLabel(label, values, count?)` in `src/runtime/utils/label.ts`. Only a call that passes `count` splits the label on ` | `, so the labels of Plan, Queue and Terminal, which pass none, are filled exactly as before and may hold a pipe. The label is split before it is filled, so a value that holds ` | `, such as a suite name, is never taken for a separator. A label with one form is used for every count. The helper has its own spec in `test/utils`, a folder both test projects now include.
 
 ## Vue without Nuxt
 

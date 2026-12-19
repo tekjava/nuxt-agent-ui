@@ -21,7 +21,7 @@ export default defineConfig({
         test: {
           name: 'nuxt',
           dir: './test',
-          include: ['*.spec.ts', 'components/**/*.spec.ts', 'composables/**/*.spec.ts'],
+          include: ['*.spec.ts', 'components/**/*.spec.ts', 'composables/**/*.spec.ts', 'utils/**/*.spec.ts'],
           environment: 'nuxt',
           environmentOptions: {
             nuxt: {
@@ -51,7 +51,7 @@ export default defineConfig({
         test: {
           name: 'vue',
           dir: './test',
-          include: ['components/**/*.spec.ts', 'composables/**/*.spec.ts', 'vue/**/*.spec.ts'],
+          include: ['components/**/*.spec.ts', 'composables/**/*.spec.ts', 'utils/**/*.spec.ts', 'vue/**/*.spec.ts'],
           environment: 'happy-dom',
           setupFiles: fileURLToPath(new URL('test/vue/setup.ts', import.meta.url))
         },
