@@ -162,6 +162,10 @@ function measure() {
   const el = outputRef.value
 
   isScrollable.value = !!el && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
+
+  // `useScrollShadow` only looks at where the block is scrolled to when it scrolls or is resized.
+  // Output that grows inside a block of the same size is neither, so it is told here
+  el?.dispatchEvent(new Event('scroll'))
 }
 
 onMounted(measure)

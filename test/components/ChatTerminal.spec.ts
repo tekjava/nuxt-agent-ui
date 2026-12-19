@@ -1,5 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
+import type { DOMWrapper } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTerminal from '../../src/runtime/components/ChatTerminal.vue'
@@ -213,6 +214,62 @@ describe('ChatTerminal', () => {
 
       expect(pre.attributes('tabindex')).toBeUndefined()
       expect(pre.attributes('role')).toBeUndefined()
+    })
+  })
+
+  describe('the scroll shadow', () => {
+    const descriptors = ['scrollHeight', 'clientHeight'].map(key => [key, Object.getOwnPropertyDescriptor(Element.prototype, key)] as const)
+
+    // happy-dom has no layout. Every element is given the size of a block with lines hidden below
+    function overflow(scrollHeight: number) {
+      Object.defineProperty(Element.prototype, 'scrollHeight', { configurable: true, get: () => scrollHeight })
+      Object.defineProperty(Element.prototype, 'clientHeight', { configurable: true, get: () => 100 })
+    }
+
+    afterEach(() => {
+      for (const [key, descriptor] of descriptors) {
+        if (descriptor) Object.defineProperty(Element.prototype, key, descriptor)
+      }
+    })
+
+    const mask = (wrapper: { find: (selector: string) => DOMWrapper<Element> }) => (wrapper.find('[data-slot="outputBody"]').element as HTMLElement).style.maskImage
+
+    it('fades the bottom as soon as the block mounts with lines hidden below', async () => {
+      overflow(500)
+
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+
+      await wrapper.vm.$nextTick()
+
+      expect(mask(wrapper)).toBe('linear-gradient(180deg, #000, #000 calc(100% - 24px), transparent)')
+      expect(wrapper.find('[data-slot="output"]').attributes('style')).toBeUndefined()
+    })
+
+    it('has no fade while everything fits, and fades the bottom once the output outgrows the block', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+      await wrapper.vm.$nextTick()
+
+      expect(mask(wrapper)).toBeFalsy()
+
+      overflow(500)
+      await wrapper.setProps({ output: `${output}\nline` })
+      await wrapper.vm.$nextTick()
+
+      expect(mask(wrapper)).toBe('linear-gradient(180deg, #000, #000 calc(100% - 24px), transparent)')
+    })
+
+    it('fades both ends when the reader is in the middle', async () => {
+      overflow(500)
+
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+      const el = wrapper.find('[data-slot="outputBody"]').element
+
+      el.scrollTop = 200
+      el.dispatchEvent(new Event('scroll'))
+      await wrapper.vm.$nextTick()
+
+      expect(mask(wrapper)).toBe('linear-gradient(180deg, transparent, #000 24px, #000 calc(100% - 24px), transparent)')
     })
   })
 
@@ -577,6 +634,9 @@ describe('ChatTerminal', () => {
     vi.useFakeTimers()
 
     await wrapper.setProps({ streaming: false, exitCode: 0 })
+
+    // Lets the scroll listener of the scroll shadow settle, so the close is the only timer left
+    vi.advanceTimersByTime(250)
 
     expect(vi.getTimerCount()).toBe(1)
 
