@@ -208,6 +208,14 @@ describe('ChatQueue', () => {
     expect(wrapper.findAll('[data-slot="statusLabel"]').map(label => label.text())).toEqual(['(en cours)', '(pas commencée)', '(pas commencée)'])
   })
 
+  it('keeps the todos in the DOM while a section is closed, and removes them with unmountOnHide', async () => {
+    const kept = await mountSuspended(ChatQueue, { props })
+    const removed = await mountSuspended(ChatQueue, { props: { ...props, unmountOnHide: true } })
+
+    expect(section(kept, 'completed').findAll('[data-slot="item"]')).toHaveLength(1)
+    expect(section(removed, 'completed').findAll('[data-slot="item"]')).toHaveLength(0)
+  })
+
   it('does not dim pending todos', async () => {
     const wrapper = await mountSuspended(ChatQueue, { props })
 

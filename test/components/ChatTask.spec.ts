@@ -371,6 +371,56 @@ describe('ChatTask', () => {
     expect(state(wrapper)).toBe('open')
   })
 
+  it('does not toggle on click when disabled, and still opens and closes with the work', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { ...props, disabled: true } })
+
+    expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeDefined()
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    await wrapper.setProps({ steps: running, streaming: true })
+
+    expect(state(wrapper)).toBe('open')
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ steps: done, streaming: false })
+    vi.advanceTimersByTime(500)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('keeps the steps in the DOM while closed, and removes them with unmountOnHide', async () => {
+    const kept = await mountSuspended(ChatTask, { props })
+    const removed = await mountSuspended(ChatTask, { props: { ...props, unmountOnHide: true } })
+
+    expect(kept.findAll('[data-slot="step"]')).toHaveLength(3)
+    expect(removed.findAll('[data-slot="step"]')).toHaveLength(0)
+
+    await removed.find('[data-slot="trigger"]').trigger('click')
+
+    expect(removed.findAll('[data-slot="step"]')).toHaveLength(3)
+  })
+
+  it('has a native button as its trigger, so Enter and Space toggle it', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('type')).toBe('button')
+    expect(trigger.attributes('tabindex')).toBeUndefined()
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+
+    await trigger.trigger('click')
+
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+    expect(trigger.attributes('aria-controls')).toBe(wrapper.find('[data-slot="content"]').attributes('id'))
+  })
+
   it('is a plain line without steps', async () => {
     const wrapper = await mountSuspended(ChatTask, { props: { text: props.text } })
 

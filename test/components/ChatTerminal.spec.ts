@@ -430,6 +430,88 @@ describe('ChatTerminal', () => {
     expect(state(wrapper)).toBe('closed')
   })
 
+  it('does not toggle on click when disabled, and still opens with the output', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, streaming: true, disabled: true } })
+
+    await wrapper.setProps({ output })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeDefined()
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('keeps the output in the DOM while closed, and removes it with unmountOnHide', async () => {
+    const kept = await mountSuspended(ChatTerminal, { props })
+    const removed = await mountSuspended(ChatTerminal, { props: { ...props, unmountOnHide: true } })
+
+    expect(kept.find('[data-slot="output"]').exists()).toBe(true)
+    expect(removed.find('[data-slot="output"]').exists()).toBe(false)
+
+    await removed.find('[data-slot="trigger"]').trigger('click')
+
+    expect(removed.find('[data-slot="output"]').exists()).toBe(true)
+  })
+
+  it('has a native button as its trigger, so Enter and Space toggle it', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('type')).toBe('button')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+
+    await trigger.trigger('click')
+
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+  })
+
+  it('emits false and stays open when the auto close fires on a controlled line', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true, open: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
+    vi.advanceTimersByTime(500)
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('takes the reader\'s click during a waiting close and cancels the close', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
+    vi.advanceTimersByTime(300)
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false], [true]])
+  })
+
+  it('leaves no timer and emits nothing when unmounted with a close waiting', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
+
+    expect(vi.getTimerCount()).toBe(1)
+
+    wrapper.unmount()
+
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
   it('renders no text without command or text', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { output } })
 

@@ -193,6 +193,42 @@ describe('ChatSubagent', () => {
     expect(state(wrapper)).toBe('closed')
   })
 
+  it('does not toggle on click when disabled', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, disabled: true } })
+
+    expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeDefined()
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('keeps the body in the DOM while closed, and removes it with unmountOnHide', async () => {
+    const kept = await mountSuspended(ChatSubagent, { props: { ...props, defaultOpen: false } })
+    const removed = await mountSuspended(ChatSubagent, { props: { ...props, defaultOpen: false, unmountOnHide: true } })
+
+    expect(kept.find(inner).exists()).toBe(true)
+    expect(removed.find(inner).exists()).toBe(false)
+
+    await removed.find('[data-slot="trigger"]').trigger('click')
+
+    expect(removed.find(inner).exists()).toBe(true)
+  })
+
+  it('has a native button as its trigger, so Enter and Space toggle it', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('type')).toBe('button')
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+
+    await trigger.trigger('click')
+
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+  })
+
   it('is controlled by the open prop', async () => {
     const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, open: false } })
 
