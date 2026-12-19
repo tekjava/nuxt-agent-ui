@@ -157,6 +157,53 @@ describe('ChatTerminal', () => {
     expect(wrapper.find('[data-slot="output"]').element.textContent).toBe(`${'x'.repeat(400)}\nshort`)
   })
 
+  describe('following the output', () => {
+    // happy-dom has no layout, so the scroll metrics are set by hand
+    function measure(el: Element, { scrollTop }: { scrollTop: number }) {
+      Object.defineProperty(el, 'scrollHeight', { configurable: true, get: () => 500 })
+      Object.defineProperty(el, 'clientHeight', { configurable: true, get: () => 100 })
+      el.scrollTop = scrollTop
+    }
+
+    async function settle(wrapper: { vm: { $nextTick: () => Promise<void> } }) {
+      await wrapper.vm.$nextTick()
+      await wrapper.vm.$nextTick()
+    }
+
+    it('scrolls to the newest line while streaming when the reader is near the bottom', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+      const el = wrapper.find('[data-slot="output"]').element
+
+      measure(el, { scrollTop: 360 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await settle(wrapper)
+
+      expect(el.scrollTop).toBe(500)
+    })
+
+    it('leaves the scroll position alone when the reader scrolled up', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+      const el = wrapper.find('[data-slot="output"]').element
+
+      measure(el, { scrollTop: 340 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await settle(wrapper)
+
+      expect(el.scrollTop).toBe(340)
+    })
+
+    it('does not follow once the command ended', async () => {
+      const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+      const el = wrapper.find('[data-slot="output"]').element
+
+      measure(el, { scrollTop: 400 })
+      await wrapper.setProps({ output: `${output}\nline` })
+      await settle(wrapper)
+
+      expect(el.scrollTop).toBe(400)
+    })
+  })
+
   it('is a plain line until there is output', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, streaming: true } })
 

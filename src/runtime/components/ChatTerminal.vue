@@ -82,9 +82,10 @@ export interface ChatTerminalSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, onBeforeUpdate, ref } from 'vue'
+import { computed, nextTick, onBeforeUpdate, ref, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
+import { useScrollShadow } from '@nuxt/ui/composables/useScrollShadow'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
 import { fillLabel } from '../utils/label'
@@ -144,6 +145,23 @@ const hasOutput = () => !!props.output || !!slots.default
 
 // The line opens once there is output to show, not as soon as the command starts
 const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!props.output || hasSlot.value), value => emits('update:open', value), () => isError.value)
+
+const outputRef = useTemplateRef<HTMLElement>('outputRef')
+const { style: scrollShadowStyle } = useScrollShadow(outputRef)
+
+// Follows the newest line while the reader is near the bottom, as `ChatReasoning` does with its text
+watch(() => props.output, () => {
+  if (!props.streaming || !outputRef.value) return
+
+  const el = outputRef.value
+  const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
+
+  if (distanceFromBottom < 50) {
+    nextTick(() => {
+      el.scrollTop = el.scrollHeight
+    })
+  }
+})
 </script>
 
 <template>
@@ -164,8 +182,8 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!pr
     @update:open="onUpdateOpen"
   >
     <template v-if="hasOutput()" #default>
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
-      <pre data-slot="output" dir="ltr" tabindex="0" :class="ui.output({ class: props.ui?.output })"><slot>{{ props.output }}</slot></pre>
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
+      <pre ref="outputRef" data-slot="output" dir="ltr" tabindex="0" :class="ui.output({ class: props.ui?.output })" :style="scrollShadowStyle"><slot>{{ props.output }}</slot></pre>
     </template>
   </UChatTraceLine>
 </template>

@@ -9,7 +9,7 @@ exports[`ChatTerminal > renders with autoOpen false correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -26,7 +26,7 @@ exports[`ChatTerminal > renders with chevron leading correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -42,7 +42,7 @@ exports[`ChatTerminal > renders with class correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -58,7 +58,7 @@ exports[`ChatTerminal > renders with command and output correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -74,7 +74,7 @@ exports[`ChatTerminal > renders with default slot correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">Custom output</pre>
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">Custom output</pre>
     </div>
   </div>
 </div>"
@@ -89,7 +89,7 @@ exports[`ChatTerminal > renders with defaultOpen correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -105,7 +105,7 @@ exports[`ChatTerminal > renders with error correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">spawn pnpm ENOENT</pre>
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">spawn pnpm ENOENT</pre>
     </div>
   </div>
 </div>"
@@ -120,7 +120,7 @@ exports[`ChatTerminal > renders with exitCode 0 correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -136,7 +136,7 @@ exports[`ChatTerminal > renders with exitCode 1 correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -152,7 +152,7 @@ exports[`ChatTerminal > renders with icon correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -168,7 +168,7 @@ exports[`ChatTerminal > renders with labels correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -195,7 +195,7 @@ exports[`ChatTerminal > renders with streaming correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -210,7 +210,7 @@ exports[`ChatTerminal > renders with suffix correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -226,7 +226,7 @@ exports[`ChatTerminal > renders with text correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>
@@ -242,7 +242,7 @@ exports[`ChatTerminal > renders with ui correctly 1`] = `
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3 max-h-32">&gt; acme-chat@0.1.0 lint
+      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line --><pre data-slot="output" dir="ltr" tabindex="0" class="overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3 max-h-32">&gt; acme-chat@0.1.0 lint
 &gt; eslint .</pre>
     </div>
   </div>

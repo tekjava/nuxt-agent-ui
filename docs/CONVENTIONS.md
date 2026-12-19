@@ -429,7 +429,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 5. **Terminal title.** `command` plus four label props, with `text` winning, because the title rule (running, exit code, failed) is most of what Terminal adds over a plain line.
 6. **Subagent state props.** `loading` and `streaming` stay two booleans, to match `ChatTool`. The source has one running state for both.
 7. **Subagent icon.** The check when done, as in the source, with `icon` as the override. No `subagent` icon key.
-8. **Terminal follow output.** Not built. The source does not scroll the block to the newest line either.
+8. **Terminal follow output.** Revised after the Batch 1 review: built, as `ChatReasoning` 4.13.3 does it for its text. While `streaming`, when `output` changes and the block is scrolled to within 50 px of its bottom, it scrolls to the newest line; a reader who scrolled further up is left where they are. The block also takes the mask of Nuxt UI's public `useScrollShadow` (`@nuxt/ui/composables/useScrollShadow`, vertical), which fades the edge that has more to scroll to. Only the `output` prop is followed: content given through the default slot cannot be watched. The source does not scroll the block to the newest line, so this is a difference from it. The first decision was not to build it.
 9. **A failed todo.** None. The source Queue has no error state.
 10. **Build order.** Queue, Task, Terminal, Subagent, so the Subagent example can nest a `UChatTerminal`.
 11. **Open while running.** `autoOpen` and `autoCloseDelay`, with `ChatReasoning`'s names, meanings and defaults, on every component that uses `useAutoOpen`: Task and Terminal. One difference, decided after the build: work that ends in failure does not close by itself.
