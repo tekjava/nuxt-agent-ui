@@ -12,7 +12,7 @@ export default (options: ThemeOptions) => ({
     external: 'sr-only',
     trailingIcon: 'size-4 shrink-0',
     content: 'data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden',
-    body: 'mt-2 mb-1 min-w-0 text-sm/relaxed text-muted wrap-break-word has-[>[data-trace]]:ms-[calc(--spacing(2)-1px)] has-[>[data-trace]]:border-s has-[>[data-trace]]:border-default has-[>[data-trace]]:ps-4 has-[>[data-trace]]:pe-1'
+    body: 'mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word'
   },
   variants: {
     status: {

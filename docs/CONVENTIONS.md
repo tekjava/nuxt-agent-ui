@@ -98,7 +98,7 @@ The source pattern has eight composed parts. Nuxt UI's `ChatTool` already folds 
 | `TraceIcon` after the title | `trailingIcon` prop, `trailing` slot. |
 | `TraceCollapsible` + `Trigger` + `Content` | `content` prop or default slot of `UTraceLine`. With a slot the row becomes a button with `aria-expanded`; `defaultOpen`, `open`, `unmountOnHide` and `update:open` as in `ChatTool`. |
 | Line wrapped in an anchor | `to` and `target` props, rendered through `ULink`. |
-| Nested `Trace` inside content | A `UTrace` in the default slot. Only content with a `UTrace` as a direct child (marked `data-trace`) gets the indent and guide line. Text and code blocks get none, like `ChatTool`. The source draws the line for all content. |
+| Nested `Trace` inside content | A `UTrace` in the default slot. Content is indented with a start border. |
 
 Behavior carried over from the source:
 
