@@ -85,6 +85,27 @@ describe('ChatTerminal', () => {
     expect(label(wrapper)).toBe('Impossible de lancer pnpm lint')
   })
 
+  it('inserts the command as it is, whatever it contains', async () => {
+    const command = 'echo $$ $& $1 {code} {command} $`'
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command, exitCode: 0 } })
+
+    expect(label(wrapper)).toBe(`Ran ${command}`)
+
+    await wrapper.setProps({ exitCode: 2 })
+
+    expect(label(wrapper)).toBe(`${command} exited with code 2`)
+
+    await wrapper.setProps({ exitedLabel: '{code}: {command} ({command})' })
+
+    expect(label(wrapper)).toBe(`2: ${command} (${command})`)
+  })
+
+  it('leaves a placeholder that has no value in place', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: 'pnpm lint', ranLabel: '{command} gave {code} in {seconds}s' } })
+
+    expect(label(wrapper)).toBe('pnpm lint gave {code} in {seconds}s')
+  })
+
   it('lets text replace the built text', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, exitCode: 1, text: 'Linted the project' } })
 

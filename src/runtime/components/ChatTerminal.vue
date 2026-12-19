@@ -87,6 +87,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
+import { fillLabel } from '../utils/label'
 import UChatTraceLine from './ChatTraceLine.vue'
 
 const _props = withDefaults(defineProps<ChatTerminalProps>(), {
@@ -128,7 +129,7 @@ const resolvedText = computed(() => {
   if (props.text !== undefined) return props.text
   if (props.command === undefined) return undefined
 
-  return label.value.replace('{command}', props.command).replace('{code}', String(props.exitCode))
+  return fillLabel(label.value, { command: props.command, code: props.exitCode })
 })
 
 const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.terminal)
