@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-plan'
-import type { ChatTraceLineProps } from './ChatTraceLine.vue'
+import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue'
 
 type ChatPlan = ComponentConfig<typeof theme, AppConfig, 'chatPlan'>
 
@@ -80,9 +80,7 @@ export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabl
   ui?: ChatPlan['slots']
 }
 
-export interface ChatPlanEmits {
-  'update:open': [value: boolean]
-}
+export interface ChatPlanEmits extends ChatTraceLineEmits {}
 
 export interface ChatPlanSlots {
   /**
@@ -94,6 +92,7 @@ export interface ChatPlanSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -112,6 +111,7 @@ const emits = defineEmits<ChatPlanEmits>()
 const slots = defineSlots<ChatPlanSlots>()
 
 const props = useComponentProps('chatPlan', _props)
+const listeners = useEmitAsProps(emits)
 
 const appConfig = useAppConfig() as ChatPlan['AppConfig']
 
@@ -132,13 +132,9 @@ const resolvedPendingIcon = computed(() => props.pendingIcon || appConfig.ui.ico
 const hasContent = () => !!props.content || !!slots.content
 const hasBody = () => hasContent() || total.value > 0
 
-// A step left `running` once the plan stopped streaming never finished, so it reads as pending
-function getStepState(step: ChatPlanStep) {
-  return step.status === 'running' && !props.streaming ? 'pending' : step.status
-}
-
-function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
-  const state = getStepState(step)
+const lines = computed(() => (props.steps ?? []).map((step): ChatTraceLineProps => {
+  // A step left `running` once the plan stopped streaming never finished, so it reads as pending
+  const state = step.status === 'running' && !props.streaming ? 'pending' : step.status
   const line = { text: step.text, suffix: step.suffix }
 
   if (state === 'done') return { ...line, icon: resolvedDoneIcon.value }
@@ -146,7 +142,7 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
   if (state === 'error') return { ...line, error: true, errorIcon: props.errorIcon }
 
   return { ...line, icon: resolvedPendingIcon.value, pending: true }
-}
+}))
 </script>
 
 <template>
@@ -162,8 +158,8 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
+    v-bind="listeners"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:open="emits('update:open', $event)"
   >
     <template v-if="hasBody()" #default>
       <div v-if="hasContent()" data-slot="content" :class="ui.content({ class: props.ui?.content })">
@@ -173,9 +169,9 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
 
       <UChatTrace v-if="total" data-slot="steps" :class="ui.steps({ class: props.ui?.steps })">
         <UChatTraceLine
-          v-for="(step, index) in props.steps"
+          v-for="(line, index) in lines"
           :key="index"
-          v-bind="getStepProps(step)"
+          v-bind="line"
           :shimmer="props.shimmer"
           data-slot="step"
           :class="ui.step({ class: props.ui?.step })"
