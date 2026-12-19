@@ -62,7 +62,9 @@ const open = ref(true)
 
       <ExampleBlock title="Suffix: UChatTool vs UChatTraceLine">
         <div class="flex w-full max-w-sm flex-col gap-2">
+          <p class="text-xs text-muted">UChatTool</p>
           <UChatTool text="Edited components/settings/notification-preferences-form.vue" suffix="+48 -12" />
+          <p class="text-xs text-muted">UChatTraceLine</p>
           <UChatTraceLine text="Edited components/settings/notification-preferences-form.vue" suffix="+48 -12" />
         </div>
       </ExampleBlock>
