@@ -347,6 +347,15 @@ function submit() {
   emits('submit', answers.value)
 }
 
+// Enter in the free text input sends the answers. Handled here and not left to the browser's form,
+// so it does not depend on the root being a form, and not while a composition is being confirmed
+function onEnter(event: KeyboardEvent) {
+  if (event.isComposing) return
+
+  event.preventDefault()
+  submit()
+}
+
 function dismiss() {
   if (isDisabled.value) return
 
@@ -493,6 +502,7 @@ watch(isLocked, async (locked) => {
           data-slot="other"
           :class="ui.other({ class: props.ui?.other })"
           @update:model-value="type(question, $event)"
+          @keydown.enter="onEnter"
         />
       </div>
     </template>

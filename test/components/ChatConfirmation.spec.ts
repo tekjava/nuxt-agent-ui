@@ -199,6 +199,21 @@ describe('ChatConfirmation', () => {
     expect(wrapper.findAll('[data-slot="actions"] button').map(button => button.text())).toEqual(['Approve', 'Deny'])
   })
 
+  it('emits respond for each click until the caller sets approved, and never after', async () => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props })
+    const buttons = wrapper.findAll('[data-slot="actions"] button')
+
+    await buttons[0]!.trigger('click')
+    await buttons[1]!.trigger('click')
+
+    expect(wrapper.emitted('respond')).toEqual([[true], [false]])
+
+    await wrapper.setProps({ approved: true })
+    await buttons[1]!.trigger('click')
+
+    expect(wrapper.emitted('respond')).toHaveLength(2)
+  })
+
   it('does not color a denial as an error and keeps the icon', async () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { text: 'Denied rm -rf dist', icon: 'i-lucide-terminal', approved: false } })
 

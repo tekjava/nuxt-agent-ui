@@ -757,6 +757,75 @@ describe('ChatQuestionnaire', () => {
     wrapper.unmount()
   })
 
+  it('moves the focus to the questions when the buttons variant locks after a click on an option', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, variant: 'buttons' as const }, attachTo: document.body })
+    const option = wrapper.findAll('[data-slot="options"] button')[1]!
+
+    ;(option.element as HTMLElement).focus()
+    await option.trigger('click')
+    await wrapper.setProps({ answered: true, modelValue: { approach: 'One module at a time' } })
+    await nextTick()
+
+    expect(document.activeElement).toBe(wrapper.element)
+    expect(wrapper.attributes('tabindex')).toBe('-1')
+
+    wrapper.unmount()
+  })
+
+  it('emits submit for each click in the buttons variant until the caller locks it, each with the option clicked', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, variant: 'buttons' as const } })
+    const options = wrapper.findAll('[data-slot="options"] button')
+
+    await options[0]!.trigger('click')
+    await options[2]!.trigger('click')
+
+    expect(wrapper.emitted('submit')).toEqual([[{ approach: 'Smallest safe change' }], [{ approach: 'Rewrite it' }]])
+
+    await wrapper.setProps({ answered: true })
+    await options[1]!.trigger('click')
+
+    expect(wrapper.emitted('submit')).toHaveLength(2)
+  })
+
+  it('emits submit for each submit of the form until the caller locks it', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, defaultValue: { approach: 'Rewrite it' } } })
+
+    await wrapper.trigger('submit')
+    await wrapper.trigger('submit')
+
+    expect(wrapper.emitted('submit')).toHaveLength(2)
+
+    await wrapper.setProps({ answered: true })
+    await wrapper.trigger('submit')
+
+    expect(wrapper.emitted('submit')).toHaveLength(2)
+  })
+
+  it('submits on Enter in the free text input, once the answers are valid', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [other] }, attachTo: document.body })
+    const input = otherInput(wrapper)
+    const enter = () => input.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+
+    ;(input.element as HTMLElement).focus()
+    enter()
+    await nextTick()
+
+    expect(wrapper.emitted('submit')).toBeUndefined()
+
+    await input.setValue('Ask me first')
+    enter()
+    await nextTick()
+
+    expect(wrapper.emitted('submit')).toEqual([[{ approach: 'Ask me first' }]])
+
+    input.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, isComposing: true }))
+    await nextTick()
+
+    expect(wrapper.emitted('submit')).toHaveLength(1)
+
+    wrapper.unmount()
+  })
+
   it('leaves the focus alone when it locks while the focus is elsewhere', async () => {
     const wrapper = await mountSuspended(ChatQuestionnaire, { props, attachTo: document.body })
 
