@@ -1,0 +1,271 @@
+import { describe, it, expect } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatStackTrace from '../../src/runtime/components/ChatStackTrace.vue'
+import type { ChatStackTraceFrame } from '../../src/runtime/components/ChatStackTrace.vue'
+import { iconName, renderEach } from '../component-render'
+
+describe('ChatStackTrace', () => {
+  const error = 'TypeError: Cannot read properties of undefined (reading \'email\')'
+
+  const stack = `${error}
+    at seedUsers (prisma/seed.ts:27:34)
+    at main (prisma/seed.ts:51:9)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)`
+
+  const pythonFrames: ChatStackTraceFrame[] = [
+    { text: 'File "app/seed.py", line 27, in seed_users', name: 'seed_users', file: 'app/seed.py', line: 27 },
+    { text: 'File "site-packages/sqlalchemy/orm/session.py", line 2262, in execute', internal: true }
+  ]
+
+  const props = { stack }
+
+  const state = (wrapper: { find: (selector: string) => { attributes: (key: string) => string | undefined } }) => wrapper.find('[data-slot="root"]').attributes('data-state')
+  const title = (wrapper: { find: (selector: string) => { text: () => string } }) => wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()
+  const frames = (wrapper: { findAll: (selector: string) => any[] }) => wrapper.findAll('[data-slot="frame"]')
+
+  renderEach(ChatStackTrace, [
+    // Props
+    ['with stack', { props }],
+    ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
+    ['with only an error', { props: { stack: error } }],
+    ['with only frames of the app', { props: { stack: `${error}\n    at main (prisma/seed.ts:51:9)` } }],
+    ['with one internal frame', { props: { stack: `${error}\n    at Module.load (node:internal/modules/cjs/loader:1289:32)` } }],
+    ['with message', { props: { ...props, message: 'The seed failed' } }],
+    ['with frames', { props: { message: 'KeyError: \'email\'', frames: pythonFrames } }],
+    ['with frameTo', { props: { ...props, frameTo: (frame: ChatStackTraceFrame) => `vscode://file/${frame.file}:${frame.line}` } }],
+    ['with text', { props: { ...props, text: 'Failed to seed the database' } }],
+    ['with suffix', { props: { ...props, suffix: '1.2s' } }],
+    ['with labels', { props: { ...props, failedLabel: 'Erreur : {error}', frameLabel: '{file}:{line}:{column} ({name})', internalLabel: '{count} interne | {count} internes' } }],
+    ['with icons', { props: { ...props, icon: 'i-lucide-terminal', frameIcon: 'i-lucide-file', internalIcon: 'i-lucide-package' } }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
+    ['without stack', { props: {} }],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, ui: { wrapper: 'gap-3', message: 'text-sm', frames: 'gap-1', frame: 'ps-1', internal: 'ps-1', internalFrames: 'rounded-lg', internalBody: 'max-h-32', internalList: 'gap-2', internalFrame: 'text-dimmed' } } }]
+  ])
+
+  describe('title', () => {
+    it('puts the first line of the error in the title', async () => {
+      expect(title(await mountSuspended(ChatStackTrace, { props }))).toBe(`Failed: ${error}`)
+      expect(title(await mountSuspended(ChatStackTrace, { props: { stack: 'AssertionError: expected 2\n  received 1\n    at check (a.ts:1:1)' } }))).toBe('Failed: AssertionError: expected 2')
+    })
+
+    it('fills failedLabel, and lets message and text replace what it shows', async () => {
+      expect(title(await mountSuspended(ChatStackTrace, { props: { ...props, failedLabel: 'Error: {error}' } }))).toBe(`Error: ${error}`)
+      expect(title(await mountSuspended(ChatStackTrace, { props: { ...props, message: 'The seed failed' } }))).toBe('Failed: The seed failed')
+      expect(title(await mountSuspended(ChatStackTrace, { props: { ...props, text: 'Failed to seed the database' } }))).toBe('Failed to seed the database')
+    })
+
+    it('is in the error color with the error icon, and the icon prop over it', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+      expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
+      expect(iconName(wrapper, '[data-slot="trigger"] [data-slot="leadingIcon"]')).toBe('i-lucide-circle-x')
+      expect(iconName(await mountSuspended(ChatStackTrace, { props: { ...props, icon: 'i-lucide-terminal' } }), '[data-slot="trigger"] [data-slot="leadingIcon"]')).toBe('i-lucide-terminal')
+    })
+  })
+
+  describe('body', () => {
+    it('repeats the whole error, every line of it', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'AssertionError: expected 2\n  received 1\n    at check (a.ts:1:1)' } })
+
+      expect(wrapper.find('[data-slot="message"]').element.textContent).toBe('AssertionError: expected 2\n  received 1')
+    })
+
+    it('lists the frames of the app as lines, in order', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['seedUsers in prisma/seed.ts:27', 'main in prisma/seed.ts:51'])
+      expect(iconName(frames(wrapper)[0], '[data-slot="leadingIcon"]')).toBe('i-lucide-file-code')
+    })
+
+    it('leaves a frame as plain text when nothing gives it a target', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="trigger"]').element.tagName)).toEqual(['SPAN', 'SPAN'])
+      expect(wrapper.find('[data-slot="wrapper"] a').exists()).toBe(false)
+    })
+
+    it('links the frames for which frameTo returns a target', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { ...props, frameTo: (frame: ChatStackTraceFrame) => frame.line === 27 ? `/files/${frame.file}#L${frame.line}` : undefined } })
+
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="trigger"]').element.tagName)).toEqual(['A', 'SPAN'])
+      expect(frames(wrapper)[0].find('[data-slot="trigger"]').attributes('href')).toBe('/files/prisma/seed.ts#L27')
+    })
+
+    it('never asks frameTo about an internal frame', async () => {
+      const asked: string[] = []
+
+      await mountSuspended(ChatStackTrace, { props: { ...props, frameTo: (frame: ChatStackTraceFrame) => {
+        asked.push(frame.text)
+
+        return undefined
+      } } })
+
+      expect([...new Set(asked)]).toEqual(['at seedUsers (prisma/seed.ts:27:34)', 'at main (prisma/seed.ts:51:9)'])
+    })
+
+    it('lets the to of a frame win over frameTo', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { message: 'Error', frames: [{ text: 'at main (a.ts:1:1)', to: '/own' }], frameTo: () => '/other' } })
+
+      expect(frames(wrapper)[0].find('[data-slot="trigger"]').attributes('href')).toBe('/own')
+    })
+
+    it('shows a frame with no function name as its place, and one it cannot read as its text', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at file:///app/server.mjs:12:7\n    at async Promise.all (index 0)' } })
+
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['file:///app/server.mjs:12', 'at async Promise.all (index 0)'])
+      expect(wrapper.html()).not.toContain('undefined')
+    })
+
+    it('folds the internal frames into one closed line that counts them', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+      const internal = wrapper.find('[data-slot="internal"]')
+
+      expect(internal.find('[data-slot="label"]').text()).toBe('3 framework frames')
+      expect(internal.attributes('data-state')).toBe('closed')
+      expect(iconName(internal, '[data-slot="leadingIcon"]')).toBe('i-lucide-layers')
+      expect(internal.findAll('[data-slot="internalFrame"]').map(frame => frame.text())).toEqual([
+        'at Module._compile (node:internal/modules/cjs/loader:1554:14)',
+        'at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)',
+        'at Module.load (node:internal/modules/cjs/loader:1289:32)'
+      ])
+    })
+
+    it('opens the internal frames without touching the root line', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+      await wrapper.find('[data-slot="internal"] [data-slot="trigger"]').trigger('click')
+
+      expect(wrapper.find('[data-slot="internal"]').attributes('data-state')).toBe('open')
+      expect(state(wrapper)).toBe('open')
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+    })
+
+    it('counts one internal frame in the singular', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `${error}\n    at Module.load (node:internal/modules/cjs/loader:1289:32)` } })
+
+      expect(wrapper.find('[data-slot="internal"] [data-slot="label"]').text()).toBe('1 framework frame')
+      expect(frames(wrapper).length).toBe(0)
+    })
+
+    it('has no internal line when every frame is of the app', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `${error}\n    at main (prisma/seed.ts:51:9)` } })
+
+      expect(wrapper.find('[data-slot="internal"]').exists()).toBe(false)
+    })
+
+    it('opens onto the error alone when the stack has no frames', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: error } })
+
+      expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
+      expect(wrapper.find('[data-slot="message"]').text()).toBe(error)
+      expect(wrapper.find('[data-slot="frames"]').exists()).toBe(false)
+    })
+
+    it('takes frames in place of the parsed ones, with their internal flag', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack, message: 'KeyError: \'email\'', frames: pythonFrames } })
+
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['seed_users in app/seed.py:27'])
+      expect(wrapper.findAll('[data-slot="internalFrame"]').map(frame => frame.text())).toEqual([pythonFrames[1]!.text])
+    })
+
+    it('is plain text and does not expand with nothing to show', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace)
+
+      expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+      expect(title(wrapper)).toBe('Failed:')
+    })
+  })
+
+  describe('internal frames block', () => {
+    function size(el: Element, { scrollHeight = 100, clientHeight = 100, scrollWidth = 300, clientWidth = 300 }) {
+      Object.defineProperty(el, 'scrollHeight', { configurable: true, get: () => scrollHeight })
+      Object.defineProperty(el, 'clientHeight', { configurable: true, get: () => clientHeight })
+      Object.defineProperty(el, 'scrollWidth', { configurable: true, get: () => scrollWidth })
+      Object.defineProperty(el, 'clientWidth', { configurable: true, get: () => clientWidth })
+    }
+
+    it('is not a tab stop while it fits', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+      const body = wrapper.find('[data-slot="internalBody"]')
+
+      expect(body.attributes('tabindex')).toBeUndefined()
+      expect(body.attributes('role')).toBeUndefined()
+    })
+
+    it('is a named region and a tab stop once a long frame makes it scroll', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+      const body = wrapper.find('[data-slot="internalBody"]')
+
+      size(body.element, { scrollWidth: 900 })
+      await wrapper.setProps({ stack: `${stack}\n    at next (node_modules/next/dist/server/a-very-long-path-that-does-not-fit.js:1:1)` })
+      await wrapper.vm.$nextTick()
+
+      expect(body.attributes('tabindex')).toBe('0')
+      expect(body.attributes('role')).toBe('region')
+      expect(body.attributes('aria-label')).toBe('Framework frames')
+    })
+
+    it('keeps the list a list inside the region', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+      expect(wrapper.find('[data-slot="internalBody"] > ol').exists()).toBe(true)
+      expect(wrapper.find('[data-slot="internalBody"]').attributes('dir')).toBe('ltr')
+    })
+  })
+
+  describe('open state', () => {
+    it('starts open, and closed with defaultOpen false', async () => {
+      expect(state(await mountSuspended(ChatStackTrace, { props }))).toBe('open')
+      expect(state(await mountSuspended(ChatStackTrace, { props: { ...props, defaultOpen: false } }))).toBe('closed')
+    })
+
+    it('emits update:open when the reader toggles it', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+      await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+      expect(state(wrapper)).toBe('closed')
+      expect(wrapper.emitted('update:open')).toEqual([[false]])
+    })
+
+    it('follows a controlled open', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { ...props, open: false } })
+
+      expect(state(wrapper)).toBe('closed')
+
+      await wrapper.setProps({ open: true })
+
+      expect(state(wrapper)).toBe('open')
+    })
+
+    it('disables the trigger', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { ...props, disabled: true } })
+
+      expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeDefined()
+    })
+
+    it('unmounts the closed body with unmountOnHide', async () => {
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { ...props, defaultOpen: false, unmountOnHide: true } })
+
+      expect(wrapper.find('[data-slot="message"]').exists()).toBe(false)
+    })
+  })
+
+  it('has no live region of its own', async () => {
+    const wrapper = await mountSuspended(ChatStackTrace, { props })
+
+    expect(wrapper.find('[aria-live], [role="status"], [role="alert"], [role="log"]').exists()).toBe(false)
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(ChatStackTrace, { props: { ...props, frameTo: (frame: ChatStackTraceFrame) => `/files/${frame.file}` } })
+
+    await wrapper.find('[data-slot="internal"] [data-slot="trigger"]').trigger('click')
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})

@@ -1,0 +1,222 @@
+<script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import type { ComponentConfig, IconProps, LinkProps } from '@nuxt/ui'
+import theme from '#build/agent-ui/chat-stack-trace'
+import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue'
+import type { StackFrame } from '../utils/stack'
+
+type ChatStackTrace = ComponentConfig<typeof theme, AppConfig, 'chatStackTrace'>
+
+export interface ChatStackTraceFrame extends StackFrame {
+  /**
+   * Turns the frame into a link. Wins over `frameTo`.
+   */
+  to?: LinkProps['to']
+}
+
+export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon'> {
+  /**
+   * The stack as text, in the V8 format: the error, then one `at ...` line per frame.
+   */
+  stack?: string
+  /**
+   * The error. Replaces the one read from `stack`.
+   */
+  message?: string
+  /**
+   * The frames. Replaces the ones read from `stack`, for a stack in another format.
+   */
+  frames?: ChatStackTraceFrame[]
+  /**
+   * Turns a frame of the app into a link, for example to open the file in an editor.
+   * A frame is plain text when this returns nothing.
+   */
+  frameTo?: (frame: ChatStackTraceFrame) => LinkProps['to'] | undefined
+  /**
+   * The text content to display. Replaces the text built from `failedLabel`.
+   */
+  text?: string
+  /**
+   * The suffix text displayed after the main text.
+   */
+  suffix?: string
+  /**
+   * The text of the line. `{error}` is replaced with the first line of the error.
+   * @defaultValue 'Failed: {error}'
+   */
+  failedLabel?: string
+  /**
+   * The text of a frame of the app that has a function name. `{name}`, `{file}`, `{line}` and `{column}` are replaced.
+   * @defaultValue '{name} in {file}:{line}'
+   */
+  frameLabel?: string
+  /**
+   * The text of the line that holds the internal frames. `{count}` is replaced.
+   * Holds a singular and a plural form, separated by ` | `.
+   * @defaultValue '{count} framework frame | {count} framework frames'
+   */
+  internalLabel?: string
+  /**
+   * The accessible name of the block of internal frames when it scrolls and can take focus.
+   * @defaultValue 'Framework frames'
+   */
+  framesLabel?: string
+  /**
+   * The icon displayed next to the trigger.
+   * @defaultValue appConfig.ui.icons.error
+   * @IconifyIcon
+   */
+  icon?: IconProps['name']
+  /**
+   * The icon of a frame of the app.
+   * @defaultValue appConfig.ui.icons.stackFrame
+   * @IconifyIcon
+   */
+  frameIcon?: IconProps['name']
+  /**
+   * The icon of the line that holds the internal frames.
+   * @defaultValue appConfig.ui.icons.stackFrames
+   * @IconifyIcon
+   */
+  internalIcon?: IconProps['name']
+  class?: any
+  ui?: ChatStackTrace['slots']
+}
+
+export interface ChatStackTraceEmits extends ChatTraceLineEmits {}
+</script>
+
+<script setup lang="ts">
+import { computed, useTemplateRef } from 'vue'
+import { useEmitAsProps } from 'reka-ui'
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
+import { tv } from '@nuxt/ui/utils/tv'
+import { useScrollBlock } from '../composables/useScrollBlock'
+import { fillLabel } from '../utils/label'
+import { parseStack } from '../utils/stack'
+import UChatTrace from './ChatTrace.vue'
+import UChatTraceLine from './ChatTraceLine.vue'
+
+const _props = withDefaults(defineProps<ChatStackTraceProps>(), {
+  open: undefined,
+  defaultOpen: true,
+  unmountOnHide: false,
+  chevron: 'trailing',
+  failedLabel: 'Failed: {error}',
+  frameLabel: '{name} in {file}:{line}',
+  internalLabel: '{count} framework frame | {count} framework frames',
+  framesLabel: 'Framework frames'
+})
+const emits = defineEmits<ChatStackTraceEmits>()
+
+const props = useComponentProps('chatStackTrace', _props)
+const listeners = useEmitAsProps(emits)
+
+const appConfig = useAppConfig() as ChatStackTrace['AppConfig']
+
+// eslint-disable-next-line vue/no-dupe-keys
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatStackTrace || {}) })())
+
+const parsed = computed(() => parseStack(props.stack ?? ''))
+
+const resolvedMessage = computed(() => props.message ?? parsed.value.message)
+const resolvedFrames = computed<ChatStackTraceFrame[]>(() => props.frames ?? parsed.value.frames)
+
+const appFrames = computed(() => resolvedFrames.value.filter(frame => !frame.internal))
+const internalFrames = computed(() => resolvedFrames.value.filter(frame => frame.internal))
+
+// The line truncates, so it only takes the first line of the error and the body repeats all of it
+const resolvedText = computed(() => props.text ?? fillLabel(props.failedLabel, { error: resolvedMessage.value.split('\n')[0] }).trim())
+
+const frameIconName = computed(() => props.frameIcon || appConfig.ui.icons?.stackFrame)
+const internalIconName = computed(() => props.internalIcon || appConfig.ui.icons?.stackFrames)
+
+function getFrameText(frame: ChatStackTraceFrame) {
+  if (frame.file === undefined) return frame.text
+
+  const location = frame.line === undefined ? frame.file : `${frame.file}:${frame.line}`
+
+  return frame.name === undefined ? location : fillLabel(props.frameLabel, { name: frame.name, file: frame.file, line: frame.line, column: frame.column })
+}
+
+const lines = computed(() => appFrames.value.map((frame): ChatTraceLineProps => ({
+  text: getFrameText(frame),
+  icon: frameIconName.value,
+  to: frame.to ?? props.frameTo?.(frame)
+})))
+
+const internalText = computed(() => fillLabel(props.internalLabel, { count: internalFrames.value.length }, internalFrames.value.length))
+
+const hasBody = computed(() => !!resolvedMessage.value || resolvedFrames.value.length > 0)
+
+const internalRef = useTemplateRef<HTMLElement>('internalRef')
+const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(internalRef, () => props.framesLabel)
+</script>
+
+<template>
+  <UChatTraceLine
+    :text="resolvedText"
+    :suffix="props.suffix"
+    error
+    :error-icon="props.icon"
+    :open="props.open"
+    :default-open="props.defaultOpen"
+    :disabled="props.disabled"
+    :unmount-on-hide="props.unmountOnHide"
+    :chevron="props.chevron"
+    :chevron-icon="props.chevronIcon"
+    v-bind="listeners"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+  >
+    <template v-if="hasBody" #default>
+      <div data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+        <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
+        <p v-if="resolvedMessage" data-slot="message" dir="ltr" :class="ui.message({ class: props.ui?.message })">{{ resolvedMessage }}</p>
+
+        <UChatTrace v-if="resolvedFrames.length" data-slot="frames" :class="ui.frames({ class: props.ui?.frames })">
+          <UChatTraceLine
+            v-for="(line, index) in lines"
+            :key="index"
+            v-bind="line"
+            data-slot="frame"
+            :class="ui.frame({ class: props.ui?.frame })"
+          />
+
+          <UChatTraceLine
+            v-if="internalFrames.length"
+            :text="internalText"
+            :icon="internalIconName"
+            :unmount-on-hide="props.unmountOnHide"
+            :chevron="props.chevron"
+            :chevron-icon="props.chevronIcon"
+            data-slot="internal"
+            :class="ui.internal({ class: props.ui?.internal })"
+          >
+            <div data-slot="internalFrames" :class="ui.internalFrames({ class: props.ui?.internalFrames })">
+              <div
+                ref="internalRef"
+                data-slot="internalBody"
+                dir="ltr"
+                v-bind="scrollAttrs"
+                :class="ui.internalBody({ class: props.ui?.internalBody })"
+                :style="scrollShadowStyle"
+              >
+                <ol data-slot="internalList" :class="ui.internalList({ class: props.ui?.internalList })">
+                  <li
+                    v-for="(frame, index) in internalFrames"
+                    :key="index"
+                    data-slot="internalFrame"
+                    :class="ui.internalFrame({ class: props.ui?.internalFrame })"
+                  >
+                    {{ frame.text }}
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </UChatTraceLine>
+        </UChatTrace>
+      </div>
+    </template>
+  </UChatTraceLine>
+</template>

@@ -151,6 +151,8 @@ Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nux
 | `queueCompleted` | `i-lucide-list-checks` | The Completed section of `UChatQueue`. |
 | `terminal` | `i-lucide-terminal` | `UChatTerminal`. |
 | `sources` | `i-lucide-globe` | `UChatSources`. |
+| `stackFrame` | `i-lucide-file-code` | One of the caller's frames in `UChatStackTrace`. |
+| `stackFrames` | `i-lucide-layers` | The folded framework frames of `UChatStackTrace`. |
 
 The module adds them to `nuxt.options.appConfig.ui.icons` without overwriting a value the app already set. It mutates that object in place on purpose: Nuxt UI keeps a reference to it and generates the `appConfig.ui.icons` key union in `.nuxt/types/ui.d.ts` from its keys, so our keys are typed and autocompleted with no separate declaration file. Replacing the object instead of mutating it drops them from the union.
 
@@ -187,7 +189,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`), Stack Trace (`UChatStackTrace`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
@@ -746,7 +748,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 
 ## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
 
-Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label, `UChatSources`, `UChatChainOfThought`. What differs in the code is under As built for the batch.
+Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label, `UChatSources`, `UChatChainOfThought`, `UChatStackTrace`. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -1046,6 +1048,12 @@ The Vite section's list of our icon keys grows by these six.
 - **Chain of Thought: step icons.** A done step shows its own `icon`, or else the chain's. A running step shows the spinner and an error step the error icon, whatever its `icon` is, by the line's rule. The chain's `chevron` and `chevronIcon` are passed to the steps, which can expand here, where Task steps cannot.
 - **Chain of Thought: no steps yet.** With `streaming` and no steps the line reads "Working" with the spinner and is plain text, not a button, until the first step arrives.
 - **Chain of Thought playground.** The Replay example streams three tool calls and then the reply, with a result list, badges and a log in the `content` slot. Examples that hold one state for good, such as Running, carry the Static badge with the reason; their lines still open and close.
+- **Stack Trace: the parser is a util.** `src/runtime/utils/stack.ts` exports `parseStack`, internal like `fillLabel`, with its own spec in `test/utils`. A frame is internal when its text matches `node_modules` or `node:` at a word boundary. A name is read as written, so `new Client` and `Object.<anonymous>` are names, and a Windows path keeps its drive letter. `line` and `column` are numbers.
+- **Stack Trace: one more theme key.** `internalList`, the `ol`. The design had the scrolling element be the list. A scrolling block gets `role="region"` while it scrolls, which on an `ol` would replace its list role, so the element that scrolls, `internalBody`, is a `div` around the list. The keys are `root`, `wrapper`, `message`, `frames`, `frame`, `internal`, `internalFrames`, `internalBody`, `internalList`, `internalFrame`.
+- **Stack Trace: frame text.** A frame with a function name is `frameLabel`, which can also use `{column}`. A frame with a file and no name is `file:line`. A frame with neither is its raw text. `frameTo` is only asked about the caller's frames, never the internal ones, and a frame's own `to` wins over it.
+- **Stack Trace: nothing to show.** With no `stack`, `message` or `frames` the line reads "Failed:" and is plain text. It is still rendered, because the caller chose to show a failure.
+- **Stack Trace: the development check is tested.** Decision 2 for the batch. The README shows `toErrorText(error, dev)`, called as `toErrorText(error, import.meta.dev)`, under a warning. `test/readmeMappings.spec.ts` holds the same function, checks that the README shows it word for word, that the call passes `import.meta.dev`, that the warning comes before the code, and that with `dev` false the result holds the message and no frame.
+- **Stack Trace playground.** The Replay example runs two commands as `UChatTerminal` rows, and the second turns into a `UChatStackTrace` when it throws. The frame links example records the frame the reader followed. The disabled example carries the Static badge.
 
 ## Vue without Nuxt
 

@@ -60,5 +60,11 @@
       icon="i-lucide-list-tree"
       to="/chat-chain-of-thought"
     />
+    <UPageCard
+      title="ChatStackTrace"
+      description="A failed tool call and its stack frames."
+      icon="i-lucide-layers"
+      to="/chat-stack-trace"
+    />
   </UPageGrid>
 </template>

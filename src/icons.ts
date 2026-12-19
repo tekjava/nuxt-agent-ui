@@ -5,6 +5,8 @@ export default {
   queueCompleted: 'i-lucide-list-checks',
   terminal: 'i-lucide-terminal',
   sources: 'i-lucide-globe',
+  stackFrame: 'i-lucide-file-code',
+  stackFrames: 'i-lucide-layers',
   stepRunning: 'i-lucide-circle-dot',
   stepPending: 'i-lucide-circle'
 }

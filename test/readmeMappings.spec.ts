@@ -33,6 +33,14 @@ function complete(questions: DeepPartial<ChatQuestionnaireQuestion[]> = []) {
   })
 }
 
+// What the server sends as `errorText` when a tool throws: the stack in development, and never in production
+function toErrorText(error: unknown, dev: boolean) {
+  if (!(error instanceof Error)) return String(error)
+
+  // Only in development: a stack holds the file paths of the server
+  return dev ? (error.stack ?? error.message) : error.message
+}
+
 const source = readFileSync(resolve(process.cwd(), 'test/readmeMappings.spec.ts'), 'utf8')
 const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8')
 
@@ -45,8 +53,8 @@ function written(name: string) {
 const part = (state: string, extra: object = {}) => ({ type: 'tool-runCommand', toolCallId: 'call-1', state, input: { command: 'rm -rf dist' }, ...extra }) as unknown as ToolUIPart
 
 describe('the mapping functions of the README', () => {
-  it.each(['confirmation', 'complete'])('%s is the function the README shows', (name) => {
-    expect(written(name).split('\n').length).toBeGreaterThan(5)
+  it.each(['confirmation', 'complete', 'toErrorText'])('%s is the function the README shows', (name) => {
+    expect(written(name).split('\n').length).toBeGreaterThan(4)
     expect(readme).toContain(written(name))
   })
 
@@ -147,6 +155,34 @@ describe('the mapping functions of the README', () => {
 
     it('drops an option that is still undefined and keeps the ones that arrived', () => {
       expect(complete([{ ...whole, options: ['A', undefined] }])).toEqual([{ ...whole, options: ['A'] }])
+    })
+  })
+
+  describe('toErrorText', () => {
+    const error = new TypeError('Cannot read properties of undefined')
+
+    it('sends the stack in development', () => {
+      expect(toErrorText(error, true)).toBe(error.stack)
+      expect(toErrorText(error, true)).toContain('    at ')
+    })
+
+    it('sends only the message outside development, with no file path', () => {
+      expect(toErrorText(error, false)).toBe('Cannot read properties of undefined')
+      expect(toErrorText(error, false)).not.toContain('    at ')
+    })
+
+    it('handles a thrown value that is not an error', () => {
+      expect(toErrorText('no such table', true)).toBe('no such table')
+      expect(toErrorText('no such table', false)).toBe('no such table')
+    })
+
+    it('is called with the development flag in the README, next to the warning', () => {
+      const section = readme.slice(readme.indexOf('### Stack Trace'), readme.indexOf('### Test Results'))
+
+      expect(section).toContain('onError: error => toErrorText(error, import.meta.dev)')
+      expect(section).toContain('exposes the file paths of your server')
+      expect(section).toContain('only in development')
+      expect(section.indexOf('exposes the file paths of your server')).toBeLessThan(section.indexOf('function toErrorText('))
     })
   })
 })

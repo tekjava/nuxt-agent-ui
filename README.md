@@ -25,6 +25,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatQuestionnaire` | Available |
 | `UChatSources` | Available |
 | `UChatChainOfThought` | Available |
+| `UChatStackTrace` | Available |
 
 ## Install
 
@@ -797,6 +798,77 @@ function isThinking(message: UIMessage, isLast: boolean, status: string) {
 }
 ```
 
+### Stack Trace
+
+`UChatStackTrace` is a tool call that failed, with its stack. The error is the title. Open, it shows the whole error, then your own frames as lines, then the frames of dependencies and of the runtime folded into one line.
+
+```vue
+<script setup lang="ts">
+const stack = `TypeError: Cannot read properties of undefined (reading 'email')
+    at seedUsers (prisma/seed.ts:27:34)
+    at main (prisma/seed.ts:51:9)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)`
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatStackTrace :stack="stack" />
+  </UChatTrace>
+</template>
+```
+
+Pass the stack as text and the component reads it: the lines before the first `at ...` line are the error, and each later line is a frame. A frame is internal when it mentions `node_modules` or `node:`. A line it cannot read is kept as it is, so nothing is lost. For a stack in another format, pass `message` and `frames` yourself: a frame is `{ text, name, file, line, column, internal, to }`.
+
+- The title is `failed-label`, `'Failed: {error}'`, with the first line of the error. `text` replaces it. The title truncates, which is why the body repeats the error in full.
+- A frame of yours reads `'{name} in {file}:{line}'`, the `frame-label` prop. It is plain text unless you give it a target: return one from `frame-to`, for example ``:frame-to="frame => `vscode://file/${root}/${frame.file}:${frame.line}`"``, or set `to` on a frame.
+- The folded line counts the internal frames (`internal-label`) and opens onto them in a block that scrolls sideways.
+- It starts open (`default-open` is `true`), because a truncated title rarely says enough. `open` and `update:open` work as on a trace line.
+
+With the AI SDK, a tool that throws ends in the state `output-error`, and `errorText` goes in `stack`:
+
+```vue
+<UChatStackTrace v-if="part.state === 'output-error'" :stack="part.errorText" />
+```
+
+By default `errorText` is only the error message, with no frames, and the component then shows the error alone. The server can send the stack through the `onError` option of `toUIMessageStream`.
+
+> [!WARNING]
+> Sending the stack exposes the file paths of your server, and the names of its functions and dependencies, to everyone who uses the chat. Do it only in development. The example below checks for development itself and sends the bare message everywhere else. Do not remove that check.
+
+```ts
+// server/api/chat.post.ts
+import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse } from 'ai'
+import { tools } from '#shared/utils/tools'
+
+function toErrorText(error: unknown, dev: boolean) {
+  if (!(error instanceof Error)) return String(error)
+
+  // Only in development: a stack holds the file paths of the server
+  return dev ? (error.stack ?? error.message) : error.message
+}
+
+export default defineEventHandler(async (event) => {
+  const { messages } = await readBody(event)
+
+  const result = streamText({
+    model: 'anthropic/claude-sonnet-5.5',
+    messages: await convertToModelMessages(messages),
+    tools
+  })
+
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({
+      stream: result.stream,
+      // `import.meta.dev` is true only under `nuxt dev`. Outside Nuxt, use `process.env.NODE_ENV === 'development'`
+      onError: error => toErrorText(error, import.meta.dev)
+    })
+  })
+})
+```
+
+`import.meta.dev` is replaced with `false` in a production build, so the branch that returns the stack is not reachable there.
+
 ### With the AI SDK
 
 The AI SDK notes in this README target AI SDK v7. The part types, tool states and fields they read have the same names in v6, which Nuxt UI also accepts.
@@ -848,7 +920,7 @@ const messages = shallowRef<Message[]>([{
 
 ## Theme
 
-Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal` and `sources`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
+Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal`, `sources`, `stackFrame` and `stackFrames`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
 
 ```ts
 // app/app.config.ts

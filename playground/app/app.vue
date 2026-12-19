@@ -9,7 +9,8 @@ const items = [
   { label: 'ChatConfirmation', to: '/chat-confirmation' },
   { label: 'ChatQuestionnaire', to: '/chat-questionnaire' },
   { label: 'ChatSources', to: '/chat-sources' },
-  { label: 'ChatChainOfThought', to: '/chat-chain-of-thought' }
+  { label: 'ChatChainOfThought', to: '/chat-chain-of-thought' },
+  { label: 'ChatStackTrace', to: '/chat-stack-trace' }
 ]
 </script>
 

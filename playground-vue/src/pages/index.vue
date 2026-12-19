@@ -55,6 +55,13 @@ const questions: ChatQuestionnaireQuestion[] = [{
 // A chain lists the steps taken so far, and a step that is done opens onto its detail
 const thoughts = computed<ChatChainOfThoughtStep[]>(() => taken.value.map(step => step.status === 'done' ? { ...step, content: `Done: ${step.text}` } : step))
 
+// The command fails once the replay ends, and its line becomes a stack trace
+const stack = `TypeError: Cannot read properties of undefined (reading 'email')
+    at seedUsers (prisma/seed.ts:27:34)
+    at main (prisma/seed.ts:51:9)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)`
+
 // The sources arrive one by one, and the repeated address is shown once
 const cited: ChatSource[] = [
   { url: 'https://base-ui.com/react/components/dialog', title: 'Dialog' },
@@ -196,6 +203,13 @@ onBeforeUnmount(() => clearInterval(timer))
     <UPageCard title="ChatChainOfThought" variant="subtle">
       <UChatTrace>
         <UChatChainOfThought :steps="thoughts" :streaming="streaming" />
+      </UChatTrace>
+    </UPageCard>
+
+    <UPageCard title="ChatStackTrace" variant="subtle">
+      <UChatTrace>
+        <UChatTerminal v-if="streaming" command="pnpm prisma db seed" streaming />
+        <UChatStackTrace v-else :stack="stack" :frame-to="frame => frame.file ? `#${frame.file}:${frame.line}` : undefined" />
       </UChatTrace>
     </UPageCard>
 
