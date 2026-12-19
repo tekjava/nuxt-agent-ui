@@ -123,6 +123,18 @@ describe('ChatTerminal', () => {
     expect(wrapper.find('[data-slot="body"]').element.textContent).toBe(output)
   })
 
+  it('does not wrap the output and scrolls it both ways inside the block', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, output: `${'x'.repeat(400)}\nshort`, defaultOpen: true } })
+    const classes = wrapper.find('[data-slot="output"]').classes()
+
+    expect(classes).toContain('whitespace-pre')
+    expect(classes).toContain('overflow-auto')
+    expect(classes).toContain('max-h-64')
+    expect(classes).not.toContain('whitespace-pre-wrap')
+    expect(classes).not.toContain('wrap-break-word')
+    expect(wrapper.find('[data-slot="output"]').element.textContent).toBe(`${'x'.repeat(400)}\nshort`)
+  })
+
   it('is a plain line until there is output', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, streaming: true } })
 

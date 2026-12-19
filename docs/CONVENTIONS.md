@@ -347,7 +347,7 @@ A shell command, with its output streaming in underneath.
 - **Title:** `runningLabel` while `streaming`, `failedLabel` on `error`, `exitedLabel` when `exitCode` is not `0`, otherwise `ranLabel`.
 - **Slots:** `default` (replaces the output text inside the `pre`).
 - **Emits:** `update:open`.
-- **Theme keys (`chatTerminal`):** `root`, `output`. `output` is the block: monospace, small, wrapped, `max-h-64` with its own scroll, on `bg-muted` with `border-muted` like Nuxt UI's `ProsePre`.
+- **Theme keys (`chatTerminal`):** `root`, `output`. `output` is the block: monospace, small, not wrapped (`whitespace-pre`), scrolling both ways inside itself with `max-h-64`, on `bg-muted` with `border-muted` like Nuxt UI's `ProsePre`.
 - **Reuses:** `UChatTraceLine`.
 - **Icon keys added:** `terminal` (`i-lucide-terminal`).
 - **English text:** `runningLabel` (`'Running {command}'`), `ranLabel` (`'Ran {command}'`), `exitedLabel` (`'{command} exited with code {code}'`), `failedLabel` (`'Failed to run {command}'`).
@@ -397,6 +397,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 - **Queue and a stopped todo.** In the source a todo left in progress keeps its dot icon when the chat stops and only stops shimmering. Here it goes back to the pending icon, by the rule above.
 - **Queue pending todos are not dimmed.** The source dims pending plan steps but not pending todos, and `UChatQueue` follows it: it does not set `pending` on the line.
 - **Task step icons.** A failed step shows the error icon, because the line swaps its icon on `error`. The source step has no icon and only turns red.
+- **Terminal output does not wrap.** Changed after the browser review: the block is `whitespace-pre` with `overflow-auto`, so columns of output stay aligned and a long line scrolls sideways. `ProsePre` in 4.13.3 has `overflow-x-auto` but also `whitespace-pre-wrap wrap-break-word`, so it wraps; here we differ from it on purpose.
 - **Terminal output.** A `pre` with `tabindex="0"`, so a scrolling block can be reached from the keyboard, as the source's Code Block does. Text typed in the default slot of a template loses its line breaks to the Vue compiler, so bind it.
 - **`defaultOpen` with `autoOpen`.** As in `ChatReasoning`, a line mounted while its work runs opens even with `defaultOpen` false. Use `autoOpen` false to keep it closed.
 - **Tests.** Each component has one spec that runs in both the `nuxt` and `vue` Vitest projects, with a snapshot file per project. The auto open tests switch to fake timers after mounting, because `mountSuspended` does not resolve under them in the `nuxt` project.

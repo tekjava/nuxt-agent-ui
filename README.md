@@ -306,7 +306,7 @@ The text is built from `command` and the state:
 
 The last two also turn the line to the error color. The terminal icon stays in every state. `{command}` and `{code}` are replaced in the label props, and `text` replaces the built text altogether.
 
-The output is plain text in a block that scrolls once it is taller than `max-h-64`. ANSI colors are not interpreted. Use the default slot to render the output yourself: it sits inside the same block, so bind multi-line text instead of typing it in the template, where Vue collapses line breaks. The line does not expand until there is output.
+The output is plain text in a block. Lines are not wrapped: a long line scrolls sideways inside the block, and the block scrolls down once it is taller than `max-h-64`. ANSI colors are not interpreted. Use the default slot to render the output yourself: it sits inside the same block, so bind multi-line text instead of typing it in the template, where Vue collapses line breaks. The line does not expand until there is output.
 
 A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends, unless the reader toggled it meanwhile. A command that failed, with `error` or an exit code other than `0`, stays open. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
 

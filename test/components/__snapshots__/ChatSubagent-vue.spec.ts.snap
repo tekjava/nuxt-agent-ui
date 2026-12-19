@@ -140,7 +140,7 @@ exports[`ChatSubagent > renders with default slot correctly 1`] = `
             </button>
             <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
               <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word outline-primary/25 focus-visible:border-primary focus-visible:outline-3">README.md</pre>
+                <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><pre data-slot="output" dir="ltr" tabindex="0" class="max-h-64 overflow-auto rounded-md border border-muted bg-muted px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre outline-primary/25 focus-visible:border-primary focus-visible:outline-3">README.md</pre>
               </div>
             </div>
           </div>
