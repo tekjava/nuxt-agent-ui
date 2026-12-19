@@ -164,6 +164,162 @@ describe('ChatTestResults', () => {
       expect(suites(wrapper)[0].attributes('data-state')).toBe('open')
     })
 
+    describe('when results stream in', () => {
+      const passingPayment: ChatTestSuite = { name: payment.name, tests: payment.tests!.slice(0, 1) }
+
+      it('keeps the same elements when the first failure of a suite arrives', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [cart, passingPayment], streaming: true, defaultOpen: true } })
+        const before = suites(wrapper).map(suite => suite.element)
+        const row = tests(wrapper)[3].element
+
+        await wrapper.setProps({ suites: [cart, payment] })
+
+        expect(suites(wrapper).map(suite => suite.element)).toEqual(before)
+        expect(suites(wrapper)[0].element).toBe(before[0])
+        expect(suites(wrapper)[1].element).toBe(before[1])
+        expect(tests(wrapper)[3].element).toBe(row)
+        expect(suites(wrapper).map(suite => suite.attributes('data-state'))).toEqual(['closed', 'open'])
+      })
+
+      it('leaves a suite closed when the reader closed it before its first failure', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [passingPayment], streaming: true, defaultOpen: true } })
+        const trigger = () => suites(wrapper)[0].find('[data-slot="trigger"]')
+
+        await trigger().trigger('click')
+        await trigger().trigger('click')
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('closed')
+
+        await wrapper.setProps({ suites: [payment] })
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('closed')
+      })
+
+      it('leaves a suite open when the reader opened it before its first failure', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [passingPayment], streaming: true, defaultOpen: true } })
+
+        await suites(wrapper)[0].find('[data-slot="trigger"]').trigger('click')
+        await wrapper.setProps({ suites: [payment] })
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('open')
+      })
+
+      it('keeps the focus on the trigger of a suite when its first failure arrives', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [cart, passingPayment], streaming: true, defaultOpen: true }, attachTo: document.body })
+        const trigger = suites(wrapper)[1].find('[data-slot="trigger"]').element as HTMLElement
+
+        trigger.focus()
+
+        expect(document.activeElement).toBe(trigger)
+
+        await wrapper.setProps({ suites: [cart, payment] })
+
+        expect(document.activeElement).toBe(trigger)
+        expect(suites(wrapper)[1].find('[data-slot="trigger"]').element).toBe(trigger)
+        expect(suites(wrapper)[1].attributes('data-state')).toBe('open')
+
+        wrapper.unmount()
+      })
+
+      it('keeps the focus on a test of a suite when another test of it fails', async () => {
+        const first: ChatTestSuite = { name: payment.name, tests: [payment.tests![1]!] }
+        const second: ChatTestSuite = { name: payment.name, tests: [payment.tests![1]!, { name: 'refunds twice', status: 'failed', error: 'Expected 1 refund' }] }
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [first], streaming: true }, attachTo: document.body })
+        const trigger = tests(wrapper)[0].find('[data-slot="trigger"]').element as HTMLElement
+
+        trigger.focus()
+        await wrapper.setProps({ suites: [second] })
+
+        expect(document.activeElement).toBe(trigger)
+
+        wrapper.unmount()
+      })
+
+      it('keeps the scroll position of an error block when its suite changes', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [payment], streaming: true } })
+        const kept = wrapper.find('[data-slot="errorBody"]').element
+
+        kept.scrollTop = 40
+
+        await wrapper.setProps({ suites: [{ name: payment.name, tests: [...payment.tests!, { name: 'voids a charge', status: 'passed' as const }] }] })
+
+        expect(wrapper.find('[data-slot="errorBody"]').element).toBe(kept)
+        expect(kept.scrollTop).toBe(40)
+      })
+
+      it('stays open and mounted when a preliminary output flips a suite back to passing', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [cart, payment], streaming: true } })
+        const element = suites(wrapper)[1].element
+
+        await wrapper.setProps({ suites: [cart, passingPayment] })
+
+        expect(suites(wrapper)[1].element).toBe(element)
+        expect(suites(wrapper)[1].attributes('data-state')).toBe('open')
+        expect(suites(wrapper)[1].find('[data-slot="trigger"]').classes()).not.toContain('text-error')
+
+        await wrapper.setProps({ suites: [cart, payment] })
+
+        expect(suites(wrapper)[1].element).toBe(element)
+        expect(suites(wrapper)[1].attributes('data-state')).toBe('open')
+      })
+
+      it('keeps the reader\'s toggle through a flip back to passing and a second failure', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [payment], streaming: true } })
+
+        await suites(wrapper)[0].find('[data-slot="trigger"]').trigger('click')
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('closed')
+
+        await wrapper.setProps({ suites: [passingPayment] })
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('closed')
+
+        await wrapper.setProps({ suites: [payment] })
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('closed')
+      })
+
+      it('opens a suite again for a second failure when it was never toggled and is closed', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [passingPayment], streaming: true, defaultOpen: true } })
+
+        await wrapper.setProps({ suites: [payment] })
+        await wrapper.setProps({ suites: [passingPayment] })
+        await wrapper.setProps({ suites: [payment] })
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('open')
+      })
+
+      it('knows a suite by its name: its state and its element follow it when the order changes', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [cart, payment], streaming: true } })
+        const [first, second] = suites(wrapper).map(suite => suite.element)
+
+        await suites(wrapper)[0].find('[data-slot="trigger"]').trigger('click')
+        await wrapper.setProps({ suites: [payment, cart] })
+
+        expect(suites(wrapper).map(suite => suite.element)).toEqual([second, first])
+        expect(suites(wrapper)[1].element).toBe(first)
+        expect(suites(wrapper).map(suite => suite.attributes('data-state'))).toEqual(['open', 'open'])
+      })
+
+      it('gives two suites with one name a state each', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [cart, { ...cart }], defaultOpen: true } })
+
+        await suites(wrapper)[1].find('[data-slot="trigger"]').trigger('click')
+
+        expect(suites(wrapper).map(suite => suite.attributes('data-state'))).toEqual(['closed', 'open'])
+      })
+
+      it('does not emit update:open for a suite', async () => {
+        const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [passingPayment], streaming: true, defaultOpen: true } })
+
+        await wrapper.setProps({ suites: [payment] })
+        await suites(wrapper)[0].find('[data-slot="trigger"]').trigger('click')
+
+        expect(suites(wrapper)[0].attributes('data-state')).toBe('closed')
+        expect(wrapper.emitted('update:open')).toBeUndefined()
+      })
+    })
+
     it('renders a suite with no tests yet as plain text', async () => {
       const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [{ name: 'cart.test.ts' }], defaultOpen: true } })
 

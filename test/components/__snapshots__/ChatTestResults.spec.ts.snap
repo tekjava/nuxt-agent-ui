@@ -11,7 +11,6 @@ exports[`ChatTestResults > renders with a failed test correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -121,7 +120,6 @@ exports[`ChatTestResults > renders with autoOpen false correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -231,7 +229,6 @@ exports[`ChatTestResults > renders with chevron leading correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
             <!--v-if-->
@@ -341,7 +338,6 @@ exports[`ChatTestResults > renders with class correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -451,7 +447,6 @@ exports[`ChatTestResults > renders with defaultOpen false correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -574,7 +569,6 @@ exports[`ChatTestResults > renders with error slot correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -684,7 +678,6 @@ exports[`ChatTestResults > renders with every test passed and defaultOpen correc
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -744,7 +737,6 @@ exports[`ChatTestResults > renders with every test passed correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -804,7 +796,6 @@ exports[`ChatTestResults > renders with icons correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -914,7 +905,6 @@ exports[`ChatTestResults > renders with labels correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts (3 essais)</span>
             <!--v-if-->
@@ -1024,7 +1014,6 @@ exports[`ChatTestResults > renders with one test correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="test" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">creates a user</span><span data-slot="statusLabel" class="sr-only"> (passed)</span>
           <!--v-if-->
@@ -1052,7 +1041,6 @@ exports[`ChatTestResults > renders with streaming and the suites so far correctl
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -1124,7 +1112,6 @@ exports[`ChatTestResults > renders with suffix correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -1234,7 +1221,6 @@ exports[`ChatTestResults > renders with suites and tests correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -1317,7 +1303,6 @@ exports[`ChatTestResults > renders with tests and no suites correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="test" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">creates a user</span><span data-slot="statusLabel" class="sr-only"> (passed)</span>
           <!--v-if-->
@@ -1359,7 +1344,6 @@ exports[`ChatTestResults > renders with text correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-2">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->
@@ -1469,7 +1453,6 @@ exports[`ChatTestResults > renders with ui correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
       <div data-slot="suites" class="flex w-full min-w-0 flex-col gap-1">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <div data-state="closed" data-slot="suite" class="flex w-full min-w-0 flex-col ps-1"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-code size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">cart.test.ts, 3 tests</span>
             <!--v-if-->

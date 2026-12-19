@@ -931,6 +931,7 @@ The counts are built from `count-label`, `failed-count-label` and `skipped-count
 - A passed test is a plain line with a check. A skipped test says "Skipped ..." in its text. A failed test is in the error color, and with an `error` it expands onto it in a block that wraps and scrolls. The `error` slot, with `{ test, suite }`, replaces the text in that block.
 - Passed and failed tests differ only by icon and color, so each ends with a hidden "(passed)" or "(failed)" for screen readers: `test-passed-label` and `test-failed-label`.
 - A run with a failed test starts open, down to the failure: the run, the suite that holds it and the failed test. A run where everything passed starts closed. Results that arrive later with a failure open the run then. `auto-open` set to `false` turns both off, `default-open` decides the first state when you give it, and once the reader opens or closes the run it stays as they left it. Nothing closes it by itself.
+- A suite opens when its first failure streams in, in place: the reader's focus and what they opened under it are kept. A suite the reader has opened or closed stays as they left it. Suites are known by `name`, so give each a name of its own.
 
 With the AI SDK, run the tests as a tool whose output has the shape of the props, `{ suites: [{ name, tests: [{ name, status, error }] }] }`, and bind it as it is:
 

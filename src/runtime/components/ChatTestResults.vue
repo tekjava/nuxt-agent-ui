@@ -168,7 +168,7 @@ export interface ChatTestResultsSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, h } from 'vue'
+import { computed, h, reactive, watch } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
@@ -228,20 +228,60 @@ function formatCounts({ total, failed, skipped }: ReturnType<typeof count>) {
 
 const suiteIconName = computed(() => props.suiteIcon || appConfig.ui.icons?.testSuite)
 
-const suiteLines = computed(() => (props.suites ?? []).map((suite) => {
-  const counts = count(suite.tests)
+const suiteLines = computed(() => {
+  const seen = new Map<string, number>()
 
-  return {
-    suite,
-    failed: counts.failed > 0,
-    line: {
-      text: fillLabel(props.suiteLabel, { name: suite.name, counts: formatCounts(counts) }),
-      icon: suiteIconName.value,
-      error: counts.failed > 0,
-      errorIcon: suiteIconName.value
-    } satisfies ChatTraceLineProps
+  return (props.suites ?? []).map((suite) => {
+    const counts = count(suite.tests)
+    // A suite is known by its name. Two suites with one name get a number, so each keeps a key of its own
+    const repeats = seen.get(suite.name) ?? 0
+    seen.set(suite.name, repeats + 1)
+
+    return {
+      suite,
+      key: repeats ? `${suite.name} ${repeats}` : suite.name,
+      failed: counts.failed > 0,
+      line: {
+        text: fillLabel(props.suiteLabel, { name: suite.name, counts: formatCounts(counts) }),
+        icon: suiteIconName.value,
+        error: counts.failed > 0,
+        errorIcon: suiteIconName.value
+      } satisfies ChatTraceLineProps
+    }
+  })
+})
+
+// The open state of each suite is held here, by key, so a suite never has to be mounted again to open.
+// As in `useAutoOpen`: a suite opens when its first failure arrives, nothing closes it by itself,
+// and the reader's toggle ends the automatic opening for the life of the component
+const suiteStates = reactive(new Map<string, { open: boolean, failed: boolean, toggled: boolean }>())
+
+watch(suiteLines, (lines) => {
+  for (const { key, failed } of lines) {
+    const state = suiteStates.get(key)
+
+    if (!state) {
+      suiteStates.set(key, { open: failed, failed, toggled: false })
+    } else if (state.failed !== failed) {
+      if (failed && !state.toggled) state.open = true
+
+      state.failed = failed
+    }
   }
-}))
+}, { immediate: true })
+
+function isSuiteOpen(key: string) {
+  return suiteStates.get(key)?.open ?? false
+}
+
+function setSuiteOpen(key: string, value: boolean) {
+  const state = suiteStates.get(key)
+
+  if (state) {
+    state.open = value
+    state.toggled = true
+  }
+}
 
 const summary = computed(() => count([...(props.suites ?? []).flatMap(suite => suite.tests ?? []), ...(props.tests ?? [])]))
 
@@ -328,17 +368,17 @@ const { open, onUpdateOpen } = useAutoOpen({
   >
     <template v-if="hasResults" #default>
       <UChatTrace data-slot="suites" :class="ui.suites({ class: props.ui?.suites })">
-        <!-- The key changes with the first failure, so a suite that was closed mounts again, open -->
         <UChatTraceLine
-          v-for="({ suite, failed, line }, index) in suiteLines"
-          :key="`${index}-${failed}`"
+          v-for="{ suite, key, line } in suiteLines"
+          :key="key"
           v-bind="line"
-          :default-open="failed"
+          :open="isSuiteOpen(key)"
           :unmount-on-hide="props.unmountOnHide"
           :chevron="props.chevron"
           :chevron-icon="props.chevronIcon"
           data-slot="suite"
           :class="ui.suite({ class: props.ui?.suite })"
+          @update:open="setSuiteOpen(key, $event)"
         >
           <template v-if="suite.tests?.length" #default>
             <UChatTrace data-slot="tests" :class="ui.tests({ class: props.ui?.tests })">
