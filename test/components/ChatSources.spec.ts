@@ -1,0 +1,193 @@
+import { describe, it, expect } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatSources from '../../src/runtime/components/ChatSources.vue'
+import type { ChatSource } from '../../src/runtime/components/ChatSources.vue'
+import { iconName, renderEach } from '../component-render'
+
+describe('ChatSources', () => {
+  const sources: ChatSource[] = [
+    { url: 'https://docs.astro.build/en/install-and-setup/', title: 'Install Astro' },
+    { url: 'https://www.npmjs.com/package/create-astro', title: 'create-astro' },
+    { url: 'https://pnpm.io/cli/create' }
+  ]
+
+  const props = { sources }
+
+  const state = (wrapper: { find: (selector: string) => { attributes: (key: string) => string | undefined } }) => wrapper.find('[data-slot="root"]').attributes('data-state')
+  const title = (wrapper: { find: (selector: string) => { text: () => string } }) => wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()
+  const items = (wrapper: { findAll: (selector: string) => any[] }) => wrapper.findAll('[data-slot="item"]')
+
+  renderEach(ChatSources, [
+    // Props
+    ['with sources', { props }],
+    ['with defaultOpen', { props: { ...props, defaultOpen: true } }],
+    ['with one source', { props: { sources: sources.slice(0, 1), defaultOpen: true } }],
+    ['with text', { props: { ...props, text: 'Read 3 pages' } }],
+    ['with suffix', { props: { ...props, suffix: '2s' } }],
+    ['with label', { props: { ...props, label: '{count} source utilisée | {count} sources utilisées' } }],
+    ['with icon', { props: { ...props, icon: 'i-lucide-link' } }],
+    ['with target', { props: { ...props, target: '_self' as const, defaultOpen: true } }],
+    ['with externalIcon and externalLabel', { props: { ...props, defaultOpen: true, externalIcon: 'i-lucide-external-link', externalLabel: '(new tab)' } }],
+    ['with a source icon and suffix', { props: { sources: [{ ...sources[0], icon: 'i-lucide-book', suffix: 'docs' }], defaultOpen: true } }],
+    ['with a source that has no url', { props: { sources: [{ title: 'Quarterly report', suffix: 'report.pdf' }], defaultOpen: true } }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
+    ['without sources', { props: {} }],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, defaultOpen: true, ui: { items: 'gap-1', item: 'ps-1' } } }]
+  ])
+
+  it('renders nothing without sources', async () => {
+    expect((await mountSuspended(ChatSources)).find('[data-slot="root"]').exists()).toBe(false)
+    expect((await mountSuspended(ChatSources, { props: { sources: [] } })).find('[data-slot="root"]').exists()).toBe(false)
+  })
+
+  it('counts the sources in the title, in the singular for one', async () => {
+    expect(title(await mountSuspended(ChatSources, { props }))).toBe('Used 3 sources')
+    expect(title(await mountSuspended(ChatSources, { props: { sources: sources.slice(0, 1) } }))).toBe('Used 1 source')
+  })
+
+  it('fills the label, and lets text replace it', async () => {
+    expect(title(await mountSuspended(ChatSources, { props: { ...props, label: 'Sources: {count}' } }))).toBe('Sources: 3')
+    expect(title(await mountSuspended(ChatSources, { props: { ...props, text: 'Read 3 pages' } }))).toBe('Read 3 pages')
+  })
+
+  it('starts closed, and opens with defaultOpen', async () => {
+    expect(state(await mountSuspended(ChatSources, { props }))).toBe('closed')
+    expect(state(await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } }))).toBe('open')
+  })
+
+  it('emits update:open when the reader toggles it', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('follows a controlled open', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, open: true } })
+
+    expect(state(wrapper)).toBe('open')
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it('renders each source as a link that opens in a new tab and says so', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } })
+    const links = items(wrapper).map(item => item.find('[data-slot="trigger"]'))
+
+    expect(links.map(link => link.element.tagName)).toEqual(['A', 'A', 'A'])
+    expect(links.map(link => link.attributes('href'))).toEqual(sources.map(source => source.url))
+    expect(links.map(link => link.attributes('target'))).toEqual(['_blank', '_blank', '_blank'])
+    expect(links[0]!.find('[data-slot="externalLabel"]').text()).toBe('(opens in a new tab)')
+    expect(iconName(items(wrapper)[0], '[data-slot="externalIcon"]')).toBe('i-lucide-arrow-up-right')
+  })
+
+  it('has no new tab text when the links open in the same tab', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, target: '_self' as const, defaultOpen: true } })
+
+    expect(items(wrapper)[0].find('[data-slot="trigger"]').attributes('target')).toBe('_self')
+    expect(wrapper.find('[data-slot="externalLabel"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="externalIcon"]').exists()).toBe(false)
+  })
+
+  it('falls back to the hostname for a source without a title', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } })
+
+    expect(items(wrapper).map(item => item.find('[data-slot="label"]').text())).toEqual(['Install Astro', 'create-astro', 'pnpm.io'])
+  })
+
+  it('shows a url once, keeps the first, and counts what it shows', async () => {
+    const wrapper = await mountSuspended(ChatSources, {
+      props: {
+        defaultOpen: true,
+        sources: [sources[0]!, sources[1]!, { url: sources[0]!.url, title: 'Install Astro again' }, sources[2]!]
+      }
+    })
+
+    expect(title(wrapper)).toBe('Used 3 sources')
+    expect(items(wrapper).map(item => item.find('[data-slot="label"]').text())).toEqual(['Install Astro', 'create-astro', 'pnpm.io'])
+  })
+
+  it('keeps every source that has no url', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ title: 'Report' }, { title: 'Report' }] } })
+
+    expect(title(wrapper)).toBe('Used 2 sources')
+    expect(items(wrapper).map(item => item.find('[data-slot="trigger"]').element.tagName)).toEqual(['SPAN', 'SPAN'])
+  })
+
+  it.each([
+    ['javascript:alert(1)'],
+    ['JavaScript:alert(1)'],
+    ['data:text/html,<script>alert(1)</script>'],
+    ['vbscript:msgbox(1)'],
+    ['file:///etc/passwd'],
+    ['mailto:someone@example.com']
+  ])('does not link %s', async (url) => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url, title: 'Click me' }] } })
+    const trigger = items(wrapper)[0].find('[data-slot="trigger"]')
+
+    expect(trigger.element.tagName).toBe('SPAN')
+    expect(wrapper.find('a').exists()).toBe(false)
+    expect(wrapper.html()).not.toContain('href')
+    expect(trigger.find('[data-slot="label"]').text()).toBe('Click me')
+  })
+
+  it('shows the url itself when it has no title and cannot be read', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: 'not a url' }] } })
+
+    expect(items(wrapper)[0].find('[data-slot="label"]').text()).toBe('not a url')
+  })
+
+  it('links a relative url', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: '/docs/install', title: 'Install' }] } })
+
+    expect(items(wrapper)[0].find('[data-slot="trigger"]').attributes('href')).toBe('/docs/install')
+  })
+
+  it('takes source parts of the AI SDK as they are', async () => {
+    const parts = [
+      { type: 'source-url' as const, sourceId: 'source-1', url: 'https://pnpm.io/cli/install', title: 'pnpm install' },
+      { type: 'source-url' as const, sourceId: 'source-2', url: 'https://pnpm.io/git' },
+      { type: 'source-document' as const, sourceId: 'source-3', mediaType: 'application/pdf', title: 'Handbook', filename: 'handbook.pdf' }
+    ]
+    const wrapper = await mountSuspended(ChatSources, { props: { sources: parts, defaultOpen: true } })
+
+    expect(title(wrapper)).toBe('Used 3 sources')
+    expect(items(wrapper).map(item => item.find('[data-slot="label"]').text())).toEqual(['pnpm install', 'pnpm.io', 'Handbook'])
+    expect(items(wrapper).map(item => item.find('[data-slot="trigger"]').element.tagName)).toEqual(['A', 'A', 'SPAN'])
+  })
+
+  it('uses the sources icon, and the icon prop over it', async () => {
+    expect(iconName(await mountSuspended(ChatSources, { props }), '[data-slot="trigger"] [data-slot="leadingIcon"]')).toBe('i-lucide-globe')
+    expect(iconName(await mountSuspended(ChatSources, { props: { ...props, icon: 'i-lucide-link' } }), '[data-slot="trigger"] [data-slot="leadingIcon"]')).toBe('i-lucide-link')
+  })
+
+  it('disables the trigger', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, disabled: true } })
+
+    expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeDefined()
+  })
+
+  it('unmounts the closed list with unmountOnHide', async () => {
+    expect((await mountSuspended(ChatSources, { props })).findAll('[data-slot="item"]').length).toBe(3)
+    expect((await mountSuspended(ChatSources, { props: { ...props, unmountOnHide: true } })).findAll('[data-slot="item"]').length).toBe(0)
+  })
+
+  it('has no live region of its own', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } })
+
+    expect(wrapper.find('[aria-live], [role="status"], [role="alert"], [role="log"]').exists()).toBe(false)
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})

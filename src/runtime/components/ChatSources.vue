@@ -1,0 +1,166 @@
+<script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import type { ComponentConfig, IconProps, LinkProps } from '@nuxt/ui'
+import theme from '#build/agent-ui/chat-sources'
+import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue'
+
+type ChatSources = ComponentConfig<typeof theme, AppConfig, 'chatSources'>
+
+export interface ChatSource {
+  /**
+   * The address of the source. A source without one, or with one that is not `http:` or `https:`, is not a link.
+   */
+  url?: string
+  /**
+   * The text of the source. Falls back to the hostname of `url`.
+   */
+  title?: string
+  /**
+   * The suffix text displayed after the title.
+   */
+  suffix?: string
+  /**
+   * The icon displayed before the title.
+   * @IconifyIcon
+   */
+  icon?: IconProps['name']
+}
+
+export interface ChatSourcesProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'externalIcon' | 'externalLabel'> {
+  /**
+   * The sources of the reply. The names are those of a `source-url` part of the AI SDK.
+   * A `url` that appears more than once is displayed once.
+   */
+  sources?: ChatSource[]
+  /**
+   * The text content to display. Replaces the text built from `label`.
+   */
+  text?: string
+  /**
+   * The suffix text displayed after the main text.
+   */
+  suffix?: string
+  /**
+   * The text of the line. `{count}` is replaced. Holds a singular and a plural form, separated by ` | `.
+   * @defaultValue 'Used {count} source | Used {count} sources'
+   */
+  label?: string
+  /**
+   * The icon displayed next to the trigger.
+   * @defaultValue appConfig.ui.icons.sources
+   * @IconifyIcon
+   */
+  icon?: IconProps['name']
+  /**
+   * Where the links open.
+   * @defaultValue '_blank'
+   */
+  target?: LinkProps['target']
+  class?: any
+  ui?: ChatSources['slots']
+}
+
+export interface ChatSourcesEmits extends ChatTraceLineEmits {}
+</script>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useEmitAsProps } from 'reka-ui'
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
+import { tv } from '@nuxt/ui/utils/tv'
+import { fillLabel } from '../utils/label'
+import UChatTrace from './ChatTrace.vue'
+import UChatTraceLine from './ChatTraceLine.vue'
+
+const _props = withDefaults(defineProps<ChatSourcesProps>(), {
+  open: undefined,
+  defaultOpen: false,
+  unmountOnHide: false,
+  chevron: 'trailing',
+  target: '_blank',
+  label: 'Used {count} source | Used {count} sources'
+})
+const emits = defineEmits<ChatSourcesEmits>()
+
+const props = useComponentProps('chatSources', _props)
+const listeners = useEmitAsProps(emits)
+
+const appConfig = useAppConfig() as ChatSources['AppConfig']
+
+// eslint-disable-next-line vue/no-dupe-keys
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatSources || {}) })())
+
+// The list comes from the model and its tools, so only web addresses become links
+function isLink(url: string) {
+  try {
+    return ['http:', 'https:'].includes(new URL(url, 'http://localhost').protocol)
+  } catch {
+    return false
+  }
+}
+
+function getHostname(url: string) {
+  try {
+    return new URL(url).hostname || url
+  } catch {
+    return url
+  }
+}
+
+// The agent can cite the same page more than once
+const unique = computed(() => {
+  const seen = new Set<string>()
+
+  return (props.sources ?? []).filter((source) => {
+    if (!source.url) return true
+    if (seen.has(source.url)) return false
+
+    seen.add(source.url)
+
+    return true
+  })
+})
+
+const lines = computed(() => unique.value.map((source): ChatTraceLineProps => {
+  const line: ChatTraceLineProps = {
+    text: source.title || (source.url ? getHostname(source.url) : undefined),
+    suffix: source.suffix,
+    icon: source.icon
+  }
+
+  if (!source.url || !isLink(source.url)) return line
+
+  return { ...line, to: source.url, target: props.target, externalIcon: props.externalIcon, externalLabel: props.externalLabel }
+}))
+
+const resolvedText = computed(() => props.text ?? fillLabel(props.label, { count: lines.value.length }, lines.value.length))
+const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.sources)
+</script>
+
+<template>
+  <UChatTraceLine
+    v-if="lines.length"
+    :text="resolvedText"
+    :suffix="props.suffix"
+    :icon="resolvedIcon"
+    :open="props.open"
+    :default-open="props.defaultOpen"
+    :disabled="props.disabled"
+    :unmount-on-hide="props.unmountOnHide"
+    :chevron="props.chevron"
+    :chevron-icon="props.chevronIcon"
+    v-bind="listeners"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+  >
+    <UChatTrace data-slot="items" :class="ui.items({ class: props.ui?.items })">
+      <UChatTraceLine
+        v-for="(line, index) in lines"
+        :key="index"
+        v-bind="line"
+        data-slot="item"
+        :class="ui.item({ class: props.ui?.item })"
+      />
+    </UChatTrace>
+  </UChatTraceLine>
+</template>

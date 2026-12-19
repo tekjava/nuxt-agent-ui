@@ -41,7 +41,7 @@ describe('AgentUIResolver', () => {
   it('resolves the components under the default U prefix', () => {
     const resolve = AgentUIResolver()
 
-    for (const name of ['ChatTrace', 'ChatTraceLine', 'ChatPlan', 'ChatQueue', 'ChatTask', 'ChatTerminal', 'ChatSubagent', 'ChatConfirmation', 'ChatQuestionnaire']) {
+    for (const name of ['ChatTrace', 'ChatTraceLine', 'ChatPlan', 'ChatQueue', 'ChatTask', 'ChatTerminal', 'ChatSubagent', 'ChatConfirmation', 'ChatQuestionnaire', 'ChatSources']) {
       const resolved = resolve(`U${name}`)
 
       expect(resolved?.name).toBe('default')
@@ -81,6 +81,7 @@ describe('plugin', () => {
       '#build/agent-ui/chat-plan.ts': join(dir, 'agent-ui/chat-plan.ts'),
       '#build/agent-ui/chat-questionnaire.ts': join(dir, 'agent-ui/chat-questionnaire.ts'),
       '#build/agent-ui/chat-queue.ts': join(dir, 'agent-ui/chat-queue.ts'),
+      '#build/agent-ui/chat-sources.ts': join(dir, 'agent-ui/chat-sources.ts'),
       '#build/agent-ui/chat-subagent.ts': join(dir, 'agent-ui/chat-subagent.ts'),
       '#build/agent-ui/chat-task.ts': join(dir, 'agent-ui/chat-task.ts'),
       '#build/agent-ui/chat-terminal.ts': join(dir, 'agent-ui/chat-terminal.ts'),

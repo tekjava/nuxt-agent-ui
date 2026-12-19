@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatTaskStep } from 'nuxt-agent-ui'
+import type { ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatSource, ChatTaskStep } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -51,6 +51,15 @@ const questions: ChatQuestionnaireQuestion[] = [{
   multiple: true,
   options: ['Type checker', 'Unit tests', 'Linter']
 }]
+
+// The sources arrive one by one, and the repeated address is shown once
+const cited: ChatSource[] = [
+  { url: 'https://base-ui.com/react/components/dialog', title: 'Dialog' },
+  { url: 'https://base-ui.com/react/overview/quick-start' },
+  { url: 'https://base-ui.com/react/components/dialog', title: 'Dialog' },
+  { url: 'https://www.radix-ui.com/primitives/docs/components/dialog', title: 'Radix Dialog' }
+]
+const sources = computed(() => cited.slice(0, current.value))
 
 const answers = ref<ChatQuestionnaireAnswers>({})
 const answered = ref(false)
@@ -179,6 +188,12 @@ onBeforeUnmount(() => clearInterval(timer))
         :disabled="!answered && !chosen"
         @click="askAgain"
       />
+    </UPageCard>
+
+    <UPageCard title="ChatSources" variant="subtle">
+      <UChatTrace>
+        <UChatSources :sources="sources" />
+      </UChatTrace>
     </UPageCard>
 
     <UPageCard title="ChatTask" variant="subtle">

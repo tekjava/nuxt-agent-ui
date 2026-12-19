@@ -28,6 +28,7 @@ describe('module', () => {
     expect(componentNames).toContain('UChatSubagent')
     expect(componentNames).toContain('UChatConfirmation')
     expect(componentNames).toContain('UChatQuestionnaire')
+    expect(componentNames).toContain('UChatSources')
     expect(UChatTraceLine).toBeDefined()
 
     const wrapper = await mountSuspended(UChatTrace, { props: { items: [{ text: 'Ran pnpm install' }] } })

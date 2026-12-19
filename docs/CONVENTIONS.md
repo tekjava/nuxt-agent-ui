@@ -150,6 +150,7 @@ Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nux
 | `queueTodo` | `i-lucide-list-todo` | The To do section of `UChatQueue`. |
 | `queueCompleted` | `i-lucide-list-checks` | The Completed section of `UChatQueue`. |
 | `terminal` | `i-lucide-terminal` | `UChatTerminal`. |
+| `sources` | `i-lucide-globe` | `UChatSources`. |
 
 The module adds them to `nuxt.options.appConfig.ui.icons` without overwriting a value the app already set. It mutates that object in place on purpose: Nuxt UI keeps a reference to it and generates the `appConfig.ui.icons` key union in `.nuxt/types/ui.d.ts` from its keys, so our keys are typed and autocompleted with no separate declaration file. Replacing the object instead of mutating it drops them from the union.
 
@@ -186,7 +187,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
@@ -745,7 +746,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 
 ## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
 
-Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label. What differs in the code is under As built for the batch.
+Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label, `UChatSources`. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -1038,6 +1039,9 @@ The Vite section's list of our icon keys grows by these six.
 
 - **`useScrollBlock`.** `src/runtime/composables/useScrollBlock.ts` takes the element and a function that returns the accessible name, and returns `style` (the scroll shadow), `attrs` (`tabindex`, `role` and `aria-label`, only while the block scrolls) and `isScrollable`. `ChatTerminal.vue` lost its measuring, its `ResizeObserver` and its `useScrollShadow` call to it, and kept the template ref and the follow output watcher. No Terminal test and no Terminal snapshot was edited: `test/components/ChatTerminal.spec.ts` passes unchanged in both projects. The composable has its own spec in `test/composables`.
 - **Two form labels.** `fillLabel(label, values, count?)` in `src/runtime/utils/label.ts`. Only a call that passes `count` splits the label on ` | `, so the labels of Plan, Queue and Terminal, which pass none, are filled exactly as before and may hold a pipe. The label is split before it is filled, so a value that holds ` | `, such as a suite name, is never taken for a separator. A label with one form is used for every count. The helper has its own spec in `test/utils`, a folder both test projects now include.
+- **Sources, as designed, with three points made exact.** A relative `url` is a link: the address is read against a base, so `/docs/install` resolves to `http:` and is linked, and only an address with another scheme (`javascript:`, `data:`, `file:`, `mailto:`) is shown as text. The spec has a case for each. The hostname fallback needs an absolute address; a relative one without a title shows the address itself. And the `ChatSource` type names only `url`, `title`, `suffix` and `icon`, but a `source-url` part binds as it is, because its other fields are ignored; a `source-document` part needs its `filename` mapped to `suffix` by the caller, as the README example does.
+- **Sources in the `#part` slot.** The slot runs once per part, so the README renders the list at the last source part of a message. The Nuxt UI docs example renders it at the first; the last is used here so the list sits where the last source arrived.
+- **Sources playground.** Every example opens and closes, and the links work. The one example that does not respond, the disabled line, carries the Static badge.
 
 ## Vue without Nuxt
 
@@ -1070,7 +1074,7 @@ Our components import only public paths, and Nuxt UI's plugin resolves each of t
 - `@nuxt/ui/components/Icon.vue` and `Link.vue` match the override pattern, so we get the Vue versions.
 - `@nuxt/ui/utils/tv` and `@nuxt/ui/composables/useComponentProps` read `#build/app.config`, which the Nuxt UI plugin serves.
 
-What is missing is `#build/agent-ui/<name>`, `#build/agent-ui.css`, component registration and our six icon keys (`plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal`). That is the whole job of our plugin.
+What is missing is `#build/agent-ui/<name>`, `#build/agent-ui.css`, component registration and our icon keys, the ones listed under Icon keys. That is the whole job of our plugin.
 
 ### Our plugin: `nuxt-agent-ui/vite`
 

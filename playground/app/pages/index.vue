@@ -48,5 +48,11 @@
       icon="i-lucide-list-checks"
       to="/chat-questionnaire"
     />
+    <UPageCard
+      title="ChatSources"
+      description="The links the agent used for a reply."
+      icon="i-lucide-globe"
+      to="/chat-sources"
+    />
   </UPageGrid>
 </template>

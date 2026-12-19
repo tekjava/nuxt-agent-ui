@@ -23,6 +23,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatSubagent` | Available |
 | `UChatConfirmation` | Available |
 | `UChatQuestionnaire` | Available |
+| `UChatSources` | Available |
 
 ## Install
 
@@ -671,6 +672,67 @@ const { messages, status, addToolOutput, addToolApprovalResponse } = useChat({ s
 
 When the last step of a message holds both a question and an approval, the chat is sent only once both are answered: with one still waiting, neither helper returns true. A call that the server denied by itself, with `toolApproval` set to deny, is in the state `output-denied`. The tool call helper does not accept that state, so a question answered next to such a call would never be sent, which is why it is left out of the messages that helper sees. A step that holds nothing but such a denial is not sent again. This predicate is tested in `test/sendAutomaticallyWhen.spec.ts` against `ai` 7.1.15, with a message for each combination.
 
+### Sources
+
+`UChatSources` lists the links the agent used for a reply. The line says how many there are and opens into one link per source.
+
+```vue
+<script setup lang="ts">
+import type { ChatSource } from 'nuxt-agent-ui'
+
+const sources: ChatSource[] = [
+  { url: 'https://docs.astro.build/en/install-and-setup/', title: 'Install Astro' },
+  { url: 'https://pnpm.io/cli/create' }
+]
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatSources :sources="sources" />
+  </UChatTrace>
+</template>
+```
+
+A source is `{ url, title, suffix, icon }`, all optional. The component does the housekeeping the list needs:
+
+- A `url` that appears more than once is shown once, so the count and the rows agree.
+- A source without a `title` shows the hostname of its `url`.
+- A source with no `url` is a plain line, not a link.
+- Only `http:` and `https:` addresses, and relative ones, become links. The list comes from the model and its tools, so anything else, such as a `javascript:` address, is shown as text.
+- With no sources it renders nothing.
+
+The title is the `label` prop, `'Used {count} source | Used {count} sources'`: the first form is used for one source and the second otherwise. `text` replaces it. Links open in a new tab (`target`, default `_blank`) and say so to screen readers through `external-label`. The line starts closed; `default-open`, `open` and `update:open` work as on a trace line.
+
+With the AI SDK, the names are those of a `source-url` part, so the parts bind as they are. The server only sends sources when asked to: pass `sendSources: true` to `toUIMessageStream`. Render the component once per message, after the text:
+
+```vue
+<script setup lang="ts">
+import type { UIMessage } from 'ai'
+
+function getSources(message: UIMessage) {
+  return message.parts.flatMap((part) => {
+    if (part.type === 'source-url') return [part]
+    if (part.type === 'source-document') return [{ title: part.title, suffix: part.filename }]
+
+    return []
+  })
+}
+</script>
+
+<template>
+  <UChatMessages :messages="messages" :status="status">
+    <template #part="{ part, message }">
+      <UChatSources
+        v-if="(part.type === 'source-url' || part.type === 'source-document') && message.parts.findLast(other => other.type === 'source-url' || other.type === 'source-document') === part"
+        :sources="getSources(message)"
+      />
+    </template>
+  </UChatMessages>
+</template>
+```
+
+The `#part` slot runs once per part, so the example renders the list at the last source part of the message and nothing at the others.
+
 ### With the AI SDK
 
 The AI SDK notes in this README target AI SDK v7. The part types, tool states and fields they read have the same names in v6, which Nuxt UI also accepts.
@@ -722,7 +784,7 @@ const messages = shallowRef<Message[]>([{
 
 ## Theme
 
-Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted` and `terminal`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
+Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal` and `sources`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
 
 ```ts
 // app/app.config.ts

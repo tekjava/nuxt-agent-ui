@@ -4,6 +4,7 @@ export default {
   queueTodo: 'i-lucide-list-todo',
   queueCompleted: 'i-lucide-list-checks',
   terminal: 'i-lucide-terminal',
+  sources: 'i-lucide-globe',
   stepRunning: 'i-lucide-circle-dot',
   stepPending: 'i-lucide-circle'
 }
