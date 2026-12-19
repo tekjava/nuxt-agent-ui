@@ -724,15 +724,19 @@ function getSources(message: UIMessage) {
     return []
   })
 }
+
+// The `#part` slot runs once per part: the list is rendered at the last source part of the message
+function isLastSource(message: UIMessage, part: UIMessage['parts'][number]) {
+  const isSource = (other: typeof part) => other.type === 'source-url' || other.type === 'source-document'
+
+  return isSource(part) && message.parts.findLast(isSource) === part
+}
 </script>
 
 <template>
   <UChatMessages :messages="messages" :status="status">
     <template #part="{ part, message }">
-      <UChatSources
-        v-if="(part.type === 'source-url' || part.type === 'source-document') && message.parts.findLast(other => other.type === 'source-url' || other.type === 'source-document') === part"
-        :sources="getSources(message)"
-      />
+      <UChatSources v-if="isLastSource(message, part)" :sources="getSources(message)" />
     </template>
   </UChatMessages>
 </template>
@@ -778,20 +782,22 @@ It differs from `UChatTask` in one rule: a chain goes on past a failed step. Whi
 
 It opens when `streaming` starts and closes half a second after it ends, unless a step failed, in which case it stays open. `auto-open`, `auto-close-delay`, `default-open`, `open` and `update:open` work as on `UChatTask`. Steps keep their own open state while the chain is closed.
 
-With the AI SDK, each tool part of a message is a step, and the chain runs from the first tool part until the reply text starts:
+With the AI SDK, each tool part of a message is a step, and the chain runs from the first tool part until the reply text starts. A tool that waits for the reader's approval is a step that is not running, so it is not shown as failed when the chat stops to wait:
 
 ```ts
-import { isToolUIPart } from 'ai'
+import { getToolName, isToolUIPart } from 'ai'
 import type { UIMessage } from 'ai'
 import type { ChatChainOfThoughtStep } from 'nuxt-agent-ui'
 
 function getSteps(message: UIMessage): ChatChainOfThoughtStep[] {
   return message.parts.filter(isToolUIPart).map((part) => {
-    const name = part.type.replace(/^tool-/, '')
+    const name = getToolName(part)
 
     if (part.state === 'output-available') return { text: `Ran ${name}`, content: JSON.stringify(part.output, null, 2) }
     if (part.state === 'output-error') return { text: `Failed to run ${name}`, status: 'error', content: part.errorText }
-    if (part.state === 'output-denied') return { text: `Denied ${name}` }
+    if (part.state === 'output-denied' || part.approval?.approved === false) return { text: `Denied ${name}` }
+    // Waiting for the reader is not running: a step left running when the chat stops is shown as failed
+    if (part.state === 'approval-requested') return { text: `Waiting to run ${name}` }
 
     return { text: `Running ${name}`, status: 'running' }
   })

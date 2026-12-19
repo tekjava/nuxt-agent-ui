@@ -2,10 +2,15 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import type { DeepPartial, ToolUIPart } from 'ai'
+import { getToolName, isToolUIPart } from 'ai'
+import type { DeepPartial, ToolUIPart, UIMessage } from 'ai'
 import { isToolStreaming } from '@nuxt/ui/utils/ai'
 import ChatConfirmation from '../src/runtime/components/ChatConfirmation.vue'
 import type { ChatQuestionnaireQuestion } from '../src/runtime/components/ChatQuestionnaire.vue'
+import ChatChainOfThought from '../src/runtime/components/ChatChainOfThought.vue'
+import type { ChatChainOfThoughtStep } from '../src/runtime/components/ChatChainOfThought.vue'
+import ChatSources from '../src/runtime/components/ChatSources.vue'
+import type { ChatSource } from '../src/runtime/components/ChatSources.vue'
 import ChatTestResults from '../src/runtime/components/ChatTestResults.vue'
 import type { ChatTestSuite } from '../src/runtime/components/ChatTestResults.vue'
 
@@ -65,6 +70,40 @@ function testResults(part: ToolUIPart<RunTests>, streaming: boolean) {
   // The chat stopped while the tests ran: no results will come
   return { command, error: true }
 }
+function getSources(message: UIMessage) {
+  return message.parts.flatMap((part): ChatSource[] => {
+    if (part.type === 'source-url') return [part]
+    if (part.type === 'source-document') return [{ title: part.title, suffix: part.filename }]
+
+    return []
+  })
+}
+
+// The `#part` slot runs once per part: the list is rendered at the last source part of the message
+function isLastSource(message: UIMessage, part: UIMessage['parts'][number]) {
+  const isSource = (other: typeof part) => other.type === 'source-url' || other.type === 'source-document'
+
+  return isSource(part) && message.parts.findLast(isSource) === part
+}
+
+function getSteps(message: UIMessage): ChatChainOfThoughtStep[] {
+  return message.parts.filter(isToolUIPart).map((part) => {
+    const name = getToolName(part)
+
+    if (part.state === 'output-available') return { text: `Ran ${name}`, content: JSON.stringify(part.output, null, 2) }
+    if (part.state === 'output-error') return { text: `Failed to run ${name}`, status: 'error', content: part.errorText }
+    if (part.state === 'output-denied' || part.approval?.approved === false) return { text: `Denied ${name}` }
+    // Waiting for the reader is not running: a step left running when the chat stops is shown as failed
+    if (part.state === 'approval-requested') return { text: `Waiting to run ${name}` }
+
+    return { text: `Running ${name}`, status: 'running' }
+  })
+}
+
+// `streaming`: the chat is streaming, this is the last message and it has no text yet
+function isThinking(message: UIMessage, isLast: boolean, status: string) {
+  return (status === 'submitted' || status === 'streaming') && isLast && !message.parts.some(part => part.type === 'text' && part.text)
+}
 
 const source = readFileSync(resolve(process.cwd(), 'test/readmeMappings.spec.ts'), 'utf8')
 const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8')
@@ -78,9 +117,19 @@ function written(name: string) {
 const part = (state: string, extra: object = {}) => ({ type: 'tool-runCommand', toolCallId: 'call-1', state, input: { command: 'rm -rf dist' }, ...extra }) as unknown as ToolUIPart
 
 describe('the mapping functions of the README', () => {
-  it.each(['confirmation', 'complete', 'toErrorText', 'testResults'])('%s is the function the README shows', (name) => {
-    expect(written(name).split('\n').length).toBeGreaterThan(4)
+  it.each(['confirmation', 'complete', 'toErrorText', 'testResults', 'getSources', 'isLastSource', 'getSteps', 'isThinking'])('%s is the function the README shows', (name) => {
+    expect(written(name).split('\n').length).toBeGreaterThan(3)
     expect(readme).toContain(written(name))
+  })
+
+  it('shows each function once, under a heading that is there once', () => {
+    const headings = readme.split('\n').filter(line => /^#{2,3} /.test(line))
+
+    expect(headings.filter((heading, index) => headings.indexOf(heading) !== index)).toEqual([])
+
+    for (const name of ['confirmation', 'complete', 'toErrorText', 'testResults', 'getSources', 'isLastSource', 'getSteps', 'isThinking']) {
+      expect(readme.split(`function ${name}(`).length - 1, name).toBe(1)
+    }
   })
 
   describe('confirmation', () => {
@@ -275,6 +324,110 @@ describe('the mapping functions of the README', () => {
     it('has words for the command while the input still streams', () => {
       expect(testResults(run('input-streaming', { input: undefined }), true)).toEqual({ command: 'the tests', streaming: true })
       expect(testResults(run('input-streaming', { input: {} }), true)).toEqual({ command: 'the tests', streaming: true })
+    })
+  })
+
+  describe('getSources and isLastSource', () => {
+    const url = (id: string, address: string, title?: string) => ({ type: 'source-url' as const, sourceId: id, url: address, title })
+    const text = { type: 'text' as const, text: 'Use a frozen lockfile.' }
+    const document = { type: 'source-document' as const, sourceId: 'source-3', mediaType: 'application/pdf', title: 'Handbook', filename: 'handbook.pdf' }
+    const message = (parts: UIMessage['parts']): UIMessage => ({ id: 'message-1', role: 'assistant', parts })
+
+    it('keeps a source-url part as it is and takes the title and file name of a source-document', () => {
+      const first = url('source-1', 'https://pnpm.io/cli/install', 'pnpm install')
+
+      expect(getSources(message([text, first, document]))).toEqual([first, { title: 'Handbook', suffix: 'handbook.pdf' }])
+      expect(getSources(message([text, first, document]))[0]).toBe(first)
+    })
+
+    it('returns nothing for a message with no sources', () => {
+      expect(getSources(message([text, { type: 'reasoning', text: 'Thinking' }]))).toEqual([])
+      expect(getSources(message([]))).toEqual([])
+    })
+
+    it('gives the component a list it shows whole', async () => {
+      const sources = getSources(message([url('source-1', 'https://pnpm.io/cli/install', 'pnpm install'), text, url('source-2', 'https://pnpm.io/git'), document]))
+      const wrapper = await mountSuspended(ChatSources, { props: { sources, defaultOpen: true } })
+
+      expect(wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()).toBe('Used 3 sources')
+      expect(wrapper.findAll('[data-slot="item"] [data-slot="label"]').map(label => label.text())).toEqual(['pnpm install', 'pnpm.io', 'Handbook'])
+    })
+
+    it('is true at the last source part of a message and at no other part', () => {
+      const parts = [url('source-1', 'https://a.com'), text, document, url('source-2', 'https://b.com'), text]
+
+      expect(parts.map(part => isLastSource(message(parts), part))).toEqual([false, false, false, true, false])
+    })
+
+    it('is true at a source-document when that is the last source', () => {
+      const parts = [url('source-1', 'https://a.com'), document]
+
+      expect(parts.map(part => isLastSource(message(parts), part))).toEqual([false, true])
+    })
+
+    it('is false everywhere in a message with no sources, so nothing is rendered', () => {
+      expect(isLastSource(message([text]), text)).toBe(false)
+    })
+  })
+
+  describe('getSteps and isThinking', () => {
+    const tool = (state: string, extra: object = {}) => ({ type: 'tool-searchWeb', toolCallId: 'call-1', state, input: { query: 'image cache' }, ...extra })
+    const text = { type: 'text' as const, text: 'The cache key changed.' }
+    const message = (parts: unknown[]) => ({ id: 'message-1', role: 'assistant', parts }) as UIMessage
+    const approval = (approved?: boolean) => ({ approval: { id: 'approval-1', approved } })
+
+    it.each([
+      ['input-streaming', {}, { text: 'Running searchWeb', status: 'running' }],
+      ['input-available', {}, { text: 'Running searchWeb', status: 'running' }],
+      ['approval-requested', approval(), { text: 'Waiting to run searchWeb' }],
+      ['approval-responded', approval(true), { text: 'Running searchWeb', status: 'running' }],
+      ['approval-responded', approval(false), { text: 'Denied searchWeb' }],
+      ['output-denied', approval(false), { text: 'Denied searchWeb' }],
+      ['output-error', { errorText: 'fetch failed' }, { text: 'Failed to run searchWeb', status: 'error', content: 'fetch failed' }],
+      ['output-available', { output: { results: 2 } }, { text: 'Ran searchWeb', content: '{\n  "results": 2\n}' }]
+    ])('maps %s %j to a step', (state, extra, step) => {
+      expect(getSteps(message([tool(state, extra)]))).toEqual([step])
+    })
+
+    it('takes the tool parts of a message in order and leaves the others out', () => {
+      const parts = [{ type: 'reasoning', text: 'Thinking' }, tool('output-available', { output: 1 }), text, { ...tool('input-available'), type: 'tool-readFile', toolCallId: 'call-2' }]
+
+      expect(getSteps(message(parts)).map(step => step.text)).toEqual(['Ran searchWeb', 'Running readFile'])
+      expect(getSteps(message([text]))).toEqual([])
+    })
+
+    it('names a dynamic tool by its toolName', () => {
+      const dynamic = { type: 'dynamic-tool', toolName: 'queryDatabase', toolCallId: 'call-3', state: 'output-available', input: {}, output: 'ok' }
+
+      expect(getSteps(message([dynamic]))).toEqual([{ text: 'Ran queryDatabase', content: '"ok"' }])
+    })
+
+    it('does not show a tool that waits for the reader as failed once the chat has stopped', async () => {
+      const waiting = message([tool('output-available', { output: 1 }), tool('approval-requested', approval())])
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: getSteps(waiting), streaming: isThinking(waiting, true, 'ready'), defaultOpen: true } })
+
+      expect(wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()).toBe('Finished 2 steps')
+      expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
+      expect(wrapper.findAll('[data-slot="step"] [data-slot="label"]').map(label => label.text())).toEqual(['Ran searchWeb', 'Waiting to run searchWeb'])
+    })
+
+    it('shows a tool cut off by a stop as failed', async () => {
+      const stopped = message([tool('input-available')])
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: getSteps(stopped), streaming: isThinking(stopped, true, 'ready'), defaultOpen: true } })
+
+      expect(wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()).toBe('Finished 1 step, 1 failed')
+    })
+
+    it.each([
+      ['submitted', true, [], true],
+      ['streaming', true, [tool('input-available')], true],
+      ['streaming', true, [tool('output-available'), { type: 'text', text: '' }], true],
+      ['streaming', true, [tool('output-available'), text], false],
+      ['streaming', false, [tool('input-available')], false],
+      ['ready', true, [tool('output-available')], false],
+      ['error', true, [tool('input-available')], false]
+    ])('is thinking with status %s, last %s: %#', (status, isLast, parts, expected) => {
+      expect(isThinking(message(parts), isLast, status)).toBe(expected)
     })
   })
 })
