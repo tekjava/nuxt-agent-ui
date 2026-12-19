@@ -374,7 +374,7 @@ With the AI SDK, a subagent is a tool whose `execute` is an async generator that
 
 ### Confirmation
 
-`UChatConfirmation` asks for a yes or no before a tool runs. While it waits it is a bordered prompt with an Approve and a Deny button. Once answered it is a plain trace line in the same place.
+`UChatConfirmation` asks for a yes or no before a tool runs. While it waits it is a bordered prompt with an Approve and a Deny button. Once answered it is a plain trace line in the same place: the box keeps its padding and only its border goes, so the line does not move.
 
 ```vue
 <script setup lang="ts">

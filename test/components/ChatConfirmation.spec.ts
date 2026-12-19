@@ -45,7 +45,8 @@ describe('ChatConfirmation', () => {
     const description = wrapper.find('[data-slot="description"]')
 
     expect(labels(wrapper)).toEqual(['Approve', 'Deny'])
-    expect(root.classes()).toEqual(expect.arrayContaining(['ring', 'rounded-md', 'p-2']))
+    expect(root.classes()).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-default', 'rounded-md', 'p-2']))
+    expect(root.classes()).not.toContain('ring-transparent')
     expect(root.attributes('role')).toBe('group')
     expect(root.attributes('aria-label')).toBe('Run rm -rf dist?')
     expect(root.attributes('aria-describedby')).toBe(description.attributes('id'))
@@ -53,6 +54,30 @@ describe('ChatConfirmation', () => {
     expect(description.element.parentElement).toBe(wrapper.find('[data-slot="actions"]').element)
     expect(wrapper.find('[data-slot="actions"]').classes()).toContain('flex-wrap')
     expect(wrapper.find('[data-slot="status"]').text()).toBe('')
+  })
+
+  it.each([
+    ['approved', { approved: true }],
+    ['denied', { approved: false }],
+    ['failed', { error: true }],
+    ['loading', { loading: true }]
+  ])('keeps the same box when %s, with a transparent border, so the line does not move', async (_name, state) => {
+    const box = (classes: string[]) => classes.filter(name => /^(?:p|m|rounded|ring|border|gap)[a-z]?(?:-|$)/.test(name) && !/^ring-(?:default|transparent)$/.test(name)).sort()
+    const wrapper = await mountSuspended(ChatConfirmation, { props })
+    const root = wrapper.find('[data-slot="root"]')
+    const waiting = root.classes()
+
+    expect(box(waiting)).toEqual(['p-2', 'ring', 'ring-inset', 'rounded-md'])
+
+    await wrapper.setProps(state)
+
+    expect(box(root.classes())).toEqual(box(waiting))
+    expect(root.classes()).toContain('ring-transparent')
+    expect(root.classes()).not.toContain('ring-default')
+
+    const mounted = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
+
+    expect(mounted.find('[data-slot="root"]').classes().sort()).toEqual(root.classes().sort())
   })
 
   it('emits respond with the answer', async () => {
@@ -78,7 +103,7 @@ describe('ChatConfirmation', () => {
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
     expect(wrapper.find('[data-slot="description"]').exists()).toBe(false)
     expect(wrapper.find('button').exists()).toBe(false)
-    expect(root.classes()).not.toContain('ring')
+    expect(root.classes()).not.toContain('ring-default')
     expect(root.attributes('role')).toBeUndefined()
     expect(root.attributes('aria-label')).toBeUndefined()
     expect(root.attributes('aria-describedby')).toBeUndefined()
@@ -118,7 +143,7 @@ describe('ChatConfirmation', () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...extra } })
 
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('ring')
+    expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('ring-default')
   })
 
   it('passes the state booleans to the line', async () => {

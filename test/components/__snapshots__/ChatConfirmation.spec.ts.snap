@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`ChatConfirmation > renders approved and streaming correctly 1`] = `
-"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+"<div data-slot="root" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset ring-transparent outline-primary/25 focus-visible:outline-3">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 38px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running rm -rf dist</span></span>
     <!--v-if-->
@@ -16,7 +16,7 @@ exports[`ChatConfirmation > renders approved and streaming correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders approved correctly 1`] = `
-"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+"<div data-slot="root" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset ring-transparent outline-primary/25 focus-visible:outline-3">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Ran rm -rf dist</span>
     <!--v-if-->
@@ -31,7 +31,7 @@ exports[`ChatConfirmation > renders approved correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders denied correctly 1`] = `
-"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+"<div data-slot="root" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset ring-transparent outline-primary/25 focus-visible:outline-3">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Denied rm -rf dist</span>
     <!--v-if-->
@@ -46,7 +46,7 @@ exports[`ChatConfirmation > renders denied correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders waiting correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -69,7 +69,7 @@ exports[`ChatConfirmation > renders waiting correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders waiting with content correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
       <!--v-if-->
@@ -94,7 +94,7 @@ exports[`ChatConfirmation > renders waiting with content correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders waiting with description correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -117,7 +117,7 @@ exports[`ChatConfirmation > renders waiting with description correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with actions correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -140,7 +140,7 @@ exports[`ChatConfirmation > renders with actions correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with actions slot correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -157,7 +157,7 @@ exports[`ChatConfirmation > renders with actions slot correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with approveLabel and denyLabel correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -180,7 +180,7 @@ exports[`ChatConfirmation > renders with approveLabel and denyLabel correctly 1`
 `;
 
 exports[`ChatConfirmation > renders with class correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default my-5">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default my-5">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -203,7 +203,7 @@ exports[`ChatConfirmation > renders with class correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with description slot correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -226,7 +226,7 @@ exports[`ChatConfirmation > renders with description slot correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with disabled correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="open" data-disabled="" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-disabled="" disabled="" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
       <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
       <!--v-if-->
@@ -251,7 +251,7 @@ exports[`ChatConfirmation > renders with disabled correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with error correctly 1`] = `
-"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+"<div data-slot="root" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset ring-transparent outline-primary/25 focus-visible:outline-3">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Failed to run rm -rf dist</span>
     <!--v-if-->
@@ -266,7 +266,7 @@ exports[`ChatConfirmation > renders with error correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with loading correctly 1`] = `
-"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+"<div data-slot="root" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset ring-transparent outline-primary/25 focus-visible:outline-3">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
@@ -281,7 +281,7 @@ exports[`ChatConfirmation > renders with loading correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with suffix correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2s</span>
@@ -303,7 +303,7 @@ exports[`ChatConfirmation > renders with suffix correctly 1`] = `
 `;
 
 exports[`ChatConfirmation > renders with ui correctly 1`] = `
-"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col rounded-md p-2 ring ring-inset outline-primary/25 focus-visible:outline-3 ring-default">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
     <!--v-if-->
