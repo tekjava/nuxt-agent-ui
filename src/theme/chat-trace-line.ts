@@ -3,40 +3,42 @@ import type { ThemeOptions } from './types'
 export default (options: ThemeOptions) => ({
   slots: {
     root: 'flex w-full min-w-0 flex-col',
-    line: 'group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start',
+    trigger: 'group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start',
     leading: 'relative size-4 shrink-0',
     leadingIcon: 'size-4 shrink-0',
     chevronIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
-    title: 'min-w-0 truncate',
-    description: 'shrink-0 text-dimmed tabular-nums',
-    external: 'sr-only',
-    trailingIcon: 'size-4 shrink-0',
+    label: 'truncate',
+    suffix: 'text-dimmed ms-1 tabular-nums',
+    externalLabel: 'sr-only',
+    externalIcon: 'size-4 shrink-0',
+    trailingIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
     content: 'data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden',
     body: 'mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word'
   },
   variants: {
-    status: {
-      running: '',
-      error: {
-        line: 'text-error'
-      },
-      pending: {
-        line: 'opacity-60'
+    interactive: {
+      true: {
+        trigger: ['cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted', options.theme.transitions && 'transition-colors']
       }
+    },
+    chevron: {
+      leading: '',
+      trailing: ''
     },
     loading: {
       true: {
         leadingIcon: 'animate-spin'
       }
     },
-    interactive: {
+    error: {
       true: {
-        line: ['cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted', options.theme.transitions && 'transition-colors']
+        trigger: 'text-error'
       }
     },
-    chevron: {
-      leading: '',
-      trailing: ''
+    pending: {
+      true: {
+        trigger: 'opacity-60'
+      }
     },
     alone: {
       false: {
@@ -46,10 +48,10 @@ export default (options: ThemeOptions) => ({
     }
   },
   compoundVariants: [{
-    status: 'error' as const,
+    error: true,
     interactive: true,
     class: {
-      line: 'hover:text-error disabled:hover:text-error'
+      trigger: 'hover:text-error disabled:hover:text-error'
     }
   }]
 })

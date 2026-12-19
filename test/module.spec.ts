@@ -24,8 +24,8 @@ describe('module', () => {
     expect(componentNames).toContain('UChatPlan')
     expect(UChatTraceLine).toBeDefined()
 
-    const wrapper = await mountSuspended(UChatTrace, { props: { items: [{ title: 'Ran pnpm install' }] } })
+    const wrapper = await mountSuspended(UChatTrace, { props: { items: [{ text: 'Ran pnpm install' }] } })
 
-    expect(wrapper.find('[data-slot="title"]').text()).toBe('Ran pnpm install')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Ran pnpm install')
   })
 })

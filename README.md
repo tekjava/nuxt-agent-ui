@@ -45,34 +45,37 @@ Then import the styles after Nuxt UI in your main CSS file. Without this line Ta
 ```vue
 <template>
   <UChatTrace>
-    <UChatTraceLine title="Searched for useChat" icon="i-lucide-search" description="8 results" />
-    <UChatTraceLine title="Ran pnpm --version" icon="i-lucide-terminal" content="11.1.1" />
-    <UChatTraceLine title="Running pnpm build" status="running" />
-    <UChatTraceLine title="Run pnpm test" icon="i-lucide-circle" status="pending" />
+    <UChatTraceLine text="Searched for useChat" icon="i-lucide-search" suffix="8 results" />
+    <UChatTraceLine text="Ran pnpm --version" icon="i-lucide-terminal">
+      11.1.1
+    </UChatTraceLine>
+    <UChatTraceLine text="Running pnpm build" icon="i-lucide-terminal" loading streaming />
+    <UChatTraceLine text="Failed to run pnpm lint" error />
+    <UChatTraceLine text="Run pnpm test" icon="i-lucide-circle" pending />
   </UChatTrace>
 </template>
 ```
 
-A line is plain text by default. Give it a `content` prop or a default slot and it expands. Give it a `to` prop and it becomes a link. `status` is `running`, `error` or `pending`, and empty for work that is done. A running line with no `icon` shows a spinner.
+`UChatTraceLine` uses the same prop names as Nuxt UI's `UChatTool`: `text`, `suffix`, `icon`, `loading`, `error`, `streaming`, `chevron` and the rest. A line is plain text by default. Give it a default slot and it expands. Give it a `to` prop and it becomes a link. `pending` dims a line for work that has not started.
 
 ### Plan
 
-`UChatPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running` or `pending`, and the description counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished.
+`UChatPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running`, `pending` or `error`, and the suffix counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished.
 
 ```vue
 <script setup lang="ts">
 import type { ChatPlanStep } from 'nuxt-agent-ui'
 
 const steps: ChatPlanStep[] = [
-  { title: 'Install the package', status: 'done' },
-  { title: 'Replace the imports', status: 'running' },
-  { title: 'Run the type checker', status: 'pending' }
+  { text: 'Install the package', status: 'done' },
+  { text: 'Replace the imports', status: 'running' },
+  { text: 'Run the type checker', status: 'pending' }
 ]
 </script>
 
 <template>
   <UChatTrace>
-    <UChatPlan title="Plan: migrate the dialog" :steps="steps" streaming />
+    <UChatPlan text="Plan: migrate the dialog" :steps="steps" streaming />
   </UChatTrace>
 </template>
 ```
@@ -82,7 +85,7 @@ With the AI SDK, stream the plan as a data part with a fixed `id` so it updates 
 ```vue
 <UChatPlan
   v-if="part.type === 'data-plan'"
-  :title="part.data.title"
+  :text="part.data.text"
   :steps="part.data.steps"
   :streaming="streaming"
 />
@@ -98,7 +101,7 @@ export default defineAppConfig({
   ui: {
     chatTraceLine: {
       slots: {
-        description: 'font-mono text-xs'
+        suffix: 'font-mono text-xs'
       }
     },
     chatPlan: {

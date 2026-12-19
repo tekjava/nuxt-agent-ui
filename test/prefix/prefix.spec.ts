@@ -22,19 +22,19 @@ describe('custom prefix', () => {
 
   it('renders under the custom prefix', async () => {
     const wrapper = await mountSuspended(AgentChatTrace, {
-      props: { items: [{ title: 'Ran pnpm install' }] }
+      props: { items: [{ text: 'Ran pnpm install' }] }
     })
 
-    expect(wrapper.find('[data-slot="title"]').text()).toBe('Ran pnpm install')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Ran pnpm install')
   })
 
   it('applies app.config ui overrides', async () => {
     const wrapper = await mountSuspended(AgentChatTrace, {
-      props: { items: [{ title: 'Ran pnpm test', description: '14s' }] }
+      props: { items: [{ text: 'Ran pnpm test', suffix: '14s' }] }
     })
 
     expect(wrapper.find('[data-slot="root"]').classes()).toContain('gap-4')
     expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('gap-2')
-    expect(wrapper.find('[data-slot="description"]').classes()).toContain('font-mono')
+    expect(wrapper.find('[data-slot="suffix"]').classes()).toContain('font-mono')
   })
 })

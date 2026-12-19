@@ -2,81 +2,82 @@ import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatTrace from '../../src/runtime/components/ChatTrace.vue'
 import ChatTraceLine from '../../src/runtime/components/ChatTraceLine.vue'
 import { renderEach } from '../component-render'
 
 describe('ChatTraceLine', () => {
   const props = {
-    title: 'Ran pnpm install'
+    text: 'Ran pnpm install'
+  }
+
+  const slots = {
+    default: () => 'Done in 2.1s'
   }
 
   renderEach(ChatTraceLine, [
     // Props
-    ['with title', { props }],
-    ['with description', { props: { ...props, description: '14s' } }],
+    ['with text', { props }],
+    ['with suffix', { props: { ...props, suffix: '14s' } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-terminal' } }],
-    ['with trailingIcon', { props: { ...props, trailingIcon: 'i-lucide-check' } }],
-    ['with status running', { props: { title: 'Running pnpm build', status: 'running' as const } }],
-    ['with status running and icon', { props: { title: 'Running pnpm build', status: 'running' as const, icon: 'i-lucide-package' } }],
-    ['with status running and loadingIcon', { props: { title: 'Running pnpm build', status: 'running' as const, loadingIcon: 'i-lucide-loader' } }],
-    ['with status running and shimmer', { props: { title: 'Running pnpm build', status: 'running' as const, shimmer: { duration: 3, spread: 4 } } }],
-    ['with status error', { props: { title: 'Failed to run pnpm lint', status: 'error' as const } }],
-    ['with status pending', { props: { title: 'Run pnpm test', status: 'pending' as const } }],
-    ['with content', { props: { ...props, content: 'Done in 2.1s' } }],
-    ['with content and defaultOpen', { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } }],
-    ['with content and status error', { props: { title: 'Failed to run pnpm lint', content: 'Exit code 1', status: 'error' as const } }],
-    ['with content and disabled', { props: { ...props, content: 'Done in 2.1s', disabled: true } }],
-    ['with chevron leading', { props: { ...props, content: 'Done in 2.1s', chevron: 'leading' as const } }],
-    ['with chevron leading and icon', { props: { ...props, content: 'Done in 2.1s', chevron: 'leading' as const, icon: 'i-lucide-terminal' } }],
-    ['with chevronIcon', { props: { ...props, content: 'Done in 2.1s', chevronIcon: 'i-lucide-arrow-down' } }],
-    ['with to', { props: { title: 'Read the pnpm docs', to: '/docs' } }],
-    ['with to and target', { props: { title: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }],
+    ['with streaming', { props: { text: 'Running pnpm build', streaming: true } }],
+    ['with streaming and shimmer', { props: { text: 'Running pnpm build', streaming: true, shimmer: { duration: 3, spread: 4 } } }],
+    ['with loading', { props: { text: 'Running pnpm build', loading: true } }],
+    ['with loading and loadingIcon', { props: { text: 'Running pnpm build', loading: true, loadingIcon: 'i-lucide-loader' } }],
+    ['with error', { props: { text: 'Failed to run pnpm lint', error: true } }],
+    ['with error and errorIcon', { props: { text: 'Failed to run pnpm lint', error: true, errorIcon: 'i-lucide-circle-alert' } }],
+    ['with pending', { props: { text: 'Run pnpm test', pending: true, icon: 'i-lucide-circle' } }],
+    ['with defaultOpen', { props: { ...props, defaultOpen: true }, slots }],
+    ['with error and content', { props: { text: 'Failed to run pnpm lint', error: true }, slots }],
+    ['with disabled', { props: { ...props, disabled: true }, slots }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const }, slots }],
+    ['with chevron leading and icon', { props: { ...props, chevron: 'leading' as const, icon: 'i-lucide-terminal' }, slots }],
+    ['with chevronIcon', { props: { ...props, chevronIcon: 'i-lucide-arrow-down' }, slots }],
+    ['with to', { props: { text: 'Read the pnpm docs', to: '/docs' } }],
+    ['with to and target', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }],
+    ['with to, target and externalIcon', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank', externalIcon: 'i-lucide-external-link' } }],
     ['with class', { props: { ...props, class: 'my-5' } }],
-    ['with ui', { props: { ...props, description: '14s', ui: { description: 'font-mono' } } }],
+    ['with ui', { props: { ...props, suffix: '14s', ui: { suffix: 'font-mono' } } }],
     // Slots
-    ['with default slot', { props, slots: { default: () => 'Line output' } }],
-    ['with leading slot', { props, slots: { leading: () => 'L' } }],
-    ['with title slot', { slots: { title: () => 'Custom title' } }],
-    ['with description slot', { props, slots: { description: () => 'Custom description' } }],
-    ['with trailing slot', { props, slots: { trailing: () => 'T' } }]
+    ['with default slot', { props, slots }],
+    ['with a nested trace', { props: { ...props, defaultOpen: true }, slots: { default: () => h(ChatTrace, { items: [{ text: 'Read package.json' }] }) } }]
   ])
 
   it('is plain text and not a tab stop without content or link', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props })
-    const line = wrapper.find('[data-slot="line"]')
 
-    expect(line.element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
     expect(wrapper.find('button').exists()).toBe(false)
     expect(wrapper.find('a').exists()).toBe(false)
     expect(wrapper.find('[data-slot="content"]').exists()).toBe(false)
   })
 
   it('becomes a button that expands when it has content', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s' } })
-    const line = wrapper.find('[data-slot="line"]')
+    const wrapper = await mountSuspended(ChatTraceLine, { props, slots })
+    const trigger = wrapper.find('[data-slot="trigger"]')
 
-    expect(line.element.tagName).toBe('BUTTON')
-    expect(line.attributes('type')).toBe('button')
-    expect(line.attributes('aria-expanded')).toBe('false')
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('type')).toBe('button')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
 
-    await line.trigger('click')
+    await trigger.trigger('click')
 
-    expect(line.attributes('aria-expanded')).toBe('true')
+    expect(trigger.attributes('aria-expanded')).toBe('true')
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
     expect(wrapper.find('[data-slot="body"]').text()).toBe('Done in 2.1s')
     expect(wrapper.emitted('update:open')).toEqual([[true]])
   })
 
   it('starts open with defaultOpen', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, defaultOpen: true }, slots })
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
   })
 
   it('is controlled by the open prop', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', open: false } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, open: false }, slots })
 
-    await wrapper.find('[data-slot="line"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
 
     expect(wrapper.emitted('update:open')).toEqual([[true]])
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
@@ -87,9 +88,9 @@ describe('ChatTraceLine', () => {
   })
 
   it('does not expand when disabled', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', disabled: true } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, disabled: true }, slots })
 
-    await wrapper.find('[data-slot="line"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
   })
@@ -103,106 +104,125 @@ describe('ChatTraceLine', () => {
     })
 
     const wrapper = await mountSuspended(Parent)
-    expect(wrapper.find('[data-slot="line"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(false)
 
     ready.value = true
     await nextTick()
 
-    expect(wrapper.find('[data-slot="line"]').element.tagName).toBe('BUTTON')
-    expect(wrapper.find('[data-slot="chevronIcon"]').exists()).toBe(true)
-  })
-
-  it('renders a link with to', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Read the pnpm docs', to: '/docs' } })
-    const line = wrapper.find('[data-slot="line"]')
-
-    expect(line.element.tagName).toBe('A')
-    expect(line.attributes('href')).toBe('/docs')
-    expect(wrapper.find('[data-slot="external"]').exists()).toBe(false)
-  })
-
-  it('announces a link that opens in a new tab', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } })
-
-    expect(wrapper.find('[data-slot="line"]').attributes('target')).toBe('_blank')
-    expect(wrapper.find('[data-slot="external"]').text()).toBe('(opens in a new tab)')
-    expect(wrapper.find('[data-slot="external"]').classes()).toContain('sr-only')
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
     expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(true)
   })
 
+  it('renders a link with to', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Read the pnpm docs', to: '/docs' } })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    expect(trigger.element.tagName).toBe('A')
+    expect(trigger.attributes('href')).toBe('/docs')
+    expect(wrapper.find('[data-slot="externalLabel"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="externalIcon"]').exists()).toBe(false)
+  })
+
+  it('announces a link that opens in a new tab', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } })
+
+    expect(wrapper.find('[data-slot="trigger"]').attributes('target')).toBe('_blank')
+    expect(wrapper.find('[data-slot="externalLabel"]').text()).toBe('(opens in a new tab)')
+    expect(wrapper.find('[data-slot="externalLabel"]').classes()).toContain('sr-only')
+    expect(wrapper.find('[data-slot="externalIcon"]').classes()).toContain('i-lucide:arrow-up-right')
+  })
+
   it('prefers the collapsible over the link when it has both', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, to: '/docs', content: 'Done in 2.1s' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, to: '/docs' }, slots })
 
-    expect(wrapper.find('[data-slot="line"]').element.tagName).toBe('BUTTON')
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
   })
 
-  it('exposes the status and shimmers the title only while running', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
+  it('shimmers the text only while streaming', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Running pnpm build', streaming: true } })
 
-    expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBe('running')
-    expect(wrapper.find('[data-slot="title"] [data-slot="base"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="label"] [data-slot="base"]').text()).toBe('Running pnpm build')
 
-    await wrapper.setProps({ title: 'Failed to run pnpm build', status: 'error' })
+    await wrapper.setProps({ text: 'Ran pnpm build', streaming: false })
 
-    expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBe('error')
-    expect(wrapper.find('[data-slot="title"] [data-slot="base"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="line"]').classes()).toContain('text-error')
+    expect(wrapper.find('[data-slot="label"] [data-slot="base"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Ran pnpm build')
   })
 
-  it('keeps the trailing chevron visible and swaps the icon for a leading chevron on hover', async () => {
-    const trailing = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s' } })
-
-    expect(trailing.find('[data-slot="chevronIcon"]').classes()).not.toContain('opacity-0')
-
-    const leading = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', chevron: 'leading', icon: 'i-lucide-terminal' } })
-
-    expect(leading.find('[data-slot="leading"] [data-slot="chevronIcon"]').classes()).toContain('opacity-0')
-    expect(leading.find('[data-slot="leadingIcon"]').classes()).toContain('group-hover:opacity-0')
-  })
-
-  it('shows a spinning loading icon while running without an icon', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
+  it('shows a spinning loading icon in place of the icon while loading', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Running pnpm build', icon: 'i-lucide-terminal', loading: true } })
     const icon = wrapper.find('[data-slot="leadingIcon"]')
 
     expect(icon.classes()).toContain('i-lucide:loader-circle')
     expect(icon.classes()).toContain('animate-spin')
 
-    await wrapper.setProps({ title: 'Ran pnpm build', status: undefined })
+    await wrapper.setProps({ loading: false })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:terminal')
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).not.toContain('animate-spin')
   })
 
-  it('uses loadingIcon for the spinner', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm build', status: 'running', loadingIcon: 'i-lucide-loader' } })
+  it('shows the error icon and color on error', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Failed to run pnpm lint', icon: 'i-lucide-terminal', error: true } })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:loader')
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('animate-spin')
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle-x')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
   })
 
-  it('keeps an icon set by the user while running, without spinning it', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm publish', status: 'running', icon: 'i-lucide-package' } })
-    const icon = wrapper.find('[data-slot="leadingIcon"]')
+  it('uses errorIcon when set', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Failed to run pnpm lint', error: true, errorIcon: 'i-lucide-circle-alert' } })
 
-    expect(icon.classes()).toContain('i-lucide:package')
-    expect(icon.classes()).not.toContain('animate-spin')
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle-alert')
   })
 
-  it('does not show a loading icon for other statuses', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Run pnpm test', status: 'pending' } })
+  it('lets loading win over error', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Retrying pnpm lint', loading: true, error: true } })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:loader-circle')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
   })
 
-  it('hides the leading icon from assistive tech', async () => {
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, icon: 'i-lucide-terminal' } })
+  it('dims a pending line and keeps its icon', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Run pnpm test', icon: 'i-lucide-circle', pending: true } })
 
-    expect(wrapper.find('[data-slot="leading"]').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('opacity-60')
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle')
+  })
+
+  it('does not dim a pending line that is loading or failed', async () => {
+    const loading = await mountSuspended(ChatTraceLine, { props: { ...props, pending: true, loading: true } })
+    const error = await mountSuspended(ChatTraceLine, { props: { ...props, pending: true, error: true } })
+
+    expect(loading.find('[data-slot="trigger"]').classes()).not.toContain('opacity-60')
+    expect(error.find('[data-slot="trigger"]').classes()).not.toContain('opacity-60')
+  })
+
+  it('swaps the icon for a leading chevron on hover and keeps the trailing chevron visible', async () => {
+    const trailing = await mountSuspended(ChatTraceLine, { props, slots })
+
+    expect(trailing.find('[data-slot="trailingIcon"]').classes()).not.toContain('opacity-0')
+
+    const leading = await mountSuspended(ChatTraceLine, { props: { ...props, chevron: 'leading', icon: 'i-lucide-terminal' }, slots })
+
+    expect(leading.find('[data-slot="trailingIcon"]').exists()).toBe(false)
+    expect(leading.find('[data-slot="chevronIcon"]').classes()).toContain('opacity-0')
+    expect(leading.find('[data-slot="leadingIcon"]').classes()).toContain('group-hover:opacity-0')
+  })
+
+  it('leaves aria-hidden to the icons', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, icon: 'i-lucide-terminal' }, slots })
+
+    expect(wrapper.find('[data-slot="leading"]').attributes('aria-hidden')).toBeUndefined()
+    expect(wrapper.find('[data-slot="leadingIcon"]').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.find('[data-slot="trailingIcon"]').attributes('aria-hidden')).toBe('true')
   })
 
   it.each([
     ['static', { props }],
-    ['collapsible', { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } }],
-    ['link', { props: { title: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }]
+    ['collapsible', { props: { ...props, defaultOpen: true }, slots }],
+    ['error', { props: { text: 'Failed to run pnpm lint', error: true }, slots }],
+    ['link', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }]
   ])('passes accessibility tests when %s', async (_name, options) => {
     const wrapper = await mountSuspended(ChatTraceLine, options)
 

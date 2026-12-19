@@ -7,6 +7,13 @@ import type { ChatTraceLineProps } from './ChatTraceLine.vue'
 
 type ChatTrace = ComponentConfig<typeof theme, AppConfig, 'chatTrace'>
 
+export interface ChatTraceItem extends ChatTraceLineProps {
+  /**
+   * The detail revealed when the line expands. A line without content does not expand.
+   */
+  content?: string
+}
+
 export interface ChatTraceProps {
   /**
    * The element or component this component should render as.
@@ -16,7 +23,7 @@ export interface ChatTraceProps {
   /**
    * The lines to display. Use the default slot to compose `ChatTraceLine` components yourself.
    */
-  items?: ChatTraceLineProps[]
+  items?: ChatTraceItem[]
   class?: any
   ui?: ChatTrace['slots']
 }
@@ -26,7 +33,7 @@ export interface ChatTraceSlots {
   /**
    * Render the detail of each item that has a `content`.
    */
-  content?(props: { item: ChatTraceLineProps, index: number }): VNode[]
+  content?(props: { item: ChatTraceItem, index: number }): VNode[]
 }
 </script>
 
@@ -41,7 +48,7 @@ import UChatTraceLine from './ChatTraceLine.vue'
 const _props = withDefaults(defineProps<ChatTraceProps>(), {
   as: 'div'
 })
-const slots = defineSlots<ChatTraceSlots>()
+defineSlots<ChatTraceSlots>()
 
 const props = useComponentProps('chatTrace', _props)
 
@@ -49,14 +56,22 @@ const appConfig = useAppConfig() as ChatTrace['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTrace || {}) })())
+
+function getLineProps(item: ChatTraceItem): ChatTraceLineProps {
+  const { content: _content, ...line } = item
+
+  return line
+}
 </script>
 
 <template>
   <Primitive :as="props.as" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot>
-      <UChatTraceLine v-for="(item, index) in props.items" :key="index" v-bind="item">
-        <template v-if="item.content !== undefined && !!slots.content" #default>
-          <slot name="content" :item="item" :index="index" />
+      <UChatTraceLine v-for="(item, index) in props.items" :key="index" v-bind="getLineProps(item)">
+        <template v-if="item.content !== undefined" #default>
+          <slot name="content" :item="item" :index="index">
+            {{ item.content }}
+          </slot>
         </template>
       </UChatTraceLine>
     </slot>

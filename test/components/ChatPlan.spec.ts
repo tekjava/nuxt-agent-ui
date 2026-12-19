@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import type { DOMWrapper } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatPlan from '../../src/runtime/components/ChatPlan.vue'
@@ -7,36 +8,42 @@ import { renderEach } from '../component-render'
 
 describe('ChatPlan', () => {
   const steps: ChatPlanStep[] = [
-    { title: 'Install @base-ui/react', status: 'done' },
-    { title: 'Replace the Radix imports', status: 'done' },
-    { title: 'Rename asChild to render', status: 'running' },
-    { title: 'Run the type checker', status: 'pending' }
+    { text: 'Install @base-ui/react', status: 'done' },
+    { text: 'Replace the Radix imports', status: 'done' },
+    { text: 'Rename asChild to render', status: 'running' },
+    { text: 'Run the type checker', status: 'pending' }
+  ]
+
+  const failed: ChatPlanStep[] = [
+    { text: 'Install @base-ui/react', status: 'done' },
+    { text: 'Replace the Radix imports', status: 'error' },
+    { text: 'Run the type checker', status: 'pending' }
   ]
 
   const props = {
-    title: 'Plan: migrate to Base UI',
+    text: 'Plan: migrate to Base UI',
     steps
   }
 
+  const icon = (step: DOMWrapper<Element>) => step.find('[data-slot="leadingIcon"]').classes().find(name => name.startsWith('i-lucide'))
+
   renderEach(ChatPlan, [
     // Props
-    ['with title and steps', { props }],
+    ['with text and steps', { props }],
     ['with streaming', { props: { ...props, streaming: true } }],
-    ['with description', { props: { ...props, description: 'Half way' } }],
+    ['with suffix', { props: { ...props, suffix: 'Half way' } }],
     ['with content', { props: { ...props, content: 'Move one component at a time so the app keeps building.' } }],
-    ['with step description', { props: { title: props.title, steps: [{ title: 'Run the type checker', status: 'done' as const, description: '14s' }] } }],
+    ['with step suffix', { props: { text: props.text, steps: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }] } }],
+    ['with a failed step', { props: { text: props.text, steps: failed } }],
     ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-list-checks' } }],
-    ['with step icons', { props: { ...props, doneIcon: 'i-lucide-check', runningIcon: 'i-lucide-play', pendingIcon: 'i-lucide-minus' } }],
+    ['with step icons', { props: { text: props.text, steps: failed, streaming: true, doneIcon: 'i-lucide-check', runningIcon: 'i-lucide-play', pendingIcon: 'i-lucide-minus', errorIcon: 'i-lucide-x' } }],
     ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
-    ['without steps', { props: { title: props.title } }],
+    ['without steps', { props: { text: props.text } }],
     ['with class', { props: { ...props, class: 'max-w-sm' } }],
     ['with ui', { props: { ...props, content: 'Details', ui: { text: 'text-default', steps: 'gap-1', step: 'ps-1' } } }],
     // Slots
-    ['with title slot', { props, slots: { title: () => 'Custom title' } }],
-    ['with description slot', { props, slots: { description: ({ done, total }: { done: number, total: number }) => `${done}/${total}` } }],
-    ['with content slot', { props, slots: { content: () => 'Custom details' } }],
-    ['with step slot', { props, slots: { step: ({ step, index }: { step: ChatPlanStep, index: number }) => `${index + 1}. ${step.title}` } }]
+    ['with content slot', { props, slots: { content: () => 'Custom details' } }]
   ])
 
   it('starts open and lists one line per step', async () => {
@@ -46,48 +53,55 @@ describe('ChatPlan', () => {
     expect(wrapper.findAll('[data-slot="step"]')).toHaveLength(steps.length)
   })
 
-  it('counts the steps that are done in the description', async () => {
+  it('counts the steps that are done in the suffix', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props })
 
-    expect(wrapper.find('[data-slot="description"]').text()).toBe('2 of 4 done')
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe('2 of 4 done')
 
     await wrapper.setProps({ steps: steps.map(step => ({ ...step, status: 'done' as const })) })
 
-    expect(wrapper.find('[data-slot="description"]').text()).toBe('4 of 4 done')
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe('4 of 4 done')
   })
 
-  it('lets the description prop replace the count', async () => {
-    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, description: 'Half way' } })
+  it('lets the suffix prop replace the count', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, suffix: 'Half way' } })
 
-    expect(wrapper.find('[data-slot="description"]').text()).toBe('Half way')
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe('Half way')
   })
 
-  it('maps each step status to an icon and a line status', async () => {
+  it('maps each step status onto the line while streaming', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true } })
     const lines = wrapper.findAll('[data-slot="step"]')
 
-    expect(lines.map(line => line.attributes('data-step-status'))).toEqual(['done', 'done', 'running', 'pending'])
-    expect(lines.map(line => line.attributes('data-status'))).toEqual([undefined, undefined, 'running', 'pending'])
-    expect(lines.map(line => line.find('[data-slot="leadingIcon"]').classes().find(name => name.startsWith('i-lucide')))).toEqual([
-      'i-lucide:circle-check',
-      'i-lucide:circle-check',
-      'i-lucide:circle-dot',
-      'i-lucide:circle'
-    ])
+    expect(lines.map(icon)).toEqual(['i-lucide:circle-check', 'i-lucide:circle-check', 'i-lucide:circle-dot', 'i-lucide:circle'])
+    expect(lines.map(line => line.find('[data-slot="base"]').exists())).toEqual([false, false, true, false])
+    expect(lines.map(line => line.find('[data-slot="trigger"]').classes().includes('opacity-60'))).toEqual([false, false, false, true])
+    expect(wrapper.find('[data-step-status]').exists()).toBe(false)
+  })
+
+  it('renders a failed step with the error icon and color', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: failed } })
+    const step = wrapper.findAll('[data-slot="step"]')[1]!
+
+    expect(icon(step)).toBe('i-lucide:circle-x')
+    expect(step.find('[data-slot="trigger"]').classes()).toContain('text-error')
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe('1 of 3 done')
+  })
+
+  it('passes errorIcon to failed steps', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: failed, errorIcon: 'i-lucide-x' } })
+
+    expect(icon(wrapper.findAll('[data-slot="step"]')[1]!)).toBe('i-lucide:x')
   })
 
   it('renders a running step as pending when not streaming', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props })
     const step = wrapper.findAll('[data-slot="step"]')[2]!
 
-    expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBeUndefined()
-    expect(step.attributes('data-step-status')).toBe('pending')
-    expect(step.attributes('data-status')).toBe('pending')
-    expect(step.find('[data-slot="line"]').classes()).toContain('opacity-60')
-    expect(step.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle')
-    expect(step.find('[data-slot="leadingIcon"]').classes()).not.toContain('i-lucide:circle-dot')
+    expect(icon(step)).toBe('i-lucide:circle')
+    expect(step.find('[data-slot="trigger"]').classes()).toContain('opacity-60')
     expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="description"]').text()).toBe('2 of 4 done')
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe('2 of 4 done')
   })
 
   it('shows the running step again when streaming resumes', async () => {
@@ -97,27 +111,25 @@ describe('ChatPlan', () => {
 
     const step = wrapper.findAll('[data-slot="step"]')[2]!
 
-    expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBe('running')
-    expect(step.attributes('data-step-status')).toBe('running')
-    expect(step.attributes('data-status')).toBe('running')
-    expect(step.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle-dot')
+    expect(icon(step)).toBe('i-lucide:circle-dot')
+    expect(step.find('[data-slot="trigger"]').classes()).not.toContain('opacity-60')
     expect(wrapper.findAll('[data-slot="base"]')).toHaveLength(2)
   })
 
-  it('stops running once every step is done, even while streaming', async () => {
+  it('stops shimmering once every step is done, even while streaming', async () => {
     const wrapper = await mountSuspended(ChatPlan, {
       props: { ...props, streaming: true, steps: steps.map(step => ({ ...step, status: 'done' as const })) }
     })
 
-    expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBeUndefined()
+    expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
   })
 
-  it('keeps the plan icon while running instead of the spinner', async () => {
+  it('keeps the plan icon while streaming', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true } })
-    const icon = wrapper.find('[data-slot="line"] [data-slot="leadingIcon"]')
+    const leading = wrapper.find('[data-slot="trigger"] [data-slot="leadingIcon"]')
 
-    expect(icon.classes()).toContain('i-lucide:route')
-    expect(icon.classes()).not.toContain('animate-spin')
+    expect(leading.classes()).toContain('i-lucide:route')
+    expect(leading.classes()).not.toContain('animate-spin')
   })
 
   it('renders the content above the steps', async () => {
@@ -130,16 +142,16 @@ describe('ChatPlan', () => {
   })
 
   it('is a plain line without steps or content', async () => {
-    const wrapper = await mountSuspended(ChatPlan, { props: { title: props.title } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text } })
 
-    expect(wrapper.find('[data-slot="line"]').element.tagName).toBe('SPAN')
-    expect(wrapper.find('[data-slot="description"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="suffix"]').exists()).toBe(false)
   })
 
   it('collapses and emits update:open', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props })
 
-    await wrapper.find('[data-slot="line"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
 
     expect(wrapper.emitted('update:open')).toEqual([[false]])
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
@@ -156,7 +168,7 @@ describe('ChatPlan', () => {
   })
 
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true, content: 'Move one component at a time.' } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: [...steps, { text: 'Publish', status: 'error' }], streaming: true, content: 'Move one component at a time.' } })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })

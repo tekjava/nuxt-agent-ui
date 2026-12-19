@@ -8,26 +8,29 @@ import type { ChatTraceLineProps } from './ChatTraceLine.vue'
 type ChatPlan = ComponentConfig<typeof theme, AppConfig, 'chatPlan'>
 
 export interface ChatPlanStep {
-  title: string
   /**
-   * Secondary text displayed after the step title.
+   * The text of the step.
    */
-  description?: string
-  status: 'done' | 'running' | 'pending'
+  text: string
+  /**
+   * The suffix text displayed after the step text.
+   */
+  suffix?: string
+  status: 'done' | 'running' | 'pending' | 'error'
 }
 
-export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer'> {
+export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer' | 'errorIcon'> {
   /**
-   * The title of the plan.
+   * The text of the plan.
    */
-  title?: string
+  text?: string
   /**
-   * Secondary text displayed after the title.
+   * The suffix text displayed after the main text.
    * @defaultValue 'n of m done', counted from `steps`
    */
-  description?: string
+  suffix?: string
   /**
-   * The text displayed above the steps.
+   * The content displayed above the steps.
    */
   content?: string
   /**
@@ -45,25 +48,25 @@ export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabl
    */
   defaultOpen?: boolean
   /**
-   * The icon displayed before the title.
+   * The icon displayed next to the trigger.
    * @defaultValue 'i-lucide-route'
    * @IconifyIcon
    */
   icon?: IconProps['name']
   /**
-   * The icon displayed before a step that is done.
+   * The icon displayed next to a step that is done.
    * @defaultValue 'i-lucide-circle-check'
    * @IconifyIcon
    */
   doneIcon?: IconProps['name']
   /**
-   * The icon displayed before the step that is running.
+   * The icon displayed next to the step that is running.
    * @defaultValue 'i-lucide-circle-dot'
    * @IconifyIcon
    */
   runningIcon?: IconProps['name']
   /**
-   * The icon displayed before a step that has not started.
+   * The icon displayed next to a step that has not started.
    * @defaultValue 'i-lucide-circle'
    * @IconifyIcon
    */
@@ -77,16 +80,10 @@ export interface ChatPlanEmits {
 }
 
 export interface ChatPlanSlots {
-  title?(props?: {}): VNode[]
-  description?(props: { done: number, total: number }): VNode[]
   /**
-   * The text displayed above the steps.
+   * The content displayed above the steps.
    */
   content?(props?: {}): VNode[]
-  /**
-   * The title of each step.
-   */
-  step?(props: { step: ChatPlanStep, index: number }): VNode[]
 }
 </script>
 
@@ -121,8 +118,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatPlan || {}) 
 
 const total = computed(() => props.steps?.length ?? 0)
 const done = computed(() => props.steps?.filter(step => step.status === 'done').length ?? 0)
-const isRunning = computed(() => props.streaming && done.value < total.value)
-const resolvedDescription = computed(() => props.description ?? (total.value ? `${done.value} of ${total.value} done` : undefined))
+const isStreaming = computed(() => props.streaming && done.value < total.value)
+const resolvedSuffix = computed(() => props.suffix ?? (total.value ? `${done.value} of ${total.value} done` : undefined))
 
 const hasText = () => !!props.content || !!slots.content
 const hasBody = () => hasText() || total.value > 0
@@ -132,28 +129,24 @@ function getStepState(step: ChatPlanStep) {
   return step.status === 'running' && !props.streaming ? 'pending' : step.status
 }
 
-function getStepIcon(step: ChatPlanStep) {
+function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
   const state = getStepState(step)
+  const line = { text: step.text, suffix: step.suffix }
 
-  if (state === 'done') return props.doneIcon
-  if (state === 'running') return props.runningIcon
+  if (state === 'done') return { ...line, icon: props.doneIcon }
+  if (state === 'running') return { ...line, icon: props.runningIcon, streaming: true }
+  if (state === 'error') return { ...line, error: true, errorIcon: props.errorIcon }
 
-  return props.pendingIcon
-}
-
-function getStepStatus(step: ChatPlanStep) {
-  const state = getStepState(step)
-
-  return state === 'done' ? undefined : state
+  return { ...line, icon: props.pendingIcon, pending: true }
 }
 </script>
 
 <template>
   <UChatTraceLine
-    :title="props.title"
-    :description="resolvedDescription"
+    :text="props.text"
+    :suffix="resolvedSuffix"
     :icon="props.icon"
-    :status="isRunning ? 'running' : undefined"
+    :streaming="isStreaming"
     :open="props.open"
     :default-open="props.defaultOpen"
     :disabled="props.disabled"
@@ -164,14 +157,6 @@ function getStepStatus(step: ChatPlanStep) {
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     @update:open="emits('update:open', $event)"
   >
-    <template v-if="!!slots.title" #title>
-      <slot name="title" />
-    </template>
-
-    <template v-if="!!slots.description" #description>
-      <slot name="description" :done="done" :total="total" />
-    </template>
-
     <template v-if="hasBody()" #default>
       <p v-if="hasText()" data-slot="text" :class="ui.text({ class: props.ui?.text })">
         <slot name="content">
@@ -183,19 +168,11 @@ function getStepStatus(step: ChatPlanStep) {
         <UChatTraceLine
           v-for="(step, index) in props.steps"
           :key="index"
-          :title="step.title"
-          :description="step.description"
-          :icon="getStepIcon(step)"
-          :status="getStepStatus(step)"
+          v-bind="getStepProps(step)"
           :shimmer="props.shimmer"
           data-slot="step"
-          :data-step-status="getStepState(step)"
           :class="ui.step({ class: props.ui?.step })"
-        >
-          <template v-if="!!slots.step" #title>
-            <slot name="step" :step="step" :index="index" />
-          </template>
-        </UChatTraceLine>
+        />
       </UChatTrace>
     </template>
   </UChatTraceLine>

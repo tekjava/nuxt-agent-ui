@@ -20,7 +20,7 @@ Research snapshot: nuxt/ui `v4` branch at 4.13.1 (commit a1c8e47, 2026-12-18) an
 
 Nuxt UI prefers one component configured by props, with named slots as escape hatches, over many small composed parts. Follow that.
 
-- Text content is a string prop (`text`, `title`, `description`, `suffix`), each with a same-named slot where override makes sense.
+- Text content is a string prop (`text`, `suffix`). The Chat family adds no slot per prop: `ChatTool` has only `default` and `actions`.
 - Icons are Iconify names typed `IconProps['name']` and tagged `@IconifyIcon` in JSDoc. Defaults come from `appConfig.ui.icons` (`loading`, `error`, `chevronDown`), never hardcoded in the template.
 - Booleans default to `false` with `@defaultValue` in JSDoc. Chat components use `loading`, `error`, `streaming`.
 - Collapsible components extend `Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'>` from reka-ui, declare `open: undefined` in `withDefaults`, and emit `update:open`.
@@ -37,7 +37,7 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: { root: '', trigger: ['...', options.theme.transitions && 'transition-colors'] },
-  variants: { status: { running: '', error: { trigger: 'text-error' }, pending: { root: 'opacity-60' } } },
+  variants: { error: { true: { trigger: 'text-error' } }, pending: { true: { trigger: 'opacity-60' } } },
   compoundVariants: [],
   defaultVariants: {}
 })
@@ -80,36 +80,42 @@ Nuxt UI Chat components consume the Vercel AI SDK `UIMessage` directly (peer dep
 Our components stay presentational: they take plain props, not parts. Each docs page and playground page shows the part to props mapping. Plan uses a custom data part streamed with a fixed id so it updates in place:
 
 ```ts
-type PlanData = { title: string, steps: { title: string, status: 'done' | 'running' | 'pending' }[] }
+type PlanData = { text: string, steps: { text: string, status: 'done' | 'running' | 'pending' | 'error' }[] }
 // part: { type: 'data-plan', id: 'plan', data: PlanData }
 ```
 
 ## How Trace maps onto Nuxt UI
 
-The source pattern has eight composed parts. Nuxt UI's `ChatTool` already folds trigger, line and content into one component, so we do the same and ship two components.
+The source pattern has eight composed parts. Nuxt UI folds trigger, line and content into one component per job (`ChatTool`, `ChatReasoning`) that share prop names and theme keys. `UChatTraceLine` uses the same names with the same meaning, so a reader of `ChatTool` already knows it.
 
 | Source part | Here |
 | --- | --- |
-| `Trace` | `UChatTrace`: the list root. Default slot, or `items: ChatTraceLineProps[]`. |
-| `TraceLine` | `UChatTraceLine`: one row. `status?: 'running' \| 'error' \| 'pending'`. |
-| `TraceIcon` before the title | `icon` prop, `leading` slot. `aria-hidden`. |
-| `TraceTitle` | `title` prop and slot. Truncates. Shimmers while `status` is `running`. |
-| `TraceDescription` | `description` prop and slot. Does not truncate, `tabular-nums`. |
-| `TraceIcon` after the title | `trailingIcon` prop, `trailing` slot. |
-| `TraceCollapsible` + `Trigger` + `Content` | `content` prop or default slot of `UChatTraceLine`. With a slot the row becomes a button with `aria-expanded`; `defaultOpen`, `open`, `unmountOnHide` and `update:open` as in `ChatTool`. |
-| Line wrapped in an anchor | `to` and `target` props, rendered through `ULink`. |
+| `Trace` | `UChatTrace`: the list root. Default slot, or `items: ChatTraceItem[]` (line props plus `content`). |
+| `TraceLine`, `TraceTitle` | `UChatTraceLine` with `text`. Truncates. Shimmers while `streaming`. |
+| `TraceDescription` | `suffix`. Sits inside the label as in `ChatTool`, so it truncates with it. |
+| `TraceIcon` | `icon`. `loading` shows `loadingIcon` spinning and `error` shows `errorIcon`, both in place of `icon`, as in `ChatTool`. |
+| `status` | Booleans: `loading`, `error`, `streaming`, `pending`. `loading` wins over `error`, and both win over `pending`. |
+| `TraceCollapsible` + `Trigger` + `Content` | Default slot. With a slot the row is a button with `aria-expanded`; `defaultOpen`, `open`, `disabled`, `unmountOnHide`, `update:open`. |
+| Line wrapped in an anchor | `to` and `target`, rendered through `ULink`. |
 | Nested `Trace` inside content | A `UChatTrace` in the default slot. Content is indented with a start border. |
+
+Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`. Variants shared: `chevron`, `loading`, `error`, `alone`.
+
+What `UChatTraceLine` has that `ChatTool` lacks:
+
+- **Link support.** `to`, `target` and `externalIcon` props, theme keys `externalIcon` and `externalLabel` (the sr-only "(opens in a new tab)" text).
+- **`pending`.** A boolean for work that has not started, with a `pending` variant that dims the trigger. Plan steps need it.
+- **Trigger element.** A row with no slot and no `to` is a `span`, plain text and not a tab stop, where `ChatTool` renders a disabled button. The `interactive` variant holds the hover and focus classes. A slot wins over `to`.
+- **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree.
+
+What `ChatTool` has that `UChatTraceLine` lacks: `variant` (`inline`, `card`), `actions` and its auto-open on actions.
 
 Behavior carried over from the source:
 
-- A row with no content and no `to` is a `span`: plain text, not a tab stop. Content wins over `to` when both are set.
-- Status is also written in the title ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
-- `pending` dims the row, `error` colors it, `running` shimmers the title and stops under reduced motion.
-- A `running` row with no `icon` shows `appConfig.ui.icons.loading` spinning (`loadingIcon` overrides it). An `icon` set by the user wins and does not spin.
-- A link that opens a new tab adds sr-only "(opens in a new tab)".
-- Buttons never sit inside the trigger. Actions render beside it.
+- State is also written in the text ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
+- Buttons never sit inside the trigger.
 
-Plan is `UChatPlan`: a `UChatTraceLine` with `defaultOpen` whose body is an optional `content` text and a `UChatTrace` of steps. Props `title`, `steps`, `streaming`, `content`, `description` (defaults to "n of m done"), `icon`, `doneIcon`, `runningIcon`, `pendingIcon`. The title and the running step only animate while `streaming`. When `streaming` is false, a step still marked `running` renders as pending (pending icon, dimmed, no shimmer). A pattern built on Trace composes `UChatTraceLine` and `UChatTrace` and adds its own small theme (`chatPlan`: `root`, `text`, `steps`, `step`) instead of restyling the line.
+`UChatPlan` is a `UChatTraceLine` with `defaultOpen` whose body is an optional `content` and a `UChatTrace` of steps. Props `text`, `suffix` (defaults to "n of m done"), `content`, `steps`, `streaming`, `icon`, `doneIcon`, `runningIcon`, `pendingIcon`, `errorIcon`. A step is `{ text, suffix?, status }` with `status` one of `done`, `running`, `pending`, `error`, mapped onto line props: `done` sets the done icon, `running` sets the running icon and `streaming`, `pending` sets the pending icon and `pending`, `error` sets `error`. When the plan is not `streaming`, a step still marked `running` renders as pending. A pattern built on Trace composes `UChatTraceLine` and `UChatTrace` and adds its own small theme (`chatPlan`: `root`, `text`, `steps`, `step`) instead of restyling the line.
 
 ## Tests and docs
 
@@ -127,7 +133,7 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 1. **app.config key.** `ui.chatTrace`, `ui.chatTraceLine` and `ui.chatPlan`. The type augmentation works: the playground typecheck accepts valid slots and rejects unknown slots and wrong value types. No `agentUi` fallback key is needed.
 2. **Tailwind scanning.** One extra `@import "nuxt-agent-ui";` line, documented in the README install section and verified in the playground.
 3. **Component names.** Chat family naming, as Nuxt UI does for `ChatTool` and `ChatReasoning`: `UChatTrace`, `UChatTraceLine`, `UChatPlan`, with app.config keys `chatTrace`, `chatTraceLine`, `chatPlan`. The `agentUi.prefix` option renames the tags.
-4. **Status API.** One `status` prop with `running`, `error`, `pending`. `ChatTool` has no status-like prop (it uses `loading`, `error`, `streaming` booleans), so the source values stand.
+4. **State API.** `ChatTool`'s booleans (`loading`, `error`, `streaming`) plus our `pending`, replacing the earlier single `status` prop.
 5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
 6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme), not the source: `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. The source uses a right chevron that turns down and `gap-2`.
 7. **i18n.** English prop defaults for now. `useLocale` messages cannot be extended from outside Nuxt UI.

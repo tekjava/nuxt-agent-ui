@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { ChatTraceLineProps } from 'nuxt-agent-ui'
+import type { ChatTraceItem } from 'nuxt-agent-ui'
 
-const items: ChatTraceLineProps[] = [{
-  title: 'Searched for minimumReleaseAge',
+const items: ChatTraceItem[] = [{
+  text: 'Searched for minimumReleaseAge',
   icon: 'i-lucide-search',
-  description: '8 results'
+  suffix: '8 results'
 }, {
-  title: 'Read pnpm-workspace.yaml',
+  text: 'Read pnpm-workspace.yaml',
   icon: 'i-lucide-file-text'
 }, {
-  title: 'Ran pnpm install',
+  text: 'Ran pnpm install',
   icon: 'i-lucide-terminal',
-  description: '14s',
+  suffix: '14s',
   content: 'Done in 2.1s using pnpm v11.1.1'
 }]
 
@@ -29,49 +29,59 @@ const open = ref(true)
     <ThemePanels>
       <ExampleBlock title="Line">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Created branch fix/frozen-lockfile" icon="i-lucide-git-branch" />
+          <UChatTraceLine text="Created branch fix/frozen-lockfile" icon="i-lucide-git-branch" />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Status">
+      <ExampleBlock title="States">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Ran pnpm install" icon="i-lucide-circle-check" />
-          <UChatTraceLine title="Failed to run pnpm lint" icon="i-lucide-circle-alert" status="error" />
-          <UChatTraceLine title="Running pnpm build" status="running" />
-          <UChatTraceLine title="Running pnpm publish" icon="i-lucide-package" status="running" />
-          <UChatTraceLine title="Run pnpm test" icon="i-lucide-circle" status="pending" />
+          <UChatTraceLine text="Ran pnpm install" icon="i-lucide-circle-check" />
+          <UChatTraceLine text="Failed to run pnpm lint" icon="i-lucide-terminal" error />
+          <UChatTraceLine text="Running pnpm build" icon="i-lucide-terminal" loading streaming />
+          <UChatTraceLine text="Writing the changelog" icon="i-lucide-file-pen" streaming />
+          <UChatTraceLine text="Run pnpm test" icon="i-lucide-circle" pending />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Description">
+      <ExampleBlock title="Suffix">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Edited components/settings/notification-preferences-form.vue" icon="i-lucide-file-pen" description="+48 -12" />
-          <UChatTraceLine title="Ran pnpm test" icon="i-lucide-terminal" description="14s" />
-          <UChatTraceLine title="Searched for useChat" icon="i-lucide-search" description="8 results" />
+          <UChatTraceLine text="Edited components/settings/notification-preferences-form.vue" icon="i-lucide-file-pen" suffix="+48 -12" />
+          <UChatTraceLine text="Ran pnpm test" icon="i-lucide-terminal" suffix="14s" />
+          <UChatTraceLine text="Searched for useChat" icon="i-lucide-search" suffix="8 results" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Collapsible">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Ran node --version" icon="i-lucide-terminal" content="v24.18.0" />
-          <UChatTraceLine title="Ran pnpm --version" icon="i-lucide-terminal" default-open>
+          <UChatTraceLine text="Ran node --version" icon="i-lucide-terminal">
+            v24.18.0
+          </UChatTraceLine>
+          <UChatTraceLine text="Ran pnpm --version" icon="i-lucide-terminal" default-open>
             <pre class="rounded-md bg-elevated/50 px-3 py-2 font-mono text-xs/5 text-default ring ring-default">$ pnpm --version
 11.1.1</pre>
           </UChatTraceLine>
-          <UChatTraceLine title="Failed to run pnpm install --frozen-lockfile" icon="i-lucide-circle-alert" status="error" content="ERR_PNPM_OUTDATED_LOCKFILE Cannot install with frozen-lockfile because pnpm-lock.yaml is not up to date with package.json" />
+          <UChatTraceLine text="Failed to run pnpm install --frozen-lockfile" error>
+            ERR_PNPM_OUTDATED_LOCKFILE Cannot install with frozen-lockfile because pnpm-lock.yaml is not up to date with package.json
+          </UChatTraceLine>
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Leading chevron">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Ran node --version" icon="i-lucide-terminal" chevron="leading" content="v24.18.0" />
-          <UChatTraceLine title="Thought for 4 seconds" chevron="leading" content="CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree." />
+          <UChatTraceLine text="Ran node --version" icon="i-lucide-terminal" chevron="leading">
+            v24.18.0
+          </UChatTraceLine>
+          <UChatTraceLine text="Thought for 4 seconds" chevron="leading">
+            CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree.
+          </UChatTraceLine>
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Controlled">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine v-model:open="open" title="Ran git status" icon="i-lucide-terminal" content="nothing to commit, working tree clean" />
+          <UChatTraceLine v-model:open="open" text="Ran git status" icon="i-lucide-terminal">
+            nothing to commit, working tree clean
+          </UChatTraceLine>
         </UChatTrace>
         <UButton
           :label="open ? 'Close' : 'Open'"
@@ -85,8 +95,8 @@ const open = ref(true)
 
       <ExampleBlock title="Link">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Read the trace page" icon="i-lucide-file-text" to="/chat-trace" />
-          <UChatTraceLine title="pnpm install" icon="i-lucide-globe" to="https://pnpm.io/cli/install" target="_blank" />
+          <UChatTraceLine text="Read the plan page" icon="i-lucide-file-text" to="/chat-plan" />
+          <UChatTraceLine text="pnpm install" icon="i-lucide-globe" to="https://pnpm.io/cli/install" target="_blank" />
         </UChatTrace>
       </ExampleBlock>
 
@@ -96,13 +106,17 @@ const open = ref(true)
 
       <ExampleBlock title="Whole turn">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine title="Worked for 38 seconds, 1 command failed" icon="i-lucide-brain" status="error" default-open>
+          <UChatTraceLine text="Worked for 38 seconds, 1 command failed" error default-open>
             <UChatTrace>
-              <UChatTraceLine title="Thought for 4 seconds" icon="i-lucide-brain" content="CI installs with a frozen lockfile, so I should check what the last commit changed, then reproduce the install." />
-              <UChatTraceLine title="Ran git diff --stat HEAD~1" icon="i-lucide-terminal" description="1 file" content="package.json | 2 +-" />
-              <UChatTraceLine title="Failed to run pnpm install --frozen-lockfile" icon="i-lucide-circle-alert" status="error" />
-              <UChatTraceLine title="Running pnpm install" status="running" />
-              <UChatTraceLine title="Commit the lockfile" icon="i-lucide-circle" status="pending" />
+              <UChatTraceLine text="Thought for 4 seconds" icon="i-lucide-brain">
+                CI installs with a frozen lockfile, so I should check what the last commit changed, then reproduce the install.
+              </UChatTraceLine>
+              <UChatTraceLine text="Ran git diff --stat HEAD~1" icon="i-lucide-terminal" suffix="1 file">
+                package.json | 2 +-
+              </UChatTraceLine>
+              <UChatTraceLine text="Failed to run pnpm install --frozen-lockfile" error />
+              <UChatTraceLine text="Running pnpm install" loading streaming />
+              <UChatTraceLine text="Commit the lockfile" icon="i-lucide-circle" pending />
             </UChatTrace>
           </UChatTraceLine>
         </UChatTrace>
