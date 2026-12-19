@@ -3,6 +3,8 @@ import { h, nextTick } from 'vue'
 import { axe } from 'vitest-axe'
 import type { VueWrapper } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import UCheckboxGroup from '@nuxt/ui/components/CheckboxGroup.vue'
+import URadioGroup from '@nuxt/ui/components/RadioGroup.vue'
 import ChatQuestionnaire from '../../src/runtime/components/ChatQuestionnaire.vue'
 import type { ChatQuestionnaireQuestion } from '../../src/runtime/components/ChatQuestionnaire.vue'
 import { renderEach } from '../component-render'
@@ -305,6 +307,22 @@ describe('ChatQuestionnaire', () => {
 
     expect(wrapper.emitted('submit')).toBeUndefined()
     expect(wrapper.emitted('dismiss')).toBeUndefined()
+  })
+
+  it.each([
+    ['URadioGroup', URadioGroup, single],
+    ['UCheckboxGroup', UCheckboxGroup, { ...single, multiple: true }]
+  ])('dims a disabled option exactly as %s does, and no further', async (_name, group, question) => {
+    const classes = (wrapper: VueWrapper, slot: string) => wrapper.findAll(`fieldset [data-slot="${slot}"]`).map(element => element.classes().sort())
+    const upstream = await mountSuspended(group, { props: { items: question.options as string[], disabled: true, legend: question.text } }) as VueWrapper
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [question], disabled: true } })
+
+    for (const slot of ['item', 'label', 'base', 'legend']) {
+      expect(classes(wrapper, slot)).toEqual(classes(upstream, slot))
+    }
+
+    expect(classes(wrapper, 'item').every(item => item.includes('opacity-75'))).toBe(true)
+    expect(classes(wrapper, 'label').every(label => label.includes('text-default') && label.includes('cursor-not-allowed'))).toBe(true)
   })
 
   it('gives the actions slot submit, dismiss and valid', async () => {
