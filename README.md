@@ -208,7 +208,7 @@ Both setups were tested from a packed tarball in a fresh `pnpm create vite --tem
 </template>
 ```
 
-`UChatTraceLine` uses the same prop names as Nuxt UI's `UChatTool`: `text`, `suffix`, `icon`, `loading`, `error`, `streaming`, `chevron` and the rest. A line is plain text by default. Give it a default slot and it expands. Give it a `to` prop and it becomes a link. `pending` dims a line for work that has not started. `actions` is a list of `UButton` props rendered under the line, with an `actions` slot to replace them, as on `UChatTool`: a line that has a default slot opens when actions appear, unless `open` or `default-open` is set.
+`UChatTraceLine` uses the same prop names as Nuxt UI's `UChatTool`: `text`, `suffix`, `icon`, `loading`, `error`, `streaming`, `chevron` and the rest. A line is plain text by default. Give it a default slot and it expands. Give it a `to` prop and it becomes a link. `pending` dims a line for work that has not started. `actions` is a list of `UButton` props rendered under the line, with an `actions` slot to replace them, as on `UChatTool`: a line that has a default slot opens when actions appear, unless `open` or `default-open` is set. When the actions go it closes again, unless the reader toggled it meanwhile, which is where it differs from `UChatTool`.
 
 The expanded content keeps line breaks (`whitespace-pre-wrap`, as in `UChatTool`), so write plain text on the same line as the tags, or wrap it in an element.
 
@@ -407,7 +407,7 @@ const approved = ref<boolean>()
 
 The buttons emit `respond` with `true` or `false`. They are removed, not disabled, as soon as `approved` is set, so an answer cannot be changed. `loading` is for a request that is not ready or that the server decides by itself: the spinner, and no buttons. Write the state in `text`, as for `UChatTask`: the component does not change it.
 
-The default slot is the detail of the call, such as the command, and the line opens to show it while it waits. `description` sits next to the buttons and has a slot of the same name. `approve-label` and `deny-label` rename the buttons. `actions` replaces them with your own list of `UButton` props, and the `actions` slot replaces them with your own markup and receives `{ approve, deny }`. `disabled` disables the buttons and the line.
+The default slot is the detail of the call, such as the command. The line opens to show it while it waits and closes again with the answer, unless the reader opened or closed it themselves. `description` sits next to the buttons and has a slot of the same name. `approve-label` and `deny-label` rename the buttons. `actions` replaces them with your own list of `UButton` props, and the `actions` slot replaces them with your own markup and receives `{ approve, deny }`. `disabled` disables the buttons and the line.
 
 When the answer arrives, a screen reader hears `approved-label` ("Approved") or `denied-label` ("Denied"), and if one of the buttons had the keyboard focus, the focus moves to the line.
 

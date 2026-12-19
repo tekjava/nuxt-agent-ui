@@ -169,6 +169,43 @@ describe('ChatConfirmation', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
+  it.each([
+    ['approved', true],
+    ['denied', false]
+  ])('closes the detail once %s, as an answered confirmation is on a fresh load', async (_name, approved) => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props, slots })
+    const fresh = await mountSuspended(ChatConfirmation, { props: { ...props, approved }, slots })
+
+    expect(wrapper.find(line).attributes('data-state')).toBe('open')
+
+    await wrapper.setProps({ approved })
+
+    expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
+    expect(wrapper.find(line).attributes('data-state')).toBe('closed')
+    expect(fresh.find(line).attributes('data-state')).toBe('closed')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('keeps the detail open after the answer when the reader opened it themselves', async () => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props, slots })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    await trigger.trigger('click')
+    await trigger.trigger('click')
+    await wrapper.setProps({ approved: true })
+
+    expect(wrapper.find(line).attributes('data-state')).toBe('open')
+  })
+
+  it('keeps the detail closed after the answer when the reader closed it', async () => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props, slots })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ approved: true })
+
+    expect(wrapper.find(line).attributes('data-state')).toBe('closed')
+  })
+
   it('keeps the detail closed with defaultOpen false', async () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, defaultOpen: false }, slots })
 

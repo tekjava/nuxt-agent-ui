@@ -154,15 +154,23 @@ const hasActions = () => !!props.actions?.length || !!slots.actions
 const internalOpen = ref(props.defaultOpen ?? false)
 const resolvedOpen = computed(() => props.open !== undefined ? props.open : internalOpen.value)
 
+// Whether the line is open only because its actions opened it
+let openedForActions = false
+
 function setOpen(value: boolean) {
+  openedForActions = false
   internalOpen.value = value
   emits('update:open', value)
 }
 
-// Actions ask the reader to decide, so the line shows what they decide about
+// Actions ask the reader to decide, so the line shows what they decide about, and closes again once they have
 watch(() => !!props.actions?.length, (value) => {
-  if (value && hasContent() && props.open === undefined && props.defaultOpen === undefined) {
+  if (value && hasContent() && props.open === undefined && props.defaultOpen === undefined && !internalOpen.value) {
     internalOpen.value = true
+    openedForActions = true
+  } else if (!value && openedForActions) {
+    internalOpen.value = false
+    openedForActions = false
   }
 }, { immediate: true })
 

@@ -324,6 +324,47 @@ describe('ChatTraceLine', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
+  it('closes again when the actions go, if only the actions opened it', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions }, slots })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
+
+    await wrapper.setProps({ actions: undefined })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('stays open when the actions go, once the reader opened it themselves', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions }, slots })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    await trigger.trigger('click')
+    await trigger.trigger('click')
+    await wrapper.setProps({ actions: undefined })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[false], [true]])
+  })
+
+  it('stays open when the actions go, if the reader had opened it before they came', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props, slots })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ actions })
+    await wrapper.setProps({ actions: undefined })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
+  })
+
+  it('stays open when the actions go with defaultOpen', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions, defaultOpen: true }, slots })
+
+    await wrapper.setProps({ actions: undefined })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
+  })
+
   it.each([
     ['defaultOpen is false', { defaultOpen: false }],
     ['open is false', { open: false }]
