@@ -580,7 +580,7 @@ One or more questions with fixed options, answered once. It is a form built from
 | `disabled` | Locks the controls and the buttons without changing the state. |
 | `dismissible` | Shows the Skip button. Default `false`. |
 | `submitLabel`, `dismissLabel`, `otherLabel`, `otherPlaceholder`, `answeredLabel`, `dismissedLabel`, `errorLabel` | English text, see below. |
-| `color`, `size` | Passed to the groups, the input and the buttons. `size` defaults to `md`, the size whose text is `text-sm`, like the lines. |
+| `color`, `size` | Passed to the groups, the input and the buttons. Neither has a default here, as in Nuxt UI, where `UButton`, `URadioGroup` and `UInput` declare them with no default and take them from the `defaultVariants` of their theme. So `app.config.ts` and `ui.theme.defaultVariants` reach the inner controls. With Nuxt UI's own defaults that is `primary` and `md`, the size whose text is `text-sm`, like the lines. Until the Batch 2 review both were hardcoded in `withDefaults`, which overrode those settings. |
 | `class`, `ui` | |
 
 ```ts

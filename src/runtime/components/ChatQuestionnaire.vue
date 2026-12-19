@@ -131,11 +131,11 @@ export interface ChatQuestionnaireProps {
    */
   errorLabel?: string
   /**
-   * @defaultValue 'primary'
+   * The color of the controls and of the submit button. Not set, each takes the default of its own theme.
    */
   color?: ButtonProps['color']
   /**
-   * @defaultValue 'md'
+   * The size of the controls and of the buttons. Not set, each takes the default of its own theme.
    */
   size?: ButtonProps['size']
   class?: any
@@ -181,9 +181,7 @@ const _props = withDefaults(defineProps<ChatQuestionnaireProps>(), {
   otherPlaceholder: 'Type your answer',
   answeredLabel: 'Answered',
   dismissedLabel: 'Skipped',
-  errorLabel: 'The answer could not be sent',
-  color: 'primary',
-  size: 'md'
+  errorLabel: 'The answer could not be sent'
 })
 const emits = defineEmits<ChatQuestionnaireEmits>()
 const slots = defineSlots<ChatQuestionnaireSlots>()

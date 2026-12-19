@@ -3,7 +3,9 @@ import { h, nextTick } from 'vue'
 import { axe } from 'vitest-axe'
 import type { VueWrapper } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import UButton from '@nuxt/ui/components/Button.vue'
 import UCheckboxGroup from '@nuxt/ui/components/CheckboxGroup.vue'
+import UInput from '@nuxt/ui/components/Input.vue'
 import URadioGroup from '@nuxt/ui/components/RadioGroup.vue'
 import ChatQuestionnaire from '../../src/runtime/components/ChatQuestionnaire.vue'
 import type { ChatQuestionnaireAnswers, ChatQuestionnaireQuestion } from '../../src/runtime/components/ChatQuestionnaire.vue'
@@ -543,6 +545,26 @@ describe('ChatQuestionnaire', () => {
       expect(wrapper.findAll('fieldset')).toHaveLength(questions.length)
       expect(submitButton(wrapper).exists()).toBe(true)
     })
+  })
+
+  it('sets no color and no size of its own, so each control takes the default of its theme', async () => {
+    const questions = [{ ...single, other: true }, multiple]
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions, dismissible: true } })
+    const buttons = await mountSuspended(ChatQuestionnaire, { props: { ...props, variant: 'buttons' as const, modelValue: { approach: 'Rewrite it' } } })
+    const controls = [URadioGroup, UCheckboxGroup, UInput, UButton].flatMap(control => [...wrapper.findAllComponents(control), ...buttons.findAllComponents(control)] as VueWrapper[])
+    const given = (control: VueWrapper) => control.props() as { color?: string, size?: string, label?: string }
+
+    expect(controls.length).toBe(8)
+    expect(controls.map(control => given(control).size)).toEqual(controls.map(() => undefined))
+    // Skip and the options that are not chosen are neutral by design. Everything else is left to the theme
+    expect(controls.filter(control => given(control).color !== undefined).map(control => [given(control).label, given(control).color])).toEqual([['Skip', 'neutral'], ['Smallest safe change', 'neutral'], ['One module at a time', 'neutral']])
+  })
+
+  it('passes color and size to every control', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, other: true }, multiple], color: 'success' as const, size: 'xs' as const } })
+    const controls = [URadioGroup, UCheckboxGroup, UInput, UButton].flatMap(control => wrapper.findAllComponents(control) as VueWrapper[])
+
+    expect(controls.map(control => control.props())).toEqual(controls.map(() => expect.objectContaining({ color: 'success', size: 'xs' })))
   })
 
   describe('status text', () => {
