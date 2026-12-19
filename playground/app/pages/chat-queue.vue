@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChatQueueItem } from 'nuxt-agent-ui'
+import type { ChatQueueItem, ChatQueueSection } from 'nuxt-agent-ui'
 
 const titles = [
   'Add a dark variant to the theme tokens',
@@ -37,6 +37,8 @@ function replay() {
 }
 
 onBeforeUnmount(() => clearInterval(timer))
+
+const open = ref<ChatQueueSection[]>(['completed'])
 
 const describedItems: ChatQueueItem[] = [
   { text: 'Write the migration guide', status: 'done', description: 'Cover the renamed props and the new data attributes.' },
@@ -83,8 +85,12 @@ const describedItems: ChatQueueItem[] = [
         <UChatQueue :items="describedItems" class="max-w-sm" />
       </ExampleBlock>
 
-      <ExampleBlock title="default-open: both sections start open">
-        <UChatQueue :items="describedItems" default-open class="max-w-sm" />
+      <ExampleBlock title="default-value: both sections start open">
+        <UChatQueue :items="describedItems" :default-value="['todo', 'completed']" class="max-w-sm" />
+      </ExampleBlock>
+
+      <ExampleBlock :title="`v-model: ${open.length ? open.join(', ') : 'none'} open`">
+        <UChatQueue v-model="open" :items="describedItems" class="max-w-sm" />
       </ExampleBlock>
 
       <ExampleBlock title="Description slot">

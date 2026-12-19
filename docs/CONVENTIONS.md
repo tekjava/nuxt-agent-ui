@@ -230,12 +230,13 @@ The agent's todo list in two sections. A section with no items is not rendered. 
 | `todoLabel`, `completedLabel` | Section titles. `{count}` is replaced. |
 | `todoIcon`, `completedIcon` | Section icons. |
 | `pendingIcon`, `runningIcon`, `doneIcon` | Item icons, the same props and defaults as `UChatPlan`. |
-| `defaultOpen` | `boolean` or `{ todo?: boolean, completed?: boolean }`. Default `{ todo: true, completed: false }`. |
+| `defaultValue` | `('todo' \| 'completed')[]`, the sections that start open. Default `['todo']`. |
+| `modelValue` | The open sections, controlled. Works with `v-model`. |
 | `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | Passed to the lines. |
 | `class`, `ui` | |
 
 - **Slots:** `description({ item, index })`.
-- **Emits:** none. See open question 1.
+- **Emits:** `update:modelValue`, with the open sections in the order To do, Completed. See Decision 1.
 - **Theme keys (`chatQueue`):** `root`, `section`, `items`, `item`.
 - **Reuses:** `UChatTrace` as the root and inside each section, `UChatTraceLine` for the two section lines and every item.
 - **Icon keys added:** `queueTodo` (`i-lucide-list-todo`), `queueCompleted` (`i-lucide-list-checks`). Reused: `stepPending`, `stepRunning`, `success`.
@@ -397,7 +398,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 - **Subagent theme.** Two keys were added to the design, `model` and `tool`, for the badges. `tool` holds `font-mono`, which would otherwise be a class in the template.
 - **Subagent `wrapper`.** The element around the whole body was first `chatSubagent.content` with `data-slot="content"`. It was renamed to `wrapper` because the `content` slot is the detail of one item, not that element, and the line's own collapsible is `data-slot="content"` too. A slot and a `ui` key with the same name now mean the same element (`prompt`, `result`). `chatPlan.content` is unchanged: there the slot, the prop and the key all name the text above the steps, though its `data-slot` still repeats the line's.
 - **Queue and a stopped todo.** In the source a todo left in progress keeps its dot icon when the chat stops and only stops shimmering. Here it goes back to the pending icon, by the rule above.
-- **Queue `defaultOpen` as a boolean sets both sections.** A bare `default-open` therefore opens Completed, at mount and when it appears later. The first playground pages passed it on three examples, which read as a bug in the browser review; they no longer do. To open one section, pass `{ todo }` or `{ completed }`.
+- **Queue open state.** First built as `defaultOpen`, a boolean or `{ todo, completed }`. The boolean opened Completed too, which read as a bug in the browser review, and neither form is a Nuxt UI shape. Replaced by `defaultValue` and `modelValue`, see Decision 1.
 - **Queue pending todos are not dimmed.** The source dims pending plan steps but not pending todos, and `UChatQueue` follows it: it does not set `pending` on the line.
 - **Task step icons.** A failed step shows the error icon, because the line swaps its icon on `error`. The source step has no icon and only turns red.
 - **Packing from a fresh checkout.** `prepack` is `nuxt-module-build build`, as in the Nuxt module starter and in Nuxt UI, and it fails in a fresh checkout until `pnpm dev:prepare` has generated `.nuxt/tsconfig.json`. The starter handles this with a documented step, not with a `prepack` that prepares, and so do we: the README lists `pnpm install`, `pnpm dev:prepare`, `pnpm pack`. `just check` already runs prepare before build.
@@ -409,7 +410,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 
 ### Decisions (2026-12-19)
 
-1. **Queue open state.** `defaultOpen` only, as a boolean or one per section. No controlled state or emit until someone needs it. Two sections cannot share one `open`.
+1. **Queue open state.** Revised after the Batch 1 review. The Queue is two collapsible sections, which is `UAccordion` with `type="multiple"`, so it takes that component's props: `defaultValue` and `modelValue` as arrays of `'todo'` and `'completed'`, and it emits `update:modelValue`. `defaultValue` is `['todo']` when not given. A section that has no todos is not rendered but keeps its place in the array, so it comes back in the state it had. The first decision was `defaultOpen` only, as a boolean or one per section, with no controlled state; that form is removed.
 2. **`items` or `steps`.** `items` for Queue (a list of todos) and for Subagent (trace items), `steps` for Task, as Plan has.
 3. **Status names.** `pending`, `running`, `done`, the names `UChatPlan` uses, not the source's `in_progress` and `completed`.
 4. **A step still running when the chat stops.** Pending in Plan and Queue, failed in Task. The reason is the one given under the comparison table: only Plan and Queue have a pending state to fall back to.

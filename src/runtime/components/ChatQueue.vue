@@ -7,6 +7,8 @@ import type { ChatTraceLineProps } from './ChatTraceLine.vue'
 
 type ChatQueue = ComponentConfig<typeof theme, AppConfig, 'chatQueue'>
 
+export type ChatQueueSection = 'todo' | 'completed'
+
 export interface ChatQueueItem {
   /**
    * The text of the todo.
@@ -44,10 +46,14 @@ export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide'
    */
   completedLabel?: string
   /**
-   * Whether the sections start open, for both or for each one.
-   * @defaultValue { todo: true, completed: false }
+   * The sections that start open, when you do not need to control their state.
+   * @defaultValue ['todo']
    */
-  defaultOpen?: boolean | { todo?: boolean, completed?: boolean }
+  defaultValue?: ChatQueueSection[]
+  /**
+   * The open sections, as on `UAccordion` with `type="multiple"`. Can be bound with `v-model`.
+   */
+  modelValue?: ChatQueueSection[]
   /**
    * The icon of the To do section.
    * @defaultValue appConfig.ui.icons.queueTodo
@@ -82,6 +88,10 @@ export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide'
   ui?: ChatQueue['slots']
 }
 
+export interface ChatQueueEmits {
+  'update:modelValue': [value: ChatQueueSection[]]
+}
+
 export interface ChatQueueSlots {
   /**
    * Render the detail of each todo that has a `description`.
@@ -91,7 +101,7 @@ export interface ChatQueueSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -100,12 +110,12 @@ import UChatTraceLine from './ChatTraceLine.vue'
 
 const _props = withDefaults(defineProps<ChatQueueProps>(), {
   streaming: false,
-  defaultOpen: undefined,
   unmountOnHide: false,
   chevron: 'trailing',
   todoLabel: '{count} to do',
   completedLabel: '{count} completed'
 })
+const emits = defineEmits<ChatQueueEmits>()
 defineSlots<ChatQueueSlots>()
 
 const props = useComponentProps('chatQueue', _props)
@@ -118,6 +128,16 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatQueue || {})
 const resolvedPendingIcon = computed(() => props.pendingIcon || appConfig.ui.icons?.stepPending)
 const resolvedRunningIcon = computed(() => props.runningIcon || appConfig.ui.icons?.stepRunning)
 const resolvedDoneIcon = computed(() => props.doneIcon || appConfig.ui.icons?.success)
+
+const internalValue = ref<ChatQueueSection[]>(props.defaultValue ?? ['todo'])
+const openSections = computed(() => props.modelValue ?? internalValue.value)
+
+function setOpen(key: ChatQueueSection, value: boolean) {
+  const next = (['todo', 'completed'] as const).filter(section => section === key ? value : openSections.value.includes(section))
+
+  internalValue.value = next
+  emits('update:modelValue', next)
+}
 
 function getLine(item: ChatQueueItem): ChatTraceLineProps {
   const line = { text: item.text, suffix: item.suffix }
@@ -133,19 +153,15 @@ const sections = computed(() => {
   const entries = (props.items ?? []).map((item, index) => ({ item, index, line: getLine(item) }))
   const todo = entries.filter(({ item }) => item.status !== 'done')
   const completed = entries.filter(({ item }) => item.status === 'done')
-  const defaultOpen = typeof props.defaultOpen === 'boolean' ? { todo: props.defaultOpen, completed: props.defaultOpen } : props.defaultOpen
-
   return [{
-    key: 'todo',
+    key: 'todo' as const,
     text: props.todoLabel.replace('{count}', String(todo.length)),
     icon: props.todoIcon || appConfig.ui.icons?.queueTodo,
-    defaultOpen: defaultOpen?.todo ?? true,
     entries: todo
   }, {
-    key: 'completed',
+    key: 'completed' as const,
     text: props.completedLabel.replace('{count}', String(completed.length)),
     icon: props.completedIcon || appConfig.ui.icons?.queueCompleted,
-    defaultOpen: defaultOpen?.completed ?? false,
     entries: completed
   }].filter(section => section.entries.length > 0)
 })
@@ -158,13 +174,14 @@ const sections = computed(() => {
       :key="section.key"
       :text="section.text"
       :icon="section.icon"
-      :default-open="section.defaultOpen"
+      :open="openSections.includes(section.key)"
       :unmount-on-hide="props.unmountOnHide"
       :chevron="props.chevron"
       :chevron-icon="props.chevronIcon"
       data-slot="section"
       :data-section="section.key"
       :class="ui.section({ class: props.ui?.section })"
+      @update:open="setOpen(section.key, $event)"
     >
       <UChatTrace data-slot="items" :class="ui.items({ class: props.ui?.items })">
         <UChatTraceLine

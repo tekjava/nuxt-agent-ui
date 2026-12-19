@@ -3,7 +3,7 @@ import type { DOMWrapper } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatQueue from '../../src/runtime/components/ChatQueue.vue'
-import type { ChatQueueItem } from '../../src/runtime/components/ChatQueue.vue'
+import type { ChatQueueItem, ChatQueueSection } from '../../src/runtime/components/ChatQueue.vue'
 import { iconName, renderEach } from '../component-render'
 
 describe('ChatQueue', () => {
@@ -17,6 +17,8 @@ describe('ChatQueue', () => {
   const props = { items }
 
   const section = (wrapper: { find: (selector: string) => DOMWrapper<Element> }, key: string) => wrapper.find(`[data-section="${key}"]`)
+  const both: ChatQueueSection[] = ['todo', 'completed']
+  const states = (wrapper: { findAll: (selector: string) => DOMWrapper<Element>[] }) => wrapper.findAll('[data-slot="section"]').map(line => line.attributes('data-state'))
   const icon = (line: DOMWrapper<Element>) => iconName(line, '[data-slot="leadingIcon"]')
 
   renderEach(ChatQueue, [
@@ -24,12 +26,13 @@ describe('ChatQueue', () => {
     ['with items', { props }],
     ['with streaming', { props: { ...props, streaming: true } }],
     ['with todoLabel and completedLabel', { props: { ...props, todoLabel: '{count} à faire', completedLabel: '{count} terminées' } }],
-    ['with defaultOpen true', { props: { ...props, defaultOpen: true } }],
-    ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
-    ['with defaultOpen per section', { props: { ...props, defaultOpen: { todo: false, completed: true } } }],
-    ['with item suffix', { props: { items: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }], defaultOpen: true } }],
+    ['with defaultValue for both sections', { props: { ...props, defaultValue: both } }],
+    ['with an empty defaultValue', { props: { ...props, defaultValue: [] } }],
+    ['with defaultValue for Completed only', { props: { ...props, defaultValue: ['completed' as const] } }],
+    ['with modelValue', { props: { ...props, modelValue: ['completed' as const] } }],
+    ['with item suffix', { props: { items: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }], defaultValue: both } }],
     ['with section icons', { props: { ...props, todoIcon: 'i-lucide-list', completedIcon: 'i-lucide-check-check' } }],
-    ['with item icons', { props: { ...props, streaming: true, defaultOpen: true, pendingIcon: 'i-lucide-minus', runningIcon: 'i-lucide-play', doneIcon: 'i-lucide-check' } }],
+    ['with item icons', { props: { ...props, streaming: true, defaultValue: both, pendingIcon: 'i-lucide-minus', runningIcon: 'i-lucide-play', doneIcon: 'i-lucide-check' } }],
     ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
     ['with only todos', { props: { items: items.slice(1) } }],
     ['with only completed', { props: { items: items.slice(0, 1) } }],
@@ -41,7 +44,7 @@ describe('ChatQueue', () => {
   ])
 
   it('splits the todos into a To do and a Completed section', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: true } })
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both } })
 
     expect(wrapper.findAll('[data-slot="section"]')).toHaveLength(2)
     expect(section(wrapper, 'todo').find('[data-slot="label"]').text()).toBe('3 to do')
@@ -57,18 +60,57 @@ describe('ChatQueue', () => {
     expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
   })
 
-  it('opens or closes both sections with a boolean defaultOpen', async () => {
-    const open = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: true } })
-    const closed = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: false } })
+  it('opens the sections named in defaultValue', async () => {
+    const open = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both } })
+    const closed = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: [] } })
+    const completed = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: ['completed'] } })
 
-    expect(open.findAll('[data-slot="section"]').map(line => line.attributes('data-state'))).toEqual(['open', 'open'])
-    expect(closed.findAll('[data-slot="section"]').map(line => line.attributes('data-state'))).toEqual(['closed', 'closed'])
+    expect(states(open)).toEqual(['open', 'open'])
+    expect(states(closed)).toEqual(['closed', 'closed'])
+    expect(states(completed)).toEqual(['closed', 'open'])
   })
 
-  it('sets defaultOpen for one section and keeps the default of the other', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: { completed: true } } })
+  it('emits update:modelValue with the open sections, To do first', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props })
 
-    expect(section(wrapper, 'todo').attributes('data-state')).toBe('open')
+    await section(wrapper, 'completed').find('[data-slot="trigger"]').trigger('click')
+    await section(wrapper, 'todo').find('[data-slot="trigger"]').trigger('click')
+    await section(wrapper, 'todo').find('[data-slot="trigger"]').trigger('click')
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['todo', 'completed']], [['completed']], [['todo', 'completed']]])
+    expect(states(wrapper)).toEqual(['open', 'open'])
+  })
+
+  it('is controlled by modelValue', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, modelValue: [] } })
+
+    expect(states(wrapper)).toEqual(['closed', 'closed'])
+
+    await section(wrapper, 'todo').find('[data-slot="trigger"]').trigger('click')
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['todo']]])
+    expect(states(wrapper)).toEqual(['closed', 'closed'])
+
+    await wrapper.setProps({ modelValue: ['completed'] })
+
+    expect(states(wrapper)).toEqual(['closed', 'open'])
+  })
+
+  it('lets modelValue win over defaultValue', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both, modelValue: ['todo'] } })
+
+    expect(states(wrapper)).toEqual(['open', 'closed'])
+  })
+
+  it('remembers that Completed is open while it has no todos', async () => {
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both } })
+
+    await wrapper.setProps({ items: items.slice(1) })
+
+    expect(section(wrapper, 'completed').exists()).toBe(false)
+
+    await wrapper.setProps({ items })
+
     expect(section(wrapper, 'completed').attributes('data-state')).toBe('open')
   })
 
@@ -93,27 +135,13 @@ describe('ChatQueue', () => {
     expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
   })
 
-  it('keeps Completed closed when defaultOpen only names To do', async () => {
+  it('opens a Completed section that appears after mount when defaultValue names it', async () => {
     const pending = items.map(item => ({ ...item, status: 'pending' as const }))
-    const wrapper = await mountSuspended(ChatQueue, { props: { items, defaultOpen: { todo: true } } })
-    const later = await mountSuspended(ChatQueue, { props: { items: pending, defaultOpen: { todo: true } } })
+    const wrapper = await mountSuspended(ChatQueue, { props: { items: pending, defaultValue: both } })
 
-    await later.setProps({ items })
+    await wrapper.setProps({ items })
 
-    expect(section(wrapper, 'completed').attributes('data-state')).toBe('closed')
-    expect(section(later, 'completed').attributes('data-state')).toBe('closed')
-  })
-
-  it('opens a Completed section that appears after mount when defaultOpen says so', async () => {
-    const pending = items.map(item => ({ ...item, status: 'pending' as const }))
-    const named = await mountSuspended(ChatQueue, { props: { items: pending, defaultOpen: { completed: true } } })
-    const both = await mountSuspended(ChatQueue, { props: { items: pending, defaultOpen: true } })
-
-    await named.setProps({ items })
-    await both.setProps({ items })
-
-    expect(section(named, 'completed').attributes('data-state')).toBe('open')
-    expect(section(both, 'completed').attributes('data-state')).toBe('open')
+    expect(section(wrapper, 'completed').attributes('data-state')).toBe('open')
   })
 
   it('does not render a section with no todos', async () => {
@@ -136,7 +164,7 @@ describe('ChatQueue', () => {
   })
 
   it('maps each status onto an icon while streaming', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultOpen: true } })
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultValue: both } })
 
     expect(section(wrapper, 'todo').findAll('[data-slot="item"]').map(icon)).toEqual(['i-lucide-circle-dot', 'i-lucide-circle', 'i-lucide-circle'])
     expect(section(wrapper, 'completed').findAll('[data-slot="item"]').map(icon)).toEqual(['i-lucide-circle-check'])
@@ -165,7 +193,7 @@ describe('ChatQueue', () => {
   })
 
   it('moves a todo to Completed when it is done', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultOpen: true } })
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both } })
 
     await wrapper.setProps({ items: items.map(item => ({ ...item, status: 'done' as const })) })
 
@@ -211,7 +239,7 @@ describe('ChatQueue', () => {
   })
 
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultOpen: true } })
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultValue: both } })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
