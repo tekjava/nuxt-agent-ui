@@ -99,10 +99,12 @@ export interface ChatQuestionnaireProps {
    */
   dismissible?: boolean
   /**
+   * The text of the button that sends the answers.
    * @defaultValue 'Submit'
    */
   submitLabel?: string
   /**
+   * The text of the button that skips the questions, displayed with `dismissible`.
    * @defaultValue 'Skip'
    */
   dismissLabel?: string
@@ -112,6 +114,7 @@ export interface ChatQuestionnaireProps {
    */
   otherLabel?: string
   /**
+   * The placeholder of the input for a typed answer.
    * @defaultValue 'Type your answer'
    */
   otherPlaceholder?: string
