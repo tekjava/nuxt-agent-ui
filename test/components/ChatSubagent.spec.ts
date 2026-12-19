@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { h } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -72,6 +72,21 @@ describe('ChatSubagent', () => {
     expect(content.find('[data-slot="badges"]').text()).toContain('readFile')
     expect(content.find('[data-slot="badges"]').element.children).toHaveLength(3)
     expect(content.find('[data-slot="prompt"]').text()).toBe(details.prompt)
+  })
+
+  it('renders a tool name that repeats once per entry', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: props.text, tools: ['readFile', 'runCommand', 'readFile'] } })
+
+    expect(wrapper.findAll('[data-slot="tool"]').map(tool => tool.text())).toEqual(['readFile', 'runCommand', 'readFile'])
+
+    // Vue reports duplicate keys when a keyed list is patched
+    await wrapper.setProps({ tools: ['runCommand', 'readFile', 'readFile', 'search'] })
+
+    expect(wrapper.findAll('[data-slot="tool"]').map(tool => tool.text())).toEqual(['runCommand', 'readFile', 'readFile', 'search'])
+    expect(warn.mock.calls.flat().filter(message => String(message).includes('Duplicate key'))).toEqual([])
+
+    warn.mockRestore()
   })
 
   it('renders the tools in a monospace font', async () => {

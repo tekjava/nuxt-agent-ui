@@ -148,8 +148,8 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
             :class="ui.model({ class: props.ui?.model })"
           />
           <UBadge
-            v-for="tool in props.tools"
-            :key="tool"
+            v-for="(tool, index) in props.tools"
+            :key="index"
             :label="tool"
             color="neutral"
             variant="outline"
