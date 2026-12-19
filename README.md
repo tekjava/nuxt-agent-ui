@@ -20,7 +20,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 
 ## Install
 
-Requires Nuxt 4.1 or later and Nuxt UI 4.13 or later, below 5.0.
+Requires Nuxt UI 4.13 or later, below 5.0, in either a Nuxt app (Nuxt 4.1 or later) or a plain Vue app built with Vite.
 
 ### Before the npm release
 
@@ -31,7 +31,7 @@ Build a tarball from a checkout of this repository, then add it to your app by p
 pnpm install
 pnpm pack --pack-destination /tmp
 
-# in your Nuxt app
+# in your app
 pnpm add /tmp/nuxt-agent-ui-0.0.0.tgz
 ```
 
@@ -48,7 +48,7 @@ The module has two peer dependencies, and pnpm and npm install both for you:
 - `@nuxt/ui`, `^4.13.0`.
 - `reka-ui`, pinned to `2.11.0`, the exact version Nuxt UI 4.13 depends on. The components use the same Reka UI primitives as Nuxt UI, and two copies of Reka UI in one app do not share state. `pnpm why reka-ui` should report one version. If a later Nuxt UI release moves to another Reka UI version, your package manager will warn about this peer until the module follows.
 
-### Setup
+### Nuxt
 
 Add the module after `@nuxt/ui`:
 
@@ -70,6 +70,113 @@ Then import the styles after Nuxt UI in your main CSS file. Without this line Ta
 ```
 
 The examples below use Lucide icons, as Nuxt UI does. Install `@iconify-json/lucide` so they are served from your app.
+
+### Vue (Vite)
+
+The components also work in a plain Vue app, without Nuxt, through a Vite plugin used next to Nuxt UI's own. Set up Nuxt UI for Vue first, following its [Vue installation guide](https://ui.nuxt.com/docs/getting-started/installation/vue), then add the three things marked below.
+
+```bash
+pnpm add @nuxt/ui tailwindcss vue-router nuxt-agent-ui
+pnpm add -D @iconify-json/lucide
+```
+
+Before the npm release, replace `nuxt-agent-ui` with the path to the tarball, as above. pnpm 11 stops the install until you say whether `vue-demi`, a dependency of Nuxt UI, may run its build script. Answer in `pnpm-workspace.yaml` with `allowBuilds: { vue-demi: false }`.
+
+**1. The plugin.** Wrap the options you pass to `ui()` in `withAgentUi()` and add `agentUi()` after it. `withAgentUi()` registers the components for auto-import and adds the default icons to `ui.icons`. `agentUi()` writes the theme files Tailwind scans.
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import ui from '@nuxt/ui/vite'
+import agentUi, { withAgentUi } from 'nuxt-agent-ui/vite'
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    ui(withAgentUi({
+      ui: {
+        colors: {
+          primary: 'green',
+          neutral: 'slate'
+        }
+      }
+    })),
+    agentUi()
+  ]
+})
+```
+
+**2. The styles.** Import them after Nuxt UI.
+
+```css
+/* src/style.css */
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "nuxt-agent-ui";
+```
+
+**3. The types.** Add the generated declaration files and the two `#build` paths to `tsconfig.app.json`. Without `components.d.ts` the tags are not type checked at all, and without the `#build/agent-ui/*` path the keys of the `ui` prop are not checked.
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "#build/ui/*": ["./node_modules/.nuxt-ui/ui/*"],
+      "#build/agent-ui/*": ["./node_modules/.nuxt-agent-ui/agent-ui/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "auto-imports.d.ts", "components.d.ts"]
+}
+```
+
+`main.ts` and `index.html` are Nuxt UI's and need nothing from this package: `app.use(router)`, `app.use(ui)` with `ui` from `@nuxt/ui/vue-plugin`, and `class="isolate"` on the `#app` element.
+
+```ts
+// src/main.ts
+import './style.css'
+import { createApp } from 'vue'
+import { createRouter, createWebHistory } from 'vue-router'
+import ui from '@nuxt/ui/vue-plugin'
+import App from './App.vue'
+
+const app = createApp(App)
+
+app.use(createRouter({ routes: [], history: createWebHistory() }))
+app.use(ui)
+
+app.mount('#app')
+```
+
+#### Without vue-router
+
+Nuxt UI's default router mode imports `vue-router`, and `UChatTraceLine` renders links through Nuxt UI's `ULink`. If your app has no router, leave `vue-router` out of the install, pass `router: false` to Nuxt UI and drop the router from `main.ts`. Links then render as plain anchors.
+
+```ts
+// vite.config.ts
+ui(withAgentUi({
+  router: false
+}))
+```
+
+```ts
+// src/main.ts
+import './style.css'
+import { createApp } from 'vue'
+import ui from '@nuxt/ui/vue-plugin'
+import App from './App.vue'
+
+createApp(App).use(ui).mount('#app')
+```
+
+Both setups were tested from a packed tarball in a fresh `pnpm create vite --template vue-ts` app, with Vite 8.4 and Nuxt UI 4.13.3: `vue-tsc -b && vite build` passes and the built page renders the components, their icons and a `ui` override.
+
+#### What differs from Nuxt
+
+- There is no `app.config.ts`. Theme overrides and icons go in the `ui` option inside `withAgentUi()`, shown under Theme.
+- The `ui` option in `vite.config.ts` is type checked for these components whenever it is for Nuxt UI's own: that needs `"moduleResolution": "bundler"` and a `"#build/ui": ["./node_modules/.nuxt-ui/ui"]` path in `tsconfig.node.json`. With the `nodenext` resolution `create-vite` generates, Nuxt UI types the whole `ui` option as `any`.
+- Vue's own APIs (`ref`, `computed`) are not auto-imported, so import them, or pass `autoImport: { imports: ['vue'] }` to Nuxt UI. The examples below are written for Nuxt and leave those imports out.
+- Only Vite is supported. Nuxt UI also ships `@nuxt/ui/unplugin` for webpack, Rspack and others, and this package has no equivalent.
 
 ## Usage
 
@@ -161,7 +268,7 @@ const messages = shallowRef<Message[]>([{
 
 ## Theme
 
-Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning` and `stepPending`.
+Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning` and `stepPending`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
 
 ```ts
 // app/app.config.ts
@@ -202,12 +309,31 @@ export default defineNuxtConfig({
 })
 ```
 
+In a Vue app, both functions take the same options. `withAgentUi()` reads `prefix` and `agentUi()` reads the rest.
+
+```ts
+// vite.config.ts
+const options = {
+  // Prefix for the components of this package. Defaults to `U`.
+  prefix: 'U',
+  theme: {
+    // Transition classes on the components. Defaults to `true`. Set it to match Nuxt UI's `theme.transitions`.
+    transitions: true
+  }
+}
+
+export default defineConfig({
+  plugins: [vue(), ui(withAgentUi({}, options)), agentUi(options)]
+})
+```
+
 ## Development
 
 ```bash
 pnpm install
-just dev     # run the playground
-just check   # lint, typecheck, tests and module build
+just dev      # run the Nuxt playground
+just dev-vue  # run the plain Vue playground
+just check    # lint, typecheck, tests, module build and Vue playground build
 ```
 
 See [docs/CONVENTIONS.md](docs/CONVENTIONS.md) for naming, props, slots and theme rules.
