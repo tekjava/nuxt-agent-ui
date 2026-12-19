@@ -347,8 +347,8 @@ function submit() {
   emits('submit', answers.value)
 }
 
-// Enter in the free text input sends the answers. Handled here and not left to the browser's form,
-// so it does not depend on the root being a form, and not while a composition is being confirmed
+// Enter in the free text input sends the answers, as it would in a form, which the root is not.
+// Not while a composition is being confirmed
 function onEnter(event: KeyboardEvent) {
   if (event.isComposing) return
 
@@ -401,7 +401,7 @@ const status = computed(() => {
   return ''
 })
 
-const root = useTemplateRef<HTMLFormElement>('root')
+const root = useTemplateRef<HTMLElement>('root')
 const isFocusable = ref(false)
 
 // Locking disables or removes whatever had the focus. Keep the reader's place on the questions
@@ -415,14 +415,13 @@ watch(isLocked, async (locked) => {
 </script>
 
 <template>
-  <form
+  <div
     ref="root"
     data-slot="root"
-    novalidate
-    :aria-label="list[0]?.text"
+    role="group"
+    :aria-labelledby="list.length ? list.map((_, index) => legendId(index)).join(' ') : undefined"
     :tabindex="isFocusable ? -1 : undefined"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @submit.prevent="submit"
     @keydown.capture="onKeydown"
     @pointerdown.capture="onPointerdown"
     @blur="isFocusable = false"
@@ -511,11 +510,11 @@ watch(isLocked, async (locked) => {
       <slot name="actions" :submit="submit" :dismiss="dismiss" :valid="isValid">
         <UButton
           v-if="!isButtons"
-          type="submit"
           :label="props.submitLabel"
           :color="props.color"
           :size="props.size"
           :disabled="props.disabled || !isValid"
+          @click="submit"
         />
         <UButton
           v-if="props.dismissible"
@@ -532,5 +531,5 @@ watch(isLocked, async (locked) => {
     <p v-if="status" data-slot="status" :class="ui.status({ class: props.ui?.status })">
       {{ status }}
     </p>
-  </form>
+  </div>
 </template>

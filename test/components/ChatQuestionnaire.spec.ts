@@ -33,7 +33,11 @@ describe('ChatQuestionnaire', () => {
   const radios = (wrapper: VueWrapper) => wrapper.findAll('[role="radio"]')
   const checkboxes = (wrapper: VueWrapper) => wrapper.findAll('[role="checkbox"]')
   const checked = (wrapper: VueWrapper, role = 'radio') => wrapper.findAll(`[role="${role}"]`).map(item => item.attributes('aria-checked'))
-  const submitButton = (wrapper: VueWrapper) => wrapper.find('[data-slot="actions"] button[type="submit"]')
+  const submitButton = (wrapper: VueWrapper) => wrapper.find('[data-slot="actions"] button')
+  // A click on Submit, which does nothing while it is disabled or gone
+  const send = async (wrapper: VueWrapper) => {
+    if (submitButton(wrapper).exists()) await submitButton(wrapper).trigger('click')
+  }
   const otherInput = (wrapper: VueWrapper) => wrapper.find('input[type="text"]')
   const last = (wrapper: VueWrapper, event: string) => (wrapper.emitted(event) ?? []).at(-1)
 
@@ -66,8 +70,12 @@ describe('ChatQuestionnaire', () => {
     const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [single, multiple] } })
     const legends = wrapper.findAll('legend')
 
-    expect(wrapper.element.tagName).toBe('FORM')
-    expect(wrapper.attributes('aria-label')).toBe('How should I approach this refactor?')
+    expect(wrapper.element.tagName).toBe('DIV')
+    expect(wrapper.attributes('role')).toBe('group')
+    expect(wrapper.attributes('aria-label')).toBeUndefined()
+    expect(wrapper.attributes('aria-labelledby')!.split(' ').map(id => wrapper.find(`[id="${id}"]`).text())).toEqual(['How should I approach this refactor?', 'What should I read first?'])
+    expect(wrapper.find('form').exists()).toBe(false)
+    expect(wrapper.findAll('button[type="submit"]')).toHaveLength(0)
     expect(radios(wrapper)).toHaveLength(3)
     expect(checkboxes(wrapper)).toHaveLength(3)
     expect(wrapper.findAll('fieldset')).toHaveLength(2)
@@ -98,7 +106,7 @@ describe('ChatQuestionnaire', () => {
 
     expect(submitButton(wrapper).attributes('disabled')).toBeUndefined()
 
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toEqual([[{ approach: 'Smallest safe change' }]])
   })
@@ -108,7 +116,7 @@ describe('ChatQuestionnaire', () => {
 
     expect(submitButton(wrapper).attributes('disabled')).toBeUndefined()
 
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toEqual([[{}]])
   })
@@ -119,7 +127,7 @@ describe('ChatQuestionnaire', () => {
     await checkboxes(wrapper)[0]!.trigger('click')
     await checkboxes(wrapper)[0]!.trigger('click')
     await otherInput(wrapper).setValue('  ')
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toEqual([[{}]])
   })
@@ -141,7 +149,7 @@ describe('ChatQuestionnaire', () => {
     expect(last(wrapper, 'update:modelValue')).toEqual([{ approach: 'One module at a time', context: ['source', 'docs'] }])
     expect(wrapper.emitted('submit')).toBeUndefined()
 
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toEqual([[{ approach: 'One module at a time', context: ['source', 'docs'] }]])
   })
@@ -149,7 +157,7 @@ describe('ChatQuestionnaire', () => {
   it('does not submit while a required answer is missing', async () => {
     const wrapper = await mountSuspended(ChatQuestionnaire, { props })
 
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toBeUndefined()
   })
@@ -174,7 +182,7 @@ describe('ChatQuestionnaire', () => {
     expect(checked(wrapper)).toEqual(['false', 'false', 'false', 'true'])
     expect(last(wrapper, 'update:modelValue')).toEqual([{ approach: 'Ask me before each file' }])
 
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toEqual([[{ approach: 'Ask me before each file' }]])
   })
@@ -264,7 +272,7 @@ describe('ChatQuestionnaire', () => {
     expect(status.exists() && status.classes().includes('sr-only')).toBe(hidden && !!text)
 
     await radios(wrapper)[0]!.trigger('click')
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toBeUndefined()
   })
@@ -358,7 +366,7 @@ describe('ChatQuestionnaire', () => {
 
       await checkboxes(wrapper)[0]!.trigger('click')
       await checkboxes(wrapper).at(-1)!.trigger('click')
-      await wrapper.trigger('submit')
+      await send(wrapper)
 
       const sent = last(wrapper, 'submit')![0] as ChatQuestionnaireAnswers
 
@@ -425,7 +433,7 @@ describe('ChatQuestionnaire', () => {
     expect(wrapper.findAll('[data-slot="actions"] button').map(button => button.attributes('disabled'))).toEqual(['', ''])
     expect(radios(wrapper).every(radio => radio.attributes('disabled') !== undefined)).toBe(true)
 
-    await wrapper.trigger('submit')
+    await send(wrapper)
     await wrapper.findAll('[data-slot="actions"] button')[1]!.trigger('click')
 
     expect(wrapper.emitted('submit')).toBeUndefined()
@@ -572,7 +580,7 @@ describe('ChatQuestionnaire', () => {
       const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, required: false }], modelValue: {} as ChatQuestionnaireAnswers } })
 
       await radios(wrapper)[1]!.trigger('click')
-      await wrapper.trigger('submit')
+      await send(wrapper)
 
       expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
       expect(wrapper.emitted('submit')).toEqual([[{}]])
@@ -787,16 +795,16 @@ describe('ChatQuestionnaire', () => {
     expect(wrapper.emitted('submit')).toHaveLength(2)
   })
 
-  it('emits submit for each submit of the form until the caller locks it', async () => {
+  it('emits submit for each click on Submit until the caller locks it', async () => {
     const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, defaultValue: { approach: 'Rewrite it' } } })
 
-    await wrapper.trigger('submit')
-    await wrapper.trigger('submit')
+    await send(wrapper)
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toHaveLength(2)
 
     await wrapper.setProps({ answered: true })
-    await wrapper.trigger('submit')
+    await send(wrapper)
 
     expect(wrapper.emitted('submit')).toHaveLength(2)
   })
