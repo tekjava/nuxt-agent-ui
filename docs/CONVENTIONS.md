@@ -105,6 +105,7 @@ Behavior carried over from the source:
 - A row with no content and no `to` is a `span`: plain text, not a tab stop. Content wins over `to` when both are set.
 - Status is also written in the title ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
 - `pending` dims the row, `error` colors it, `running` shimmers the title and stops under reduced motion.
+- A `running` row with no `icon` shows `appConfig.ui.icons.loading` spinning (`loadingIcon` overrides it). An `icon` set by the user wins and does not spin.
 - A link that opens a new tab adds sr-only "(opens in a new tab)".
 - Buttons never sit inside the trigger. Actions render beside it.
 
@@ -127,10 +128,11 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 2. **Tailwind scanning.** One extra `@import "nuxt-agent-ui";` line, documented in the README install section and verified in the playground.
 3. **Component names.** `UTrace` and `UPlan`, with the `agentUi.prefix` option for renaming.
 4. **Status API.** One `status` prop with `running`, `error`, `pending`. `ChatTool` has no status-like prop (it uses `loading`, `error`, `streaming` booleans), so the source values stand.
-5. **Chevron.** Follow Nuxt UI: `icons.chevronDown` rotating 180, with a `chevron: 'leading' | 'trailing'` prop.
-6. **i18n.** English prop defaults for now. `useLocale` messages cannot be extended from outside Nuxt UI.
-7. **Vue without Nuxt.** Out of scope for the first four phases.
-8. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
+5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
+6. **Chevron.** Follow Nuxt UI: `icons.chevronDown` rotating 180, with a `chevron: 'leading' | 'trailing'` prop.
+7. **i18n.** English prop defaults for now. `useLocale` messages cannot be extended from outside Nuxt UI.
+8. **Vue without Nuxt.** Out of scope for the first four phases.
+9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
 
 ## Open questions
 

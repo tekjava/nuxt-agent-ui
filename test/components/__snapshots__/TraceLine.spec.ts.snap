@@ -158,8 +158,31 @@ exports[`TraceLine > renders with status pending correctly 1`] = `
 </div>"
 `;
 
+exports[`TraceLine > renders with status running and icon correctly 1`] = `
+"<div data-state="closed" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:package size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+  <!--v-if--></span><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 36px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
+  <!--v-if--></span>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if--></span>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`TraceLine > renders with status running and loadingIcon correctly 1`] = `
+"<div data-state="closed" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+  <!--v-if--></span><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 36px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
+  <!--v-if--></span>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if--></span>
+  <!--v-if-->
+</div>"
+`;
+
 exports[`TraceLine > renders with status running and shimmer correctly 1`] = `
-"<div data-state="closed" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 72px; --duration: 3s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
+"<div data-state="closed" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+  <!--v-if--></span><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 72px; --duration: 3s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
   <!--v-if--></span>
   <!--v-if-->
   <!--v-if-->
@@ -169,7 +192,8 @@ exports[`TraceLine > renders with status running and shimmer correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with status running correctly 1`] = `
-"<div data-state="closed" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 36px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
+"<div data-state="closed" data-slot="root" data-status="running" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+  <!--v-if--></span><span data-slot="title" class="min-w-0 truncate"><span style="--spread: 36px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running pnpm build</span>
   <!--v-if--></span>
   <!--v-if-->
   <!--v-if-->

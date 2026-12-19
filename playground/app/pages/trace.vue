@@ -37,7 +37,8 @@ const open = ref(true)
         <UTrace class="max-w-sm">
           <UTraceLine title="Ran pnpm install" icon="i-lucide-circle-check" />
           <UTraceLine title="Failed to run pnpm lint" icon="i-lucide-circle-alert" status="error" />
-          <UTraceLine title="Running pnpm build" icon="i-lucide-loader-circle" status="running" :ui="{ leadingIcon: 'animate-spin' }" />
+          <UTraceLine title="Running pnpm build" status="running" />
+          <UTraceLine title="Running pnpm publish" icon="i-lucide-package" status="running" />
           <UTraceLine title="Run pnpm test" icon="i-lucide-circle" status="pending" />
         </UTrace>
       </ExampleBlock>
@@ -100,7 +101,7 @@ const open = ref(true)
               <UTraceLine title="Thought for 4 seconds" icon="i-lucide-brain" content="CI installs with a frozen lockfile, so I should check what the last commit changed, then reproduce the install." />
               <UTraceLine title="Ran git diff --stat HEAD~1" icon="i-lucide-terminal" description="1 file" content="package.json | 2 +-" />
               <UTraceLine title="Failed to run pnpm install --frozen-lockfile" icon="i-lucide-circle-alert" status="error" />
-              <UTraceLine title="Running pnpm install" icon="i-lucide-loader-circle" status="running" :ui="{ leadingIcon: 'animate-spin' }" />
+              <UTraceLine title="Running pnpm install" status="running" />
               <UTraceLine title="Commit the lockfile" icon="i-lucide-circle" status="pending" />
             </UTrace>
           </UTraceLine>

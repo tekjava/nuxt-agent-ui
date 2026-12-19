@@ -22,6 +22,12 @@ export interface TraceLineProps extends Pick<CollapsibleRootProps, 'defaultOpen'
    */
   icon?: IconProps['name']
   /**
+   * The icon displayed while `status` is `running` and no `icon` is set.
+   * @defaultValue appConfig.ui.icons.loading
+   * @IconifyIcon
+   */
+  loadingIcon?: IconProps['name']
+  /**
    * The icon displayed after the title and description.
    * @defaultValue appConfig.ui.icons.external when `target` is `_blank`
    * @IconifyIcon
@@ -100,6 +106,7 @@ const appConfig = useAppConfig() as TraceLine['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.traceLine || {}) })({
   status: props.status,
+  loading: isLoading.value,
   chevron: props.chevron
 }))
 
@@ -108,6 +115,8 @@ const hasContent = () => !!slots.default || !!props.content
 const isLink = () => !hasContent() && !!props.to
 const hasLeadingChevron = () => hasContent() && props.chevron === 'leading'
 
+const isLoading = computed(() => props.status === 'running' && !props.icon)
+const leadingIconName = computed(() => props.icon || (isLoading.value ? props.loadingIcon || appConfig.ui.icons?.loading : undefined))
 const isNewTab = computed(() => props.target === '_blank')
 const chevronIconName = computed(() => props.chevronIcon || appConfig.ui.icons?.chevronDown)
 const trailingIconName = computed(() => props.trailingIcon || (isNewTab.value ? appConfig.ui.icons?.external : undefined))
@@ -144,15 +153,15 @@ function getLine() {
       :class="ui.line({ class: props.ui?.line, interactive: hasContent() || isLink() })"
     >
       <span
-        v-if="props.icon || !!slots.leading || hasLeadingChevron()"
+        v-if="leadingIconName || !!slots.leading || hasLeadingChevron()"
         data-slot="leading"
         aria-hidden="true"
         :class="ui.leading({ class: props.ui?.leading })"
       >
         <slot name="leading">
           <UIcon
-            v-if="props.icon"
-            :name="props.icon"
+            v-if="leadingIconName"
+            :name="leadingIconName"
             data-slot="leadingIcon"
             :class="ui.leadingIcon({ class: props.ui?.leadingIcon, alone: !hasLeadingChevron() })"
           />
@@ -161,7 +170,7 @@ function getLine() {
           v-if="hasLeadingChevron()"
           :name="chevronIconName"
           data-slot="chevronIcon"
-          :class="ui.chevronIcon({ class: props.ui?.chevronIcon, alone: !(props.icon || !!slots.leading) })"
+          :class="ui.chevronIcon({ class: props.ui?.chevronIcon, alone: !(leadingIconName || !!slots.leading) })"
         />
       </span>
 

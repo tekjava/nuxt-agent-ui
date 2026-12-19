@@ -47,13 +47,13 @@ Then import the styles after Nuxt UI in your main CSS file. Without this line Ta
   <UTrace>
     <UTraceLine title="Searched for useChat" icon="i-lucide-search" description="8 results" />
     <UTraceLine title="Ran pnpm --version" icon="i-lucide-terminal" content="11.1.1" />
-    <UTraceLine title="Running pnpm build" icon="i-lucide-loader-circle" status="running" />
+    <UTraceLine title="Running pnpm build" status="running" />
     <UTraceLine title="Run pnpm test" icon="i-lucide-circle" status="pending" />
   </UTrace>
 </template>
 ```
 
-A line is plain text by default. Give it a `content` prop or a default slot and it expands. Give it a `to` prop and it becomes a link. `status` is `running`, `error` or `pending`, and empty for work that is done.
+A line is plain text by default. Give it a `content` prop or a default slot and it expands. Give it a `to` prop and it becomes a link. `status` is `running`, `error` or `pending`, and empty for work that is done. A running line with no `icon` shows a spinner.
 
 ## Theme
 

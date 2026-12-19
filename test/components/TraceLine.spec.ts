@@ -17,6 +17,8 @@ describe('TraceLine', () => {
     ['with icon', { props: { ...props, icon: 'i-lucide-terminal' } }],
     ['with trailingIcon', { props: { ...props, trailingIcon: 'i-lucide-check' } }],
     ['with status running', { props: { title: 'Running pnpm build', status: 'running' as const } }],
+    ['with status running and icon', { props: { title: 'Running pnpm build', status: 'running' as const, icon: 'i-lucide-package' } }],
+    ['with status running and loadingIcon', { props: { title: 'Running pnpm build', status: 'running' as const, loadingIcon: 'i-lucide-loader' } }],
     ['with status running and shimmer', { props: { title: 'Running pnpm build', status: 'running' as const, shimmer: { duration: 3, spread: 4 } } }],
     ['with status error', { props: { title: 'Failed to run pnpm lint', status: 'error' as const } }],
     ['with status pending', { props: { title: 'Run pnpm test', status: 'pending' as const } }],
@@ -156,6 +158,39 @@ describe('TraceLine', () => {
 
     expect(leading.find('[data-slot="leading"] [data-slot="chevronIcon"]').classes()).toContain('opacity-0')
     expect(leading.find('[data-slot="leadingIcon"]').classes()).toContain('group-hover:opacity-0')
+  })
+
+  it('shows a spinning loading icon while running without an icon', async () => {
+    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
+    const icon = wrapper.find('[data-slot="leadingIcon"]')
+
+    expect(icon.classes()).toContain('i-lucide:loader-circle')
+    expect(icon.classes()).toContain('animate-spin')
+
+    await wrapper.setProps({ title: 'Ran pnpm build', status: undefined })
+
+    expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+  })
+
+  it('uses loadingIcon for the spinner', async () => {
+    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm build', status: 'running', loadingIcon: 'i-lucide-loader' } })
+
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:loader')
+    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('animate-spin')
+  })
+
+  it('keeps an icon set by the user while running, without spinning it', async () => {
+    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm publish', status: 'running', icon: 'i-lucide-package' } })
+    const icon = wrapper.find('[data-slot="leadingIcon"]')
+
+    expect(icon.classes()).toContain('i-lucide:package')
+    expect(icon.classes()).not.toContain('animate-spin')
+  })
+
+  it('does not show a loading icon for other statuses', async () => {
+    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Run pnpm test', status: 'pending' } })
+
+    expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
   })
 
   it('hides the leading icon from assistive tech', async () => {

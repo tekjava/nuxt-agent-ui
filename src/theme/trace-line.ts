@@ -24,6 +24,11 @@ export default (options: ThemeOptions) => ({
         line: 'opacity-60'
       }
     },
+    loading: {
+      true: {
+        leadingIcon: 'animate-spin'
+      }
+    },
     interactive: {
       true: {
         line: ['cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted', options.theme.transitions && 'transition-colors']
