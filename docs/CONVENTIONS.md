@@ -172,7 +172,7 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 
 ## Vue without Nuxt
 
-Read from the `@nuxt/ui` 4.13.3 package installed here (`dist/unplugin.mjs`, `dist/vite.mjs`, `dist/shared/`, `dist/runtime/vue/`) and from the nuxt/ui repository at tag `v4.13.3` (`src/plugins/*.ts`, `src/templates.ts`, `build.config.ts`, `vitest.config.ts`, `playgrounds/vue`). This section is a plan. Nothing in it is built or tested yet, and each open question below is something Phase 2 has to prove.
+Read from the `@nuxt/ui` 4.13.3 package installed here (`dist/unplugin.mjs`, `dist/vite.mjs`, `dist/shared/`, `dist/runtime/vue/`) and from the nuxt/ui repository at tag `v4.13.3` (`src/plugins/*.ts`, `src/templates.ts`, `build.config.ts`, `vitest.config.ts`, `playgrounds/vue`). The plugin below is built: `src/vite.ts`, exported as `nuxt-agent-ui/vite`.
 
 ### How Nuxt UI does it
 
@@ -203,7 +203,7 @@ Our components import only public paths, and Nuxt UI's plugin resolves each of t
 
 What is missing is `#build/agent-ui/<name>`, `#build/agent-ui.css`, component registration and our three icon keys. That is the whole job of our plugin.
 
-### Our plan: `nuxt-agent-ui/vite`
+### Our plugin: `nuxt-agent-ui/vite`
 
 A plain Vite plugin, used next to `@nuxt/ui/vite`, never instead of it.
 
@@ -212,7 +212,8 @@ A plain Vite plugin, used next to `@nuxt/ui/vite`, never instead of it.
 - **Components.** We cannot add a second `unplugin-vue-components`, so we export a resolver and the consumer hands it to Nuxt UI through `components.resolvers`. Nuxt UI merges its options with defu, which concatenates arrays, so ours is added and theirs is kept.
 - **Icons.** `plan`, `stepRunning` and `stepPending` must be in Nuxt UI's `ui.icons` option, because that one object feeds both `#build/app.config` and the icon bundle. Our plugin cannot reach it from outside.
 - **One helper for both.** `withAgentUi(uiOptions, agentOptions)` returns the Nuxt UI options with our resolver appended and our icons added under the consumer's own (theirs win, as in the Nuxt module). The consumer wraps the options they already pass to `ui()`.
-- **Options.** `prefix` (default `U`) and `theme.transitions` (default `true`), the same two the Nuxt module uses today.
+- **Options.** `prefix` (default `U`), read by `withAgentUi`, and `theme.transitions` (default `true`) and `root`, read by the plugin. Both functions accept the same options object.
+- **Types.** `withAgentUi` takes `NuxtUIOptionsWithAgentUi`: Nuxt UI's options with `TVConfig` of our themes and our icon keys added to `ui`. The types are built from `src/theme`, so `ui.chatTrace` in `vite.config.ts` needs no declaration file from the consumer.
 
 Options considered for registration and icons, and why each loses to the helper:
 
@@ -234,7 +235,7 @@ Options considered for registration and icons, and why each loses to the helper:
 | Merging icons into app config | mutates `nuxt.options.appConfig.ui.icons` | `withAgentUi` |
 | Reading `theme.transitions` | from `nuxt.options.ui` | from our plugin option |
 
-`src/templates.ts` keeps importing `@nuxt/kit` for `addTemplates`, as upstream's does. `@nuxt/kit` is already a dependency and Nuxt UI's Vite plugin loads it too. New files: `src/vite.ts`, `src/resolver.ts` (or one file) and `build.config.ts` with the `./src/vite` entry. `vite` becomes a dev dependency for its types.
+`src/templates.ts` keeps importing `@nuxt/kit` for `addTemplates`, as upstream's does. `@nuxt/kit` is already a dependency and Nuxt UI's Vite plugin loads it too. New files: `src/vite.ts` (plugin, `withAgentUi` and `AgentUIResolver`) and `build.config.ts` with the `./src/vite` entry, which `@nuxt/module-builder` builds to `dist/vite.mjs` next to the module. `vite` and `unbuild` are dev dependencies for their types.
 
 ### What the consumer writes
 
@@ -284,18 +285,18 @@ app.mount('#app')
 
 ### Tests and playground
 
-- `playground-vue`: a Vite app in the workspace with the three files above and one page showing `UChatTrace` and `UChatPlan`. `just check` builds it.
-- A second Vitest project, `vue`, following upstream: happy-dom, `vue()`, `ui(withAgentUi({ dts: false }))`, `agentUi()`, a local `mountSuspended`, and the existing component specs with `-vue` snapshots.
+- `playground-vue`: a Vite app in the workspace with the three files above and one page showing `UChatTrace` and `UChatPlan`. `just check` builds and typechecks it in `build-vue`, after the package build, so it runs against `dist` as a consumer would. Typechecking it against the stubbed build fails, because the stub points at `src` and the Vue stub of `useAppConfig` is typed differently.
+- A second Vitest project, `vue`, following upstream: happy-dom, `vue()`, `ui(withAgentUi({ dts: false }))`, `agentUi()`, `test/vue/mount.ts` in place of `@nuxt/test-utils/runtime`, and the same component specs with `-vue` snapshots. `test/vue/vite.spec.ts` covers the plugin, the resolver and `withAgentUi`, and `test/vue/app.spec.ts` mounts `test/fixtures/vue/App.vue`, which uses the tags with no imports.
+- Specs read an icon through `iconName()` in `test/component-render.ts`, which returns the `name` given to `UIcon`. The markup differs: Nuxt renders a class per icon, Vue an inline svg with no name in it.
 
-### Open questions for Phase 2
+### Answers from building it
 
-1. **Types of `ui` in `vite.config.ts`.** Nuxt UI types its `ui` option from `#build/ui`. Whether our augmentation of that module can reach a plain Vue app, and through which file the consumer references it, is not known. `withAgentUi` can type our three keys itself if not.
-2. **Consumer tsconfig.** Our built `.d.vue.ts` files import `#build/agent-ui/<name>` and `AppConfig` from `@nuxt/schema`. A Vue app probably needs a `paths` entry for `#build/agent-ui/*`, as Nuxt UI's playground has for `#build/ui/*`, and `@nuxt/schema` may not resolve from our package under pnpm. Check with `vue-tsc` in `playground-vue`.
-3. **Tailwind and the written files.** `@source "./agent-ui";` sits in a file under `node_modules`. Nuxt UI relies on the same thing, but confirm the classes reach the built CSS of `playground-vue`.
-4. **`@nuxt/module-builder` and `build.config.ts`.** Upstream builds its Vite entry this way with the same builder. Confirm the entry lands in `dist/vite.mjs` with types, and that `dist/runtime/components` is where the resolver looks in both the stub and the real build.
-5. **Router.** Nuxt UI's default router mode imports `vue-router`. The playground installs it. The README must say so, or point to `router: false`.
-6. **unplugin.** Nuxt UI also exports `@nuxt/ui/unplugin` for webpack, Rspack and the others. We plan Vite only. Add `nuxt-agent-ui/unplugin` only if someone asks.
-7. **Theme options.** `theme.prefix`, `theme.unstyled` and `theme.defaultVariants` are still not applied (see Deferred 3 and 4). That gap is the same in both setups and is not widened by this work.
+1. **Types of `ui` in `vite.config.ts`.** Typed by `withAgentUi` itself. Our keys are checked whenever Nuxt UI's are, which needs `"moduleResolution": "bundler"` and a `#build/ui` path in `tsconfig.node.json`. Under the `nodenext` resolution that `create-vite` generates, Nuxt UI's `ui` option is `any` and so is ours.
+2. **Consumer tsconfig.** `components.d.ts` must be in `include` or the tags are not checked at all. The `#build/agent-ui/*` path is needed for the keys of the `ui` prop to be checked. `@nuxt/schema` resolved from the tarball install under pnpm.
+3. **Tailwind and the written files.** Works. A class only our theme uses is in the built CSS of `playground-vue` and of a fresh app.
+4. **`@nuxt/module-builder` and `build.config.ts`.** Works. The entry lands in `dist/vite.mjs` with `dist/vite.d.mts`, and `./runtime/components` resolves in both the stub and the real build.
+5. **Router.** Tested from a tarball in a fresh `create-vite` app both ways: with `vue-router` and Nuxt UI's default mode, and with `router: false` and no `vue-router` installed. The README documents both.
+6. **Not built.** `nuxt-agent-ui/unplugin`, component detection (`experimental.componentDetection`), and the theme options listed under Deferred 3 and 4.
 
 ## Decisions (2026-12-19)
 
@@ -306,7 +307,7 @@ app.mount('#app')
 5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
 6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme), not the source: `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. The source uses a right chevron that turns down and `gap-2`.
 7. **i18n.** Visible and announced strings are props with English defaults (`externalLabel`, `progressLabel`), because `useLocale` messages cannot be extended from outside Nuxt UI. See Locale keys for what adoption needs.
-8. **Vue without Nuxt.** Planned as a `nuxt-agent-ui/vite` plugin used next to `@nuxt/ui/vite`. See Vue without Nuxt. This replaces the earlier decision that it was out of scope.
+8. **Vue without Nuxt.** Supported through the `nuxt-agent-ui/vite` plugin, used next to `@nuxt/ui/vite`. See Vue without Nuxt. This replaces the earlier decision that it was out of scope.
 9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
 
 ## Open questions
