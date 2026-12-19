@@ -1,0 +1,41 @@
+import { computed, onMounted, onUpdated, ref, watch } from 'vue'
+import type { Ref } from 'vue'
+import { useScrollShadow } from '@nuxt/ui/composables/useScrollShadow'
+
+/**
+ * A block of preformatted text that may outgrow its box: the scroll shadow of Nuxt UI's
+ * `useScrollShadow`, kept up to date, and the attributes that make the block reachable
+ * from the keyboard only while it scrolls.
+ */
+export function useScrollBlock(el: Ref<HTMLElement | null | undefined>, label: () => string) {
+  const { style } = useScrollShadow(el as Ref<HTMLElement | null>)
+
+  // A block that scrolls must be reachable from the keyboard, and one that does not must not be a tab stop
+  const isScrollable = ref(false)
+
+  function measure() {
+    const block = el.value
+
+    isScrollable.value = !!block && (block.scrollHeight > block.clientHeight || block.scrollWidth > block.clientWidth)
+
+    // `useScrollShadow` only looks at where the block is scrolled to when it scrolls or is resized.
+    // Text that grows inside a block of the same size is neither, so it is told here
+    block?.dispatchEvent(new Event('scroll'))
+  }
+
+  onMounted(measure)
+  onUpdated(measure)
+
+  // The block has no size while the line is closed, and its width follows the page
+  watch(el, (block, _, onCleanup) => {
+    if (!block || typeof ResizeObserver === 'undefined') return
+
+    const observer = new ResizeObserver(measure)
+    observer.observe(block)
+    onCleanup(() => observer.disconnect())
+  }, { flush: 'post' })
+
+  const attrs = computed(() => isScrollable.value ? { 'tabindex': 0, 'role': 'region', 'aria-label': label() } : {})
+
+  return { style, attrs, isScrollable }
+}

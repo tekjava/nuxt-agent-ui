@@ -745,7 +745,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 
 ## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
 
-Status: designed, not built. Nothing below is approved yet. The open questions at the end each carry a recommendation, and the design assumes those recommendations.
+Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -1027,6 +1027,16 @@ The Vite section's list of our icon keys grows by these six.
 7. **Should Test Results open by itself when it is mounted with a failure?** Recommended: yes, as the source does (`defaultOpen={failed > 0}`). This differs from Task and Terminal, where a line mounted already failed follows `defaultOpen` and stays closed. The difference is deliberate: a failed test is the result the reader asked for, not an accident of the run. Following Batch 1 loses because every failed run in a reloaded chat would hide its failures.
 8. **Which frames are internal?** Recommended: text that contains `node_modules` or `node:`, as in the source's demo, with `frames` as the way out for any other rule. A `RegExp` or function prop loses for now: no Nuxt UI chat component takes one for a display rule, and `frames` already covers it.
 9. **Build order.** Recommended: `useScrollBlock`, then the plural form of `fillLabel`, each its own commit, then Sources, Chain of Thought, Stack Trace, Test Results, so that each component only uses what is already merged.
+
+### Decisions for the batch (2026-12-19)
+
+1. **Open questions.** All nine recommendations were accepted.
+2. **The stack is for development only.** The `UChatStackTrace` example in the README says, next to the `onError` code, that sending the stack exposes file paths of the server, and the example code itself checks for development before it returns the stack.
+3. **`useScrollBlock` must not change Terminal.** After its commit every existing Terminal test passes, edited only where the refactor requires it.
+
+### As built for the batch
+
+- **`useScrollBlock`.** `src/runtime/composables/useScrollBlock.ts` takes the element and a function that returns the accessible name, and returns `style` (the scroll shadow), `attrs` (`tabindex`, `role` and `aria-label`, only while the block scrolls) and `isScrollable`. `ChatTerminal.vue` lost its measuring, its `ResizeObserver` and its `useScrollShadow` call to it, and kept the template ref and the follow output watcher. No Terminal test and no Terminal snapshot was edited: `test/components/ChatTerminal.spec.ts` passes unchanged in both projects. The composable has its own spec in `test/composables`.
 
 ## Vue without Nuxt
 

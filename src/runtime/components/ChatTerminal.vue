@@ -86,13 +86,13 @@ export interface ChatTerminalSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUpdate, onMounted, onUpdated, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUpdate, ref, useTemplateRef, watch } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
-import { useScrollShadow } from '@nuxt/ui/composables/useScrollShadow'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
+import { useScrollBlock } from '../composables/useScrollBlock'
 import { fillLabel } from '../utils/label'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -154,34 +154,7 @@ const hasOutput = () => !!props.output || !!slots.default
 const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!props.output || hasSlot.value), value => listeners['onUpdate:open']?.(value), () => isError.value)
 
 const outputRef = useTemplateRef<HTMLElement>('outputRef')
-const { style: scrollShadowStyle } = useScrollShadow(outputRef)
-
-// A block that scrolls must be reachable from the keyboard, and one that does not must not be a tab stop
-const isScrollable = ref(false)
-
-function measure() {
-  const el = outputRef.value
-
-  isScrollable.value = !!el && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
-
-  // `useScrollShadow` only looks at where the block is scrolled to when it scrolls or is resized.
-  // Output that grows inside a block of the same size is neither, so it is told here
-  el?.dispatchEvent(new Event('scroll'))
-}
-
-onMounted(measure)
-onUpdated(measure)
-
-// The block has no size while the line is closed, and its width follows the page
-watch(outputRef, (el, _, onCleanup) => {
-  if (!el || typeof ResizeObserver === 'undefined') return
-
-  const observer = new ResizeObserver(measure)
-  observer.observe(el)
-  onCleanup(() => observer.disconnect())
-}, { flush: 'post' })
-
-const scrollAttrs = computed(() => isScrollable.value ? { 'tabindex': 0, 'role': 'region', 'aria-label': fillLabel(props.outputLabel, { command: props.command ?? props.text ?? '' }).trim() } : {})
+const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(outputRef, () => fillLabel(props.outputLabel, { command: props.command ?? props.text ?? '' }).trim())
 
 // Follows the newest line while the reader is near the bottom, as `ChatReasoning` does with its text.
 // The last lines often arrive in the same update that ends `streaming`, so that update is followed too.
