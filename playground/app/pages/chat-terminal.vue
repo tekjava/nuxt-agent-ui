@@ -69,7 +69,47 @@ function replay() {
   }, 250)
 }
 
-onBeforeUnmount(() => clearInterval(timer))
+// A run long enough to outgrow the block, one line at a time
+const testLines = [
+  '> acme-chat@0.1.0 test',
+  '> vitest run',
+  '',
+  ...Array.from({ length: 36 }, (_, index) => ` ✓ test/components/case-${index + 1}.spec.ts (4 tests) ${12 + index}ms`),
+  '',
+  ' Test Files  36 passed (36)',
+  '      Tests  144 passed (144)'
+]
+
+const shown = ref(testLines.length)
+const testing = ref(false)
+const testOutput = computed(() => testLines.slice(0, shown.value).join('\n'))
+
+let testTimer: ReturnType<typeof setInterval> | undefined
+
+function replayTests() {
+  clearInterval(testTimer)
+  shown.value = 0
+  testing.value = true
+
+  testTimer = setInterval(() => {
+    shown.value++
+
+    if (shown.value >= testLines.length) {
+      clearInterval(testTimer)
+      testing.value = false
+    }
+  }, 200)
+}
+
+function replayAll() {
+  replay()
+  replayTests()
+}
+
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  clearInterval(testTimer)
+})
 
 const lintOutput = `> acme-chat@0.1.0 lint
 > eslint .
@@ -100,8 +140,8 @@ const longOutput = Array.from({ length: 40 }, (_, index) => ` ✓ test/component
           icon="i-lucide-rotate-ccw"
           color="neutral"
           variant="subtle"
-          :disabled="streaming"
-          @click="replay"
+          :disabled="streaming || testing"
+          @click="replayAll"
         />
       </template>
     </UPageHeader>
@@ -116,6 +156,19 @@ const longOutput = Array.from({ length: 40 }, (_, index) => ` ✓ test/component
             :output="run.output"
             :streaming="run.streaming"
             :exit-code="run.exitCode"
+          />
+        </UChatTrace>
+      </ExampleBlock>
+
+      <ExampleBlock title="Streaming 42 lines: follows the newest line, and stops following when you scroll up">
+        <UChatTrace class="max-w-sm">
+          <UChatTerminal
+            command="pnpm test"
+            :output="testOutput"
+            :streaming="testing"
+            :exit-code="testing ? undefined : 0"
+            :auto-close-delay="0"
+            default-open
           />
         </UChatTrace>
       </ExampleBlock>
