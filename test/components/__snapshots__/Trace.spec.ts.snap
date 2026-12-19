@@ -1,0 +1,182 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Trace > renders with as correctly 1`] = `
+"<section data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">Done in 2.1s</div>
+    </div>
+  </div>
+  <div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Failed to run pnpm lint<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" data-status="pending" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run pnpm test<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+</section>"
+`;
+
+exports[`Trace > renders with class correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2 max-w-sm">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">Done in 2.1s</div>
+    </div>
+  </div>
+  <div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Failed to run pnpm lint<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" data-status="pending" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run pnpm test<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Trace > renders with content slot correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">Output: Done in 2.1s</div>
+    </div>
+  </div>
+  <div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Failed to run pnpm lint<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" data-status="pending" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run pnpm test<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Trace > renders with default slot correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="title" class="min-w-0 truncate">Created branch fix/frozen-lockfile<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Trace > renders with items correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">Done in 2.1s</div>
+    </div>
+  </div>
+  <div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Failed to run pnpm lint<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" data-status="pending" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run pnpm test<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Trace > renders with ui correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col gap-1">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted wrap-break-word">Done in 2.1s</div>
+    </div>
+  </div>
+  <div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Failed to run pnpm lint<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+  <div data-state="closed" data-slot="root" data-status="pending" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Run pnpm test<!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+  </div>
+</div>"
+`;

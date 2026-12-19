@@ -45,6 +45,9 @@ export default (options: Required<ModuleOptions>) => ({
 
 - A theme is a tailwind-variants config: `slots`, `variants`, `compoundVariants`, `defaultVariants`. It is either a plain object or a function of module options, so it can read `options.theme.colors` and `options.theme.transitions`.
 - Nuxt UI writes each theme to `.nuxt/ui/<kebab>.ts` as a build template (`write: true`), and components import it as `#build/ui/<kebab>`. Tailwind sees the classes through `@source "./ui";` in the generated `#build/ui.css`.
+- This module does the same under its own folder: `.nuxt/agent-ui/<kebab>.ts`, imported as `#build/agent-ui/<kebab>`, scanned through `#build/agent-ui.css`, which the consumer pulls in with `@import "nuxt-agent-ui";`. Classes must live in the theme file, never in a component template, or Tailwind will not see them.
+- `.nuxt/types/agent-ui.d.ts` augments `#build/ui` with our themes, which is what types `ui.trace` in `app.config.ts`.
+- Nuxt UI internals are imported from its public subpaths: `@nuxt/ui/utils/tv`, `@nuxt/ui/composables/useComponentProps`, `@nuxt/ui/components/Icon.vue`, and types from `@nuxt/ui`.
 - In the component: `type Trace = ComponentConfig<typeof theme, AppConfig, 'trace'>`, then `const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.trace || {}) })({ ...variants }))`, and each element uses `ui.slot({ class: props.ui?.slot })`. Root also merges `props.class`.
 - Override order, weakest to strongest: theme file, `app.config.ts` `ui.<name>`, the `ui` prop, the `class` prop (root only). `useComponentProps('<name>', props)` adds `UTheme` and `defaultVariants` from app.config to the prop defaults.
 - Use Nuxt UI semantic tokens only, never raw palette classes. Mapping from the source pattern:
@@ -93,13 +96,13 @@ The source pattern has eight composed parts. Nuxt UI's `ChatTool` already folds 
 | `TraceTitle` | `title` prop and slot. Truncates. Shimmers while `status` is `running`. |
 | `TraceDescription` | `description` prop and slot. Does not truncate, `tabular-nums`. |
 | `TraceIcon` after the title | `trailingIcon` prop, `trailing` slot. |
-| `TraceCollapsible` + `Trigger` + `Content` | Default slot of `UTraceLine`. With a slot the row becomes a button with `aria-expanded`; `defaultOpen`, `open`, `unmountOnHide` and `update:open` as in `ChatTool`. |
+| `TraceCollapsible` + `Trigger` + `Content` | `content` prop or default slot of `UTraceLine`. With a slot the row becomes a button with `aria-expanded`; `defaultOpen`, `open`, `unmountOnHide` and `update:open` as in `ChatTool`. |
 | Line wrapped in an anchor | `to` and `target` props, rendered through `ULink`. |
 | Nested `Trace` inside content | A `UTrace` in the default slot. Content is indented with a start border. |
 
 Behavior carried over from the source:
 
-- A row with no slot and no `to` is a `span`: plain text, not a tab stop.
+- A row with no content and no `to` is a `span`: plain text, not a tab stop. Content wins over `to` when both are set.
 - Status is also written in the title ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
 - `pending` dims the row, `error` colors it, `running` shimmers the title and stops under reduced motion.
 - A link that opens a new tab adds sr-only "(opens in a new tab)".
@@ -120,8 +123,8 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 
 ## Decisions (2026-12-19)
 
-1. **app.config key.** Try `ui.trace` with a type augmentation first. If the playground typecheck fails, use `agentUi.trace` and record the reason here.
-2. **Tailwind scanning.** One extra `@import "nuxt-agent-ui";` line is accepted. It is documented in the README install section once the CSS entry exists (Phase 3).
+1. **app.config key.** `ui.trace` and `ui.traceLine`. The type augmentation works: the playground typecheck accepts valid slots and rejects unknown slots and wrong value types. No `agentUi` fallback key is needed.
+2. **Tailwind scanning.** One extra `@import "nuxt-agent-ui";` line, documented in the README install section and verified in the playground.
 3. **Component names.** `UTrace` and `UPlan`, with the `agentUi.prefix` option for renaming.
 4. **Status API.** One `status` prop with `running`, `error`, `pending`. `ChatTool` has no status-like prop (it uses `loading`, `error`, `streaming` booleans), so the source values stand.
 5. **Chevron.** Follow Nuxt UI: `icons.chevronDown` rotating 180, with a `chevron: 'leading' | 'trailing'` prop.
@@ -133,3 +136,5 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 
 1. **Overlap with ChatTool.** `UTraceLine` with a slot does much of what `UChatTool` does. Fine for a library that mirrors the source, but upstream may prefer extending `ChatTool`. Worth raising with the Nuxt UI team before proposing adoption.
 2. **Peer warnings.** `@nuxt/module-builder` 1.0.4 declares a TypeScript 5 peer while the official module starter installs TypeScript 6. The build passes. Revisit when module-builder updates its peer range.
+3. **Nuxt UI theme options.** `ui.theme.transitions` is honored. `ui.theme.prefix`, `ui.theme.unstyled`, `ui.theme.defaultVariants` and `experimental.componentDetection` are not applied to our themes yet.
+4. **Name collision.** If Nuxt UI ships its own `trace` theme, our augmentation of `#build/ui` would declare the same export twice. The `prefix` option renames the tags but not the app.config key.

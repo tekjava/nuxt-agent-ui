@@ -15,6 +15,8 @@ export default createConfigForNuxt({
     ]
   }
 }).overrideRules({
+  'import/first': 'off',
+  'import/order': 'off',
   'vue/multi-word-component-names': 'off',
   'vue/max-attributes-per-line': ['error', { singleline: 5 }],
   '@typescript-eslint/no-empty-object-type': 'off',

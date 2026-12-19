@@ -1,5 +1,8 @@
 import { defineNuxtModule, addComponentsDir, createResolver } from '@nuxt/kit'
+import { addTemplates } from './templates'
 import { name, version } from '../package.json'
+
+export type * from './runtime/types'
 
 export interface ModuleOptions {
   /**
@@ -26,8 +29,16 @@ export default defineNuxtModule<ModuleOptions>({
       version: '>=4.13.0'
     }
   },
-  setup(options) {
+  setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
+
+    const ui = (nuxt.options as { ui?: { theme?: { transitions?: boolean } } }).ui
+
+    addTemplates({
+      theme: {
+        transitions: ui?.theme?.transitions ?? true
+      }
+    })
 
     addComponentsDir({
       path: resolve('./runtime/components'),
