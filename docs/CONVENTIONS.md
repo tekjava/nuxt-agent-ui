@@ -1,6 +1,11 @@
 # Conventions
 
-Research snapshot: nuxt/ui `v4` branch at 4.13.1 (commit a1c8e47, 2026-12-18) and the shadcn/ui AI Elements docs read as markdown on 2026-12-19. Every rule below was read from that source, not assumed.
+Two Nuxt UI versions are named in this file, and they are different things:
+
+- **4.13.1** is the nuxt/ui source the general rules were read from: the `v4` branch at commit a1c8e47 (2026-12-18), whose `package.json` says 4.13.1.
+- **4.13.3** is the `@nuxt/ui` release installed here. `just check` runs against it, and the `ChatTool` and `ChatReasoning` props, slots and themes this module copies were read from it. Their prop names are the same in both.
+
+Where the two could disagree, 4.13.3 wins, because it is what the code is tested with. The shadcn/ui AI Elements docs were read as markdown on 2026-12-19. Every rule below was read from one of these sources, not assumed.
 
 ## Project rules
 
@@ -173,12 +178,21 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
 6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme), not the source: `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. The source uses a right chevron that turns down and `gap-2`.
 7. **i18n.** Visible and announced strings are props with English defaults (`externalLabel`, `progressLabel`), because `useLocale` messages cannot be extended from outside Nuxt UI. See Locale keys for what adoption needs.
-8. **Vue without Nuxt.** Out of scope for the first four phases.
+8. **Vue without Nuxt.** Out of scope. The components rely on Nuxt auto-imports, `#build` templates and `app.config.ts`.
 9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
 
 ## Open questions
 
 1. **Overlap with ChatTool.** `UChatTraceLine` with a slot does much of what `UChatTool` does. Fine for a library that mirrors the source, but upstream may prefer extending `ChatTool`. Worth raising with the Nuxt UI team before proposing adoption.
 2. **Peer warnings.** `@nuxt/module-builder` 1.0.4 declares a TypeScript 5 peer while the official module starter installs TypeScript 6. The build passes. Revisit when module-builder updates its peer range.
-3. **Nuxt UI theme options.** `ui.theme.transitions` is honored. `ui.theme.prefix`, `ui.theme.unstyled`, `ui.theme.defaultVariants` and `experimental.componentDetection` are not applied to our themes yet.
-4. **Name collision.** If Nuxt UI ships its own `chatTrace` theme, our augmentation of `#build/ui` would declare the same export twice. The `prefix` option renames the tags but not the app.config key.
+3. **Name collision.** If Nuxt UI ships its own `chatTrace` theme, our augmentation of `#build/ui` would declare the same export twice. The `prefix` option renames the tags but not the app.config key.
+
+## Deferred
+
+Known gaps, left out on purpose so the first components stay small. Each one is needed before the components could move into Nuxt UI unchanged.
+
+1. **Items following Timeline's item pattern.** `Timeline` items carry `slot`, `class` and a per-item `ui`, and the component exposes each part as a slot (`indicator`, `title`, `description`) plus a dynamic `#[item.slot]-<part>` variant. `UChatTrace` items are line props plus `content`, with one `content` slot for all items. Per-item slots, `class` and `ui` are not built, so an item cannot yet render custom content of its own or be restyled alone.
+2. **`UChatPlan` forwarding `ui` and slots to its line.** The plan's `ui` covers only its own keys (`root`, `content`, `steps`, `step`). The trigger, label, suffix and icons of the header line and of each step line can only be themed through `app.config.ts` `chatTraceLine`, which changes every line in the app. The plan also exposes only its `content` slot, not a slot per step.
+3. **Nuxt UI theme options.** `ui.theme.transitions` is passed to our theme files. `ui.theme.prefix` (a Tailwind class prefix) and `ui.theme.unstyled` are not applied, so an app using either gets unprefixed or still styled components from this module. `ui.theme.defaultVariants` has nothing to act on until a component has a `color` or `size` variant. The README states this limit.
+4. **Upstream `templates.ts` parity.** Nuxt UI's `src/templates.ts` runs every theme through `applyDefaultVariants`, `applyUnstyled` and `applyPrefixToObject`, re-evaluates themes in dev, and narrows the Tailwind sources under `experimental.componentDetection`. Ours writes the theme files, an index, the `@source` CSS file and the `#build/ui` type augmentation, and nothing else. Item 3 is fixed by closing this gap, not by patching components.
+5. **Import paths for a move into Nuxt UI.** The components import Nuxt UI through its public package paths (`@nuxt/ui/utils/tv`, `@nuxt/ui/composables/useComponentProps`, `@nuxt/ui/components/Icon.vue`, types from `@nuxt/ui`) and their themes from `#build/agent-ui/<name>`. Inside Nuxt UI these become relative imports (`../utils/tv`, `./Icon.vue`, `../types`) and `#build/ui/<name>`, the icon defaults move from `src/icons.ts` to `src/theme/icons.ts`, and the string props take their defaults from `useLocale` (see Locale keys). The change is mechanical but has not been scripted or tried.
