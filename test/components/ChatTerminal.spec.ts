@@ -38,7 +38,7 @@ describe('ChatTerminal', () => {
     ['with autoOpen false', { props: { ...props, streaming: true, autoOpen: false } }],
     ['without output', { props: { command: props.command } }],
     ['with class', { props: { ...props, class: 'max-w-sm' } }],
-    ['with ui', { props: { ...props, defaultOpen: true, ui: { output: 'max-h-32' } } }],
+    ['with ui', { props: { ...props, defaultOpen: true, ui: { output: 'rounded-lg', outputBody: 'max-h-32' } } }],
     // Slots
     ['with default slot', { props: { command: props.command, defaultOpen: true }, slots: { default: () => 'Custom output' } }]
   ])
@@ -137,7 +137,7 @@ describe('ChatTerminal', () => {
 
   it('renders the output in a focusable pre and keeps its line breaks', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
-    const pre = wrapper.find('[data-slot="body"] [data-slot="output"]')
+    const pre = wrapper.find('[data-slot="body"] [data-slot="outputBody"]')
 
     expect(pre.element.tagName).toBe('PRE')
     expect(pre.element.textContent).toBe(output)
@@ -146,14 +146,14 @@ describe('ChatTerminal', () => {
 
   it('does not wrap the output and scrolls it both ways inside the block', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, output: `${'x'.repeat(400)}\nshort`, defaultOpen: true } })
-    const classes = wrapper.find('[data-slot="output"]').classes()
+    const classes = wrapper.find('[data-slot="outputBody"]').classes()
 
     expect(classes).toContain('whitespace-pre')
     expect(classes).toContain('overflow-auto')
     expect(classes).toContain('max-h-64')
     expect(classes).not.toContain('whitespace-pre-wrap')
     expect(classes).not.toContain('wrap-break-word')
-    expect(wrapper.find('[data-slot="output"]').element.textContent).toBe(`${'x'.repeat(400)}\nshort`)
+    expect(wrapper.find('[data-slot="outputBody"]').element.textContent).toBe(`${'x'.repeat(400)}\nshort`)
   })
 
   describe('focusing the output', () => {
@@ -167,7 +167,7 @@ describe('ChatTerminal', () => {
 
     it('is not a tab stop and has no role while it does not scroll', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
-      const pre = wrapper.find('[data-slot="output"]')
+      const pre = wrapper.find('[data-slot="outputBody"]')
 
       expect(pre.attributes('tabindex')).toBeUndefined()
       expect(pre.attributes('role')).toBeUndefined()
@@ -176,7 +176,7 @@ describe('ChatTerminal', () => {
 
     it('becomes a named, focusable region once it scrolls down', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
-      const pre = wrapper.find('[data-slot="output"]')
+      const pre = wrapper.find('[data-slot="outputBody"]')
 
       size(pre.element, { scrollHeight: 500 })
       await wrapper.setProps({ output: `${output}\nline` })
@@ -190,7 +190,7 @@ describe('ChatTerminal', () => {
 
     it('becomes focusable when only a long line scrolls sideways, and takes outputLabel', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true, outputLabel: 'Sortie de la commande' } })
-      const pre = wrapper.find('[data-slot="output"]')
+      const pre = wrapper.find('[data-slot="outputBody"]')
 
       size(pre.element, { scrollWidth: 900 })
       await wrapper.setProps({ output: `${output} ${'x'.repeat(200)}` })
@@ -202,7 +202,7 @@ describe('ChatTerminal', () => {
 
     it('stops being a tab stop when it no longer scrolls', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
-      const pre = wrapper.find('[data-slot="output"]')
+      const pre = wrapper.find('[data-slot="outputBody"]')
 
       size(pre.element, { scrollHeight: 500 })
       await wrapper.setProps({ output: `${output}\nline` })
@@ -231,7 +231,7 @@ describe('ChatTerminal', () => {
 
     it('scrolls to the newest line while streaming when the reader is near the bottom', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
-      const el = wrapper.find('[data-slot="output"]').element
+      const el = wrapper.find('[data-slot="outputBody"]').element
 
       measure(el, { scrollTop: 360 })
       await wrapper.setProps({ output: `${output}\nline` })
@@ -242,7 +242,7 @@ describe('ChatTerminal', () => {
 
     it('leaves the scroll position alone when the reader scrolled up', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
-      const el = wrapper.find('[data-slot="output"]').element
+      const el = wrapper.find('[data-slot="outputBody"]').element
 
       measure(el, { scrollTop: 340 })
       await wrapper.setProps({ output: `${output}\nline` })
@@ -253,7 +253,7 @@ describe('ChatTerminal', () => {
 
     it('does not follow once the command ended', async () => {
       const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
-      const el = wrapper.find('[data-slot="output"]').element
+      const el = wrapper.find('[data-slot="outputBody"]').element
 
       measure(el, { scrollTop: 400 })
       await wrapper.setProps({ output: `${output}\nline` })
@@ -261,6 +261,20 @@ describe('ChatTerminal', () => {
 
       expect(el.scrollTop).toBe(400)
     })
+  })
+
+  it('keeps the border on the block and the scrolling and its mask on the text inside', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true, ui: { output: 'rounded-lg', outputBody: 'max-h-32' } } })
+    const block = wrapper.find('[data-slot="output"]')
+    const text = wrapper.find('[data-slot="outputBody"]')
+
+    expect(block.element.tagName).toBe('DIV')
+    expect(text.element.parentElement).toBe(block.element)
+    expect(block.classes()).toEqual(expect.arrayContaining(['border', 'border-muted', 'bg-muted', 'overflow-hidden', 'rounded-lg']))
+    expect(block.classes()).not.toContain('overflow-auto')
+    expect(text.classes()).toEqual(expect.arrayContaining(['overflow-auto', 'max-h-32', 'font-mono']))
+    expect(text.classes().some(name => name.startsWith('border') || name.startsWith('bg-') || name.startsWith('rounded'))).toBe(false)
+    expect(block.attributes('style')).toBeUndefined()
   })
 
   it('is a plain line until there is output', async () => {

@@ -211,8 +211,10 @@ watch(() => props.output, () => {
     @update:open="onUpdateOpen"
   >
     <template v-if="hasOutput()" #default>
-      <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
-      <pre ref="outputRef" data-slot="output" dir="ltr" v-bind="scrollAttrs" :class="ui.output({ class: props.ui?.output })" :style="scrollShadowStyle"><slot>{{ props.output }}</slot></pre>
+      <div data-slot="output" :class="ui.output({ class: props.ui?.output })">
+        <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
+        <pre ref="outputRef" data-slot="outputBody" dir="ltr" v-bind="scrollAttrs" :class="ui.outputBody({ class: props.ui?.outputBody })" :style="scrollShadowStyle"><slot>{{ props.output }}</slot></pre>
+      </div>
     </template>
   </UChatTraceLine>
 </template>
