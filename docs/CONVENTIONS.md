@@ -76,10 +76,18 @@ Light and dark need no extra classes: the semantic tokens resolve through `--ui-
 
 Nuxt UI Chat components consume the Vercel AI SDK `UIMessage` directly (peer dependency `ai` `^6 || ^7`). They define no message type of their own.
 
-- `ChatMessageProps<TMetadata, TDataParts, TTools> extends UIMessage<...>`: `id`, `role`, `parts`, optional `metadata`. `content` is deprecated in favor of `parts`.
+**The mappings in this document and in the README target AI SDK v7.** They were checked on 2026-12-19 against the v7 docs at ai-sdk.dev: the `UIMessage` reference, Chatbot, Chatbot Tool Usage, Streaming Custom Data, Subagents, the `useChat` reference and the 6.x to 7.0 migration guide. The `ai` package is not installed in this repository, so nothing here is typechecked against it. Every part type, tool state and field the mappings read also exists under the same name in v6. What is v7 only is marked as such below.
+
+- `ChatMessageProps<TMetadata, TDataParts, TTools> extends UIMessage<...>`: `id`, `role`, `parts`, optional `metadata`. The generics are in the SDK's own order: metadata, data parts, tools. `UIMessage` has no `content` field in v7; the `content` prop that Nuxt UI's `ChatMessage` still accepts is its own, deprecated in favor of `parts`.
 - `UChatMessages` and `UChatMessage` expose a `#part="{ part, index, message }"` slot. Parts the slot does not render fall back to the default text output.
-- Part types rendered in the Nuxt UI examples: `text`, `reasoning` (`state: 'streaming' | 'done'`), `tool-<name>` (`toolCallId`, `state`, `input`, `output`, `errorText`), `source-url`, `file`, `data-<name>`.
-- Tool states: `input-streaming`, `input-available`, `approval-requested`, `approval-responded`, `output-available`, `output-error`, `output-denied`.
+- Part types rendered in the Nuxt UI examples: `text`, `reasoning` (both with an optional `state: 'streaming' | 'done'`), `tool-<name>` (`toolCallId`, `state`, `input`, `output`, `errorText`), `source-url`, `file`, `data-<name>` (`id?`, `data`).
+- Other part types in v7, which a `#part` slot that switches on `part.type` has to let through: `dynamic-tool` (a tool with no static type, with `toolName` in place of the name in the type), `source-document`, `step-start`, `custom`, and `reasoning-file`, which is new in v7 (`mediaType`, `url`; in v6 these files came as `file`).
+- Tool states, unchanged from v6 to v7: `input-streaming`, `input-available`, `approval-requested`, `approval-responded`, `output-available`, `output-error`, `output-denied`. The v7 `ToolUIPart` reference type lists the first six and the tool usage guide adds `output-denied`, so handle all seven.
+- A streamed tool result is `output-available` with `preliminary: true` until the last one. Each preliminary output replaces the one before.
+- Tool approval. The part carries `approval: { id, approved?, reason? }` from `approval-requested` on, and the reader answers with `addToolApprovalResponse({ id, approved })`. In v7 approval is asked for with `toolApproval: { <tool>: 'user-approval' }` on `streamText` or the agent; `needsApproval` on the tool is the v6 name, deprecated in v7. Also v7 only: decisions made without the reader pass through the same states with `approval.isAutomatic === true`, and need no response. Our components render no approval prompt: use `UChatTool`'s for that, and treat the states as in the Terminal table below.
+- The client reports a tool result with `addToolOutput({ tool, toolCallId, output })`, or `{ tool, toolCallId, state: 'output-error', errorText }`. `addToolResult` is the deprecated older name.
+- To find tool parts use `isToolUIPart`. `isToolOrDynamicToolUIPart` is removed in v7.
+- In Vue the client is the `useChat` composable of `@ai-sdk/vue` in v7, which returns `messages`, `status` and `error` as refs. The `Chat` class is the v6 way and still works as a deprecated export. `status` is `'submitted' | 'streaming' | 'ready' | 'error'` in both.
 - Helpers live in `@nuxt/ui/utils/ai`: `isPartStreaming(part, streaming)`, `isToolStreaming(part, streaming)`, `isToolApprovalPending(part)`, `getTextFromMessage(message)`.
 
 Our components stay presentational: they take plain props, not parts. Each docs page and playground page shows the part to props mapping. Plan uses a custom data part streamed with a fixed id so it updates in place:
@@ -88,6 +96,8 @@ Our components stay presentational: they take plain props, not parts. Each docs 
 type PlanData = { text: string, steps: { text: string, status: 'done' | 'running' | 'pending' | 'error' }[] }
 // part: { type: 'data-plan', id: 'plan', data: PlanData }
 ```
+
+On the server a data part is written with `writer.write({ type: 'data-plan', id: 'plan', data })` inside `createUIMessageStream`, and writing again with the same `id` replaces the part in place. That is unchanged in v7. What v7 changes around it: the model's stream is merged with the top-level `toUIMessageStream({ stream: result.stream })` (the `result.toUIMessageStream()` method is deprecated), and a stream that writes its own parts first starts the message with `writer.write({ type: 'start' })` and merges with `sendStart: false`. A part written with `transient: true` never reaches `message.parts`, only `onData`, so the parts our components render must not be transient.
 
 ## How Trace maps onto Nuxt UI
 
@@ -258,7 +268,7 @@ The agent's todo list in two sections. A section with no items is not rendered. 
 - **Icon keys added:** `queueTodo` (`i-lucide-list-todo`), `queueCompleted` (`i-lucide-list-checks`). Reused: `stepPending`, `stepRunning`, `success`.
 - **English text:** `todoLabel` (`'{count} to do'`), `completedLabel` (`'{count} completed'`), and the status of each todo for screen readers: `pendingLabel` (`'(not started)'`), `runningLabel` (`'(in progress)'`), `doneLabel` (`'(done)'`).
 
-AI SDK: the agent writes the whole list with a tool on each call, so take the last call whose input is not still streaming.
+AI SDK: the agent writes the whole list with a tool on each call, so take the last call whose input is not still streaming. `input` is partial while the state is `input-streaming` and complete in every later state. If the tool is dynamic the part is `dynamic-tool` with `toolName: 'writeTodos'`.
 
 ```ts
 const todos = message.parts
@@ -333,7 +343,7 @@ A run handed to a subagent: the line, and under it what it was asked, the tool c
 
 The line does not expand until there is something to show: a prompt, a model, tools, an item or a result.
 
-AI SDK: a subagent is a tool whose `execute` yields its own `UIMessage`. Each yield is a preliminary output, so check `preliminary` before showing "Ran".
+AI SDK: a subagent is a tool whose `execute` is an async generator that yields the subagent's own `UIMessage` as it grows, read with `readUIMessageStream`. This is the pattern of the v7 Subagents guide. Each yield is a preliminary output that replaces the one before, so check `preliminary` before showing "Ran". A subagent tool cannot use tool approval, so the approval states do not occur here.
 
 | Tool part | Props |
 | --- | --- |
@@ -341,7 +351,7 @@ AI SDK: a subagent is a tool whose `execute` yields its own `UIMessage`. Each yi
 | `output-available` | `text: 'Ran ...'` |
 | `output-error`, or a running state after the chat stopped | `error`, `text: 'Failed to run ...'` |
 | `input.task` | `prompt` |
-| `output.parts` of type `tool-*` | `items`, each mapped as a tool call |
+| `output.parts` of type `tool-*` or `dynamic-tool` | `items`, each mapped as a tool call |
 | `output.parts` of type `text`, joined | `result` |
 
 ### UChatTerminal
@@ -378,10 +388,14 @@ AI SDK: the tool result arrives only when the command exits. To stream output, t
 | Parts | Props |
 | --- | --- |
 | `tool-runCommand` `input.command` | `command` |
-| `input-streaming` or `input-available`, while the chat streams | `streaming` |
+| `input-streaming`, `input-available`, or `approval-responded` with `approval.approved` true, while the chat streams | `streaming` |
+| `approval-requested` | not running: the command waits for the reader |
+| `output-denied`, or `approval-responded` with `approval.approved` false | not run: `text` says so, with `approval.reason` as `output` if there is one |
 | `output-available` `output.exitCode` | `exitCode` |
 | `output-error`, or a running state after the chat stopped | `error`, with `errorText` as `output` |
 | `data-terminal` part whose `id` is the `toolCallId`, `data.output` | `output` |
+
+The first three rows are what Nuxt UI's `isToolStreaming(part, streaming)` from `@nuxt/ui/utils/ai` returns, so use it for `streaming`.
 
 ### Icon and locale keys for the batch
 

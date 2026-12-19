@@ -254,7 +254,7 @@ const items: ChatQueueItem[] = [
 
 It is its own trace, so it needs no `UChatTrace` around it, and it can also sit inside one next to other lines. Pass `streaming` while the agent is still working. Once it is false, a todo still marked `running` is shown as pending. The section titles are the `todo-label` and `completed-label` props, with `{count}` replaced. Screen readers hear the status after each todo, "(not started)", "(in progress)" or "(done)", from the `pending-label`, `running-label` and `done-label` props.
 
-With the AI SDK, the agent usually writes the whole list with a tool on every call. Render the last call whose input has finished streaming, and map its statuses onto `pending`, `running` and `done`.
+With the AI SDK, the agent usually writes the whole list with a tool on every call. Render the last call whose input has finished streaming, and map its statuses onto `pending`, `running` and `done`. The AI SDK notes in this README target AI SDK v7; see [With the AI SDK](#with-the-ai-sdk).
 
 ```ts
 const todos = message.parts
@@ -290,7 +290,7 @@ Write `text` in the present tense while the task runs and in the past tense once
 
 A task opens when `streaming` starts and closes half a second after it ends, so a pause between two steps does not close it. A task that fails opens, if it was closed, and stays open. Once the reader opens or closes a task, it stays as they left it and no longer opens or closes by itself. These are the `auto-open` (default `true`) and `auto-close-delay` (default `500`, `0` to keep it open) props, with the same meaning as on Nuxt UI's `UChatReasoning`, apart from the two rules above. `default-open`, `open` and `update:open` work as on a trace line.
 
-With the AI SDK, stream each task as a data part with its own `id`, for example `{ type: 'data-task', id: 'update', data: { text, steps } }`. Writing the part again with one more step updates the task in place.
+With the AI SDK, stream each task as a data part with its own `id`, for example `writer.write({ type: 'data-task', id: 'update', data: { text, steps } })` inside `createUIMessageStream`. Writing the part again with the same `id` and one more step updates the task in place. Do not mark it `transient`, or it never reaches `message.parts`.
 
 ### Terminal
 
@@ -331,7 +331,7 @@ The output is plain text in a block. Lines are not wrapped: a long line scrolls 
 
 A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends. Once the reader opens or closes it, it stays as they left it. A command that fails, with `error` or an exit code other than `0`, opens and stays open, even if it never printed anything while it ran. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
 
-With the AI SDK, the command is a tool call and its result only arrives when the command exits. To stream the output, write it from the tool as a data part whose `id` is the tool call id, for example `{ type: 'data-terminal', id: toolCallId, data: { output } }`, and pass the matching part's `output` to the line.
+With the AI SDK, the command is a tool call and its result only arrives when the command exits. It is running in the states `input-streaming` and `input-available`, and after the reader approved it if you ask for approval, which is what `isToolStreaming` from `@nuxt/ui/utils/ai` tells you. `output-error` is `error`, with `errorText` as the output, and `output-denied` is a command that was never run. To stream the output, write it from the tool as a data part whose `id` is the tool call id, for example `{ type: 'data-terminal', id: toolCallId, data: { output } }`, and pass the matching part's `output` to the line.
 
 ### Subagent
 
@@ -368,13 +368,15 @@ The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins t
 
 A subagent starts open and stays open, so its result remains visible. Pass `:default-open="false"` to start closed. The line does not expand until there is something to show.
 
-With the AI SDK, a subagent is a tool whose `execute` yields the subagent's own message as it streams. Each yield is a preliminary output, so the tool part is `output-available` with `preliminary: true` until the final one: treat that as still running. Map `output.parts` of type `tool-*` to the tool calls and join the `text` parts for `result`.
+With the AI SDK, a subagent is a tool whose `execute` is an async generator that yields the subagent's own message as it streams. Each yield is a preliminary output that replaces the one before, so the tool part is `output-available` with `preliminary: true` until the final one: treat that as still running. Map `output.parts` of type `tool-*` or `dynamic-tool` to the tool calls and join the `text` parts for `result`.
 
 ### With the AI SDK
 
+The AI SDK notes in this README target AI SDK v7. The part types, tool states and fields they read have the same names in v6, which Nuxt UI also accepts.
+
 Stream the plan as a data part with a fixed `id` so it updates in place, then render it from the `#part` slot of `UChatMessages`. Parts the slot does not render keep their default output. This needs the `ai` package, which Nuxt UI's chat components also use.
 
-The example holds one message in a `shallowRef` so that it runs on its own. In an app, `messages` and `status` come from the `Chat` class of `@ai-sdk/vue`, typed with the same `Message`.
+The example holds one message in a `shallowRef` so that it runs on its own. In an app, `messages` and `status` come from the `useChat` composable of `@ai-sdk/vue`, which returns them as refs. In AI SDK v6 they come from the `Chat` class of the same package, which v7 keeps as a deprecated export.
 
 ```vue
 <script setup lang="ts">
