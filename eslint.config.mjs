@@ -11,7 +11,8 @@ export default createConfigForNuxt({
   },
   dirs: {
     src: [
-      './playground'
+      './playground',
+      './playground-vue'
     ]
   }
 }).overrideRules({
@@ -23,7 +24,7 @@ export default createConfigForNuxt({
   '@typescript-eslint/no-explicit-any': 'off'
 }).append({
   // Line bodies use `whitespace-pre-wrap`, so demo text must sit on the tag line
-  files: ['playground/**/*.vue'],
+  files: ['playground/**/*.vue', 'playground-vue/**/*.vue'],
   rules: {
     'vue/singleline-html-element-content-newline': 'off'
   }

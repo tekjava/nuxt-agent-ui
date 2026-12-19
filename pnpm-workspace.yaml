@@ -1,5 +1,6 @@
 packages:
   - playground
+  - playground-vue
 allowBuilds:
   esbuild: true
   vue-demi: false
