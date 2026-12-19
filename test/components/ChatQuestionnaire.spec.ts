@@ -547,6 +547,95 @@ describe('ChatQuestionnaire', () => {
     })
   })
 
+  describe('the answers as a model', () => {
+    const questions = [{ ...single, other: true }, { ...multiple, other: true }]
+
+    it('does not move when modelValue is given and the caller does not change it', async () => {
+      const modelValue: ChatQuestionnaireAnswers = { approach: 'Rewrite it', context: ['tests'] }
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions, modelValue } })
+
+      await radios(wrapper)[0]!.trigger('click')
+      await checkboxes(wrapper)[0]!.trigger('click')
+      await checkboxes(wrapper)[1]!.trigger('click')
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'true', 'false'])
+      expect(checked(wrapper, 'checkbox')).toEqual(['false', 'true', 'false', 'false'])
+      expect(wrapper.emitted('update:modelValue')).toEqual([
+        [{ approach: 'Smallest safe change', context: ['tests'] }],
+        [{ approach: 'Rewrite it', context: ['source', 'tests'] }],
+        [{ approach: 'Rewrite it' }]
+      ])
+      expect(modelValue).toEqual({ approach: 'Rewrite it', context: ['tests'] })
+    })
+
+    it('does not move from empty either, and then submits the empty model', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, required: false }], modelValue: {} as ChatQuestionnaireAnswers } })
+
+      await radios(wrapper)[1]!.trigger('click')
+      await wrapper.trigger('submit')
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
+      expect(wrapper.emitted('submit')).toEqual([[{}]])
+    })
+
+    it('follows the caller: each change it is given back is what shows', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions, 'modelValue': {} as ChatQuestionnaireAnswers, 'onUpdate:modelValue': (value: ChatQuestionnaireAnswers) => wrapper.setProps({ modelValue: value }) } })
+
+      await radios(wrapper)[1]!.trigger('click')
+      await checkboxes(wrapper)[2]!.trigger('click')
+      await wrapper.findAll('input[type="text"]')[1]!.setValue('The changelog')
+
+      expect(checked(wrapper)).toEqual(['false', 'true', 'false', 'false'])
+      expect(checked(wrapper, 'checkbox')).toEqual(['false', 'false', 'true', 'true'])
+      expect(last(wrapper, 'update:modelValue')).toEqual([{ approach: 'One module at a time', context: ['docs', 'The changelog'] }])
+    })
+
+    it('keeps the answers itself when no modelValue is given, starting from defaultValue', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions, defaultValue: { approach: 'Rewrite it' } } })
+
+      expect(checked(wrapper)).toEqual(['false', 'false', 'true', 'false'])
+
+      await radios(wrapper)[0]!.trigger('click')
+
+      expect(checked(wrapper)).toEqual(['true', 'false', 'false', 'false'])
+      expect(last(wrapper, 'update:modelValue')).toEqual([{ approach: 'Smallest safe change' }])
+    })
+
+    it('keeps the spaces of a typed answer while it is typed, and sends it trimmed', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, other: true }] } })
+
+      await otherInput(wrapper).setValue('Ask me ')
+
+      expect((otherInput(wrapper).element as HTMLInputElement).value).toBe('Ask me ')
+      expect(last(wrapper, 'update:modelValue')).toEqual([{ approach: 'Ask me' }])
+      expect(checked(wrapper).at(-1)).toBe('true')
+    })
+
+    it('keeps the typed text when the free text option is unticked, and sends it again when it is ticked again', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...multiple, other: true }] } })
+
+      await otherInput(wrapper).setValue('The changelog')
+      await checkboxes(wrapper).at(-1)!.trigger('click')
+
+      expect(last(wrapper, 'update:modelValue')).toEqual([{}])
+      expect((otherInput(wrapper).element as HTMLInputElement).value).toBe('The changelog')
+
+      await checkboxes(wrapper).at(-1)!.trigger('click')
+
+      expect(last(wrapper, 'update:modelValue')).toEqual([{ context: ['The changelog'] }])
+    })
+
+    it('shows an answer that arrives from outside, over what was being typed', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, other: true }], modelValue: {} as ChatQuestionnaireAnswers } })
+
+      await otherInput(wrapper).setValue('Ask me')
+      await wrapper.setProps({ modelValue: { approach: 'Do it all at once' } })
+
+      expect((otherInput(wrapper).element as HTMLInputElement).value).toBe('Do it all at once')
+      expect(checked(wrapper).at(-1)).toBe('true')
+    })
+  })
+
   it('focuses the input of the question whose free text option was chosen, and has no attribute of its own to find it', async () => {
     const questions = [{ ...single, other: true }, { ...multiple, other: true }]
     const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions }, attachTo: document.body })

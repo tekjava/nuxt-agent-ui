@@ -214,63 +214,63 @@ function optionsOf(question: ChatQuestionnaireQuestion) {
     : { ...option, value: option.value ?? option.label })
 }
 
-// What is chosen in each group, `OTHER` included, and what is typed in each free text input
-const selection = ref<Record<string, string | string[] | undefined>>({})
-const typed = ref<Record<string, string>>({})
+const values = (question: ChatQuestionnaireQuestion) => optionsOf(question).map(option => option.value)
 
-function read(value: ChatQuestionnaireAnswers | undefined) {
-  // A skipped questionnaire has no answer, whatever was chosen before the skip
-  if (props.dismissed) value = undefined
-
-  const nextSelection: typeof selection.value = {}
-  const nextTyped: typeof typed.value = {}
-
-  for (const question of list.value) {
-    const values = optionsOf(question).map(option => option.value)
-    const answer = value?.[question.name]
-    const answers = answer === undefined ? [] : Array.isArray(answer) ? answer : [answer]
-    const known = answers.filter(item => values.includes(item))
-    // An answer that is none of the options is what the reader typed
-    const other = question.other ? answers.find(item => !values.includes(item)) : undefined
-
-    if (other !== undefined) nextTyped[question.name] = other
-
-    if (question.multiple) {
-      nextSelection[question.name] = other !== undefined ? [...known, OTHER] : known
-    } else {
-      nextSelection[question.name] = other !== undefined ? OTHER : known[0]
-    }
+// The answers are a controlled model, as with `useVModel` in Nuxt UI:
+// when `modelValue` is given only the caller changes them, and otherwise they are kept here
+const local = ref<ChatQuestionnaireAnswers>(props.defaultValue ?? {})
+const model = computed<ChatQuestionnaireAnswers>({
+  get: () => props.modelValue !== undefined ? props.modelValue : local.value,
+  set: (value) => {
+    local.value = value
+    emits('update:modelValue', value)
   }
+})
 
-  selection.value = nextSelection
-  typed.value = nextTyped
+// What no answer can hold: the free text option ticked with nothing typed yet, and the text as it is being typed
+const drafts = ref<Record<string, { ticked: boolean, text: string }>>({})
+
+// Once the answers are sent or skipped, what shows is the answer alone,
+// so the form looks the same right after it locks as when the message is loaded again
+const isSettled = computed(() => props.answered || props.dismissed)
+
+function stateOf(question: ChatQuestionnaireQuestion) {
+  const answer = props.dismissed ? undefined : model.value[question.name]
+  const given = answer === undefined ? [] : Array.isArray(answer) ? answer : [answer]
+  const known = values(question).filter(value => given.includes(value))
+  // An answer that is none of the options is what the reader typed
+  const sent = question.other ? given.find(item => !values(question).includes(item)) : undefined
+  const draft = isSettled.value ? undefined : drafts.value[question.name]
+
+  return {
+    known: question.multiple ? known : known.slice(0, 1),
+    sent,
+    other: sent !== undefined || (!!draft?.ticked && !draft.text.trim()),
+    text: sent === undefined ? draft?.text ?? '' : draft?.text.trim() === sent ? draft.text : sent
+  }
 }
 
-function answerOf(question: ChatQuestionnaireQuestion): string | string[] | undefined {
-  const chosen = selection.value[question.name]
-  const other = typed.value[question.name]?.trim()
+const states = computed(() => Object.fromEntries(list.value.map(question => [question.name, stateOf(question)])))
 
-  if (question.multiple) {
-    const list = Array.isArray(chosen) ? chosen : []
-    const answer = optionsOf(question).map(option => option.value).filter(value => list.includes(value))
+// What is chosen in each group, `OTHER` included
+function selectionOf(question: ChatQuestionnaireQuestion) {
+  const { known, sent, other } = states.value[question.name]!
 
-    if (list.includes(OTHER) && other) answer.push(other)
+  if (question.multiple) return other ? [...known, OTHER] : known
 
-    return answer.length ? answer : undefined
-  }
-
-  if (chosen === OTHER) return other || undefined
-
-  return typeof chosen === 'string' ? chosen : undefined
+  // `null` and not `undefined`, which would hand the choice back to the group
+  return sent !== undefined ? OTHER : known[0] ?? (other ? OTHER : null)
 }
 
+// The answers the questions allow, in the order of the questions
 const answers = computed(() => {
   const result: ChatQuestionnaireAnswers = {}
 
   for (const question of list.value) {
-    const answer = answerOf(question)
+    const { known, sent } = states.value[question.name]!
+    const answer = sent === undefined ? known : [...known, sent]
 
-    if (answer !== undefined) result[question.name] = answer
+    if (answer.length) result[question.name] = question.multiple ? answer : answer.at(-1)!
   }
 
   return result
@@ -278,24 +278,27 @@ const answers = computed(() => {
 
 const isValid = computed(() => list.value.length > 0 && list.value.every(question => question.required === false || answers.value[question.name] !== undefined))
 
-const isSame = (a: ChatQuestionnaireAnswers | undefined, b: ChatQuestionnaireAnswers) => JSON.stringify(a ?? {}) === JSON.stringify(b)
+function answer(question: ChatQuestionnaireQuestion, known: string[], other: boolean, text: string) {
+  const typed = other ? text.trim() : ''
+  const next: ChatQuestionnaireAnswers = {}
 
-read(props.modelValue ?? props.defaultValue)
+  drafts.value = { ...drafts.value, [question.name]: { ticked: other, text } }
 
-// Follow the answers given from outside, and the questions as they stream in
-watch(() => props.modelValue, (value) => {
-  if (value !== undefined && !isSame(value, answers.value)) read(value)
-}, { deep: true })
-// Once locked, what is marked is the answer that was sent and nothing else,
-// so the form looks the same right after the answer as when the message is loaded again
-watch(() => props.dismissed, () => read(props.modelValue ?? props.defaultValue))
-watch(() => props.answered, (answered) => {
-  if (answered) read(props.modelValue ?? answers.value)
-})
-watch(() => list.value.length, () => read(props.modelValue ?? (isSame(undefined, answers.value) ? props.defaultValue : answers.value)))
+  for (const item of list.value) {
+    if (item.name !== question.name) {
+      if (answers.value[item.name] !== undefined) next[item.name] = answers.value[item.name]!
+    } else if (question.multiple) {
+      const chosen = typed ? [...known, typed] : known
 
-function update() {
-  emits('update:modelValue', answers.value)
+      if (chosen.length) next[item.name] = chosen
+    } else if (typed || (!other && known[0] !== undefined)) {
+      next[item.name] = typed || known[0]!
+    }
+  }
+
+  model.value = next
+
+  return next
 }
 
 // The free text input of each question, by question name
@@ -318,37 +321,24 @@ function onPointerdown() {
 }
 
 function select(question: ChatQuestionnaireQuestion, value: unknown) {
-  const before = selection.value[question.name]
-  const hadOther = Array.isArray(before) ? before.includes(OTHER) : before === OTHER
+  const chosen = (Array.isArray(value) ? value : [value]) as string[]
+  const state = states.value[question.name]!
+  const other = chosen.includes(OTHER)
 
-  selection.value = { ...selection.value, [question.name]: value as string | string[] }
-  update()
+  answer(question, values(question).filter(item => chosen.includes(item)), other, state.text)
 
-  const hasOther = Array.isArray(value) ? value.includes(OTHER) : value === OTHER
-
-  if (hasOther && !hadOther && !byKeyboard) {
+  if (other && !state.other && !byKeyboard) {
     nextTick(() => inputs.get(question.name)?.inputRef?.focus())
   }
 }
 
 function type(question: ChatQuestionnaireQuestion, value: unknown) {
   const text = String(value ?? '')
-  const chosen = selection.value[question.name]
-
-  typed.value = { ...typed.value, [question.name]: text }
-
+  const state = states.value[question.name]!
   // Typing chooses the option, so the reader does not have to
-  if (text) {
-    if (question.multiple) {
-      const list = Array.isArray(chosen) ? chosen : []
+  const other = !!text || state.other
 
-      if (!list.includes(OTHER)) selection.value = { ...selection.value, [question.name]: [...list, OTHER] }
-    } else if (chosen !== OTHER) {
-      selection.value = { ...selection.value, [question.name]: OTHER }
-    }
-  }
-
-  update()
+  answer(question, question.multiple || !other ? state.known : [], other, text)
 }
 
 function submit() {
@@ -366,13 +356,11 @@ function dismiss() {
 function choose(question: ChatQuestionnaireQuestion, value: string) {
   if (isDisabled.value) return
 
-  selection.value = { ...selection.value, [question.name]: value }
-  update()
-  emits('submit', answers.value)
+  emits('submit', answer(question, [value], false, ''))
 }
 
 const isChosen = (question: ChatQuestionnaireQuestion, value: string) => {
-  const chosen = selection.value[question.name]
+  const chosen = selectionOf(question)
 
   return Array.isArray(chosen) ? chosen.includes(value) : chosen === value
 }
@@ -473,7 +461,7 @@ watch(isLocked, async (locked) => {
       >
         <component
           :is="question.multiple ? UCheckboxGroup : URadioGroup"
-          :model-value="selection[question.name] ?? (question.multiple ? [] : undefined)"
+          :model-value="selectionOf(question)"
           :items="itemsOf(question)"
           :disabled="isDisabled"
           :color="props.color"
@@ -494,7 +482,7 @@ watch(isLocked, async (locked) => {
         <UInput
           v-if="question.other"
           :ref="input => setInput(question.name, input)"
-          :model-value="typed[question.name] ?? ''"
+          :model-value="states[question.name]!.text"
           :placeholder="props.otherPlaceholder"
           :aria-label="props.otherLabel"
           :aria-describedby="legendId(index)"
