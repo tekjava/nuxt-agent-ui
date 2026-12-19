@@ -472,6 +472,224 @@ Locale keys needed on adoption, in the form given under Locale keys:
 10. **Build order.** Queue, Task, Terminal, Subagent, so the Subagent example can nest a `UChatTerminal`.
 11. **Open while running.** `autoOpen` and `autoCloseDelay`, with `ChatReasoning`'s names, meanings and defaults, on every component that uses `useAutoOpen`: Task and Terminal. One difference, decided after the build: work that ends in failure does not close by itself.
 
+## Batch 2: Confirmation, Questionnaire
+
+Two patterns that put a question in the chat and send the reader's answer back to the model. This section is the design. Nothing in it is built yet, and the status list under Patterns on the source list is unchanged until it is.
+
+Read on 2026-12-19:
+
+- shadcn/ui `https://ui.shadcn.com/docs/ai-elements/base/confirmation.md` and the Tool page it links for its state table. Confirmation has no component and no registry item of its own: the page composes `Item` and `Button`, and once answered the call becomes a Trace line.
+- shadcn/ui `https://ui.shadcn.com/docs/components/base/questionnaire.md` and the headless reference `https://ui.shadcn.com/docs/react/questionnaire`. The styled source (`questionnaire.tsx`, style `base-nova`) is not inlined in the page and its registry URL was not found, so its classes, its choice indicator and the default labels of Next and Submit were not read.
+- The legacy AI SDK Elements Confirmation, docs and registry source (`https://registry.ai-sdk.dev/confirmation.json`), for the seven `Confirmation*` parts the shadcn page migrates away from.
+- Nuxt UI 4.13.3 `ChatTool`: `dist/runtime/components/ChatTool.vue`, its theme, and the docs page sections Actions and With approval flow.
+- AI SDK v7 docs: Chatbot Tool Usage, the `useChat` and `UIMessage` references, Tools and Tool Calling, and the 6.x to 7.0 migration guide.
+- The user story, nuxt/ui discussion 6966, "Interactive UI options in AI chat". Its accepted answer hand-builds a question from a client-side tool with no `execute`, `UButton`s rendered from the `tool-askUser` part, `addToolOutput` on click, and `disabled` plus a `solid` variant once the part is `output-available`. `UChatQuestionnaire` is that answer as one component.
+
+### What Nuxt UI 4.13.3 already covers
+
+| Pattern | Closest in Nuxt UI | Why it is not enough |
+| --- | --- | --- |
+| Confirmation | `ChatTool` with `actions` | It renders the buttons, and its docs build the whole approval flow from it. The caller still writes both buttons, their handlers and the rule that removes them, and nothing tells a screen reader that the request was answered. Our own lines cannot do even that, because `UChatTraceLine` has no `actions`. |
+| Questionnaire | `RadioGroup`, `CheckboxGroup`, `Input`, `Form` | Every control exists. Nothing ties them to one answer object, adds a free text option, or locks them with the answer still shown. |
+
+### ChatTraceLine gets `actions` first
+
+Decided: yes, as its own commit before Confirmation. Options considered:
+
+1. **Do nothing: Confirmation is built on `UChatTool`.** Loses because a confirmation would then be the one pattern here not built on the line. It would lose the suffix that survives truncation, the guide line, `statusLabel` and nesting inside a `UChatTrace`, and a v5 port would have two collapsibles to move instead of one.
+2. **Confirmation renders its own row of buttons under a line.** Loses because the `actions` vocabulary would exist twice, once in `ChatTool` and once in Confirmation, and a plain tool line still could not carry a Retry or an Open button.
+3. **Add `actions` to `UChatTraceLine`, as `ChatTool` has it. Chosen.** It closes the gap already listed under "What `ChatTool` has that `UChatTraceLine` lacks", and Confirmation becomes a thin component on top of it.
+
+What is added, copied from `ChatTool` 4.13.3:
+
+- **Prop:** `actions?: ButtonProps[]`, each rendered as a `UButton` with `size="xs"` before the action's own props, so an action can override the size.
+- **Slot:** `actions?(props?: {}): VNode[]`, which replaces the buttons. The row renders when the prop has items or the slot is given.
+- **Theme key:** `actions`, `flex items-center justify-end gap-1.5 pt-2`, the `ChatTool` base plus its `inline` variant. The element carries `data-slot="actions"` and `data-state` `open` or `closed`, and sits after the collapsible content, outside the trigger.
+- **Auto open:** when actions appear on a line that has a default slot and neither `open` nor `defaultOpen` was given, the line opens, so the reader sees what they are asked to approve. This needs the open state held in the component (`internalOpen`, as `ChatTool` does) where the line today hands `open` and `defaultOpen` straight to the collapsible. `update:open` keeps firing only for the reader's toggle.
+- **Not copied:** `variant` (`inline`, `card`). The line stays inline. Confirmation draws its own border while it waits.
+
+`UChatTask` and `UChatTerminal` drive `open` through `useAutoOpen`, so the auto open on actions never applies to them: their `open` is always set.
+
+### UChatConfirmation
+
+Asks for a yes or no before a tool runs. While it waits it is a bordered prompt with two buttons. Once answered it is a plain trace line, in the same place, so it can sit inside a `UChatTrace` from the start.
+
+| Props | |
+| --- | --- |
+| `text`, `suffix` | The line. The caller writes the tense, as for Task: "Run rm -rf dist?", then "Running rm -rf dist", "Ran rm -rf dist", "Denied rm -rf dist". |
+| `description` | A second line under the text, shown only while waiting. For `approval.requestReason`, or a sentence such as "The command runs in this project." |
+| `approved` | `boolean \| undefined`. `undefined`: no answer yet. `true`: approved. `false`: denied. |
+| `loading`, `error`, `streaming` | The `ChatTool` booleans, passed to the line. |
+| `icon`, `loadingIcon`, `errorIcon` | As on the line. `icon` is kept in every state that is not loading or failed. |
+| `approveLabel`, `denyLabel` | The text of the two default buttons. |
+| `approvedLabel`, `deniedLabel` | Announced to screen readers when the answer lands. An empty string removes the announcement. |
+| `actions` | `ButtonProps[]`, replaces the two default buttons. As on `ChatTool`. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. `disabled` also disables the buttons. |
+| `class`, `ui` | |
+
+- **States.**
+
+| State | Props | What shows |
+| --- | --- | --- |
+| waiting | `approved` undefined, not `loading`, not `error` | Border, `text`, `description`, the Approve and Deny buttons. The line is open if it has a default slot. |
+| answered | `approved: true` | A plain line. `streaming` shimmers the text while the tool runs. |
+| denied | `approved: false` | A plain line with the caller's text. No error color: a denial is the reader's choice, not a failure. |
+| failed | `error` | The line in the error color with the error icon. No buttons, whatever `approved` is. |
+
+- **What locks.** The buttons exist only in the waiting state. They are removed, not disabled, when `approved` is set or `error` or `loading` becomes true, as in the `ChatTool` docs and in the source. There is no way to change an answer. The component holds no lock of its own: see Open question 4.
+- **Slots:** `default({ open })`, the detail of the call (the command, the arguments), collapsible as on the line. `description`. `actions`, which replaces the buttons and receives `{ approve, deny }`, two functions that emit `respond`.
+- **Emits:** `respond: [approved: boolean]` and `update:open`.
+- **Theme keys (`chatConfirmation`):** `root`, `description`, `status`. One variant, `waiting`, which gives `root` the border and padding (`rounded-md ring ring-default p-2`, the look of `ChatTool`'s `card`). The buttons are styled through the line's `actions` key.
+- **Reuses:** `UChatTraceLine` with `actions`. `UButton` through it.
+- **Default buttons:** `{ label: approveLabel }` and `{ label: denyLabel, color: 'neutral', variant: 'soft' }`, in that order, the ones the `ChatTool` docs use.
+- **Icon keys added:** none. Reused: `loading`, `error`.
+- **English text:** `approveLabel` (`'Approve'`), `denyLabel` (`'Deny'`), `approvedLabel` (`'Approved'`), `deniedLabel` (`'Denied'`).
+- **Keyboard.** The two buttons are native buttons after the trigger in the tab order, Approve first. Nothing is focused when the prompt appears: it arrives in a streaming message and must not take the focus from the prompt field. When the buttons are removed while one of them has focus, focus moves to the line's trigger if it is a button, and otherwise to the root, which gets `tabindex="-1"` for that moment, so the reader's place in the page is not lost.
+- **Screen readers.** While waiting, the root is `role="group"` labelled by the line's text and described by `description`, so the buttons are read as "Approve, button, Run rm -rf dist?". `status` is an `sr-only` element with `role="status"` that is empty while waiting and receives `approvedLabel` or `deniedLabel` when `approved` is set after mount. A confirmation mounted already answered, such as an old message, announces nothing. The state is also in the caller's text, by the rule under Behavior carried over from the source.
+
+AI SDK v7: approval is asked for on the server with `toolApproval: { runCommand: 'user-approval' }` on `streamText`. The reader's answer goes back with `addToolApprovalResponse({ id: part.approval.id, approved })`, where the id is the approval's, not the tool call's. With `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses` the chat continues by itself after the answer.
+
+| `tool-runCommand` part | Props |
+| --- | --- |
+| `approval-requested` | waiting: `approved` undefined. `description` from `approval.requestReason`. |
+| `approval-requested` with `approval.isAutomatic` | `loading`. The server decides, so no buttons and no response. |
+| `approval-responded` with `approval.approved` true | `approved: true`, and `streaming` from `isToolStreaming(part, streaming)`. |
+| `approval-responded` with `approval.approved` false, or `output-denied` | `approved: false`. `approval.reason`, if any, in the default slot. |
+| `output-available` | `approved: true`. |
+| `output-error` | `error`, with `errorText` in the default slot. |
+| `input-streaming`, `input-available` | Not a confirmation yet. `loading` while the chat streams. |
+| `@respond="approved => ..."` | `addToolApprovalResponse({ id: part.approval.id, approved })` |
+
+The `UIMessage` reference shows `approval` only on the two approval states, so `approved` is read as `part.state === 'output-available' || part.approval?.approved` and not from `part.approval` alone.
+
+### UChatQuestionnaire
+
+One or more questions with fixed options, answered once. It is a form built from Nuxt UI controls: `URadioGroup` for a single choice, `UCheckboxGroup` for several, `UInput` for the free text option, `UButton` for Submit and Skip. It is not built on the line, because a question is a prompt and not activity, and it imports nothing from reka-ui, so a v5 port does not touch it.
+
+| Props | |
+| --- | --- |
+| `questions` | `ChatQuestionnaireQuestion[]`, see below. |
+| `modelValue`, `defaultValue` | The answers, `Record<string, string \| string[]>`, keyed by question `name`. Works with `v-model`. A single choice is a string, a multiple choice an array. |
+| `answered` | The answers were sent: every control is locked and the chosen options stay marked. |
+| `dismissed` | The reader skipped the questions: locked, nothing marked. |
+| `loading` | The questions are still streaming in: what has arrived is shown, locked, with no buttons. |
+| `error` | The answer could not be delivered: locked, with `errorLabel` shown. |
+| `disabled` | Locks the controls and the buttons without changing the state. |
+| `dismissible` | Shows the Skip button. Default `false`. |
+| `submitLabel`, `dismissLabel`, `otherLabel`, `otherPlaceholder`, `answeredLabel`, `dismissedLabel`, `errorLabel` | English text, see below. |
+| `color`, `size` | Passed to the groups, the input and the Submit button. |
+| `class`, `ui` | |
+
+```ts
+interface ChatQuestionnaireQuestion {
+  name: string
+  text: string
+  description?: string
+  options: (string | { label: string, value?: string, description?: string, disabled?: boolean })[]
+  multiple?: boolean
+  other?: boolean
+  required?: boolean
+}
+```
+
+- **Single choice.** The default: a `URadioGroup` with `legend` set to `text`. The answer is the option's `value`, or the string itself for a string option.
+- **Multiple choice.** `multiple: true`: a `UCheckboxGroup`. The answer is an array, in the order of the options.
+- **Free text.** `other: true` adds a last option labelled `otherLabel`, with a `UInput` under it. Choosing it enables and focuses the input, and typing in the input chooses it. The answer is the typed text itself: for a single choice it replaces the option value, for a multiple choice it is the last entry of the array. An empty text does not count as an answer. Shown locked, a value that matches no option is the free text: that is how an old message gets its Other option back from the stored answer alone.
+- **`required`** defaults to `true`. Submit is disabled until every required question has an answer.
+- **States.**
+
+| State | Props | What shows |
+| --- | --- | --- |
+| waiting | none of the state props | Enabled controls, Submit, and Skip when `dismissible`. |
+| answered | `answered` | Locked controls with the chosen options marked. No buttons. `answeredLabel` for screen readers. |
+| denied | `dismissed` | Locked controls, none marked. No buttons. `dismissedLabel`, visible. |
+| failed | `error` | Locked controls keeping what was chosen. No buttons. `errorLabel`, visible, in the error color. |
+
+- **What locks.** In every state but waiting the groups and the input are `disabled`, which takes them out of the tab order, and the buttons are removed. Each chosen option keeps its mark and full contrast, the others are dimmed, and a free text answer stays readable in its disabled input. An answer cannot be changed after it is sent. As for Confirmation, the component holds no lock of its own.
+- **Slots:** `description({ question, index })`, and `actions({ submit, dismiss, valid })`, which replaces the buttons.
+- **Emits:** `update:modelValue`, `submit: [answers: Record<string, string | string[]>]`, `dismiss: []`.
+- **Theme keys (`chatQuestionnaire`):** `root` (the `form`), `question`, `description`, `other`, `actions`, `status`. Variants `answered`, `dismissed` and `error`. `actions` has the classes of the line's `actions`.
+- **Reuses:** `URadioGroup`, `UCheckboxGroup`, `UInput`, `UButton`.
+- **Icon keys added:** none.
+- **English text:** `submitLabel` (`'Submit'`), `dismissLabel` (`'Skip'`), `otherLabel` (`'Other'`), `otherPlaceholder` (`'Type your answer'`), `answeredLabel` (`'Answered'`), `dismissedLabel` (`'Skipped'`), `errorLabel` (`'The answer could not be sent'`).
+- **Keyboard.** All from the Nuxt UI controls and the native form: Tab moves between the groups, the input and the buttons; arrow keys move and select inside a radio group; Space toggles a checkbox; Enter in the free text input submits the form when it is valid. Submit is a `type="submit"` button. Nothing is focused when the questions appear.
+- **Screen readers.** The root is a `form` with an accessible name from the first question's text. Each question is the `fieldset` and `legend` that the Nuxt UI group renders, with `description` tied to it by `aria-describedby`. The free text input is named by `otherLabel`, not by its placeholder. `status` is a `role="status"` element that receives `answeredLabel`, `dismissedLabel` or `errorLabel` when the state changes after mount. As for Confirmation, when the buttons are removed while one has focus, focus moves to the root.
+
+AI SDK v7: a client-side tool, declared with an `inputSchema`, an `outputSchema` and no `execute`. The call arrives as a `tool-askUser` part and stays `input-available` until the client calls `addToolOutput`, also after the chat stopped, which is waiting and not a failure. With `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls` the chat continues once the output is added.
+
+```ts
+askUser: tool({
+  description: 'Ask the user one or more questions with fixed options.',
+  inputSchema: z.object({ questions: z.array(z.object({
+    name: z.string(),
+    text: z.string(),
+    options: z.array(z.string()).min(2).max(6),
+    multiple: z.boolean().optional(),
+    other: z.boolean().optional()
+  })).min(1) }),
+  outputSchema: z.object({
+    answers: z.record(z.string(), z.union([z.string(), z.array(z.string())])).optional(),
+    dismissed: z.boolean().optional()
+  })
+})
+```
+
+| `tool-askUser` part | Props |
+| --- | --- |
+| `input.questions` | `questions`. The input uses the prop's field names, so it is bound as it is. |
+| `input-streaming` | `loading`. `input` is partial: pass only the questions that have a `name`, a `text` and `options`. |
+| `input-available` | waiting |
+| `output-available` with `output.answers` | `answered`, `modelValue` from `output.answers` |
+| `output-available` with `output.dismissed` | `dismissed` |
+| `output-error` | `error`, `errorLabel` from `errorText` |
+| `@submit="answers => ..."` | `addToolOutput({ tool: 'askUser', toolCallId: part.toolCallId, output: { answers } })` |
+| `@dismiss` | `addToolOutput({ tool: 'askUser', toolCallId: part.toolCallId, output: { dismissed: true } })` |
+
+A chat that uses both patterns needs both `sendAutomaticallyWhen` helpers. The v7 docs show each alone and do not show them combined; the option is typed as a function of `{ messages }`, so the README example will pass one that returns true when either helper does. This is not typechecked here, since `ai` is not installed.
+
+### Locale keys for the batch
+
+| Key | Prop today | Default |
+| --- | --- | --- |
+| `chatConfirmation.approve` | `approveLabel` | `Approve` |
+| `chatConfirmation.deny` | `denyLabel` | `Deny` |
+| `chatConfirmation.approved` | `approvedLabel` | `Approved` |
+| `chatConfirmation.denied` | `deniedLabel` | `Denied` |
+| `chatQuestionnaire.submit` | `submitLabel` | `Submit` |
+| `chatQuestionnaire.dismiss` | `dismissLabel` | `Skip` |
+| `chatQuestionnaire.other` | `otherLabel` | `Other` |
+| `chatQuestionnaire.otherPlaceholder` | `otherPlaceholder` | `Type your answer` |
+| `chatQuestionnaire.answered` | `answeredLabel` | `Answered` |
+| `chatQuestionnaire.dismissed` | `dismissedLabel` | `Skipped` |
+| `chatQuestionnaire.error` | `errorLabel` | `The answer could not be sent` |
+
+No icon key is added by the batch.
+
+### Where these designs leave the source
+
+- **Confirmation is a component.** The source has none: it composes `Item` and `Button` in the page. Here it is one component, by the rule under Props and slots.
+- **The prompt and the line are one element.** The source renders the pending approval as an `Item` outside `Trace` and replaces it with a `TraceLine` inside a `Trace` once answered. Here one `UChatConfirmation` is both, so the row does not move when it is answered, and its border is the only thing that goes.
+- **Button order and look.** The source puts Deny first, outlined, then Approve. Here Approve is first and Deny is `neutral` `soft`, as in the `ChatTool` docs.
+- **No icon box.** The source puts the icon in an `ItemMedia` tile. Here it is the line's leading icon.
+- **Questionnaire shows every question at once.** The source shows one question at a time, with a progress text and Previous, Next, Skip and Submit. Here the questions are stacked in one form with one Submit, and Skip dismisses the whole questionnaire, not one question. See Open question 1.
+- **No letter or number shortcuts.** The source assigns `A` to `Z` or `1` to `9` to the choices. Not designed here: a chat page has a prompt field that owns the keyboard.
+- **Free text is an option.** In the source the input is a sibling of the choices and shares their form field name, and the page does not say what a filled input does to a chosen radio. Here it is an explicit last option, so the answer is never ambiguous.
+- **Validation.** The source keeps Next and Submit enabled and shows an error message under an unanswered question. Here Submit is disabled until the required questions are answered, and there is no message.
+- **Locking is ours.** The source documents nothing after submit: no submitted state, prop or attribute. The locked state with the chosen options marked comes from the user story, nuxt/ui discussion 6966.
+- **Answers are an object.** The source reads native `FormData`. Here the answers are a `v-model` object and the payload of `submit`, because the next call is `addToolOutput` with that object.
+- **Not designed.** The source's controlled active item, resume, conditional items, custom progress and external validation. They belong to a survey, not to a question in a chat.
+
+### Open questions, with a recommendation for each
+
+1. **All questions at once, or one at a time as in the source?** Recommended: all at once. A model asks one to three questions, a stepper hides the later ones behind clicks, and one form with one Submit maps onto one `addToolOutput`. Do nothing is not an option here, one layout must be picked. One at a time loses because it needs Previous, Next and progress, their four labels and the focus moves between steps, for a case the user story does not have. It can be added later behind a prop without breaking the stacked form.
+2. **Should one single choice question answer on click, as the buttons in discussion 6966 do?** Recommended: no, always a Submit button. In a radio group the arrow keys select, so a keyboard reader would answer by moving, and an answer cannot be undone once sent. Rendering options as `UButton`s instead of radios avoids that but makes a second control set with its own locked look. Doing nothing, the recommended option, costs the reader one extra click.
+3. **`respond` with a boolean, or `approve` and `deny` as two emits?** Recommended: one `respond`, because it is one SDK call with one boolean. Two emits lose only on that; they read slightly better in a template.
+4. **Should the components lock themselves on the first click, before the props change?** Recommended: no. `addToolApprovalResponse` and `addToolOutput` update the part in the same tick, so the props already lock the component, and a local lock would have to be released again when a response fails. A caller that answers asynchronously sets `disabled` meanwhile. The alternative, an internal flag, loses because it is state the caller cannot see or reset.
+5. **A reason with a denial?** The SDK accepts `reason` in the response and shows it to the model. Recommended: not in this batch. Neither the source nor the `ChatTool` docs collect one, and a caller who wants it can render an input in the `actions` slot and pass it along. Adding an input to every denial loses because it turns one click into a form.
+6. **Is `dismissed` an output or an `output-error`?** Recommended: an output, `{ dismissed: true }`. A skipped question is an answer the model should act on, and `output-error` would render as a failure in every other tool line. The cost is that the tool's `outputSchema` has to allow it.
+7. **`questions` and `options`, or `items` at both levels as `URadioGroup` has?** Recommended: `questions` and `options`, the words of the user story's tool schema, by Decision 2 of Batch 1 (the list is named for what it holds). `items` loses because two nested `items` read badly in a tool schema the model has to fill in.
+8. **Should Confirmation keep its border after the answer?** Recommended: no, as in the source, where the answered call is a plain line. A caller who wants the card for good sets `ui.root`.
+
 ## Vue without Nuxt
 
 Read from the `@nuxt/ui` 4.13.3 package installed here (`dist/unplugin.mjs`, `dist/vite.mjs`, `dist/shared/`, `dist/runtime/vue/`) and from the nuxt/ui repository at tag `v4.13.3` (`src/plugins/*.ts`, `src/templates.ts`, `build.config.ts`, `vitest.config.ts`, `playgrounds/vue`). The plugin below is built: `src/vite.ts`, exported as `nuxt-agent-ui/vite`.
