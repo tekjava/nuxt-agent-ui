@@ -65,6 +65,11 @@ export interface ChatTraceLineProps extends Pick<CollapsibleRootProps, 'defaultO
    */
   externalIcon?: IconProps['name']
   /**
+   * The text announced to screen readers after the text when the link opens in a new tab.
+   * @defaultValue '(opens in a new tab)'
+   */
+  externalLabel?: string
+  /**
    * The position of the chevron icon.
    * @defaultValue 'trailing'
    */
@@ -111,6 +116,7 @@ const _props = withDefaults(defineProps<ChatTraceLineProps>(), {
   error: false,
   streaming: false,
   pending: false,
+  externalLabel: '(opens in a new tab)',
   chevron: 'trailing',
   unmountOnHide: false
 })
@@ -191,7 +197,7 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
         <UChatShimmer v-if="props.streaming && props.text" :text="props.text" v-bind="props.shimmer" />
         <template v-else>{{ props.text }}</template>
         <span v-if="props.suffix" data-slot="suffix" :class="ui.suffix({ class: props.ui?.suffix })">{{ props.suffix }}</span>
-        <span v-if="isExternal()" data-slot="externalLabel" :class="ui.externalLabel({ class: props.ui?.externalLabel })"> (opens in a new tab)</span>
+        <span v-if="isExternal() && props.externalLabel" data-slot="externalLabel" :class="ui.externalLabel({ class: props.ui?.externalLabel })">{{ ` ${props.externalLabel}` }}</span>
       </span>
 
       <UIcon

@@ -36,6 +36,7 @@ describe('ChatTraceLine', () => {
     ['with to', { props: { text: 'Read the pnpm docs', to: '/docs' } }],
     ['with to and target', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }],
     ['with to, target and externalIcon', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank', externalIcon: 'i-lucide-external-link' } }],
+    ['with to, target and externalLabel', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank', externalLabel: '(ouvre un nouvel onglet)' } }],
     ['with class', { props: { ...props, class: 'my-5' } }],
     ['with ui', { props: { ...props, suffix: '14s', ui: { suffix: 'font-mono' } } }],
     // Slots
@@ -131,6 +132,13 @@ describe('ChatTraceLine', () => {
     expect(wrapper.find('[data-slot="externalLabel"]').text()).toBe('(opens in a new tab)')
     expect(wrapper.find('[data-slot="externalLabel"]').classes()).toContain('sr-only')
     expect(wrapper.find('[data-slot="externalIcon"]').classes()).toContain('i-lucide:arrow-up-right')
+  })
+
+  it('uses externalLabel for the new tab text', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Lire la documentation', to: 'https://pnpm.io', target: '_blank', externalLabel: '(ouvre un nouvel onglet)' } })
+
+    expect(wrapper.find('[data-slot="externalLabel"]').text()).toBe('(ouvre un nouvel onglet)')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Lire la documentation (ouvre un nouvel onglet)')
   })
 
   it('prefers the collapsible over the link when it has both', async () => {

@@ -103,7 +103,7 @@ Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, 
 
 What `UChatTraceLine` has that `ChatTool` lacks:
 
-- **Link support.** `to`, `target` and `externalIcon` props, theme keys `externalIcon` and `externalLabel` (the sr-only "(opens in a new tab)" text).
+- **Link support.** `to`, `target` and `externalIcon` props, an `externalLabel` prop for the sr-only "(opens in a new tab)" text, and theme keys `externalIcon` and `externalLabel`.
 - **`pending`.** A boolean for work that has not started, with a `pending` variant that dims the trigger. Plan steps need it.
 - **Trigger element.** A row with no slot and no `to` is a `span`, plain text and not a tab stop, where `ChatTool` renders a disabled button. The `interactive` variant holds the hover and focus classes. A slot wins over `to`.
 - **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree.
@@ -115,7 +115,27 @@ Behavior carried over from the source:
 - State is also written in the text ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
 - Buttons never sit inside the trigger.
 
-`UChatPlan` is a `UChatTraceLine` with `defaultOpen` whose body is an optional `content` and a `UChatTrace` of steps. Props `text`, `suffix` (defaults to "n of m done"), `content`, `steps`, `streaming`, `icon`, `doneIcon`, `runningIcon`, `pendingIcon`, `errorIcon`. A step is `{ text, suffix?, status }` with `status` one of `done`, `running`, `pending`, `error`, mapped onto line props: `done` sets the done icon, `running` sets the running icon and `streaming`, `pending` sets the pending icon and `pending`, `error` sets `error`. When the plan is not `streaming`, a step still marked `running` renders as pending. A pattern built on Trace composes `UChatTraceLine` and `UChatTrace` and adds its own small theme (`chatPlan`: `root`, `text`, `steps`, `step`) instead of restyling the line.
+`UChatPlan` is a `UChatTraceLine` with `defaultOpen` whose body is an optional `content` and a `UChatTrace` of steps. Props `text`, `suffix` (defaults to `progressLabel`, "n of m done"), `content`, `steps`, `streaming`, `icon`, `doneIcon`, `runningIcon`, `pendingIcon`, `errorIcon`. A step is `{ text, suffix?, status }` with `status` one of `done`, `running`, `pending`, `error`, mapped onto line props: `done` sets the done icon, `running` sets the running icon and `streaming`, `pending` sets the pending icon and `pending`, `error` sets `error`. When the plan is not `streaming`, a step still marked `running` renders as pending. A pattern built on Trace composes `UChatTraceLine` and `UChatTrace` and adds its own small theme (`chatPlan`: `root`, `text`, `steps`, `step`) instead of restyling the line.
+
+## Locale keys
+
+Nuxt UI resolves strings with `useLocale().t('<component>.<key>')` from `src/runtime/locale/<code>.ts`. We cannot add messages from outside, so each string is a prop with an English default. On adoption the props stay as overrides and their defaults become `t()` calls, which needs these keys in `en.ts` and every other locale file, with placeholders in the same `{name}` form as `carousel.goto`:
+
+```ts
+messages: {
+  chatPlan: {
+    progress: '{done} of {total} done'
+  },
+  chatTraceLine: {
+    external: '(opens in a new tab)'
+  }
+}
+```
+
+| Key | Prop today | Used for |
+| --- | --- | --- |
+| `chatPlan.progress` | `progressLabel` on `UChatPlan` | The default `suffix`, counted from `steps`. |
+| `chatTraceLine.external` | `externalLabel` on `UChatTraceLine` | sr-only text after the label of a link that opens in a new tab. |
 
 ## Tests and docs
 
@@ -136,7 +156,7 @@ Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Inp
 4. **State API.** `ChatTool`'s booleans (`loading`, `error`, `streaming`) plus our `pending`, replacing the earlier single `status` prop.
 5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
 6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme), not the source: `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. The source uses a right chevron that turns down and `gap-2`.
-7. **i18n.** English prop defaults for now. `useLocale` messages cannot be extended from outside Nuxt UI.
+7. **i18n.** Visible and announced strings are props with English defaults (`externalLabel`, `progressLabel`), because `useLocale` messages cannot be extended from outside Nuxt UI. See Locale keys for what adoption needs.
 8. **Vue without Nuxt.** Out of scope for the first four phases.
 9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
 

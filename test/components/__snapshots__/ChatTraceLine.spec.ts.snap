@@ -223,6 +223,15 @@ exports[`ChatTraceLine > renders with to, target and externalIcon correctly 1`] 
 </div>"
 `;
 
+exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`] = `
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><a href="https://pnpm.io" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
+    <!--v-if--><span data-slot="label" class="truncate">Read the pnpm docs<!--v-if--><span data-slot="externalLabel" class="sr-only"> (ouvre un nouvel onglet)</span></span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
+    <!--v-if-->
+  </a>
+  <!--v-if-->
+</div>"
+`;
+
 exports[`ChatTraceLine > renders with ui correctly 1`] = `
 "<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Ran pnpm install<span data-slot="suffix" class="text-dimmed ms-1 tabular-nums font-mono">14s</span>
   <!--v-if--></span>

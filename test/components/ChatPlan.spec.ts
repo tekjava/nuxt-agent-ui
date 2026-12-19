@@ -32,6 +32,7 @@ describe('ChatPlan', () => {
     ['with text and steps', { props }],
     ['with streaming', { props: { ...props, streaming: true } }],
     ['with suffix', { props: { ...props, suffix: 'Half way' } }],
+    ['with progressLabel', { props: { ...props, progressLabel: '{done} sur {total}' } }],
     ['with content', { props: { ...props, content: 'Move one component at a time so the app keeps building.' } }],
     ['with step suffix', { props: { text: props.text, steps: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }] } }],
     ['with a failed step', { props: { text: props.text, steps: failed } }],
@@ -61,6 +62,12 @@ describe('ChatPlan', () => {
     await wrapper.setProps({ steps: steps.map(step => ({ ...step, status: 'done' as const })) })
 
     expect(wrapper.find('[data-slot="suffix"]').text()).toBe('4 of 4 done')
+  })
+
+  it('fills progressLabel with the step counts', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, progressLabel: '{done} sur {total} terminées' } })
+
+    expect(wrapper.find('[data-slot="suffix"]').text()).toBe('2 sur 4 terminées')
   })
 
   it('lets the suffix prop replace the count', async () => {

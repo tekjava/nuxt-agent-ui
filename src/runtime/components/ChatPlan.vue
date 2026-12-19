@@ -26,9 +26,14 @@ export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabl
   text?: string
   /**
    * The suffix text displayed after the main text.
-   * @defaultValue 'n of m done', counted from `steps`
+   * @defaultValue `progressLabel`, filled in from `steps`
    */
   suffix?: string
+  /**
+   * The template of the default suffix. `{done}` and `{total}` are replaced with the step counts.
+   * @defaultValue '{done} of {total} done'
+   */
+  progressLabel?: string
   /**
    * The content displayed above the steps.
    */
@@ -101,6 +106,7 @@ const _props = withDefaults(defineProps<ChatPlanProps>(), {
   streaming: false,
   unmountOnHide: false,
   chevron: 'trailing',
+  progressLabel: '{done} of {total} done',
   icon: 'i-lucide-route',
   doneIcon: 'i-lucide-circle-check',
   runningIcon: 'i-lucide-circle-dot',
@@ -119,7 +125,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatPlan || {}) 
 const total = computed(() => props.steps?.length ?? 0)
 const done = computed(() => props.steps?.filter(step => step.status === 'done').length ?? 0)
 const isStreaming = computed(() => props.streaming && done.value < total.value)
-const resolvedSuffix = computed(() => props.suffix ?? (total.value ? `${done.value} of ${total.value} done` : undefined))
+const progress = computed(() => props.progressLabel.replace('{done}', String(done.value)).replace('{total}', String(total.value)))
+const resolvedSuffix = computed(() => props.suffix ?? (total.value ? progress.value : undefined))
 
 const hasText = () => !!props.content || !!slots.content
 const hasBody = () => hasText() || total.value > 0
