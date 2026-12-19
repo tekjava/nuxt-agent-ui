@@ -36,7 +36,8 @@ export interface ChatTaskProps extends Pick<ChatTraceLineProps, 'open' | 'defaul
    */
   steps?: ChatTaskStep[]
   /**
-   * Whether the task is still being worked on. When `false`, a step left `running` is displayed as failed.
+   * Whether this task is still being worked on, from before its first step until after its last.
+   * When `false`, a step left `running` is displayed as failed.
    * @defaultValue false
    */
   streaming?: boolean
@@ -103,7 +104,8 @@ const lines = computed(() => (props.steps ?? []).map((step, index): ChatTraceLin
 
 const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.success)
 
-const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value => emits('update:open', value), () => isError.value)
+// The run is the whole time the task streams, so a gap between two steps is not the end of the work
+const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && !isError.value, value => emits('update:open', value), () => isError.value)
 </script>
 
 <template>

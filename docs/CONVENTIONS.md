@@ -209,11 +209,13 @@ The stopped row rule is ours in both cases, not the source's. Plan and Queue hav
 Task and Terminal open themselves while work runs (`open ?? running` in the source). That logic is one shared composable, `src/runtime/composables/useAutoOpen.ts`, and both components expose it under the prop names and meanings of Nuxt UI's `ChatReasoning` 4.13.3, read from `dist/runtime/components/ChatReasoning.vue`:
 
 - `autoOpen` (default `true`): open when the work starts.
-- `autoCloseDelay` (default `500`): milliseconds to wait before closing when the work ends. `0` disables closing. Skipped when the reader toggled the line while the work ran.
+- `autoCloseDelay` (default `500`): milliseconds to wait before closing when the work ends. `0` disables closing.
 - The line closes by itself only after success. When the work ends in failure it stays open, so the reader sees what went wrong: a Task with a failed step, including a step left running when the chat stopped, and a Terminal with `error` or an `exitCode` other than `0`. A failure that is only known after the work ended cancels a close that was still waiting. This is a difference from `ChatReasoning`, which has no error state and always closes. The reader can still close the line.
 - `defaultOpen` sets the first state only. Without it the line starts open when the work is already running and `autoOpen` is on.
 - `open` makes the line controlled. `update:open` is emitted for the reader's clicks and for the automatic changes alike, as `ChatReasoning` does.
-- A new run resets the reader's toggle, and cancels a close that was still waiting.
+- A new run cancels a close that was still waiting.
+- The reader's toggle wins for the life of the component, as in the source, where a click sets the open state for good. After the first click on the line, at any time, it no longer opens or closes by itself. This is a difference from `ChatReasoning`, which only skips the close when the toggle happened during the run and forgets it at the next run.
+- The run of a Task is its `streaming` prop, while it has not failed, and not its running step. A gap between two steps is then not the end of the work, however long it is, so the line neither closes nor reopens there. `streaming` belongs to one task: pass it to the task being worked on and not to those already finished, or they stay open.
 
 Subagent does not use it. The source starts a subagent open and leaves it open so the result stays visible, which is a plain `defaultOpen`.
 
@@ -266,7 +268,7 @@ A piece of work whose steps appear as the agent takes them. The task's state com
 | `streaming` | A `running` step counts as running only while this is true. Once false it counts as failed. |
 | `icon` | Shown when every step is done. |
 | `loadingIcon`, `errorIcon` | Shown while a step runs, and when a step failed. |
-| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`, except that a failed task does not close by itself. The work is running while a step runs. |
+| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`, except that a failed task does not close by itself and the reader's toggle is kept for good. The work is running while `streaming` is true and no step has failed. |
 | `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 
@@ -340,7 +342,7 @@ A shell command, with its output streaming in underneath.
 | `error` | The command could not be run. |
 | `icon` | The terminal icon. It is kept on error. |
 | `runningLabel`, `ranLabel`, `exitedLabel`, `failedLabel` | Title templates. `{command}` and `{code}` are replaced. |
-| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`, except that a failed command does not close by itself. The work is running once `streaming` is true and there is output to show. |
+| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`, except that a failed command does not close by itself and the reader's toggle is kept for good. The work is running once `streaming` is true and there is output to show. |
 | `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 

@@ -102,11 +102,11 @@ const detailedSteps: ChatTaskStep[] = [
       <ExampleBlock title="Streaming: the running task is open and closes when it is done">
         <UChatTrace class="max-w-sm">
           <UChatTask
-            v-for="task in streamed"
+            v-for="(task, index) in streamed"
             :key="task.id"
             :text="task.text"
             :steps="task.steps"
-            :streaming="streaming"
+            :streaming="streaming && index === streamed.length - 1"
           />
         </UChatTrace>
       </ExampleBlock>

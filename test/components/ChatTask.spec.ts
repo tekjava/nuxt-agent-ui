@@ -111,15 +111,77 @@ describe('ChatTask', () => {
     expect(state(wrapper)).toBe('closed')
   })
 
-  it('opens when a step starts running and emits update:open', async () => {
-    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: [], streaming: true } })
+  it('opens when the task starts streaming and emits update:open', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: [] } })
 
     expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ streaming: true })
+
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
 
     await wrapper.setProps({ steps: running })
 
     expect(state(wrapper)).toBe('open')
     expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('stays closed through the next step when the reader closed it during the first', async () => {
+    const first: ChatTaskStep[] = [{ text: 'Reading app/layout.tsx', status: 'running' }]
+    const second: ChatTaskStep[] = [{ text: 'Read app/layout.tsx' }, { text: 'Reading app/page.tsx', status: 'running' }]
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: first, streaming: true } })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ steps: [{ text: 'Read app/layout.tsx' }] })
+    await wrapper.setProps({ steps: second })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
+  })
+
+  it('does not close or reopen in a gap between steps longer than autoCloseDelay', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ steps: done })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+
+    await wrapper.setProps({ steps: [...done, { text: 'Reading app/robots.ts', status: 'running' as const }] })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('stays as the reader left it in a later run', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ steps: done, streaming: false })
+    await wrapper.setProps({ steps: running, streaming: true })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
+  })
+
+  it('does not open in a later run when the reader toggled it between runs', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ steps: running, streaming: true })
+
+    expect(state(wrapper)).toBe('closed')
   })
 
   it('starts open when mounted while running', async () => {
@@ -140,7 +202,7 @@ describe('ChatTask', () => {
 
     vi.useFakeTimers()
 
-    await wrapper.setProps({ text: 'Found the project files', steps: done })
+    await wrapper.setProps({ text: 'Found the project files', steps: done, streaming: false })
 
     vi.advanceTimersByTime(499)
     await wrapper.vm.$nextTick()
@@ -195,7 +257,7 @@ describe('ChatTask', () => {
 
     vi.useFakeTimers()
 
-    await wrapper.setProps({ steps: done })
+    await wrapper.setProps({ steps: done, streaming: false })
 
     vi.advanceTimersByTime(1999)
     await wrapper.vm.$nextTick()
@@ -213,7 +275,7 @@ describe('ChatTask', () => {
 
     vi.useFakeTimers()
 
-    await wrapper.setProps({ steps: done })
+    await wrapper.setProps({ steps: done, streaming: false })
 
     vi.advanceTimersByTime(5000)
     await wrapper.vm.$nextTick()
@@ -221,7 +283,7 @@ describe('ChatTask', () => {
     expect(state(wrapper)).toBe('open')
   })
 
-  it('does not close by itself when the reader toggled it while it ran', async () => {
+  it('does not close by itself once the reader toggled it', async () => {
     const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
 
     vi.useFakeTimers()
@@ -231,7 +293,7 @@ describe('ChatTask', () => {
 
     expect(state(wrapper)).toBe('open')
 
-    await wrapper.setProps({ steps: done })
+    await wrapper.setProps({ steps: done, streaming: false })
 
     vi.advanceTimersByTime(5000)
     await wrapper.vm.$nextTick()
@@ -244,9 +306,9 @@ describe('ChatTask', () => {
 
     vi.useFakeTimers()
 
-    await wrapper.setProps({ steps: done })
+    await wrapper.setProps({ steps: done, streaming: false })
     vi.advanceTimersByTime(300)
-    await wrapper.setProps({ steps: [...done, { text: 'Reading app/robots.ts', status: 'running' as const }] })
+    await wrapper.setProps({ steps: [...done, { text: 'Reading app/robots.ts', status: 'running' as const }], streaming: true })
 
     vi.advanceTimersByTime(5000)
     await wrapper.vm.$nextTick()
