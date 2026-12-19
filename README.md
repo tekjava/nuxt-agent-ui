@@ -710,10 +710,14 @@ With the AI SDK, the names are those of a `source-url` part, so the parts bind a
 
 ```vue
 <script setup lang="ts">
+import { useChat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
+import type { ChatSource } from 'nuxt-agent-ui'
+
+const { messages, status } = useChat()
 
 function getSources(message: UIMessage) {
-  return message.parts.flatMap((part) => {
+  return message.parts.flatMap((part): ChatSource[] => {
     if (part.type === 'source-url') return [part]
     if (part.type === 'source-document') return [{ title: part.title, suffix: part.filename }]
 
@@ -829,7 +833,20 @@ Pass the stack as text and the component reads it: the lines before the first `a
 With the AI SDK, a tool that throws ends in the state `output-error`, and `errorText` goes in `stack`:
 
 ```vue
-<UChatStackTrace v-if="part.state === 'output-error'" :stack="part.errorText" />
+<script setup lang="ts">
+import { useChat } from '@ai-sdk/vue'
+import { isToolUIPart } from 'ai'
+
+const { messages, status } = useChat()
+</script>
+
+<template>
+  <UChatMessages :messages="messages" :status="status">
+    <template #part="{ part }">
+      <UChatStackTrace v-if="isToolUIPart(part) && part.state === 'output-error'" :stack="part.errorText" />
+    </template>
+  </UChatMessages>
+</template>
 ```
 
 By default `errorText` is only the error message, with no frames, and the component then shows the error alone. The server can send the stack through the `onError` option of `toUIMessageStream`.
@@ -919,18 +936,30 @@ With the AI SDK, run the tests as a tool whose output has the shape of the props
 
 ```vue
 <script setup lang="ts">
+import { useChat } from '@ai-sdk/vue'
+import type { UIDataTypes, UIMessage } from 'ai'
 import { isToolStreaming } from '@nuxt/ui/utils/ai'
+import type { ChatTestSuite } from 'nuxt-agent-ui'
+
+type ChatMessage = UIMessage<unknown, UIDataTypes, {
+  runTests: {
+    input: { command: string }
+    output: { suites: ChatTestSuite[] }
+  }
+}>
+
+const { messages, status } = useChat<ChatMessage>()
 </script>
 
 <template>
   <UChatMessages :messages="messages" :status="status">
-    <template #part="{ part, message }">
+    <template #part="{ part, streaming }">
       <UChatTestResults
         v-if="part.type === 'tool-runTests'"
         :command="part.input?.command"
         :suites="part.state === 'output-available' ? part.output.suites : undefined"
-        :streaming="isToolStreaming(part, status === 'streaming' && message === messages.at(-1))"
-        :error="part.state === 'output-error' || (part.state !== 'output-available' && status !== 'streaming')"
+        :streaming="isToolStreaming(part, streaming)"
+        :error="part.state === 'output-error' || (part.state !== 'output-available' && !streaming)"
       />
     </template>
   </UChatMessages>
