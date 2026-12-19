@@ -547,6 +547,25 @@ describe('ChatQuestionnaire', () => {
     })
   })
 
+  it('focuses the input of the question whose free text option was chosen, and has no attribute of its own to find it', async () => {
+    const questions = [{ ...single, other: true }, { ...multiple, other: true }]
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions }, attachTo: document.body })
+    const inputs = wrapper.findAll('input[type="text"]')
+
+    await checkboxes(wrapper).at(-1)!.trigger('click')
+    await nextTick()
+
+    expect(document.activeElement).toBe(inputs[1]!.element)
+
+    await radios(wrapper).at(-1)!.trigger('click')
+    await nextTick()
+
+    expect(document.activeElement).toBe(inputs[0]!.element)
+    expect(wrapper.find('[data-question]').exists()).toBe(false)
+
+    wrapper.unmount()
+  })
+
   it('sets no color and no size of its own, so each control takes the default of its theme', async () => {
     const questions = [{ ...single, other: true }, multiple]
     const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions, dismissible: true } })

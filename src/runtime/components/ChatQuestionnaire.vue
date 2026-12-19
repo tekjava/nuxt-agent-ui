@@ -298,6 +298,14 @@ function update() {
   emits('update:modelValue', answers.value)
 }
 
+// The free text input of each question, by question name
+const inputs = new Map<string, { inputRef?: HTMLInputElement | null }>()
+
+function setInput(name: string, input: unknown) {
+  if (input) inputs.set(name, input as { inputRef?: HTMLInputElement | null })
+  else inputs.delete(name)
+}
+
 // An arrow key in a radio group selects as it moves, and must not send the focus to the input
 let byKeyboard = false
 
@@ -319,7 +327,7 @@ function select(question: ChatQuestionnaireQuestion, value: unknown) {
   const hasOther = Array.isArray(value) ? value.includes(OTHER) : value === OTHER
 
   if (hasOther && !hadOther && !byKeyboard) {
-    nextTick(() => root.value?.querySelector<HTMLElement>(`[data-question="${CSS.escape(question.name)}"] input[data-slot="base"][type="text"]`)?.focus())
+    nextTick(() => inputs.get(question.name)?.inputRef?.focus())
   }
 }
 
@@ -460,7 +468,6 @@ watch(isLocked, async (locked) => {
       <div
         v-for="(question, index) in list"
         :key="question.name"
-        :data-question="question.name"
         data-slot="question"
         :class="ui.question({ class: props.ui?.question })"
       >
@@ -486,6 +493,7 @@ watch(isLocked, async (locked) => {
 
         <UInput
           v-if="question.other"
+          :ref="input => setInput(question.name, input)"
           :model-value="typed[question.name] ?? ''"
           :placeholder="props.otherPlaceholder"
           :aria-label="props.otherLabel"

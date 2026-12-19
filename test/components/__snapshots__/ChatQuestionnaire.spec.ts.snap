@@ -2,7 +2,7 @@
 
 exports[`ChatQuestionnaire > renders a free text option correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -72,7 +72,7 @@ exports[`ChatQuestionnaire > renders a free text option correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders a multiple choice with a description correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="What should I read first?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
@@ -126,7 +126,7 @@ exports[`ChatQuestionnaire > renders a multiple choice with a description correc
 
 exports[`ChatQuestionnaire > renders a single choice correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -182,7 +182,7 @@ exports[`ChatQuestionnaire > renders a single choice correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders answered correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -224,7 +224,7 @@ exports[`ChatQuestionnaire > renders answered correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-4" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-1">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
@@ -269,7 +269,7 @@ exports[`ChatQuestionnaire > renders answered correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders answered with free text correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -332,7 +332,7 @@ exports[`ChatQuestionnaire > renders answered with free text correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders dismissed correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -383,7 +383,7 @@ exports[`ChatQuestionnaire > renders dismissed correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders several questions correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -427,7 +427,7 @@ exports[`ChatQuestionnaire > renders several questions correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-4" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-1">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
@@ -481,7 +481,7 @@ exports[`ChatQuestionnaire > renders several questions correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with actions slot correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -532,7 +532,7 @@ exports[`ChatQuestionnaire > renders with actions slot correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with class correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3 my-5">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -588,7 +588,7 @@ exports[`ChatQuestionnaire > renders with class correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with color and size correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-0.5">
         <legend data-slot="legend" class="mb-1 text-xs block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -644,7 +644,7 @@ exports[`ChatQuestionnaire > renders with color and size correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with defaultValue correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -686,7 +686,7 @@ exports[`ChatQuestionnaire > renders with defaultValue correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-4" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-1">What should I read first?</span><span data-slot="description" class="block font-normal text-muted">Select all that apply.</span></legend>
@@ -738,7 +738,7 @@ exports[`ChatQuestionnaire > renders with defaultValue correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with description slot correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span><span data-slot="description" class="block font-normal text-muted"><em>Pick one.</em></span></legend>
@@ -792,7 +792,7 @@ exports[`ChatQuestionnaire > renders with description slot correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with disabled correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -849,7 +849,7 @@ exports[`ChatQuestionnaire > renders with disabled correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with dismissible correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -906,7 +906,7 @@ exports[`ChatQuestionnaire > renders with dismissible correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with error correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -955,7 +955,7 @@ exports[`ChatQuestionnaire > renders with error correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with labels correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -1026,7 +1026,7 @@ exports[`ChatQuestionnaire > renders with labels correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with loading correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="How should I approach this refactor?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="approach" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="-1" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;" role="radiogroup" data-disabled="" aria-orientation="vertical" aria-required="false">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
         <legend data-slot="legend" class="mb-1 text-sm block font-medium text-default"><span id="v-0-0-legend-0">How should I approach this refactor?</span>
@@ -1077,7 +1077,7 @@ exports[`ChatQuestionnaire > renders with loading correctly 1`] = `
 
 exports[`ChatQuestionnaire > renders with ui correctly 1`] = `
 "<form data-slot="root" novalidate="" aria-label="What should I read first?" class="flex w-full min-w-0 flex-col gap-4 rounded-md text-sm outline-primary/25 focus-visible:outline-3">
-  <div data-question="context" data-slot="question" class="flex min-w-0 flex-col gap-2">
+  <div data-slot="question" class="flex min-w-0 flex-col gap-2">
     <div id="v-0-0-0" data-slot="options" class="relative" tabindex="0" data-orientation="vertical" dir="ltr" style="outline-color: none; outline-style: none; outline-width: initial;">
       <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
         <legend data-slot="legend" class="mb-1 block font-medium text-default text-base"><span id="v-0-0-legend-0">What should I read first?</span><span data-slot="description" class="block font-normal text-muted italic">Select all that apply.</span></legend>
