@@ -743,6 +743,291 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 - **Playground examples answer, or say they do not.** After the browser check, every example on the Confirmation and Questionnaire pages keeps local state and responds to its buttons and controls, the Replay examples included, where the reader can answer before the script does. An example that cannot respond, because it shows an answered, skipped, loading or disabled state, carries a "Static" badge with the reason, through the `static` prop of the playground's `ExampleBlock`. Each page has a Reset answers button.
 - **Browser review.** The agent that built the batch could not review it in a browser: the one used for the Batch 1 review does not start in that environment without turning off its sandbox, which is not allowed here. The review was done by hand afterwards and its findings are the entries above marked as changed, checked or decided after the browser check. The fixes themselves were verified through the tests and the server-rendered markup, not looked at again in a browser.
 
+## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
+
+Status: designed, not built. Nothing below is approved yet. The open questions at the end each carry a recommendation, and the design assumes those recommendations.
+
+Read on 2026-12-19:
+
+- shadcn/ui `chain-of-thought.md`, `sources.md`, `stack-trace.md` and `test-results.md` under `https://ui.shadcn.com/docs/ai-elements/base/`. None of the four has a registry item: `https://ui.shadcn.com/r/styles/base-rhea/<name>.json` answers 404 for each, and 200 for `trace` and `code-block`. Each page builds the pattern in its example from the Trace parts. Chain of Thought also uses Code Block and Badge, Stack Trace and Test Results use Code Block.
+- Nuxt UI 4.13.3 `dist/runtime/components/ChatReasoning.vue`, its theme and locale keys, and the docs pages of `ChatReasoning`, `ChatTool` and `ChatMessages` as markdown from `https://ui.nuxt.com/raw/docs/components/`.
+- The types of `ai` 7.1.15 installed here, for `source-url`, `source-document`, `reasoning` and the options of `toUIMessageStream`.
+
+### Chain of Thought and ChatReasoning
+
+Decided for this design: Chain of Thought is its own component, `UChatChainOfThought`. It is not a `ChatReasoning` composition and `ChatReasoning` is not rebuilt.
+
+The two share a name idea and nothing else. Read from `ChatReasoning.vue` 4.13.3:
+
+| | `ChatReasoning` 4.13.3 | Chain of Thought in the source |
+| --- | --- | --- |
+| What it shows | The model's reasoning text, one `reasoning` part | The tool calls the agent made before it answered |
+| Title | Fixed by the locale: "Thinking...", "Thought", "Thought for 5 seconds". `text` is the body, not the title | Written from the steps: "Researching", then "Researched in 3 steps, 1 failed" |
+| Body | One block of plain text, `max-h-[200px]`, scrolled to the newest line | A trace of lines, each with its own state, some expandable |
+| States | `streaming` only. No `loading`, no `error` | Running, done, failed, on the summary and on every step |
+| Open state | `autoOpen`, `autoCloseDelay` | Open while running (`open ?? running`), the same idea |
+
+Options considered:
+
+1. **Do nothing: leave it out, because `ChatReasoning` exists.** Loses because `ChatReasoning` cannot render it: its title cannot be set, it has no error state and its body is text, not lines. A reader of the source list would find the pattern missing with no replacement.
+2. **A recipe that composes `ChatReasoning`.** Loses for the same three reasons. The steps would sit in its default slot inside a body that is `text-dimmed`, `whitespace-pre-wrap`, 200 px high and scrolling, under a title that says "Thought for 5 seconds" about work that was tool calls.
+3. **A recipe on `UChatTask`.** The closest thing in this repository: a line, steps that appear as they are taken, state from the steps, `useAutoOpen`. Loses on three points. A Task step has no detail to open, and every example on the source page opens a step onto results, a log or file names. A Task stops being running at its first failed step, while a chain goes on past a failed step and reports it in the title. And the counted title would be the caller's to write on every use.
+4. **Give `UChatTask` step content and a counted title, and document Chain of Thought as a Task.** Loses because it changes what a Task is for two of its rules (failure ends the run, the caller writes the title), behind props that would have to switch them off.
+5. **Its own component, built like Task. Chosen.** `UChatTraceLine`, `UChatTrace` and `useAutoOpen`, plus the three things above. `ChatReasoning` stays what renders a `reasoning` part, next to it or inside a step.
+
+The name stays `UChatChainOfThought`. `UChatSteps` describes it better, since it shows steps and not thoughts, but every other component here keeps the source's name and a reader who knows the pattern looks for that. See Open question 2.
+
+### What Nuxt UI 4.13.3 already covers
+
+| Pattern | Closest in Nuxt UI | Why it is not enough |
+| --- | --- | --- |
+| Sources | `ChatTool` with a list of `ULink` in its slot. The `ChatMessages` docs build exactly this in "With agent steps": "Used 2 sources", globe icon | It is a recipe the caller repeats: counting, removing repeated URLs, the fallback for a missing title, the new tab text for screen readers. The links are bare `ULink`s, not lines. |
+| Chain of Thought | `ChatReasoning`, `ChatTool` | See above. |
+| Stack Trace | `ChatTool` with `error`, and `ProsePre` for the text | No parsing, no split between the caller's frames and the framework's, no frame links. `ProsePre` only exists with prose enabled, as noted for Terminal. |
+| Test Results | `ChatTool`, `Tree`, `Accordion` | `Tree` and `Accordion` nest and collapse, but neither is a trace line, counts anything or knows a passed test from a failed one. |
+
+### How each differs from what is built here
+
+| | Sources | Chain of Thought | Stack Trace | Test Results |
+| --- | --- | --- | --- | --- |
+| Nearest here | `UChatTask` with link steps | `UChatTask` | `UChatTerminal` on `error` | `UChatTerminal`, `UChatQueue` |
+| Root | one line | one line | one line | one line |
+| List | every source, once | each step once taken | the caller's frames, then one folded line for the rest | suites, each a line with its tests |
+| Rows expand | no, they are links | yes, when a step has content | only the folded frames | suites, and failed tests onto their error |
+| Title | "Used 3 sources" | "Working", then "Finished 3 steps" | "Failed: TypeError: ..." | "Running pnpm test", then "Ran 5 tests, 1 failed" |
+| Starts open | no | while running, closing after it | yes | when a test failed |
+| Uses `useAutoOpen` | no | yes | no | yes, for the failure rule only |
+| A row still running when the chat stops | none can be | shown as failed, as in Task | none can be | the caller sets `error`, as for Terminal |
+
+### A shared scroll block first
+
+Three blocks in this batch hold preformatted text that can outgrow its box: the folded frames of Stack Trace, the error of a failed test, and the detail of a step. `UChatTerminal` already solved this for its output: an outer element with the border and background, an inner one that scrolls, the scroll shadow, and `tabindex`, `role="region"` and an `aria-label` only while it scrolls. That logic is in `ChatTerminal.vue`.
+
+Proposed as its own commit before the components, like `actions` on the line in Batch 2: move the measuring, the scroll attributes and the scroll shadow into an internal composable, `src/runtime/composables/useScrollBlock.ts`, used by Terminal and by the new blocks. Markup and theme keys stay in each component. It is internal by the same reasoning as `useAutoOpen`. Following the newest line stays in Terminal: no block in this batch streams. See Open question 3 for the options.
+
+### Counted labels
+
+Every title in this batch counts something, and the source writes "Used 1 sources" and "Ran 1 tests". Proposed: a label prop that counts can hold two forms separated by ` | `, singular first, as in vue-i18n: `'Used {count} source | Used {count} sources'`. `fillLabel` picks the first form when the count is 1 and the second otherwise, and a label with no ` | ` works as today. One prop per label, and English is right by default. See Open question 1.
+
+### UChatSources
+
+The links the agent used for a reply: a line with the count, opening into one link per source.
+
+| Props | |
+| --- | --- |
+| `sources` | `ChatSource[]`: `{ url?, title?, suffix?, icon? }`. The field names are those of a `source-url` part, so the parts bind as they are. |
+| `text`, `suffix` | `text` replaces the counted title. |
+| `label` | The title. `{count}` is replaced. |
+| `icon` | The line's icon. |
+| `target` | For every link. Default `'_blank'`. |
+| `externalIcon`, `externalLabel` | Passed to the rows, as on the line. |
+| `open`, `defaultOpen` (default `false`), `disabled`, `unmountOnHide`, `chevron`, `chevronIcon` | As on the line. |
+| `class`, `ui` | |
+
+- **What the component does with the list.** It removes sources whose `url` was already seen, so the count and the rows always agree. A source without `title` shows the hostname of its `url`, and the `url` itself when that cannot be parsed. A source with no `url` (a `source-document`) is a plain line, not a link. A `url` that is not `http:` or `https:` is also a plain line: the list comes from the model and its tools, and a `javascript:` link must not be rendered.
+- **Nothing to show.** With no sources the component renders nothing, as a Queue section with no items does.
+- **Slots:** none.
+- **Emits:** `update:open`.
+- **Theme keys (`chatSources`):** `root`, `items`, `item`.
+- **Reuses:** `UChatTraceLine` for the line and for each source (`to`, `target`, `externalIcon`, `externalLabel`), `UChatTrace` for the list.
+- **Icon keys added:** `sources` (`i-lucide-globe`). Reused: `external`, `chevronDown`.
+- **English text:** `label` (`'Used {count} source | Used {count} sources'`), `externalLabel` (`'(opens in a new tab)'`, the line's default).
+- **Accessibility.** Each source is a link named by its title, after the trigger in the tab order. The arrow icon is decorative and the new tab text is the line's sr-only `externalLabel`. The count is in the trigger's text, so the reader knows what opens. No live region: sources arrive with the reply inside the `role="log"` of `UChatMessages`.
+
+AI SDK v7: the server only sends sources when `sendSources: true` is passed to `toUIMessageStream`; it defaults to `false` in `ai` 7.1.15. Render the component once per message, after the text.
+
+```ts
+const sources = message.parts.filter(part => part.type === 'source-url' || part.type === 'source-document')
+```
+
+| Part | Source |
+| --- | --- |
+| `source-url` `url`, `title` | `url`, `title`. Bound as it is. |
+| `source-document` `title`, `filename` | `title`, and `filename` as `suffix`. It has no `url`, so it is a plain line. |
+| the same `url` twice | shown once, by the component |
+
+### UChatChainOfThought
+
+A summary line that opens into the steps the agent took before it answered.
+
+| Props | |
+| --- | --- |
+| `steps` | `ChatChainOfThoughtStep[]`: `{ text, suffix?, icon?, to?, target?, status?: 'done' \| 'running' \| 'error', content?, defaultOpen? }`. `status` defaults to `done`. The Task step, plus `content` and `defaultOpen`. |
+| `streaming` | The chain is still being worked on. A `running` step counts as running only while this is true. Once false it counts as failed. |
+| `text`, `suffix` | `text` replaces the title built from the labels. |
+| `runningLabel`, `doneLabel`, `failedLabel` | Title templates. `{count}` is the number of steps and `{failed}` the number that failed. |
+| `icon`, `loadingIcon`, `errorIcon` | As on Task: shown when done, while running, and when a step failed. They are also the icons of the steps. |
+| `autoOpen`, `autoCloseDelay` | As on Task. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
+| `class`, `ui` | |
+
+- **Derived state.** Running while `streaming`, whatever the steps say: a failed step does not end the chain. This is the difference from Task. Once not streaming: failed when any step is `error` or was left `running`, otherwise done. Running sets `loading` and `streaming` on the line, failed sets `error`.
+- **Title:** `runningLabel` while running, `failedLabel` when failed, otherwise `doneLabel`.
+- **Steps.** `done` shows `icon`, `running` shows the spinner and shimmers, `error` shows the error icon in the error color. The caller writes the tense, as in the source's table: "Searching for ...", "Searched for ...", "Failed to search for ...". A step with `content`, or for which the `content` slot renders, expands. A step with `to` and no content is a link.
+- **Step detail.** `content` is text, shown as the line's body shows it. The `content` slot replaces it for richer detail: a `UChatTrace` of result links, `UBadge`s, a `UChatTerminal`. The slot is forwarded to the nested trace, where it has the same name, as in Subagent.
+- **Steps keep their open state** when the summary closes, because `unmountOnHide` is `false`. The source needs `keepMounted` for this.
+- **Slots:** `content({ step, index })`.
+- **Emits:** `update:open`.
+- **Theme keys (`chatChainOfThought`):** `root`, `steps`, `step`.
+- **Reuses:** `UChatTraceLine`, `UChatTrace`, `useAutoOpen`.
+- **Icon keys added:** none. Reused: `success`, `loading`, `error`.
+- **English text:** `runningLabel` (`'Working'`), `doneLabel` (`'Finished {count} step | Finished {count} steps'`), `failedLabel` (`'Finished {count} step, {failed} failed | Finished {count} steps, {failed} failed'`). The source's "Researching" and "Researched" are the words of its demo, not of the pattern.
+- **Open state:** `useAutoOpen` with the run being `streaming`, and failed being the derived failed state. So it opens when the work starts, closes `autoCloseDelay` after it, and by the rule of Batch 1 a chain that ends with a failed step stays open. See Open question 5.
+- **Accessibility.** The state of the chain and of each step is in the text. Steps are buttons, links or plain text by the line's rule. No live region.
+
+AI SDK v7: each tool part of the message is a step. The chain is running from the first tool part until the reply starts.
+
+| Message | Props |
+| --- | --- |
+| chat is streaming, this is the last message and it has no text yet | `streaming` |
+| each `tool-*` or `dynamic-tool` part | one step, `key` from `toolCallId` |
+| `output-available` | `status: 'done'`, text "Searched ..." |
+| `output-error` | `status: 'error'`, text "Failed to search ...", `errorText` as `content` |
+| `output-denied` | `status: 'done'`, text "Denied ...": a denial is the reader's choice, as in Confirmation |
+| any other state | `status: 'running'`, text "Searching ...". The component shows it as failed once `streaming` is false. |
+| `output` | `content`, or the `content` slot |
+| a `reasoning` part between the tools | Not a step by default. A caller who wants it in the chain maps it to a step with its text as `content`. |
+
+### UChatStackTrace
+
+A failed tool call with its stack: the error as the title, the caller's own frames as lines, the framework's frames folded away.
+
+| Props | |
+| --- | --- |
+| `stack` | The stack as text, for example `errorText`. Parsed by the component. |
+| `message` | The error. Replaces the one parsed from `stack`. |
+| `frames` | `ChatStackTraceFrame[]`: `{ text, name?, file?, line?, column?, internal?, to? }`. Replaces the frames parsed from `stack`, for a stack that is not in the V8 format. |
+| `frameTo` | `(frame) => LinkProps['to'] \| undefined`. Turns one of the caller's frames into a link, for example to open the file in an editor. |
+| `text`, `suffix` | `text` replaces the title built from `failedLabel`. |
+| `failedLabel`, `frameLabel`, `internalLabel`, `framesLabel` | English text, see below. |
+| `icon`, `frameIcon`, `internalIcon` | The line's icon, kept in the error color, the icon of a frame, and the icon of the folded line. |
+| `open`, `defaultOpen` (default `true`), `disabled`, `unmountOnHide`, `chevron`, `chevronIcon` | As on the line. |
+| `class`, `ui` | |
+
+- **Parsing.** The lines before the first one that starts with `at ` are the error, and its first line is the title. Each later line is a frame. `at name (file:line:column)` and `at file:line:column` give `name`, `file`, `line` and `column`. A line in any other form is kept as a frame with only its `text`, where the source prints "undefined in undefined". A frame is `internal` when its text contains `node_modules` or `node:`, as in the source's demo.
+- **Body, in order.** The whole error in the error color and monospace, because the title truncates. Then the caller's frames, each a line: `frameLabel` filled with `name`, `file` and `line`, or the raw text when the frame was not parsed. A frame is a link when `frameTo` returns something or the frame has `to`, and plain text otherwise. Then, when there are internal frames, one closed line, `internalLabel`, that opens onto them as a monospace list in a scroll block.
+- **Nothing to parse.** With only an error and no frames, which is what the AI SDK sends by default, the line still opens onto the full error.
+- **Slots:** none.
+- **Emits:** `update:open`, for the root line.
+- **Theme keys (`chatStackTrace`):** `root`, `wrapper`, `message`, `frames`, `frame`, `internal`, `internalFrames`, `internalBody`, `internalFrame`. `internalFrames` and `internalBody` are the two elements of the scroll block, as `output` and `outputBody` are in Terminal.
+- **Reuses:** `UChatTraceLine`, `UChatTrace`, `useScrollBlock`.
+- **Icon keys added:** `stackFrame` (`i-lucide-file-code`), `stackFrames` (`i-lucide-layers`). Reused: `error`.
+- **English text:** `failedLabel` (`'Failed: {error}'`), `frameLabel` (`'{name} in {file}:{line}'`), `internalLabel` (`'{count} framework frame | {count} framework frames'`), `framesLabel` (`'Framework frames'`, the accessible name of the block when it scrolls).
+- **Accessibility.** The failure is in the title's text. The error is repeated in full in the body. Frame links are named by their text. The folded block is a tab stop with `role="region"` and a name only while it scrolls, as in Terminal. It is `dir="ltr"`. No live region.
+
+AI SDK v7: a tool that throws ends in `output-error`, and by default `errorText` is only the message. To send the frames, return the stack from the `onError` option of `toUIMessageStream`. A stack shows file paths of the server, so do it in development only.
+
+| Tool part | Props |
+| --- | --- |
+| `output-error` `errorText` | `stack` |
+| every other state | Not a stack trace. Render the tool's own line: `UChatTerminal` for a command, `UChatTraceLine` otherwise. |
+
+### UChatTestResults
+
+A test run by the agent: a line with the counts, opening into each suite, its tests and the error of each failure.
+
+| Props | |
+| --- | --- |
+| `suites` | `ChatTestSuite[]`: `{ name, tests: ChatTest[] }`. |
+| `tests` | `ChatTest[]`: `{ name, status: 'passed' \| 'failed' \| 'skipped', error?, suffix? }`. For a run with no suites. When both are given, `tests` come after the suites. |
+| `command` | The command, placed into the title while it runs and when it could not be run. |
+| `text`, `suffix` | `text` replaces the title built from the labels. |
+| `streaming` | The run has not finished: the title shimmers. |
+| `error` | The tests could not be run. |
+| `icon`, `suiteIcon`, `passedIcon`, `failedIcon`, `skippedIcon` | The flask is kept on error, as the terminal icon is. |
+| `runningLabel`, `ranLabel`, `failedLabel`, `suiteLabel`, `countLabel`, `failedCountLabel`, `skippedCountLabel`, `testPassedLabel`, `testFailedLabel`, `testSkippedLabel`, `errorLabel` | English text, see below. |
+| `autoOpen` | Whether a run that has a failed test opens by itself. Default `true`. |
+| `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
+| `class`, `ui` | |
+
+- **Counts.** Built from `countLabel`, then `failedCountLabel` and `skippedCountLabel` when they are not zero, joined with ", ": "5 tests, 1 failed, 1 skipped".
+- **Title:** `runningLabel` while `streaming`, `failedLabel` on `error`, otherwise `ranLabel` with the counts. The line is in the error color when a test failed or on `error`.
+- **Suites.** Each is a line, `suiteLabel` filled with its name and its own counts, in the error color when it has a failure. A suite with a failure starts open, the others closed.
+- **Tests.** A passed test is a plain line with `passedIcon`. A skipped test has `skippedIcon` and the text of `testSkippedLabel`. A failed test is in the error color with `failedIcon`, and with an `error` it expands, open from the start, onto the error in a scroll block that wraps and is at most `max-h-64` high. `suffix` is for a duration.
+- **Open state.** `defaultOpen`, when not given, is whether a test failed at the moment of mounting, as in the source. A failure that arrives while the line is mounted opens it, through the failure rule of `useAutoOpen`. Nothing closes it: there is no run to end. See Open question 7.
+- **Nothing to show.** The line does not expand until there is a suite or a test.
+- **Slots:** `error({ test, suite })`, which replaces the text inside the error block.
+- **Emits:** `update:open`, for the root line.
+- **Theme keys (`chatTestResults`):** `root`, `suites`, `suite`, `tests`, `test`, `error`, `errorBody`.
+- **Reuses:** `UChatTraceLine`, `UChatTrace`, `useAutoOpen`, `useScrollBlock`.
+- **Icon keys added:** `tests` (`i-lucide-flask-conical`), `testSuite` (`i-lucide-file-code`), `testSkipped` (`i-lucide-circle-dashed`). Reused: `check` for passed, `close` for failed.
+- **English text:** `runningLabel` (`'Running {command}'`), `ranLabel` (`'Ran {counts}'`), `failedLabel` (`'Failed to run {command}'`), `suiteLabel` (`'{name}, {counts}'`), `countLabel` (`'{count} test | {count} tests'`), `failedCountLabel` (`'{count} failed'`), `skippedCountLabel` (`'{count} skipped'`), `testPassedLabel` (`'(passed)'`), `testFailedLabel` (`'(failed)'`), `testSkippedLabel` (`'Skipped {name}'`), `errorLabel` (`'Error of {name}'`, the accessible name of an error block when it scrolls).
+- **Accessibility.** The counts are text, on the run and on each suite. A passed and a failed test differ by icon and color only, so each ends with a sr-only `statusLabel`, `testPassedLabel` or `testFailedLabel`, as the rows of Queue and Plan do. A skipped test says so in its visible text. No live region.
+
+AI SDK v7: the tests run as a tool, and its output has the shape of the props, `{ suites: [{ name, tests: [{ name, status, error? }] }] }`, so it binds as it is.
+
+| `tool-runTests` part | Props |
+| --- | --- |
+| `input.command` | `command` |
+| `isToolStreaming(part, streaming)` | `streaming` |
+| `output-available` `output.suites` | `suites`. With `preliminary: true` the suites so far, and `streaming` stays true. |
+| `output-error`, or a running state after the chat stopped | `error`, with `errorText` in a `UChatStackTrace` or a line under it if the caller wants the reason |
+| `output-denied`, or `approval-responded` with `approval.approved` false | not run: `text` says so |
+
+### Icon and locale keys for the batch
+
+| Icon key | Default | Used for |
+| --- | --- | --- |
+| `sources` | `i-lucide-globe` | `UChatSources`. |
+| `stackFrame` | `i-lucide-file-code` | One of the caller's frames in `UChatStackTrace`. |
+| `stackFrames` | `i-lucide-layers` | The folded framework frames. |
+| `tests` | `i-lucide-flask-conical` | `UChatTestResults`. |
+| `testSuite` | `i-lucide-file-code` | A suite. |
+| `testSkipped` | `i-lucide-circle-dashed` | A skipped test. |
+
+The Vite section's list of our icon keys grows by these six.
+
+| Locale key | Prop today | Default |
+| --- | --- | --- |
+| `chatSources.label` | `label` | `Used {count} source \| Used {count} sources` |
+| `chatChainOfThought.running` | `runningLabel` | `Working` |
+| `chatChainOfThought.done` | `doneLabel` | `Finished {count} step \| Finished {count} steps` |
+| `chatChainOfThought.failed` | `failedLabel` | `Finished {count} step, {failed} failed \| Finished {count} steps, {failed} failed` |
+| `chatStackTrace.failed` | `failedLabel` | `Failed: {error}` |
+| `chatStackTrace.frame` | `frameLabel` | `{name} in {file}:{line}` |
+| `chatStackTrace.internal` | `internalLabel` | `{count} framework frame \| {count} framework frames` |
+| `chatStackTrace.frames` | `framesLabel` | `Framework frames` |
+| `chatTestResults.running` | `runningLabel` | `Running {command}` |
+| `chatTestResults.ran` | `ranLabel` | `Ran {counts}` |
+| `chatTestResults.failed` | `failedLabel` | `Failed to run {command}` |
+| `chatTestResults.suite` | `suiteLabel` | `{name}, {counts}` |
+| `chatTestResults.count` | `countLabel` | `{count} test \| {count} tests` |
+| `chatTestResults.failedCount` | `failedCountLabel` | `{count} failed` |
+| `chatTestResults.skippedCount` | `skippedCountLabel` | `{count} skipped` |
+| `chatTestResults.testPassed` | `testPassedLabel` | `(passed)` |
+| `chatTestResults.testFailed` | `testFailedLabel` | `(failed)` |
+| `chatTestResults.testSkipped` | `testSkippedLabel` | `Skipped {name}` |
+| `chatTestResults.error` | `errorLabel` | `Error of {name}` |
+
+### Where these designs leave the source
+
+- **Four components.** The source has none: each page composes Trace parts. Here each is one component, by the rule under Props and slots.
+- **Singular titles.** "Used 1 source", where the source prints "Used 1 sources". See Counted labels.
+- **Sources starts closed.** The source's live demo opens it and its usage example does not. Here it is closed, as in the Nuxt UI docs example: the count is what the reader needs first.
+- **Sources removes repeats itself** and only links `http:` and `https:`. The source leaves both to the caller.
+- **Source rows have no icon.** The usage example gives each row a globe and the live demo gives none. Here none by default, with `icon` on a source.
+- **Chain of Thought words.** "Working" and "Finished 3 steps" in place of "Researching" and "Researched in 3 steps".
+- **A chain with a failed step stays open,** where the source closes it. And it closes `autoCloseDelay` after the work, not at once. Both as for Task and Terminal.
+- **Search results as badges.** The source page shows hostnames as `Badge`s in a step. Not a prop here: it is `UBadge` in the `content` slot.
+- **Stack Trace parses more.** Frames without a function name, a multi line error, and lines it cannot parse, which the source prints as "undefined".
+- **Stack Trace icon.** The error icon, as on every failed line here. The source's demo keeps the terminal icon because its row is a command, and its usage example uses the error icon.
+- **Frames that are not links are plain text.** The source links every frame of the caller to `#file:line`, an anchor that leads nowhere. Here a frame is a link only when `frameTo` or `to` gives it a target.
+- **Test error block.** Our own scroll block, for the reason given for Terminal: Nuxt UI has no code block that is always available.
+- **Passed and failed for screen readers.** The sr-only status after each test is ours.
+- **Legacy parts.** The AI SDK Elements wrappers had an image and search result parts on Chain of Thought, copy and expand buttons on Stack Trace, and durations, a progress bar and per suite stats on Test Results. The shadcn pages keep them only in their migration prompts. Not designed here, except that `suffix` on a test can hold a duration.
+
+### Open questions, with a recommendation for each
+
+1. **Singular and plural in counted labels?** Recommended: the two form label, `'singular | plural'`, picked by `fillLabel`. Options: do nothing, as the source, which loses because a reply with one source is common and "Used 1 sources" is wrong on screen; two props per label (`sourceLabel`, `sourcesLabel`), which loses because it doubles seven props; titles reworded to need no plural ("Sources: 3"), which loses because it leaves the wording of both the source and the Nuxt UI docs. The cost of the recommendation: a label cannot contain a literal ` | `, languages with more than two forms are not covered, and on adoption Nuxt UI's `t()` has no plural, so the helper would move with the components.
+2. **`UChatChainOfThought` or `UChatSteps`?** Recommended: `UChatChainOfThought`, the source's name. `UChatSteps` says what it shows and sits better next to `ChatReasoning`, but it loses the link to the pattern list and is close to Nuxt UI's `Stepper`. Do nothing is not an option, a name must be picked.
+3. **The scroll block: a composable, a component, or copies?** Recommended: the internal composable `useScrollBlock`, as its own commit first. Do nothing, three copies of the measuring code, loses for the reason given for `useAutoOpen`. A public `UChatOutput` component loses for now because it adds a component and an app.config key that no pattern on the source list names. The cost of the composable: the block's two class strings are repeated in three theme files.
+4. **`sources`, `suites`, `tests`, `frames`, and `name` on a suite and a test?** Recommended: yes. The lists are named for what they hold, by Decision 2 of Batch 1. `name` and not `text` on suites and tests, because the tool output then binds as it is, as `url` and `title` do for a source. `text` loses only on that; it is the word the other components use.
+5. **Should a chain with a failed step close by itself after the work?** Recommended: no, it stays open, by Decision 11 of Batch 1. The source closes it, and there is a case for that: the reply that follows usually explains the failure, and the title already counts it. Following the source loses because Task and Terminal would then disagree with their nearest relative.
+6. **Does Stack Trace start open?** Recommended: yes, `defaultOpen` true, as in the source's live demo. With the framework frames folded, the open body is the error and a few frames. Closed, as in the source's usage example, loses because the title truncates the error and the reader has to click to read what failed. The cost: a long history of failures takes more room.
+7. **Should Test Results open by itself when it is mounted with a failure?** Recommended: yes, as the source does (`defaultOpen={failed > 0}`). This differs from Task and Terminal, where a line mounted already failed follows `defaultOpen` and stays closed. The difference is deliberate: a failed test is the result the reader asked for, not an accident of the run. Following Batch 1 loses because every failed run in a reloaded chat would hide its failures.
+8. **Which frames are internal?** Recommended: text that contains `node_modules` or `node:`, as in the source's demo, with `frames` as the way out for any other rule. A `RegExp` or function prop loses for now: no Nuxt UI chat component takes one for a display rule, and `frames` already covers it.
+9. **Build order.** Recommended: `useScrollBlock`, then the plural form of `fillLabel`, each its own commit, then Sources, Chain of Thought, Stack Trace, Test Results, so that each component only uses what is already merged.
+
 ## Vue without Nuxt
 
 Read from the `@nuxt/ui` 4.13.3 package installed here (`dist/unplugin.mjs`, `dist/vite.mjs`, `dist/shared/`, `dist/runtime/vue/`) and from the nuxt/ui repository at tag `v4.13.3` (`src/plugins/*.ts`, `src/templates.ts`, `build.config.ts`, `vitest.config.ts`, `playgrounds/vue`). The plugin below is built: `src/vite.ts`, exported as `nuxt-agent-ui/vite`.
