@@ -226,7 +226,7 @@ Task and Terminal open themselves while work runs (`open ?? running` in the sour
 - `autoOpen` (default `true`): open when the work starts.
 - `autoCloseDelay` (default `500`): milliseconds to wait before closing when the work ends. `0` disables closing.
 - A failure opens the line and keeps it open, so the reader sees what went wrong. A failure is a Task with a failed step, including a step left running when the chat stopped, or a Terminal with `error` or an `exitCode` other than `0`. The line opens when the failure happens, whatever came before: when the work was never running in the composable's sense (a command that failed before it printed anything, which is where the AI SDK's `output-error` lands), when a close was still waiting (it is cancelled), and when the close had already fired (the line opens again). It closes by itself only after success. Like the opening at the start of the work, this needs `autoOpen` and stops once the reader toggled the line. A line that is mounted already failed, such as an old message, follows `defaultOpen`: only a failure that happens while it is mounted opens it. This is a difference from `ChatReasoning`, which has no error state and always closes. The reader can still close the line.
-- `defaultOpen` sets the first state only. Without it the line starts open when the work is already running and `autoOpen` is on.
+- `defaultOpen` sets the first state of a line that is not running when it mounts. A line that mounts while its work runs opens whatever `defaultOpen` says, because the start of the work opens it, as in `ChatReasoning`; only `autoOpen` false keeps it closed, and then `defaultOpen` decides.
 - `open` makes the line controlled. `update:open` is emitted for the reader's clicks and for the automatic changes alike, as `ChatReasoning` does.
 - A new run cancels a close that was still waiting.
 - The reader's toggle wins for the life of the component, as in the source, where a click sets the open state for good. After the first click on the line, at any time, it no longer opens or closes by itself. This is a difference from `ChatReasoning`, which only skips the close when the toggle happened during the run and forgets it at the next run.
@@ -495,7 +495,7 @@ Our components import only public paths, and Nuxt UI's plugin resolves each of t
 - `@nuxt/ui/components/Icon.vue` and `Link.vue` match the override pattern, so we get the Vue versions.
 - `@nuxt/ui/utils/tv` and `@nuxt/ui/composables/useComponentProps` read `#build/app.config`, which the Nuxt UI plugin serves.
 
-What is missing is `#build/agent-ui/<name>`, `#build/agent-ui.css`, component registration and our three icon keys. That is the whole job of our plugin.
+What is missing is `#build/agent-ui/<name>`, `#build/agent-ui.css`, component registration and our six icon keys (`plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal`). That is the whole job of our plugin.
 
 ### Our plugin: `nuxt-agent-ui/vite`
 
@@ -511,7 +511,7 @@ A plain Vite plugin, used next to `@nuxt/ui/vite`, never instead of it.
 
 Options considered for registration and icons, and why each loses to the helper:
 
-1. Do nothing: the consumer imports each component by path and adds three icon keys by hand. No build work, but the tags are not auto-imported and a missed icon key renders an empty icon.
+1. Do nothing: the consumer imports each component by path and adds six icon keys by hand. No build work, but the tags are not auto-imported and a missed icon key renders an empty icon.
 2. Our plugin reaches into the resolved Vite config and edits Nuxt UI's `unplugin-vue-components` instance and its app config virtual module. One line for the consumer, but it depends on Nuxt UI internals that are not public and the icon bundle would still miss our icons.
 3. One wrapper, `agentUi(uiOptions)`, that calls `@nuxt/ui/vite` itself and returns both plugins. Cannot go out of sync, but it hides Nuxt UI's plugin, which is not "next to", and breaks when the consumer already has `ui()` in their config.
 4. Components fall back to an icon name in code when the key is missing. Breaks the rule in Icon keys that no component names an icon.
@@ -647,7 +647,7 @@ Not fixed. On both `v5-ui-sdk` (65281e8) and `v5` (1af2ed8) the `suffix` span is
 - The slot prop `open` comes from `v-slot="{ open }"` on the root. In v5 it is `state.open`.
 - A line with no content renders no `CollapsibleContent` at all (`v-if="hasContent()"`). v5 ChatTool always renders the panel.
 
-**Other `reka-ui` imports.** `Primitive` in `ChatTrace.vue` for the `as` prop, and `useEmitAsProps` in `ChatPlan.vue` (Nuxt UI's branch has its own `useForwardProps`). The `reka-ui` peer dependency pinned to `2.11.0` in `package.json`, with its paragraph in the README, would be replaced by the UI SDK packages.
+**Other `reka-ui` imports.** `Primitive` in `ChatTrace.vue` for the `as` prop, and `useEmitAsProps` in `ChatPlan.vue`, `ChatSubagent.vue`, `ChatTask.vue` and `ChatTerminal.vue` (Nuxt UI's branch has its own `useForwardProps`). The `reka-ui` peer dependency pinned to `2.11.0` in `package.json`, with its paragraph in the README, would be replaced by the UI SDK packages.
 
 **The `content` theme keys.**
 
