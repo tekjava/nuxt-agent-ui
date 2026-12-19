@@ -224,6 +224,17 @@ Task and Terminal open themselves while work runs (`open ?? running` in the sour
 
 Subagent does not use it. The source starts a subagent open and leaves it open so the result stays visible, which is a plain `defaultOpen`.
 
+**`useAutoOpen` stays internal.** It is imported by relative path by Task and Terminal, this module registers no auto-import for it, and it is not part of the documented API. It keeps its four positional arguments while it has two callers that we own.
+
+What "public" would mean on adoption, read from `@nuxt/ui` 4.13.3: a file in `runtime/composables` is not auto-imported by being there. Nuxt UI auto-imports the names in an explicit list (`publicComposables` in `dist/shared/`, twelve files, `useScrollShadow` among them), and re-exports a longer list from `composables/index`. Every file in the folder is still reachable by path through the `./composables/*` package export, as `useComponentProps` is. So adoption makes `useAutoOpen` reachable by path, and public only if it is added to those lists.
+
+Recommendation for adoption: move `ChatReasoning` onto the composable, and keep it out of `publicComposables`. Options considered:
+
+1. **Do nothing: two implementations.** `ChatReasoning.vue` keeps its own open, timer and toggle logic (about 60 lines of its script) and the composable repeats it for Task and Terminal. Loses because a fix to one, such as the timer cleanup, has to be remembered in the other.
+2. **The reverse: drop the composable and copy `ChatReasoning`'s logic into Task and Terminal.** Loses because it makes three copies, and Task and Terminal need two rules `ChatReasoning` does not have.
+3. **`ChatReasoning` moves onto the composable. Recommended.** One implementation with three callers. It needs two changes first, so that `ChatReasoning` keeps its exact behavior: the arguments become one options object (`{ active, failed, emit }`), and the two rules that differ become options that `ChatReasoning` leaves off, the failure rule (no `failed` given means no error state, which already works) and the reader's toggle kept for the life of the component (`ChatReasoning` forgets it at the next run). `ChatReasoning`'s duration timer stays in the component, since it is not about the open state.
+4. **Make it public and auto-imported.** Loses for now: nothing outside the Chat family has asked for it, and a public signature is harder to change than an internal one.
+
 ### UChatQueue
 
 The agent's todo list in two sections. A section with no items is not rendered. An item with a `description` expands, one without stays a plain line.
