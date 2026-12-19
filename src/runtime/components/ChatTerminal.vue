@@ -82,7 +82,7 @@ export interface ChatTerminalSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUpdate, ref } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -134,11 +134,16 @@ const resolvedText = computed(() => {
 
 const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.terminal)
 
-// Read on every render, `slots` isn't reactive and a conditional default slot can appear later
+// `slots` isn't reactive, so the render reads it directly and a ref carries it to the watchers
+const hasSlot = ref(!!slots.default)
+onBeforeUpdate(() => {
+  hasSlot.value = !!slots.default
+})
+
 const hasOutput = () => !!props.output || !!slots.default
 
 // The line opens once there is output to show, not as soon as the command starts
-const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && hasOutput(), value => emits('update:open', value), () => isError.value)
+const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!props.output || hasSlot.value), value => emits('update:open', value), () => isError.value)
 </script>
 
 <template>

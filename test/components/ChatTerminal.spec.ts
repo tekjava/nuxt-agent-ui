@@ -1,4 +1,5 @@
 import { afterEach, describe, it, expect, vi } from 'vitest'
+import { defineComponent, h } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTerminal from '../../src/runtime/components/ChatTerminal.vue'
@@ -177,6 +178,31 @@ describe('ChatTerminal', () => {
 
     expect(state(wrapper)).toBe('open')
     expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('opens when a default slot appears while the command runs', async () => {
+    const Host = defineComponent({
+      props: { lines: { type: String, default: '' } },
+      setup: props => () => h(ChatTerminal, { command: 'pnpm lint', streaming: true }, props.lines ? { default: () => props.lines } : {})
+    })
+    const wrapper = await mountSuspended(Host)
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ lines: '> eslint .' })
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.find('[data-slot="output"]').text()).toBe('> eslint .')
+    expect(wrapper.findComponent(ChatTerminal).emitted('update:open')).toEqual([[true]])
+  })
+
+  it('starts open when mounted running with a default slot', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { command: 'pnpm lint', streaming: true }, slots: { default: () => '> eslint .' } })
+
+    expect(state(wrapper)).toBe('open')
   })
 
   it('stays closed when output arrives after the command ended', async () => {
