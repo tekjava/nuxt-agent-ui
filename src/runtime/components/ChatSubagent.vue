@@ -4,7 +4,7 @@ import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-subagent'
 import type { ChatTraceItem } from './ChatTrace.vue'
-import type { ChatTraceLineProps } from './ChatTraceLine.vue'
+import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue'
 
 type ChatSubagent = ComponentConfig<typeof theme, AppConfig, 'chatSubagent'>
 
@@ -52,9 +52,7 @@ export interface ChatSubagentProps extends Pick<ChatTraceLineProps, 'open' | 'di
   ui?: ChatSubagent['slots']
 }
 
-export interface ChatSubagentEmits {
-  'update:open': [value: boolean]
-}
+export interface ChatSubagentEmits extends ChatTraceLineEmits {}
 
 export interface ChatSubagentSlots {
   /**
@@ -79,6 +77,7 @@ export interface ChatSubagentSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -99,6 +98,7 @@ const emits = defineEmits<ChatSubagentEmits>()
 const slots = defineSlots<ChatSubagentSlots>()
 
 const props = useComponentProps('chatSubagent', _props)
+const listeners = useEmitAsProps(emits)
 
 const appConfig = useAppConfig() as ChatSubagent['AppConfig']
 
@@ -132,8 +132,8 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
+    v-bind="listeners"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:open="emits('update:open', $event)"
   >
     <template v-if="hasBody()" #default="{ open: isOpen }">
       <div data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">

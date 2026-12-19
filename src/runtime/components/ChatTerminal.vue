@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-terminal'
-import type { ChatTraceLineProps } from './ChatTraceLine.vue'
+import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue'
 import type { AutoOpenProps } from '../composables/useAutoOpen'
 
 type ChatTerminal = ComponentConfig<typeof theme, AppConfig, 'chatTerminal'>
@@ -69,9 +69,7 @@ export interface ChatTerminalProps extends Pick<ChatTraceLineProps, 'open' | 'de
   ui?: ChatTerminal['slots']
 }
 
-export interface ChatTerminalEmits {
-  'update:open': [value: boolean]
-}
+export interface ChatTerminalEmits extends ChatTraceLineEmits {}
 
 export interface ChatTerminalSlots {
   /**
@@ -83,6 +81,7 @@ export interface ChatTerminalSlots {
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUpdate, ref, useTemplateRef, watch } from 'vue'
+import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { useScrollShadow } from '@nuxt/ui/composables/useScrollShadow'
@@ -110,6 +109,7 @@ const emits = defineEmits<ChatTerminalEmits>()
 const slots = defineSlots<ChatTerminalSlots>()
 
 const props = useComponentProps('chatTerminal', _props)
+const listeners = useEmitAsProps(emits)
 
 const appConfig = useAppConfig() as ChatTerminal['AppConfig']
 
@@ -144,7 +144,7 @@ onBeforeUpdate(() => {
 const hasOutput = () => !!props.output || !!slots.default
 
 // The line opens once there is output to show, not as soon as the command starts
-const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!props.output || hasSlot.value), value => emits('update:open', value), () => isError.value)
+const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && (!!props.output || hasSlot.value), value => listeners['onUpdate:open']?.(value), () => isError.value)
 
 const outputRef = useTemplateRef<HTMLElement>('outputRef')
 const { style: scrollShadowStyle } = useScrollShadow(outputRef)

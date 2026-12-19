@@ -2,7 +2,7 @@
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-task'
-import type { ChatTraceLineProps } from './ChatTraceLine.vue'
+import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue'
 import type { AutoOpenProps } from '../composables/useAutoOpen'
 
 type ChatTask = ComponentConfig<typeof theme, AppConfig, 'chatTask'>
@@ -51,13 +51,12 @@ export interface ChatTaskProps extends Pick<ChatTraceLineProps, 'open' | 'defaul
   ui?: ChatTask['slots']
 }
 
-export interface ChatTaskEmits {
-  'update:open': [value: boolean]
-}
+export interface ChatTaskEmits extends ChatTraceLineEmits {}
 </script>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -77,6 +76,7 @@ const _props = withDefaults(defineProps<ChatTaskProps>(), {
 const emits = defineEmits<ChatTaskEmits>()
 
 const props = useComponentProps('chatTask', _props)
+const listeners = useEmitAsProps(emits)
 
 const appConfig = useAppConfig() as ChatTask['AppConfig']
 
@@ -105,7 +105,7 @@ const lines = computed(() => (props.steps ?? []).map((step, index): ChatTraceLin
 const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.success)
 
 // The run is the whole time the task streams, so a gap between two steps is not the end of the work
-const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && !isError.value, value => emits('update:open', value), () => isError.value)
+const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && !isError.value, value => listeners['onUpdate:open']?.(value), () => isError.value)
 </script>
 
 <template>
