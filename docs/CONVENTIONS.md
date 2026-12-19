@@ -553,13 +553,15 @@ AI SDK v7: approval is asked for on the server with `toolApproval: { runCommand:
 | `tool-runCommand` part | Props |
 | --- | --- |
 | `approval-requested` | waiting: `approved` undefined. `description` from `approval.requestReason`. |
-| `approval-requested` with `approval.isAutomatic` | `loading`. The server decides, so no buttons and no response. |
-| `approval-responded` with `approval.approved` true | `approved: true`, and `streaming` from `isToolStreaming(part, streaming)`. |
+| `approval-requested` with `approval.isAutomatic`, while the chat streams | `loading`. The server decides, so no buttons and no response. |
+| `approval-responded` with `approval.approved` true | `approved: true`, and `streaming` from `isToolStreaming(part, streaming)`. The text is "Running ..." while that is true and "Approved ..." otherwise. |
 | `approval-responded` with `approval.approved` false, or `output-denied` | `approved: false`. `approval.reason`, if any, in the default slot. |
 | `output-available` | `approved: true`. |
-| `output-error` | `error`, with `errorText` in the default slot. |
-| `input-streaming`, `input-available` | Not a confirmation yet. `loading` while the chat streams. |
+| `input-streaming`, `input-available`, while the chat streams | Not a confirmation yet: `loading`. |
+| `output-error`, or a running state after the chat stopped | `error`, `text: 'Failed to run ...'`, with `errorText`, if any, in the default slot. |
 | `@respond="approved => ..."` | `addToolApprovalResponse({ id: part.approval.id, approved })` |
+
+A running state here is `input-streaming`, `input-available` or `approval-requested` with `approval.isAutomatic`: a call that has no approval for the reader to answer. The row was added after the Batch 2 review. Without it the mapping gave such a call neither `loading` nor `error` once the chat was no longer streaming, which is the waiting state, so a call left behind by a stop, an error or a reload showed Approve and Deny, and a click read `part.approval.id` on a part with no approval. Any mapping must end in `loading` or `error` for every state that is not `approval-requested` for the reader. `approval-responded` is not a running state in this sense: the part is in it, with the chat not streaming, between the reader's answer and the resend, so it cannot be told from a failure and stays an approved line that reads "Approved ...".
 
 The `UIMessage` reference shows `approval` only on the two approval states, so `approved` is read as `part.state === 'output-available' || part.approval?.approved` and not from `part.approval` alone.
 

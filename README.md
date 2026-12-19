@@ -451,15 +451,18 @@ const { messages, status, addToolApprovalResponse } = useChat({
 })
 
 function confirmation(part: any, streaming: boolean) {
-  const command = part.input?.command
+  const command = part.input?.command ?? 'the command'
+  const running = isToolStreaming(part, streaming)
 
   if (part.state === 'output-error') return { text: `Failed to run ${command}`, error: true }
   if (part.state === 'output-denied' || part.approval?.approved === false) return { text: `Denied ${command}`, approved: false }
   if (part.state === 'output-available') return { text: `Ran ${command}`, approved: true }
-  if (part.state === 'approval-responded') return { text: `Running ${command}`, approved: true, streaming: isToolStreaming(part, streaming) }
-  if (part.state === 'approval-requested' && !part.approval.isAutomatic) return { text: `Run ${command}?`, description: part.approval.requestReason }
+  if (part.state === 'approval-responded') return { text: running ? `Running ${command}` : `Approved ${command}`, approved: true, streaming: running }
+  if (part.state === 'approval-requested' && !part.approval?.isAutomatic) return { text: `Run ${command}?`, description: part.approval?.requestReason }
+  // Not asked yet, or the server decides: no buttons. Once the chat has stopped, no answer will come
+  if (streaming) return { text: `Checking ${command}`, loading: true }
 
-  return { text: `Checking ${command ?? 'the command'}`, loading: streaming }
+  return { text: `Failed to run ${command}`, error: true }
 }
 </script>
 
@@ -478,6 +481,8 @@ function confirmation(part: any, streaming: boolean) {
 ```
 
 `approved` is read from the state as well as from `part.approval`, because the AI SDK reference only shows `approval` on the two approval states.
+
+Only `approval-requested` without `isAutomatic` shows the buttons. A call that is still `input-streaming`, `input-available` or waiting for an automatic decision is `loading` while the chat streams. Once the chat has stopped, after a stop, an error or a reload, it is shown as failed, as `UChatTerminal` and `UChatSubagent` do: with neither `loading` nor `error` it would be a waiting confirmation, with buttons for an approval that does not exist.
 
 ### Questionnaire
 
