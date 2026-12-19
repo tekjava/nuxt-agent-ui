@@ -25,6 +25,21 @@ const taken = computed<ChatTaskStep[]>(() => steps.value.filter(step => step.sta
 // One more line of output for each step that is done
 const output = computed(() => steps.value.filter(step => step.status === 'done').map(step => ` ✓ ${step.text}`).join('\n'))
 
+// A confirmation waits for the reader, then follows the replay like the other examples
+const approved = ref<boolean>()
+const confirmation = computed(() => {
+  if (approved.value === undefined) return { text: 'Run pnpm migrate?', description: 'The command runs in this project.' }
+  if (!approved.value) return { text: 'Denied pnpm migrate' }
+
+  return streaming.value ? { text: 'Running pnpm migrate', streaming: true } : { text: 'Ran pnpm migrate' }
+})
+
+function respond(value: boolean) {
+  approved.value = value
+
+  if (value) replay()
+}
+
 let timer: ReturnType<typeof setInterval> | undefined
 
 function replay() {
@@ -105,6 +120,21 @@ onBeforeUnmount(() => clearInterval(timer))
           <UChatTerminal command="pnpm migrate" :output="output" :streaming="streaming" :exit-code="streaming ? undefined : 0" />
         </UChatSubagent>
       </UChatTrace>
+    </UPageCard>
+
+    <UPageCard title="ChatConfirmation" variant="subtle">
+      <UChatTrace>
+        <UChatConfirmation icon="i-lucide-terminal" :approved="approved" v-bind="confirmation" @respond="respond" />
+      </UChatTrace>
+      <UButton
+        label="Ask again"
+        size="xs"
+        color="neutral"
+        variant="subtle"
+        class="self-start"
+        :disabled="approved === undefined || streaming"
+        @click="approved = undefined"
+      />
     </UPageCard>
 
     <UPageCard title="ChatTask" variant="subtle">

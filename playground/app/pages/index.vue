@@ -36,5 +36,11 @@
       icon="i-lucide-bot"
       to="/chat-subagent"
     />
+    <UPageCard
+      title="ChatConfirmation"
+      description="A yes or no the agent asks for before a tool runs."
+      icon="i-lucide-shield-question"
+      to="/chat-confirmation"
+    />
   </UPageGrid>
 </template>

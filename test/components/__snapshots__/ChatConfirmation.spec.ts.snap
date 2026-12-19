@@ -1,0 +1,326 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ChatConfirmation > renders approved and streaming correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 38px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Running rm -rf dist</span></span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders approved correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Ran rm -rf dist</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders denied correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Denied rm -rf dist</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders waiting correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders waiting with content correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">$ rm -rf dist</div>
+    </div>
+    <div data-slot="actions" data-state="open" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders waiting with description correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <p id="v-0-0" data-slot="description" class="me-auto min-w-0 flex-1 basis-40 text-sm text-muted text-start">The command runs in this project.</p><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with actions correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Always allow</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Once</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with actions slot correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button">Allow</button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with approveLabel and denyLabel correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Autoriser</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Refuser</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with class correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default my-5">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with description slot correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <p id="v-0-0" data-slot="description" class="me-auto min-w-0 flex-1 basis-40 text-sm text-muted text-start"><code>rm -rf dist</code></p><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with disabled correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="open" data-disabled="" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-disabled="" disabled="" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+      <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
+    </button>
+    <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" data-disabled="" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+      <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">$ rm -rf dist</div>
+    </div>
+    <div data-slot="actions" data-state="open" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" disabled="" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with error correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Failed to run rm -rf dist</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with loading correctly 1`] = `
+"<div data-slot="root" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <!--v-if-->
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with suffix correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2s</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2 flex-wrap">
+      <!--v-if--><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;
+
+exports[`ChatConfirmation > renders with ui correctly 1`] = `
+"<div data-slot="root" role="group" aria-label="Run rm -rf dist?" aria-describedby="v-0-0" class="flex w-full min-w-0 flex-col outline-primary/25 focus-visible:outline-3 rounded-md p-2 ring ring-inset ring-default">
+  <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" class="truncate">Run rm -rf dist?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--></span>
+    <!--v-if-->
+    <div data-slot="actions" data-state="closed" class="flex items-center justify-end pt-2 flex-wrap gap-3">
+      <p id="v-0-0" data-slot="description" class="me-auto min-w-0 flex-1 basis-40 text-sm text-muted text-start italic">The command runs in this project.</p><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+        <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+        <!--v-if-->
+      </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+        <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+        <!--v-if-->
+      </button>
+    </div>
+  </div><span role="status" data-slot="status" class="sr-only"></span>
+</div>"
+`;

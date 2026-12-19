@@ -21,6 +21,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatTask` | Available |
 | `UChatTerminal` | Available |
 | `UChatSubagent` | Available |
+| `UChatConfirmation` | Available |
 
 ## Install
 
@@ -369,6 +370,113 @@ The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins t
 A subagent starts open and stays open, so its result remains visible. Pass `:default-open="false"` to start closed. The line does not expand until there is something to show.
 
 With the AI SDK, a subagent is a tool whose `execute` is an async generator that yields the subagent's own message as it streams. Each yield is a preliminary output that replaces the one before, so the tool part is `output-available` with `preliminary: true` until the final one: treat that as still running. Map `output.parts` of type `tool-*` or `dynamic-tool` to the tool calls and join the `text` parts for `result`.
+
+### Confirmation
+
+`UChatConfirmation` asks for a yes or no before a tool runs. While it waits it is a bordered prompt with an Approve and a Deny button. Once answered it is a plain trace line in the same place.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const approved = ref<boolean>()
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatConfirmation
+      :text="approved === undefined ? 'Run rm -rf dist?' : approved ? 'Ran rm -rf dist' : 'Denied rm -rf dist'"
+      description="The command runs in this project."
+      icon="i-lucide-terminal"
+      :approved="approved"
+      @respond="approved = $event"
+    >
+      $ rm -rf dist
+    </UChatConfirmation>
+  </UChatTrace>
+</template>
+```
+
+| State | Props | What shows |
+| --- | --- | --- |
+| Waiting | `approved` not set, no `loading`, no `error` | The border, `description` and the two buttons |
+| Answered | `approved` is `true` | A plain line. Add `streaming` while the tool runs |
+| Denied | `approved` is `false` | A plain line, not in the error color |
+| Failed | `error` | The error icon and color, no buttons |
+
+The buttons emit `respond` with `true` or `false`. They are removed, not disabled, as soon as `approved` is set, so an answer cannot be changed. `loading` is for a request that is not ready or that the server decides by itself: the spinner, and no buttons. Write the state in `text`, as for `UChatTask`: the component does not change it.
+
+The default slot is the detail of the call, such as the command, and the line opens to show it while it waits. `description` sits next to the buttons and has a slot of the same name. `approve-label` and `deny-label` rename the buttons. `actions` replaces them with your own list of `UButton` props, and the `actions` slot replaces them with your own markup and receives `{ approve, deny }`. `disabled` disables the buttons and the line.
+
+When the answer arrives, a screen reader hears `approved-label` ("Approved") or `denied-label` ("Denied"), and if one of the buttons had the keyboard focus, the focus moves to the line.
+
+With the AI SDK, ask for approval on the server with `toolApproval`, and answer from the `respond` event with `addToolApprovalResponse`. The id is the approval's, not the tool call's. `sendAutomaticallyWhen` continues the chat once the reader has answered.
+
+```ts
+// server/api/chat.post.ts
+import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse, tool } from 'ai'
+import { z } from 'zod'
+
+export default defineEventHandler(async (event) => {
+  const { messages } = await readBody(event)
+
+  const result = streamText({
+    model: 'anthropic/claude-sonnet-5.5',
+    messages: await convertToModelMessages(messages),
+    tools: {
+      runCommand: tool({
+        description: 'Run a shell command in the project',
+        inputSchema: z.object({ command: z.string() }),
+        execute: async ({ command }) => ({ stdout: `ran ${command}` })
+      })
+    },
+    toolApproval: {
+      runCommand: 'user-approval'
+    }
+  })
+
+  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) })
+})
+```
+
+```vue
+<script setup lang="ts">
+import { useChat } from '@ai-sdk/vue'
+import { lastAssistantMessageIsCompleteWithApprovalResponses } from 'ai'
+import { isToolStreaming } from '@nuxt/ui/utils/ai'
+
+const { messages, status, addToolApprovalResponse } = useChat({
+  sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses
+})
+
+function confirmation(part: any, streaming: boolean) {
+  const command = part.input?.command
+
+  if (part.state === 'output-error') return { text: `Failed to run ${command}`, error: true }
+  if (part.state === 'output-denied' || part.approval?.approved === false) return { text: `Denied ${command}`, approved: false }
+  if (part.state === 'output-available') return { text: `Ran ${command}`, approved: true }
+  if (part.state === 'approval-responded') return { text: `Running ${command}`, approved: true, streaming: isToolStreaming(part, streaming) }
+  if (part.state === 'approval-requested' && !part.approval.isAutomatic) return { text: `Run ${command}?`, description: part.approval.requestReason }
+
+  return { text: `Checking ${command ?? 'the command'}`, loading: streaming }
+}
+</script>
+
+<template>
+  <UChatMessages :messages="messages" :status="status">
+    <template #part="{ part, streaming }">
+      <UChatConfirmation
+        v-if="part.type === 'tool-runCommand'"
+        icon="i-lucide-terminal"
+        v-bind="confirmation(part, streaming)"
+        @respond="addToolApprovalResponse({ id: part.approval.id, approved: $event })"
+      />
+    </template>
+  </UChatMessages>
+</template>
+```
+
+`approved` is read from the state as well as from `part.approval`, because the AI SDK reference only shows `approval` on the two approval states.
 
 ### With the AI SDK
 

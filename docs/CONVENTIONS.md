@@ -84,7 +84,7 @@ Nuxt UI Chat components consume the Vercel AI SDK `UIMessage` directly (peer dep
 - Other part types in v7, which a `#part` slot that switches on `part.type` has to let through: `dynamic-tool` (a tool with no static type, with `toolName` in place of the name in the type), `source-document`, `step-start`, `custom`, and `reasoning-file`, which is new in v7 (`mediaType`, `url`; in v6 these files came as `file`).
 - Tool states, unchanged from v6 to v7: `input-streaming`, `input-available`, `approval-requested`, `approval-responded`, `output-available`, `output-error`, `output-denied`. The v7 `ToolUIPart` reference type lists the first six and the tool usage guide adds `output-denied`, so handle all seven.
 - A streamed tool result is `output-available` with `preliminary: true` until the last one. Each preliminary output replaces the one before.
-- Tool approval. The part carries `approval: { id, approved?, reason? }` from `approval-requested` on, and the reader answers with `addToolApprovalResponse({ id, approved })`. In v7 approval is asked for with `toolApproval: { <tool>: 'user-approval' }` on `streamText` or the agent; `needsApproval` on the tool is the v6 name, deprecated in v7. Also v7 only: decisions made without the reader pass through the same states with `approval.isAutomatic === true`, and need no response. Our components render no approval prompt: use `UChatTool`'s for that, and treat the states as in the Terminal table below.
+- Tool approval. The part carries `approval: { id, approved?, reason? }` from `approval-requested` on, and the reader answers with `addToolApprovalResponse({ id, approved })`. In v7 approval is asked for with `toolApproval: { <tool>: 'user-approval' }` on `streamText` or the agent; `needsApproval` on the tool is the v6 name, deprecated in v7. Also v7 only: decisions made without the reader pass through the same states with `approval.isAutomatic === true`, and need no response. `UChatConfirmation` renders the approval prompt, see Batch 2. The other components render none, and treat the states as in the Terminal table below.
 - The client reports a tool result with `addToolOutput({ tool, toolCallId, output })`, or `{ tool, toolCallId, state: 'output-error', errorText }`. `addToolResult` is the deprecated older name.
 - To find tool parts use `isToolUIPart`. `isToolOrDynamicToolUIPart` is removed in v7.
 - In Vue the client is the `useChat` composable of `@ai-sdk/vue` in v7, which returns `messages`, `status` and `error` as refs. The `Chat` class is the v6 way and still works as a deprecated export. `status` is `'submitted' | 'streaming' | 'ready' | 'error'` in both.
@@ -186,7 +186,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
@@ -474,7 +474,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 
 ## Batch 2: Confirmation, Questionnaire
 
-Two patterns that put a question in the chat and send the reader's answer back to the model. This section is the design. Nothing in it is built yet, and the status list under Patterns on the source list is unchanged until it is.
+Two patterns that put a question in the chat and send the reader's answer back to the model. The design below was approved on 2026-12-19 with the recommendations of all eight open questions, one change to question 2 and one addition, both recorded under Decisions for the batch. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -517,7 +517,7 @@ Asks for a yes or no before a tool runs. While it waits it is a bordered prompt 
 | Props | |
 | --- | --- |
 | `text`, `suffix` | The line. The caller writes the tense, as for Task: "Run rm -rf dist?", then "Running rm -rf dist", "Ran rm -rf dist", "Denied rm -rf dist". |
-| `description` | A second line under the text, shown only while waiting. For `approval.requestReason`, or a sentence such as "The command runs in this project." |
+| `description` | A sentence shown next to the buttons, only while waiting. For `approval.requestReason`, or a sentence such as "The command runs in this project." |
 | `approved` | `boolean \| undefined`. `undefined`: no answer yet. `true`: approved. `false`: denied. |
 | `loading`, `error`, `streaming` | The `ChatTool` booleans, passed to the line. |
 | `icon`, `loadingIcon`, `errorIcon` | As on the line. `icon` is kept in every state that is not loading or failed. |
@@ -539,7 +539,7 @@ Asks for a yes or no before a tool runs. While it waits it is a bordered prompt 
 - **What locks.** The buttons exist only in the waiting state. They are removed, not disabled, when `approved` is set or `error` or `loading` becomes true, as in the `ChatTool` docs and in the source. There is no way to change an answer. The component holds no lock of its own: see Open question 4.
 - **Slots:** `default({ open })`, the detail of the call (the command, the arguments), collapsible as on the line. `description`. `actions`, which replaces the buttons and receives `{ approve, deny }`, two functions that emit `respond`.
 - **Emits:** `respond: [approved: boolean]` and `update:open`.
-- **Theme keys (`chatConfirmation`):** `root`, `description`, `status`. One variant, `waiting`, which gives `root` the border and padding (`rounded-md ring ring-default p-2`, the look of `ChatTool`'s `card`). The buttons are styled through the line's `actions` key.
+- **Theme keys (`chatConfirmation`):** `root`, `actions`, `description`, `status`. One variant, `waiting`, which gives `root` the border and padding (`rounded-md p-2 ring ring-inset ring-default`, the look of `ChatTool`'s `card`). `actions` is added to the line's `actions` key through its `ui` prop.
 - **Reuses:** `UChatTraceLine` with `actions`. `UButton` through it.
 - **Default buttons:** `{ label: approveLabel }` and `{ label: denyLabel, color: 'neutral', variant: 'soft' }`, in that order, the ones the `ChatTool` docs use.
 - **Icon keys added:** none. Reused: `loading`, `error`.
@@ -689,6 +689,21 @@ No icon key is added by the batch.
 6. **Is `dismissed` an output or an `output-error`?** Recommended: an output, `{ dismissed: true }`. A skipped question is an answer the model should act on, and `output-error` would render as a failure in every other tool line. The cost is that the tool's `outputSchema` has to allow it.
 7. **`questions` and `options`, or `items` at both levels as `URadioGroup` has?** Recommended: `questions` and `options`, the words of the user story's tool schema, by Decision 2 of Batch 1 (the list is named for what it holds). `items` loses because two nested `items` read badly in a tool schema the model has to fill in.
 8. **Should Confirmation keep its border after the answer?** Recommended: no, as in the source, where the answered call is a plain line. A caller who wants the card for good sets `ui.root`.
+
+### Decisions for the batch (2026-12-19)
+
+1. **Open questions.** All eight recommendations were accepted, with one change to question 2, below.
+2. **Answer on click.** Submit stays the default. `UChatQuestionnaire` also gets a mode for one question with a single choice that renders the options as buttons and answers on click, the flow of discussion 6966. The buttons lock and the chosen one stays marked after the answer, like every other control.
+3. **Both flows in one chat.** The README example combines the approval and the client-side tool conditions of `sendAutomaticallyWhen` in one predicate, and the predicate has a test. The AI SDK docs do not show the combination.
+
+### As built for the batch
+
+- **Confirmation has a root of its own around the line.** The group role, the border and the `status` live region need an element that stays while the buttons come and go, and the line has no slot outside its trigger, content and actions. So `root` is a `div` that holds the `UChatTraceLine` and the `status` span, and the line's own `data-slot="root"` is nested in it, as in `UChatSubagent`.
+- **The description is in the actions row.** The design put it on a second line under the text. The line has no place between its trigger and its content, so it is the first child of the line's `actions` row, pushed to the start with the buttons at the end, and the row wraps when they do not fit. This is also closer to the source, whose `Item` has the description on one side and the buttons on the other.
+- **`actions` prop and `disabled`.** The default buttons get `disabled` from the component. A caller's own `actions` get it too. Markup in the `actions` slot does not: the caller disables it.
+- **Focus after the answer.** When the buttons are removed while one has focus, focus goes to the trigger if the line has a default slot, and otherwise to `root`, which gets `tabindex="-1"` until it loses focus again, and shows the focus ring meanwhile.
+- **`update:open`.** Forwarded with reka-ui's `useEmitAsProps`, as in the other components built on the line, so Confirmation has one more `reka-ui` import for a v5 port to replace.
+- **Not reviewed in a browser.** The browser used for the Batch 1 review does not start in this environment without turning off its sandbox, which is not allowed here. Layout, focus ring and the live region were checked through the tests and the rendered markup only.
 
 ## Vue without Nuxt
 
