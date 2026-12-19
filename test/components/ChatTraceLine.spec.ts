@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTrace from '../../src/runtime/components/ChatTrace.vue'
 import ChatTraceLine from '../../src/runtime/components/ChatTraceLine.vue'
-import { renderEach } from '../component-render'
+import { iconName, renderEach } from '../component-render'
 
 describe('ChatTraceLine', () => {
   const props = {
@@ -150,7 +150,7 @@ describe('ChatTraceLine', () => {
     expect(wrapper.find('[data-slot="trigger"]').attributes('target')).toBe('_blank')
     expect(wrapper.find('[data-slot="externalLabel"]').text()).toBe('(opens in a new tab)')
     expect(wrapper.find('[data-slot="externalLabel"]').classes()).toContain('sr-only')
-    expect(wrapper.find('[data-slot="externalIcon"]').classes()).toContain('i-lucide:arrow-up-right')
+    expect(iconName(wrapper, '[data-slot="externalIcon"]')).toBe('i-lucide-arrow-up-right')
   })
 
   it('uses externalLabel for the new tab text', async () => {
@@ -182,32 +182,32 @@ describe('ChatTraceLine', () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Running pnpm build', icon: 'i-lucide-terminal', loading: true } })
     const icon = wrapper.find('[data-slot="leadingIcon"]')
 
-    expect(icon.classes()).toContain('i-lucide:loader-circle')
+    expect(iconName(wrapper, '[data-slot="leadingIcon"]')).toBe('i-lucide-loader-circle')
     expect(icon.classes()).toContain('animate-spin')
 
     await wrapper.setProps({ loading: false })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:terminal')
+    expect(iconName(wrapper, '[data-slot="leadingIcon"]')).toBe('i-lucide-terminal')
     expect(wrapper.find('[data-slot="leadingIcon"]').classes()).not.toContain('animate-spin')
   })
 
   it('shows the error icon and color on error', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Failed to run pnpm lint', icon: 'i-lucide-terminal', error: true } })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle-x')
+    expect(iconName(wrapper, '[data-slot="leadingIcon"]')).toBe('i-lucide-circle-x')
     expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
   })
 
   it('uses errorIcon when set', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Failed to run pnpm lint', error: true, errorIcon: 'i-lucide-circle-alert' } })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle-alert')
+    expect(iconName(wrapper, '[data-slot="leadingIcon"]')).toBe('i-lucide-circle-alert')
   })
 
   it('lets loading win over error', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Retrying pnpm lint', loading: true, error: true } })
 
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:loader-circle')
+    expect(iconName(wrapper, '[data-slot="leadingIcon"]')).toBe('i-lucide-loader-circle')
     expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
   })
 
@@ -215,7 +215,7 @@ describe('ChatTraceLine', () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Run pnpm test', icon: 'i-lucide-circle', pending: true } })
 
     expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('opacity-60')
-    expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:circle')
+    expect(iconName(wrapper, '[data-slot="leadingIcon"]')).toBe('i-lucide-circle')
   })
 
   it('does not dim a pending line that is loading or failed', async () => {

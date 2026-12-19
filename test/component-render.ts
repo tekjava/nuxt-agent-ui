@@ -10,3 +10,8 @@ export function renderEach<T>(component: T, cases: [string, MountOptions<T>][]) 
     expect(wrapper.html()).toMatchSnapshot()
   })
 }
+
+// Reads the name given to `UIcon`. The rendered markup differs between Nuxt (a class) and Vue (an inline svg)
+export function iconName(wrapper: { findComponent: (selector: string) => { props: (key: string) => unknown } }, selector: string) {
+  return wrapper.findComponent(selector).props('name')
+}

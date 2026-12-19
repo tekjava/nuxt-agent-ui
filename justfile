@@ -18,7 +18,15 @@ test:
 build:
     pnpm prepack
 
-check: prepare lint typecheck test build
+# Builds and typechecks the plain Vue playground against the built package, so it runs after build
+build-vue:
+    pnpm dev:vue:build
+    pnpm dev:vue:typecheck
+
+check: prepare lint typecheck test build build-vue
 
 dev:
     pnpm dev
+
+dev-vue:
+    pnpm dev:vue

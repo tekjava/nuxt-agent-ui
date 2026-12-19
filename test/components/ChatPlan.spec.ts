@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatPlan from '../../src/runtime/components/ChatPlan.vue'
 import type { ChatPlanStep } from '../../src/runtime/components/ChatPlan.vue'
-import { renderEach } from '../component-render'
+import { iconName, renderEach } from '../component-render'
 
 describe('ChatPlan', () => {
   const steps: ChatPlanStep[] = [
@@ -25,7 +25,7 @@ describe('ChatPlan', () => {
     steps
   }
 
-  const icon = (step: DOMWrapper<Element>) => step.find('[data-slot="leadingIcon"]').classes().find(name => name.startsWith('i-lucide'))
+  const icon = (step: DOMWrapper<Element>) => iconName(step, '[data-slot="leadingIcon"]')
 
   renderEach(ChatPlan, [
     // Props
@@ -80,7 +80,7 @@ describe('ChatPlan', () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true } })
     const lines = wrapper.findAll('[data-slot="step"]')
 
-    expect(lines.map(icon)).toEqual(['i-lucide:circle-check', 'i-lucide:circle-check', 'i-lucide:circle-dot', 'i-lucide:circle'])
+    expect(lines.map(icon)).toEqual(['i-lucide-circle-check', 'i-lucide-circle-check', 'i-lucide-circle-dot', 'i-lucide-circle'])
     expect(lines.map(line => line.find('[data-slot="base"]').exists())).toEqual([false, false, true, false])
     expect(lines.map(line => line.find('[data-slot="trigger"]').classes().includes('opacity-60'))).toEqual([false, false, false, true])
     expect(wrapper.find('[data-step-status]').exists()).toBe(false)
@@ -90,7 +90,7 @@ describe('ChatPlan', () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: failed } })
     const step = wrapper.findAll('[data-slot="step"]')[1]!
 
-    expect(icon(step)).toBe('i-lucide:circle-x')
+    expect(icon(step)).toBe('i-lucide-circle-x')
     expect(step.find('[data-slot="trigger"]').classes()).toContain('text-error')
     expect(wrapper.find('[data-slot="suffix"]').text()).toBe('1 of 3 done')
   })
@@ -98,14 +98,14 @@ describe('ChatPlan', () => {
   it('passes errorIcon to failed steps', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: failed, errorIcon: 'i-lucide-x' } })
 
-    expect(icon(wrapper.findAll('[data-slot="step"]')[1]!)).toBe('i-lucide:x')
+    expect(icon(wrapper.findAll('[data-slot="step"]')[1]!)).toBe('i-lucide-x')
   })
 
   it('renders a running step as pending when not streaming', async () => {
     const wrapper = await mountSuspended(ChatPlan, { props })
     const step = wrapper.findAll('[data-slot="step"]')[2]!
 
-    expect(icon(step)).toBe('i-lucide:circle')
+    expect(icon(step)).toBe('i-lucide-circle')
     expect(step.find('[data-slot="trigger"]').classes()).toContain('opacity-60')
     expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
     expect(wrapper.find('[data-slot="suffix"]').text()).toBe('2 of 4 done')
@@ -118,7 +118,7 @@ describe('ChatPlan', () => {
 
     const step = wrapper.findAll('[data-slot="step"]')[2]!
 
-    expect(icon(step)).toBe('i-lucide:circle-dot')
+    expect(icon(step)).toBe('i-lucide-circle-dot')
     expect(step.find('[data-slot="trigger"]').classes()).not.toContain('opacity-60')
     expect(wrapper.findAll('[data-slot="base"]')).toHaveLength(2)
   })
@@ -135,7 +135,7 @@ describe('ChatPlan', () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true } })
     const leading = wrapper.find('[data-slot="trigger"] [data-slot="leadingIcon"]')
 
-    expect(leading.classes()).toContain('i-lucide:route')
+    expect(iconName(wrapper, '[data-slot="trigger"] [data-slot="leadingIcon"]')).toBe('i-lucide-route')
     expect(leading.classes()).not.toContain('animate-spin')
   })
 

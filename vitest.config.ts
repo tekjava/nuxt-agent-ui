@@ -1,13 +1,23 @@
 import { fileURLToPath } from 'node:url'
 import { defineVitestProject } from '@nuxt/test-utils/config'
 import { defineConfig } from 'vitest/config'
+import vue from '@vitejs/plugin-vue'
+import ui from '@nuxt/ui/vite'
+import agentUi, { withAgentUi } from './src/vite'
 
 const setupFiles = fileURLToPath(new URL('test/setup.ts', import.meta.url))
 
 export default defineConfig({
   test: {
+    // The `vue` project renders through the Vue versions of `UIcon` and `ULink`, so it keeps its own snapshots
+    resolveSnapshotPath(path, extension, { config }) {
+      const suffix = config.name === 'vue' ? '-vue' : ''
+
+      return path.replace(/\/([^/]+)\.spec\.ts$/, `/__snapshots__/$1${suffix}.spec.ts${extension}`)
+    },
     projects: [
       await defineVitestProject({
+        extends: true,
         test: {
           name: 'nuxt',
           dir: './test',
@@ -22,6 +32,7 @@ export default defineConfig({
         }
       }),
       await defineVitestProject({
+        extends: true,
         test: {
           name: 'prefix',
           dir: './test',
@@ -34,7 +45,31 @@ export default defineConfig({
           },
           setupFiles
         }
-      })
+      }),
+      {
+        extends: true,
+        test: {
+          name: 'vue',
+          dir: './test',
+          include: ['components/**/*.spec.ts', 'vue/**/*.spec.ts'],
+          environment: 'happy-dom',
+          setupFiles: fileURLToPath(new URL('test/vue/setup.ts', import.meta.url))
+        },
+        plugins: [
+          vue(),
+          ui(withAgentUi({ dts: false })),
+          agentUi(),
+          {
+            name: 'nuxt-agent-ui-test:mount',
+            enforce: 'pre',
+            resolveId(id) {
+              if (id === '@nuxt/test-utils/runtime') {
+                return fileURLToPath(new URL('test/vue/mount.ts', import.meta.url))
+              }
+            }
+          }
+        ]
+      }
     ]
   }
 })
