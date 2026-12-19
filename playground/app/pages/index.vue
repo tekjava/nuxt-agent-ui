@@ -66,5 +66,11 @@
       icon="i-lucide-layers"
       to="/chat-stack-trace"
     />
+    <UPageCard
+      title="ChatTestResults"
+      description="A test run by the agent, with its suites and failures."
+      icon="i-lucide-flask-conical"
+      to="/chat-test-results"
+    />
   </UPageGrid>
 </template>

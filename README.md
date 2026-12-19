@@ -26,6 +26,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatSources` | Available |
 | `UChatChainOfThought` | Available |
 | `UChatStackTrace` | Available |
+| `UChatTestResults` | Available |
 
 ## Install
 
@@ -869,6 +870,75 @@ export default defineEventHandler(async (event) => {
 
 `import.meta.dev` is replaced with `false` in a production build, so the branch that returns the stack is not reachable there.
 
+### Test Results
+
+`UChatTestResults` is a test run by the agent. The line counts what ran and what failed. Open it for each suite, its tests, and the error of each failure.
+
+```vue
+<script setup lang="ts">
+import type { ChatTestSuite } from 'nuxt-agent-ui'
+
+const suites: ChatTestSuite[] = [{
+  name: 'cart.test.ts',
+  tests: [
+    { name: 'adds an item', status: 'passed' },
+    { name: 'removes an item', status: 'passed' }
+  ]
+}, {
+  name: 'payment.test.ts',
+  tests: [
+    { name: 'charges the saved card', status: 'passed' },
+    { name: 'retries a declined card', status: 'failed', error: 'Expected 2 charge attempts, received 1' },
+    { name: 'refunds a charge', status: 'skipped' }
+  ]
+}]
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatTestResults command="pnpm test checkout" :suites="suites" />
+  </UChatTrace>
+</template>
+```
+
+A test is `{ name, status, error, suffix }` with `status` one of `passed`, `failed` and `skipped`, and a suite is `{ name, tests }`. A run with no suites passes `tests` instead.
+
+| State | Title | Prop |
+| --- | --- | --- |
+| `streaming` | Running pnpm test checkout | `running-label` |
+| `error`: the tests could not be run | Failed to run pnpm test checkout | `failed-label` |
+| otherwise | Ran 5 tests, 1 failed, 1 skipped | `ran-label` |
+
+The counts are built from `count-label`, `failed-count-label` and `skipped-count-label`, and the last two are left out when they are zero. Each suite reads `'{name}, {counts}'` with its own counts (`suite-label`). `text` replaces the title. The run and a suite turn to the error color when one of their tests failed, and keep their icon.
+
+- A passed test is a plain line with a check. A skipped test says "Skipped ..." in its text. A failed test is in the error color, and with an `error` it expands onto it in a block that wraps and scrolls. The `error` slot, with `{ test, suite }`, replaces the text in that block.
+- Passed and failed tests differ only by icon and color, so each ends with a hidden "(passed)" or "(failed)" for screen readers: `test-passed-label` and `test-failed-label`.
+- A run with a failed test starts open, down to the failure: the run, the suite that holds it and the failed test. A run where everything passed starts closed. Results that arrive later with a failure open the run then. `auto-open` set to `false` turns both off, `default-open` decides the first state when you give it, and once the reader opens or closes the run it stays as they left it. Nothing closes it by itself.
+
+With the AI SDK, run the tests as a tool whose output has the shape of the props, `{ suites: [{ name, tests: [{ name, status, error }] }] }`, and bind it as it is:
+
+```vue
+<script setup lang="ts">
+import { isToolStreaming } from '@nuxt/ui/utils/ai'
+</script>
+
+<template>
+  <UChatMessages :messages="messages" :status="status">
+    <template #part="{ part, message }">
+      <UChatTestResults
+        v-if="part.type === 'tool-runTests'"
+        :command="part.input?.command"
+        :suites="part.state === 'output-available' ? part.output.suites : undefined"
+        :streaming="isToolStreaming(part, status === 'streaming' && message === messages.at(-1))"
+        :error="part.state === 'output-error' || (part.state !== 'output-available' && status !== 'streaming')"
+      />
+    </template>
+  </UChatMessages>
+</template>
+```
+
+`error` is for a run that never produced results: the tool threw, or the chat stopped while it ran. Failed tests are not an error of the run, they are its output.
+
 ### With the AI SDK
 
 The AI SDK notes in this README target AI SDK v7. The part types, tool states and fields they read have the same names in v6, which Nuxt UI also accepts.
@@ -920,7 +990,7 @@ const messages = shallowRef<Message[]>([{
 
 ## Theme
 
-Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal`, `sources`, `stackFrame` and `stackFrames`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
+Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept the `ui` and `class` props. Default icons live in `ui.icons` next to Nuxt UI's: the module adds `plan`, `stepRunning`, `stepPending`, `queueTodo`, `queueCompleted`, `terminal`, `sources`, `stackFrame`, `stackFrames`, `tests`, `testSuite` and `testSkipped`. In a Vue app the same object goes in the `ui` option inside `withAgentUi()` in `vite.config.ts`.
 
 ```ts
 // app/app.config.ts

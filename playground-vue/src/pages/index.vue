@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { ChatChainOfThoughtStep, ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatSource, ChatTaskStep } from 'nuxt-agent-ui'
+import type { ChatChainOfThoughtStep, ChatPlanStep, ChatQuestionnaireAnswers, ChatQuestionnaireQuestion, ChatQueueItem, ChatSource, ChatTaskStep, ChatTestSuite } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -61,6 +61,16 @@ const stack = `TypeError: Cannot read properties of undefined (reading 'email')
     at main (prisma/seed.ts:51:9)
     at Module._compile (node:internal/modules/cjs/loader:1554:14)
     at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)`
+
+// The results arrive when the replay ends, and the failure opens the run
+const suites: ChatTestSuite[] = [{
+  name: 'dialog.test.ts',
+  tests: [
+    { name: 'opens from the trigger', status: 'passed' },
+    { name: 'closes on escape', status: 'failed', error: 'Expected the dialog to be closed\n\n  at Object.<anonymous> (src/dialog.test.ts:31:18)' },
+    { name: 'traps the focus', status: 'skipped' }
+  ]
+}]
 
 // The sources arrive one by one, and the repeated address is shown once
 const cited: ChatSource[] = [
@@ -210,6 +220,12 @@ onBeforeUnmount(() => clearInterval(timer))
       <UChatTrace>
         <UChatTerminal v-if="streaming" command="pnpm prisma db seed" streaming />
         <UChatStackTrace v-else :stack="stack" :frame-to="frame => frame.file ? `#${frame.file}:${frame.line}` : undefined" />
+      </UChatTrace>
+    </UPageCard>
+
+    <UPageCard title="ChatTestResults" variant="subtle">
+      <UChatTrace>
+        <UChatTestResults command="pnpm test dialog" :suites="streaming ? [] : suites" :streaming="streaming" />
       </UChatTrace>
     </UPageCard>
 

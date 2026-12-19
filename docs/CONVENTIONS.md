@@ -153,6 +153,9 @@ Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nux
 | `sources` | `i-lucide-globe` | `UChatSources`. |
 | `stackFrame` | `i-lucide-file-code` | One of the caller's frames in `UChatStackTrace`. |
 | `stackFrames` | `i-lucide-layers` | The folded framework frames of `UChatStackTrace`. |
+| `tests` | `i-lucide-flask-conical` | `UChatTestResults`. |
+| `testSuite` | `i-lucide-file-code` | A suite of `UChatTestResults`. |
+| `testSkipped` | `i-lucide-circle-dashed` | A skipped test. |
 
 The module adds them to `nuxt.options.appConfig.ui.icons` without overwriting a value the app already set. It mutates that object in place on purpose: Nuxt UI keeps a reference to it and generates the `appConfig.ui.icons` key union in `.nuxt/types/ui.d.ts` from its keys, so our keys are typed and autocompleted with no separate declaration file. Replacing the object instead of mutating it drops them from the union.
 
@@ -189,7 +192,7 @@ messages: {
 
 Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`), Stack Trace (`UChatStackTrace`).
+Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`), Stack Trace (`UChatStackTrace`), Test Results (`UChatTestResults`).
 
 Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
 
@@ -748,7 +751,7 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 
 ## Batch 3: Sources, Chain of Thought, Stack Trace, Test Results
 
-Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built so far: `useScrollBlock`, the two form label, `UChatSources`, `UChatChainOfThought`, `UChatStackTrace`. What differs in the code is under As built for the batch.
+Status: the design was approved on 2026-12-19 with the recommendation of all nine open questions, and two additions, recorded under Decisions for the batch. Built: `useScrollBlock`, the two form label, `UChatSources`, `UChatChainOfThought`, `UChatStackTrace`, `UChatTestResults`. What differs in the code is under As built for the batch.
 
 Read on 2026-12-19:
 
@@ -1054,6 +1057,16 @@ The Vite section's list of our icon keys grows by these six.
 - **Stack Trace: nothing to show.** With no `stack`, `message` or `frames` the line reads "Failed:" and is plain text. It is still rendered, because the caller chose to show a failure.
 - **Stack Trace: the development check is tested.** Decision 2 for the batch. The README shows `toErrorText(error, dev)`, called as `toErrorText(error, import.meta.dev)`, under a warning. `test/readmeMappings.spec.ts` holds the same function, checks that the README shows it word for word, that the call passes `import.meta.dev`, that the warning comes before the code, and that with `dev` false the result holds the message and no frame.
 - **Stack Trace playground.** The Replay example runs two commands as `UChatTerminal` rows, and the second turns into a `UChatStackTrace` when it throws. The frame links example records the frame the reader followed. The disabled example carries the Static badge.
+- **Test Results: an internal `ScrollBlock`.** The design kept the scroll block's markup in each component. A run has one error block per failed test, in a loop, and a composable called once in `setup` cannot follow each element. So `src/runtime/utils/scrollBlock.ts` exports `ScrollBlock`, a few lines around `useScrollBlock` that render one element (`as`, here a `pre`) with the scroll attributes and take the accessible name as `label`. It is not in `runtime/components`, so it is not registered or prefixed, and it has no theme: the class and `data-slot` come from `chatTestResults` (`error`, `errorBody`). Terminal and Stack Trace have one block each and call the composable directly.
+- **Test Results: the test rows are a render function.** The rows under a suite and the rows of `tests` are the same markup, so they are one functional component inside `ChatTestResults.vue`, `TestRows`, used twice in the template. Its classes still come from the theme file.
+- **Test Results: how the open state uses `useAutoOpen`.** The composable is given no run (`active` is always false) and no close delay, so it never closes the line, and the failure rule does the rest: a failed test that arrives while the line is mounted opens it and emits `update:open`. Mounting with a failure is `defaultOpen`: when the prop is not given it is `autoOpen && a test failed`, read once at mount, and that opening does not emit. There is no `autoCloseDelay` prop, since nothing closes.
+- **Test Results: a suite opens when its first failure arrives.** A suite's line is uncontrolled, with `defaultOpen` set from whether it has a failure. That is only read at mount, so a suite that streams in passing and then gets a failure would stay closed. Its `key` holds the failure flag, so the line is mounted again, open, at that moment. A reader's toggle on that suite before the failure is lost with it, once.
+- **Test Results: while it streams.** The title is `runningLabel` and the line is not in the error color, also when a failure has already arrived, as Terminal is not while its command runs. The line can open on that failure before the run ends.
+- **Test Results: edge cases.** `suite.tests` is optional in the type, because a suite that is still streaming in has none yet, and such a suite is plain text. A failed test with no `error` is plain text in the error color. The `error` of a test that did not fail is not shown. With no command the titles read "Running" and "Failed to run", and a run with no results reads "Ran 0 tests".
+- **Test Results: `failedLabel` and the status labels.** `failedLabel` is "Failed to run {command}", the Terminal's name for the same thing. The hidden status of a test is `testPassedLabel` and `testFailedLabel`, so the two never share a name.
+- **Test Results playground.** The Replay example reports the suites one by one, and a switch in the header makes the replayed run pass. Running and the failed command carry the Static badge: they have nothing to open.
+- **README examples.** The Vue and TypeScript blocks of the four new sections were not typechecked in a fresh app, unlike the Confirmation and Questionnaire examples. What is checked: `toErrorText` runs in `test/readmeMappings.spec.ts`, and each component spec binds the shape its README mapping binds (source parts, the output of a test tool).
+- **Browser review.** Not done by the agent, for the reason given under As built for Batch 2: its browser does not start here without turning off its sandbox, which is not allowed. Tried again for this batch: Chrome exits with "No usable sandbox". The components were verified through the tests, the snapshots of both projects, the two playground builds, and the server-rendered markup of the four new playground pages, fetched from a running dev server, where each title reads as designed. They were not looked at.
 
 ## Vue without Nuxt
 

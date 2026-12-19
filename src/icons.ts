@@ -7,6 +7,9 @@ export default {
   sources: 'i-lucide-globe',
   stackFrame: 'i-lucide-file-code',
   stackFrames: 'i-lucide-layers',
+  tests: 'i-lucide-flask-conical',
+  testSuite: 'i-lucide-file-code',
+  testSkipped: 'i-lucide-circle-dashed',
   stepRunning: 'i-lucide-circle-dot',
   stepPending: 'i-lucide-circle'
 }
