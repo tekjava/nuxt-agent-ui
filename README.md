@@ -5,6 +5,10 @@ Agent interface components for [Nuxt UI](https://ui.nuxt.com): traces, plans and
 > [!WARNING]
 > This is an unofficial community project. It is not affiliated with, endorsed by or maintained by Nuxt, NuxtLabs or shadcn.
 
+- [Online playground](https://stackblitz.com/github/tekjava/nuxt-agent-ui?file=playground%2Fapp%2Fpages%2Fchat-plan.vue)
+
+The first load installs dependencies in the browser and can take a few minutes.
+
 ## Status
 
 Early and unreleased. The package is not on npm yet, so install it from a tarball as shown below.
