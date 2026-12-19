@@ -444,14 +444,15 @@ export default defineEventHandler(async (event) => {
 <script setup lang="ts">
 import { useChat } from '@ai-sdk/vue'
 import { lastAssistantMessageIsCompleteWithApprovalResponses } from 'ai'
+import type { ToolUIPart } from 'ai'
 import { isToolStreaming } from '@nuxt/ui/utils/ai'
 
 const { messages, status, addToolApprovalResponse } = useChat({
   sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses
 })
 
-function confirmation(part: any, streaming: boolean) {
-  const command = part.input?.command ?? 'the command'
+function confirmation(part: ToolUIPart, streaming: boolean) {
+  const { command = 'the command' } = (part.input ?? {}) as { command?: string }
   const running = isToolStreaming(part, streaming)
 
   if (part.state === 'output-error') return { text: `Failed to run ${command}`, error: true }
@@ -473,7 +474,7 @@ function confirmation(part: any, streaming: boolean) {
         v-if="part.type === 'tool-runCommand'"
         icon="i-lucide-terminal"
         v-bind="confirmation(part, streaming)"
-        @respond="addToolApprovalResponse({ id: part.approval.id, approved: $event })"
+        @respond="part.approval && addToolApprovalResponse({ id: part.approval.id, approved: $event })"
       />
     </template>
   </UChatMessages>
@@ -554,7 +555,7 @@ Prefer the form when an answer has consequences: a click on a button cannot be t
 
 #### With the AI SDK
 
-The question is a client-side tool: it has an `inputSchema` and no `execute`, so the call waits in the browser until `addToolOutput` gives it a result. The input uses the field names of the `questions` prop, so it is bound as it is.
+The question is a client-side tool: it has an `inputSchema` and no `execute`, so the call waits in the browser until `addToolOutput` gives it a result. The input uses the field names of the `questions` prop, so a complete question is bound as it is.
 
 ```ts
 // shared/utils/tools.ts
@@ -607,6 +608,7 @@ export default defineEventHandler(async (event) => {
 <script setup lang="ts">
 import { useChat } from '@ai-sdk/vue'
 import { lastAssistantMessageIsCompleteWithToolCalls } from 'ai'
+import type { DeepPartial } from 'ai'
 import type { ChatQuestionnaireQuestion } from 'nuxt-agent-ui'
 import type { ChatMessage } from '#shared/utils/tools'
 
@@ -615,9 +617,13 @@ const { messages, status, addToolOutput } = useChat<ChatMessage>({
   sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls
 })
 
-// While the input streams it is partial: keep the questions that are complete
-function complete(questions: Partial<ChatQuestionnaireQuestion>[] = []) {
-  return questions.filter((question): question is ChatQuestionnaireQuestion => !!question?.name && !!question.text && !!question.options?.length)
+// While the input streams it is partial at every level: keep the questions that are complete
+function complete(questions: DeepPartial<ChatQuestionnaireQuestion[]> = []) {
+  return questions.flatMap((question): ChatQuestionnaireQuestion[] => {
+    const options = question?.options?.filter(option => typeof option === 'string') ?? []
+
+    return question?.name && question.text && options.length ? [{ ...question, name: question.name, text: question.text, options }] : []
+  })
 }
 </script>
 
