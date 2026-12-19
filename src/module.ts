@@ -27,7 +27,7 @@ export default defineNuxtModule<ModuleOptions>({
   },
   moduleDependencies: {
     '@nuxt/ui': {
-      version: '>=4.13.0'
+      version: '>=4.13.0 <5.0.0'
     }
   },
   setup(options, nuxt) {
