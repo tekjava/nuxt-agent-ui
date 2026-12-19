@@ -91,14 +91,23 @@ function parseFrame(line: string): StackFrame {
   return location ? { text, ...location, internal } : { text, internal }
 }
 
+function isFrameLine(line: string, indented: boolean) {
+  const text = line.trimStart()
+
+  return text.startsWith('at ') && (!indented || text.length < line.length)
+}
+
 /**
  * Splits a stack in the V8 format into its error and its frames.
- * The lines before the first one that starts with `at ` are the error, which can span several lines.
+ * The lines before the first frame are the error, which can span several lines.
+ * A frame is an indented line that starts with `at `, as V8 prints it, so a line of the error that starts with "at " is not taken for one.
+ * Only when no line is indented that way, in a stack whose indent was removed, is a line that starts with `at ` a frame.
  * At most `MAX_FRAMES` frames are read. The lines after them are counted in `omitted` and not read.
  */
 export function parseStack(stack: string): { message: string, frames: StackFrame[], omitted: number } {
   const lines = stack.split('\n')
-  const first = lines.findIndex(line => line.trim().startsWith('at '))
+  const indented = lines.findIndex(line => isFrameLine(line, true))
+  const first = indented === -1 ? lines.findIndex(line => isFrameLine(line, false)) : indented
 
   if (first === -1) {
     return { message: stack.trim(), frames: [], omitted: 0 }

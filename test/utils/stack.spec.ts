@@ -81,6 +81,29 @@ describe('parseStack', () => {
     expect(parseStack('AssertionError: expected 2\n  received 1\n\n    at check (a.ts:1:1)').message).toBe('AssertionError: expected 2\n  received 1')
   })
 
+  it('keeps a line of the error that starts with "at " in the error', () => {
+    const { message, frames } = parseStack('Error: line one\nat least 3 items are required\nat most 5\n    at check (a.ts:1:1)\n    at main (a.ts:9:1)')
+
+    expect(message).toBe('Error: line one\nat least 3 items are required\nat most 5')
+    expect(frames.map(frame => frame.name)).toEqual(['check', 'main'])
+  })
+
+  it('takes a tab as an indent', () => {
+    expect(parseStack('Error: x\nat least one\n\tat check (a.ts:1:1)')).toMatchObject({ message: 'Error: x\nat least one', frames: [{ name: 'check' }] })
+  })
+
+  it('reads a stack whose indent was removed', () => {
+    expect(parseStack('Error: x\nat check (a.ts:1:1)\nat main (a.ts:9:1)')).toMatchObject({ message: 'Error: x', frames: [{ name: 'check' }, { name: 'main' }] })
+  })
+
+  it('finds the first frame of a 1 MB line of spaces well under 100 ms', () => {
+    const start = performance.now()
+    const result = parseStack(`Error: x\n${' '.repeat(1_000_000)}\n    at main (a.ts:1:1)`)
+
+    expect(performance.now() - start).toBeLessThan(100)
+    expect(result.frames.length).toBe(1)
+  })
+
   it('returns the whole text as the error when there are no frames', () => {
     expect(parseStack('ERR_PNPM_OUTDATED_LOCKFILE  Cannot install\nwith a frozen lockfile')).toEqual({ message: 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install\nwith a frozen lockfile', frames: [], omitted: 0 })
   })
