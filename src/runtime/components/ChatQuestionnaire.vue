@@ -116,7 +116,7 @@ export interface ChatQuestionnaireProps {
    */
   otherPlaceholder?: string
   /**
-   * The text announced to screen readers, once, when the answers are sent.
+   * The text for screen readers once the answers were sent. It is not displayed.
    * @defaultValue 'Answered'
    */
   answeredLabel?: string
@@ -155,7 +155,7 @@ export interface ChatQuestionnaireSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
@@ -389,34 +389,13 @@ const id = useId()
 const legendId = (index: number) => `${id}-legend-${index}`
 const hasDescription = (question: ChatQuestionnaireQuestion) => !!question.description || !!slots.description
 
-const STATUS_DURATION = 3000
-
-const announcement = ref('')
-
-let statusTimer: ReturnType<typeof setTimeout> | undefined
-
-// Announced once when the answers are sent, then removed, so it is not read again with the page.
-// A questionnaire that mounts already answered has nothing to announce
-watch(() => props.answered, (answered) => {
-  clearTimeout(statusTimer)
-  announcement.value = ''
-
-  if (!answered) return
-
-  announcement.value = props.answeredLabel
-  statusTimer = setTimeout(() => {
-    announcement.value = ''
-  }, STATUS_DURATION)
-})
-
-onBeforeUnmount(() => clearTimeout(statusTimer))
-
-// Skipped and failed are states the reader has to see, so their text stays
+// Skipped and failed are states the reader has to see. Answered shows in the marked options, so its text is hidden
 const status = computed(() => {
   if (props.error) return props.errorLabel
   if (props.dismissed) return props.dismissedLabel
+  if (props.answered) return props.answeredLabel
 
-  return announcement.value
+  return ''
 })
 
 const root = useTemplateRef<HTMLFormElement>('root')
@@ -546,7 +525,7 @@ watch(isLocked, async (locked) => {
       </slot>
     </div>
 
-    <p role="status" data-slot="status" :class="ui.status({ class: props.ui?.status })">
+    <p v-if="status" data-slot="status" :class="ui.status({ class: props.ui?.status })">
       {{ status }}
     </p>
   </form>

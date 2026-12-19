@@ -32,16 +32,6 @@ export interface ChatConfirmationProps extends Pick<ChatTraceLineProps, 'suffix'
    */
   denyLabel?: string
   /**
-   * The text announced to screen readers when the request is approved and the line has no `text` to announce.
-   * @defaultValue 'Approved'
-   */
-  approvedLabel?: string
-  /**
-   * The text announced to screen readers when the request is denied and the line has no `text` to announce.
-   * @defaultValue 'Denied'
-   */
-  deniedLabel?: string
-  /**
    * The buttons displayed while the request waits, in place of Approve and Deny.
    * `{ size: 'xs' }`{lang="ts-type"}
    */
@@ -65,7 +55,7 @@ export interface ChatConfirmationSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
@@ -83,9 +73,7 @@ const _props = withDefaults(defineProps<ChatConfirmationProps>(), {
   unmountOnHide: false,
   chevron: 'trailing',
   approveLabel: 'Approve',
-  denyLabel: 'Deny',
-  approvedLabel: 'Approved',
-  deniedLabel: 'Denied'
+  denyLabel: 'Deny'
 })
 const emits = defineEmits<ChatConfirmationEmits>()
 const slots = defineSlots<ChatConfirmationSlots>()
@@ -141,28 +129,6 @@ watch(isWaiting, async (waiting) => {
   await nextTick()
   root.value?.focus()
 }, { flush: 'pre' })
-
-const STATUS_DURATION = 3000
-
-const status = ref('')
-
-let statusTimer: ReturnType<typeof setTimeout> | undefined
-
-// The answer is announced once, with the text the line now shows, which already says what happened.
-// The copy is then removed, or a screen reader would meet the same sentence twice when reading the page
-watch(() => props.approved, (approved) => {
-  clearTimeout(statusTimer)
-  status.value = ''
-
-  if (approved === undefined) return
-
-  status.value = props.text || (approved ? props.approvedLabel : props.deniedLabel)
-  statusTimer = setTimeout(() => {
-    status.value = ''
-  }, STATUS_DURATION)
-})
-
-onBeforeUnmount(() => clearTimeout(statusTimer))
 </script>
 
 <template>
@@ -212,7 +178,5 @@ onBeforeUnmount(() => clearTimeout(statusTimer))
         </slot>
       </template>
     </UChatTraceLine>
-
-    <span role="status" data-slot="status" :class="ui.status({ class: props.ui?.status })">{{ status }}</span>
   </div>
 </template>

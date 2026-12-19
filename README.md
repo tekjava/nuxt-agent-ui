@@ -409,7 +409,7 @@ The buttons emit `respond` with `true` or `false`. They are removed, not disable
 
 The default slot is the detail of the call, such as the command. The line opens to show it while it waits and closes again with the answer, unless the reader opened or closed it themselves. `description` sits next to the buttons and has a slot of the same name. `approve-label` and `deny-label` rename the buttons. `actions` replaces them with your own list of `UButton` props, and the `actions` slot replaces them with your own markup and receives `{ approve, deny }`. `disabled` disables the buttons and the line.
 
-When the answer arrives, a screen reader hears the line's new `text` once, for example "Denied rm -rf dist", which is why the text has to say what happened. Nothing is added in front of it. `approved-label` ("Approved") and `denied-label` ("Denied") are only announced for a line that has no `text`. If one of the buttons had the keyboard focus, the focus moves to the line.
+The component has no live region of its own, as no Nuxt UI chat component has. Inside `UChatMessages`, which is a `role="log"`, the change of the line's `text` is what a screen reader hears when the answer arrives, for example "Denied rm -rf dist", which is why the text has to say what happened. Outside `UChatMessages`, put the chat in a live region of your own. If one of the buttons had the keyboard focus, the focus moves to the line.
 
 With the AI SDK, ask for approval on the server with `toolApproval`, and answer from the `respond` event with `addToolApprovalResponse`. The id is the approval's, not the tool call's. `sendAutomaticallyWhen` continues the chat once the reader has answered.
 
@@ -529,7 +529,7 @@ The answers are one object keyed by question `name`, bound with `v-model` and pa
 | State | Prop | What shows |
 | --- | --- | --- |
 | Waiting | none | Enabled controls and the buttons |
-| Answered | `answered` | Locked controls, the chosen options marked and the others dimmed. A screen reader hears `answered-label` once |
+| Answered | `answered` | Locked controls, the chosen options marked and the others dimmed. `answered-label` is hidden text for screen readers |
 | Skipped | `dismissed` | Locked controls with nothing marked, whatever was chosen before, and "Skipped" |
 | Failed | `error` | Locked controls, and "The answer could not be sent" in the error color |
 | Streaming in | `loading` | The questions received so far, locked |

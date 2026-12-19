@@ -1,4 +1,4 @@
-import { afterEach, describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { h, nextTick } from 'vue'
 import { axe } from 'vitest-axe'
 import type { VueWrapper } from '@vue/test-utils'
@@ -257,9 +257,9 @@ describe('ChatQuestionnaire', () => {
     expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
     expect(wrapper.findAll('button').every(button => button.attributes('disabled') !== undefined)).toBe(true)
     expect(otherInput(wrapper).attributes('disabled')).toBe('')
-    expect(status.attributes('role')).toBe('status')
-    expect(status.text()).toBe(text)
-    expect(status.classes().includes('sr-only')).toBe(hidden)
+    expect(status.exists()).toBe(!!text)
+    expect(status.exists() ? status.text() : '').toBe(text)
+    expect(status.exists() && status.classes().includes('sr-only')).toBe(hidden && !!text)
 
     await radios(wrapper)[0]!.trigger('click')
     await wrapper.trigger('submit')
@@ -545,106 +545,67 @@ describe('ChatQuestionnaire', () => {
     })
   })
 
-  describe('announcement', () => {
-    const answers = { approach: 'Rewrite it' }
-    const status = (wrapper: VueWrapper) => wrapper.find('[data-slot="status"]').text()
+  describe('status text', () => {
+    const status = (wrapper: VueWrapper) => wrapper.find('[data-slot="status"]')
 
-    afterEach(() => {
-      vi.useRealTimers()
-    })
-
-    it('has an empty, visually hidden live region while it waits', async () => {
-      const wrapper = await mountSuspended(ChatQuestionnaire, { props })
-      const region = wrapper.find('[data-slot="status"]')
-
-      expect(region.attributes('role')).toBe('status')
-      expect(region.classes()).toContain('sr-only')
-      expect(region.text()).toBe('')
-    })
-
-    it('holds answeredLabel once the answers are sent, visually hidden', async () => {
+    it.each([
+      ['waiting', {}],
+      ['answered', { answered: true }],
+      ['dismissed', { dismissed: true }],
+      ['failed', { error: true }],
+      ['loading', { loading: true }]
+    ])('has no live region of its own when %s', async (_name, state) => {
       const wrapper = await mountSuspended(ChatQuestionnaire, { props })
 
-      await wrapper.setProps({ answered: true, modelValue: answers })
+      await wrapper.setProps(state)
 
-      expect(status(wrapper)).toBe('Answered')
-      expect(wrapper.find('[data-slot="status"]').classes()).toContain('sr-only')
+      expect(wrapper.find('[role="status"], [role="alert"], [role="log"], [aria-live]').exists()).toBe(false)
+    })
+
+    it('renders no status element while it waits', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props })
+
+      expect(status(wrapper).exists()).toBe(false)
+    })
+
+    it('adds answeredLabel as hidden text once answered, and keeps it', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props })
+      const mounted = await mountSuspended(ChatQuestionnaire, { props: { ...props, answered: true } })
+
+      await wrapper.setProps({ answered: true, modelValue: { approach: 'Rewrite it' } })
+
+      expect(status(wrapper).text()).toBe('Answered')
+      expect(status(wrapper).classes()).toContain('sr-only')
+      expect(status(mounted).text()).toBe('Answered')
       expect(wrapper.text().split('Answered').length - 1).toBe(1)
     })
 
-    it('holds it after an answer on click too', async () => {
-      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, variant: 'buttons' as const } })
+    it('uses answeredLabel, and renders nothing when it is empty', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, answered: true, answeredLabel: 'Envoyé' } })
+      const silent = await mountSuspended(ChatQuestionnaire, { props: { ...props, answered: true, answeredLabel: '' } })
 
-      await wrapper.find('[data-slot="options"] button').trigger('click')
-      await wrapper.setProps({ answered: true, modelValue: { approach: 'Smallest safe change' } })
-
-      expect(status(wrapper)).toBe('Answered')
+      expect(status(wrapper).text()).toBe('Envoyé')
+      expect(status(silent).exists()).toBe(false)
     })
 
-    it('removes it from the live region after three seconds', async () => {
-      const wrapper = await mountSuspended(ChatQuestionnaire, { props })
+    it('removes the text when the questions are asked again', async () => {
+      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, answered: true } })
 
-      vi.useFakeTimers()
+      await wrapper.setProps({ answered: false })
 
-      await wrapper.setProps({ answered: true, modelValue: answers })
-
-      vi.advanceTimersByTime(2999)
-      await nextTick()
-
-      expect(status(wrapper)).toBe('Answered')
-
-      vi.advanceTimersByTime(1)
-      await nextTick()
-
-      expect(status(wrapper)).toBe('')
-      expect(wrapper.text()).not.toContain('Answered')
-    })
-
-    it('announces nothing when it is mounted already answered', async () => {
-      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, modelValue: answers, answered: true } })
-
-      await nextTick()
-
-      expect(status(wrapper)).toBe('')
-    })
-
-    it('uses answeredLabel, and announces nothing when it is empty', async () => {
-      const wrapper = await mountSuspended(ChatQuestionnaire, { props: { ...props, answeredLabel: 'Envoyé' } })
-      const silent = await mountSuspended(ChatQuestionnaire, { props: { ...props, answeredLabel: '' } })
-
-      await wrapper.setProps({ answered: true })
-      await silent.setProps({ answered: true })
-
-      expect(status(wrapper)).toBe('Envoyé')
-      expect(status(silent)).toBe('')
-    })
-
-    it('clears the region when the questions are asked again', async () => {
-      const wrapper = await mountSuspended(ChatQuestionnaire, { props })
-
-      await wrapper.setProps({ answered: true, modelValue: answers })
-      await wrapper.setProps({ answered: false, modelValue: {} })
-
-      expect(status(wrapper)).toBe('')
+      expect(status(wrapper).exists()).toBe(false)
     })
 
     it.each([
       ['dismissedLabel', { dismissed: true }, 'Skipped'],
       ['errorLabel', { error: true }, 'The answer could not be sent']
-    ])('keeps %s, which is visible text, after three seconds and when mounted in that state', async (_name, state, text) => {
+    ])('shows %s as visible text', async (_name, state, text) => {
       const wrapper = await mountSuspended(ChatQuestionnaire, { props })
-      const mounted = await mountSuspended(ChatQuestionnaire, { props: { ...props, ...state } })
-
-      vi.useFakeTimers()
 
       await wrapper.setProps(state)
 
-      vi.advanceTimersByTime(3000)
-      await nextTick()
-
-      expect(status(wrapper)).toBe(text)
-      expect(status(mounted)).toBe(text)
-      expect(wrapper.find('[data-slot="status"]').classes()).not.toContain('sr-only')
+      expect(status(wrapper).text()).toBe(text)
+      expect(status(wrapper).classes()).not.toContain('sr-only')
     })
   })
 
