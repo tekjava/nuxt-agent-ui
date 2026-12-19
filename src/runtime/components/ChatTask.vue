@@ -103,7 +103,7 @@ const lines = computed(() => (props.steps ?? []).map((step, index): ChatTraceLin
 
 const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.success)
 
-const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value => emits('update:open', value))
+const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value => emits('update:open', value), () => isError.value)
 </script>
 
 <template>

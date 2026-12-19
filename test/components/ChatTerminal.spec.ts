@@ -179,12 +179,54 @@ describe('ChatTerminal', () => {
     expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
   })
 
+  it('stays open when the command exits with another code', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, exitCode: 1 })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('stays open when the command ends in error', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false, error: true })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('cancels a waiting close when the exit code arrives after the command ended', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false })
+    vi.advanceTimersByTime(300)
+    await wrapper.setProps({ exitCode: 1 })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
   it('stays open with autoCloseDelay 0', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true, autoCloseDelay: 0 } })
 
     vi.useFakeTimers()
 
-    await wrapper.setProps({ streaming: false, exitCode: 1 })
+    await wrapper.setProps({ streaming: false, exitCode: 0 })
 
     vi.advanceTimersByTime(5000)
     await wrapper.vm.$nextTick()

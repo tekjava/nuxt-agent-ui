@@ -10,7 +10,7 @@ export interface AutoOpenProps {
   autoOpen?: boolean
   /**
    * The delay in milliseconds before auto-closing when the work ends.
-   * Set to `0` to disable auto-close. Skipped when the user toggled it while the work ran.
+   * Set to `0` to disable auto-close. Skipped when the user toggled it while the work ran, and when the work failed.
    * @defaultValue 500
    */
   autoCloseDelay?: number
@@ -19,8 +19,9 @@ export interface AutoOpenProps {
 /**
  * The open state of a collapsible that follows work in progress, with the behavior of
  * Nuxt UI's `ChatReasoning`: `active` plays the part of its `streaming` prop.
+ * Unlike `ChatReasoning`, which has no error state, it stays open when the work `failed`.
  */
-export function useAutoOpen(props: AutoOpenProps, active: () => boolean, emit: (value: boolean) => void) {
+export function useAutoOpen(props: AutoOpenProps, active: () => boolean, emit: (value: boolean) => void, failed: () => boolean = () => false) {
   const internalOpen = ref(props.defaultOpen ?? (active() && !!props.autoOpen))
 
   let autoCloseTimeout: ReturnType<typeof setTimeout> | undefined
@@ -50,10 +51,17 @@ export function useAutoOpen(props: AutoOpenProps, active: () => boolean, emit: (
           setOpen(true)
         }
       }
-    } else if (wasActive && (props.autoCloseDelay ?? 0) > 0 && !userToggled) {
+    } else if (wasActive && (props.autoCloseDelay ?? 0) > 0 && !userToggled && !failed()) {
       autoCloseTimeout = setTimeout(() => setOpen(false), props.autoCloseDelay)
     }
   }, { immediate: true })
+
+  // The failure can be known after the work ended, while a close is still waiting
+  watch(failed, (hasFailed) => {
+    if (hasFailed) {
+      clearAutoClose()
+    }
+  })
 
   onUnmounted(clearAutoClose)
 

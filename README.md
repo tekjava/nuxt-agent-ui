@@ -279,7 +279,7 @@ The task takes its state from its steps. While a step is `running` it shows the 
 
 Write `text` in the present tense while the task runs and in the past tense once it is done: "Finding the project files", then "Found the project files".
 
-A task opens when it starts running and closes half a second after it is done, unless the reader toggled it meanwhile. These are the `auto-open` (default `true`) and `auto-close-delay` (default `500`, `0` to keep it open) props, with the same meaning as on Nuxt UI's `UChatReasoning`. `default-open`, `open` and `update:open` work as on a trace line.
+A task opens when it starts running and closes half a second after it is done, unless the reader toggled it meanwhile. A task that failed stays open. These are the `auto-open` (default `true`) and `auto-close-delay` (default `500`, `0` to keep it open) props, with the same meaning as on Nuxt UI's `UChatReasoning`. `default-open`, `open` and `update:open` work as on a trace line.
 
 With the AI SDK, stream each task as a data part with its own `id`, for example `{ type: 'data-task', id: 'update', data: { text, steps } }`. Writing the part again with one more step updates the task in place.
 
@@ -308,7 +308,7 @@ The last two also turn the line to the error color. The terminal icon stays in e
 
 The output is plain text in a block that scrolls once it is taller than `max-h-64`. ANSI colors are not interpreted. Use the default slot to render the output yourself: it sits inside the same block, so bind multi-line text instead of typing it in the template, where Vue collapses line breaks. The line does not expand until there is output.
 
-A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends, unless the reader toggled it meanwhile. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
+A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends, unless the reader toggled it meanwhile. A command that failed, with `error` or an exit code other than `0`, stays open. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
 
 With the AI SDK, the command is a tool call and its result only arrives when the command exits. To stream the output, write it from the tool as a data part whose `id` is the tool call id, for example `{ type: 'data-terminal', id: toolCallId, data: { output } }`, and pass the matching part's `output` to the line.
 

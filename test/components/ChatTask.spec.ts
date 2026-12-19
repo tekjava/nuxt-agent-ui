@@ -154,6 +154,42 @@ describe('ChatTask', () => {
     expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
   })
 
+  it('stays open when a step fails', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Updating the page metadata', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ text: 'Failed to update the page metadata', steps: failed, streaming: false })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('stays open when the task stops with a step still running', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ streaming: false })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('still lets the reader close a failed task', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Updating the page metadata', steps: running, streaming: true } })
+
+    await wrapper.setProps({ steps: failed, streaming: false })
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
   it('waits for a custom autoCloseDelay', async () => {
     const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true, autoCloseDelay: 2000 } })
 

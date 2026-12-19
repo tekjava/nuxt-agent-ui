@@ -210,6 +210,7 @@ Task and Terminal open themselves while work runs (`open ?? running` in the sour
 
 - `autoOpen` (default `true`): open when the work starts.
 - `autoCloseDelay` (default `500`): milliseconds to wait before closing when the work ends. `0` disables closing. Skipped when the reader toggled the line while the work ran.
+- The line closes by itself only after success. When the work ends in failure it stays open, so the reader sees what went wrong: a Task with a failed step, including a step left running when the chat stopped, and a Terminal with `error` or an `exitCode` other than `0`. A failure that is only known after the work ended cancels a close that was still waiting. This is a difference from `ChatReasoning`, which has no error state and always closes. The reader can still close the line.
 - `defaultOpen` sets the first state only. Without it the line starts open when the work is already running and `autoOpen` is on.
 - `open` makes the line controlled. `update:open` is emitted for the reader's clicks and for the automatic changes alike, as `ChatReasoning` does.
 - A new run resets the reader's toggle, and cancels a close that was still waiting.
@@ -265,7 +266,7 @@ A piece of work whose steps appear as the agent takes them. The task's state com
 | `streaming` | A `running` step counts as running only while this is true. Once false it counts as failed. |
 | `icon` | Shown when every step is done. |
 | `loadingIcon`, `errorIcon` | Shown while a step runs, and when a step failed. |
-| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`. The work is running while a step runs. |
+| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`, except that a failed task does not close by itself. The work is running while a step runs. |
 | `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 
@@ -339,7 +340,7 @@ A shell command, with its output streaming in underneath.
 | `error` | The command could not be run. |
 | `icon` | The terminal icon. It is kept on error. |
 | `runningLabel`, `ranLabel`, `exitedLabel`, `failedLabel` | Title templates. `{command}` and `{code}` are replaced. |
-| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`. The work is running once `streaming` is true and there is output to show. |
+| `autoOpen`, `autoCloseDelay` | As on `ChatReasoning`, except that a failed command does not close by itself. The work is running once `streaming` is true and there is output to show. |
 | `open`, `defaultOpen`, `disabled`, `unmountOnHide`, `chevron`, `chevronIcon`, `shimmer` | As on the line. |
 | `class`, `ui` | |
 
@@ -412,7 +413,7 @@ Locale keys needed on adoption, in the form given under Locale keys:
 8. **Terminal follow output.** Not built. The source does not scroll the block to the newest line either.
 9. **A failed todo.** None. The source Queue has no error state.
 10. **Build order.** Queue, Task, Terminal, Subagent, so the Subagent example can nest a `UChatTerminal`.
-11. **Open while running.** `autoOpen` and `autoCloseDelay`, with `ChatReasoning`'s names, meanings and defaults, on every component that uses `useAutoOpen`: Task and Terminal.
+11. **Open while running.** `autoOpen` and `autoCloseDelay`, with `ChatReasoning`'s names, meanings and defaults, on every component that uses `useAutoOpen`: Task and Terminal. One difference, decided after the build: work that ends in failure does not close by itself.
 
 ## Vue without Nuxt
 

@@ -137,7 +137,7 @@ const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.terminal)
 const hasOutput = () => !!props.output || !!slots.default
 
 // The line opens once there is output to show, not as soon as the command starts
-const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && hasOutput(), value => emits('update:open', value))
+const { open, onUpdateOpen } = useAutoOpen(props, () => props.streaming && hasOutput(), value => emits('update:open', value), () => isError.value)
 </script>
 
 <template>
