@@ -28,11 +28,12 @@ Requires Nuxt UI 4.13 or later, below 5.0, in either a Nuxt app (Nuxt 4.1 or lat
 
 ### Before the npm release
 
-Build a tarball from a checkout of this repository, then add it to your app by path. `pnpm pack` builds the module first.
+Build a tarball from a checkout of this repository, then add it to your app by path. `pnpm pack` builds the module first, and the build needs the types that `pnpm dev:prepare` generates, so run that once in a fresh checkout. Without it the build stops with `File './.nuxt/tsconfig.json' not found`.
 
 ```bash
 # in the nuxt-agent-ui checkout
 pnpm install
+pnpm dev:prepare
 pnpm pack --pack-destination /tmp
 
 # in your app
