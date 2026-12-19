@@ -117,6 +117,7 @@ const descriptionId = useId()
 const hasDescription = () => !!props.description || !!slots.description
 
 const root = useTemplateRef<HTMLElement>('root')
+const line = useTemplateRef<{ triggerRef?: HTMLElement }>('line')
 const isFocusable = ref(false)
 
 // The buttons are removed with the answer. If one of them had the focus, keep the reader's place on the line
@@ -127,9 +128,10 @@ watch(isWaiting, async (waiting) => {
 
   await nextTick()
 
-  const trigger = root.value?.querySelector<HTMLElement>('button[data-slot="trigger"]:not(:disabled)')
+  // The line's own trigger, which is a button only when the line has content to reveal
+  const trigger = line.value?.triggerRef
 
-  if (trigger) {
+  if (trigger instanceof HTMLButtonElement && !trigger.disabled) {
     trigger.focus()
     return
   }
@@ -152,6 +154,7 @@ watch(isWaiting, async (waiting) => {
     @blur="isFocusable = false"
   >
     <UChatTraceLine
+      ref="line"
       :text="props.text"
       :suffix="props.suffix"
       :icon="props.icon"

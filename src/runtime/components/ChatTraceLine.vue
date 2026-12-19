@@ -108,7 +108,7 @@ export interface ChatTraceLineSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, toRef, useTemplateRef, watch } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent, Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
@@ -177,6 +177,12 @@ watch(() => !!props.actions?.length, (value) => {
   }
 }, { immediate: true })
 
+const triggerRef = useTemplateRef<{ $el?: HTMLElement }>('triggerRef')
+
+defineExpose({
+  triggerRef: toRef(() => triggerRef.value?.$el)
+})
+
 const isExternal = () => !hasContent() && !!props.to && props.target === '_blank'
 
 // A line is plain text, a link when it has `to`, and a button when it has content to reveal
@@ -213,6 +219,7 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
     @update:open="setOpen"
   >
     <Primitive
+      ref="triggerRef"
       v-bind="getTrigger()"
       data-slot="trigger"
       :class="ui.trigger({ class: props.ui?.trigger, interactive: hasContent() || !!props.to })"

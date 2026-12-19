@@ -292,6 +292,17 @@ describe('ChatTraceLine', () => {
     expect(wrapper.find('[data-slot="actions"]').text()).toBe('Retry')
   })
 
+  it('exposes its trigger element as triggerRef', async () => {
+    const button = await mountSuspended(ChatTraceLine, { props, slots })
+    const plain = await mountSuspended(ChatTraceLine, { props })
+    const exposed = (wrapper: { vm: unknown }) => (wrapper.vm as { triggerRef?: HTMLElement }).triggerRef
+
+    expect(exposed(button)).toBe(button.find('[data-slot="trigger"]').element)
+    expect(exposed(button)!.tagName).toBe('BUTTON')
+    expect(exposed(plain)).toBe(plain.find('[data-slot="trigger"]').element)
+    expect(exposed(plain)!.tagName).not.toBe('BUTTON')
+  })
+
   it('stays plain text with actions and no content', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions } })
 

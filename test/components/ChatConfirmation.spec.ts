@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatTraceLine from '../../src/runtime/components/ChatTraceLine.vue'
 import ChatConfirmation from '../../src/runtime/components/ChatConfirmation.vue'
 import { iconName, renderEach } from '../component-render'
 
@@ -321,6 +322,28 @@ describe('ChatConfirmation', () => {
     await root.trigger('blur')
 
     expect(root.attributes('tabindex')).toBeUndefined()
+
+    wrapper.unmount()
+  })
+
+  it('moves the focus to the root, not to a trigger nested in its content, when its own trigger is disabled', async () => {
+    const wrapper = await mountSuspended(ChatConfirmation, {
+      props: { ...props, actions: [{ label: 'Approve' }] },
+      slots: { default: () => h(ChatTraceLine, { text: 'Nested line' }, { default: () => 'Nested detail' }) },
+      attachTo: document.body
+    })
+    const triggers = wrapper.findAll('button[data-slot="trigger"]')
+
+    expect(triggers).toHaveLength(2)
+
+    ;(wrapper.find('[data-slot="actions"] button').element as HTMLElement).focus()
+    await wrapper.setProps({ disabled: true, approved: true })
+    await nextTick()
+    await nextTick()
+
+    expect(triggers[0]!.attributes('disabled')).toBeDefined()
+    expect(triggers[1]!.attributes('disabled')).toBeUndefined()
+    expect(document.activeElement).toBe(wrapper.element)
 
     wrapper.unmount()
   })
