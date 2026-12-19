@@ -1,4 +1,5 @@
 import { addTemplate, addTypeTemplate } from '@nuxt/kit'
+import type { NuxtTemplate, NuxtTypeTemplate } from '@nuxt/schema'
 import * as theme from './theme'
 import type { ThemeOptions } from './theme/types'
 
@@ -25,31 +26,32 @@ export function getThemeContents(template: unknown, options: ThemeOptions) {
   return [...declarations, `export default ${json}`].join('\n\n')
 }
 
-export function addTemplates(options: ThemeOptions) {
+export function getTemplates(options: ThemeOptions) {
+  const templates: NuxtTemplate[] = []
   const names = Object.keys(theme) as (keyof typeof theme)[]
 
   for (const name of names) {
-    addTemplate({
+    templates.push({
       filename: `agent-ui/${kebabCase(name)}.ts`,
       write: true,
       getContents: () => getThemeContents(theme[name], options)
     })
   }
 
-  addTemplate({
+  templates.push({
     filename: 'agent-ui/index.ts',
     write: true,
     getContents: () => names.map(name => `export { default as ${name} } from './${kebabCase(name)}'`).join('\n')
   })
 
-  addTemplate({
+  templates.push({
     filename: 'agent-ui.css',
     write: true,
     getContents: () => '@source "./agent-ui";\n'
   })
 
   // Adds the themes to Nuxt UI's `#build/ui`, which types `ui` in `app.config.ts`
-  addTypeTemplate({
+  templates.push({
     filename: 'types/agent-ui.d.ts',
     getContents: () => [
       'import type * as agentUi from \'#build/agent-ui\'',
@@ -62,4 +64,16 @@ export function addTemplates(options: ThemeOptions) {
       ''
     ].join('\n')
   })
+
+  return templates
+}
+
+export function addTemplates(options: ThemeOptions) {
+  for (const template of getTemplates(options)) {
+    if (template.filename!.endsWith('.d.ts')) {
+      addTypeTemplate(template as NuxtTypeTemplate)
+    } else {
+      addTemplate(template)
+    }
+  }
 }
