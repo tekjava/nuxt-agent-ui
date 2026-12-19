@@ -54,25 +54,25 @@ export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabl
   defaultOpen?: boolean
   /**
    * The icon displayed next to the trigger.
-   * @defaultValue 'i-lucide-route'
+   * @defaultValue appConfig.ui.icons.plan
    * @IconifyIcon
    */
   icon?: IconProps['name']
   /**
    * The icon displayed next to a step that is done.
-   * @defaultValue 'i-lucide-circle-check'
+   * @defaultValue appConfig.ui.icons.success
    * @IconifyIcon
    */
   doneIcon?: IconProps['name']
   /**
    * The icon displayed next to the step that is running.
-   * @defaultValue 'i-lucide-circle-dot'
+   * @defaultValue appConfig.ui.icons.stepRunning
    * @IconifyIcon
    */
   runningIcon?: IconProps['name']
   /**
    * The icon displayed next to a step that has not started.
-   * @defaultValue 'i-lucide-circle'
+   * @defaultValue appConfig.ui.icons.stepPending
    * @IconifyIcon
    */
   pendingIcon?: IconProps['name']
@@ -106,11 +106,7 @@ const _props = withDefaults(defineProps<ChatPlanProps>(), {
   streaming: false,
   unmountOnHide: false,
   chevron: 'trailing',
-  progressLabel: '{done} of {total} done',
-  icon: 'i-lucide-route',
-  doneIcon: 'i-lucide-circle-check',
-  runningIcon: 'i-lucide-circle-dot',
-  pendingIcon: 'i-lucide-circle'
+  progressLabel: '{done} of {total} done'
 })
 const emits = defineEmits<ChatPlanEmits>()
 const slots = defineSlots<ChatPlanSlots>()
@@ -128,6 +124,11 @@ const isStreaming = computed(() => props.streaming && done.value < total.value)
 const progress = computed(() => props.progressLabel.replace('{done}', String(done.value)).replace('{total}', String(total.value)))
 const resolvedSuffix = computed(() => props.suffix ?? (total.value ? progress.value : undefined))
 
+const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.plan)
+const resolvedDoneIcon = computed(() => props.doneIcon || appConfig.ui.icons?.success)
+const resolvedRunningIcon = computed(() => props.runningIcon || appConfig.ui.icons?.stepRunning)
+const resolvedPendingIcon = computed(() => props.pendingIcon || appConfig.ui.icons?.stepPending)
+
 const hasText = () => !!props.content || !!slots.content
 const hasBody = () => hasText() || total.value > 0
 
@@ -140,11 +141,11 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
   const state = getStepState(step)
   const line = { text: step.text, suffix: step.suffix }
 
-  if (state === 'done') return { ...line, icon: props.doneIcon }
-  if (state === 'running') return { ...line, icon: props.runningIcon, streaming: true }
+  if (state === 'done') return { ...line, icon: resolvedDoneIcon.value }
+  if (state === 'running') return { ...line, icon: resolvedRunningIcon.value, streaming: true }
   if (state === 'error') return { ...line, error: true, errorIcon: props.errorIcon }
 
-  return { ...line, icon: props.pendingIcon, pending: true }
+  return { ...line, icon: resolvedPendingIcon.value, pending: true }
 }
 </script>
 
@@ -152,7 +153,7 @@ function getStepProps(step: ChatPlanStep): ChatTraceLineProps {
   <UChatTraceLine
     :text="props.text"
     :suffix="resolvedSuffix"
-    :icon="props.icon"
+    :icon="resolvedIcon"
     :streaming="isStreaming"
     :open="props.open"
     :default-open="props.defaultOpen"

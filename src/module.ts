@@ -1,5 +1,6 @@
 import { defineNuxtModule, addComponentsDir, createResolver } from '@nuxt/kit'
 import { addTemplates } from './templates'
+import icons from './icons'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -33,6 +34,15 @@ export default defineNuxtModule<ModuleOptions>({
     const { resolve } = createResolver(import.meta.url)
 
     const ui = (nuxt.options as { ui?: { theme?: { transitions?: boolean } } }).ui
+
+    // Mutated in place: Nuxt UI holds a reference to this object and builds the typed
+    // `appConfig.ui.icons` key union from it when it writes its types
+    const appConfig = nuxt.options.appConfig as { ui?: { icons?: Record<string, string> } }
+    appConfig.ui ||= {}
+    appConfig.ui.icons ||= {}
+    for (const [key, icon] of Object.entries(icons)) {
+      appConfig.ui.icons[key] ??= icon
+    }
 
     addTemplates({
       theme: {

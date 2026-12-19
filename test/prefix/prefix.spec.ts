@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 // @ts-expect-error the root tsconfig only knows the default prefix, the fixture registers `Agent`
-import { AgentChatTrace, AgentChatTraceLine } from '#components'
+import { AgentChatPlan, AgentChatTrace, AgentChatTraceLine } from '#components'
 import { componentNames } from '#build/component-names'
 
 describe('custom prefix', () => {
@@ -26,6 +26,23 @@ describe('custom prefix', () => {
     })
 
     expect(wrapper.find('[data-slot="label"]').text()).toBe('Ran pnpm install')
+  })
+
+  it('reads the plan icons from app.config, falling back to the module defaults', async () => {
+    const wrapper = await mountSuspended(AgentChatPlan, {
+      props: {
+        text: 'Plan: migrate to Base UI',
+        streaming: true,
+        steps: [
+          { text: 'Install @base-ui/react', status: 'done' },
+          { text: 'Replace the Radix imports', status: 'running' },
+          { text: 'Run the type checker', status: 'pending' }
+        ]
+      }
+    })
+    const icons = wrapper.findAll('[data-slot="leadingIcon"]').map((icon: any) => icon.classes().find((name: string) => name.startsWith('i-lucide')))
+
+    expect(icons).toEqual(['i-lucide:map', 'i-lucide:circle-check', 'i-lucide:circle-dot', 'i-lucide:circle-dashed'])
   })
 
   it('applies app.config ui overrides', async () => {

@@ -21,7 +21,7 @@ Research snapshot: nuxt/ui `v4` branch at 4.13.1 (commit a1c8e47, 2026-12-18) an
 Nuxt UI prefers one component configured by props, with named slots as escape hatches, over many small composed parts. Follow that.
 
 - Text content is a string prop (`text`, `suffix`). The Chat family adds no slot per prop: `ChatTool` has only `default` and `actions`.
-- Icons are Iconify names typed `IconProps['name']` and tagged `@IconifyIcon` in JSDoc. Defaults come from `appConfig.ui.icons` (`loading`, `error`, `chevronDown`), never hardcoded in the template.
+- Icons are Iconify names typed `IconProps['name']` and tagged `@IconifyIcon` in JSDoc. Defaults come from `appConfig.ui.icons`, never from a name hardcoded in a component. See Icon keys.
 - Booleans default to `false` with `@defaultValue` in JSDoc. Chat components use `loading`, `error`, `streaming`.
 - Collapsible components extend `Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'>` from reka-ui, declare `open: undefined` in `withDefaults`, and emit `update:open`.
 - Every component ends its props with `class?: any` and `ui?: <Name>['slots']`.
@@ -116,6 +116,22 @@ Behavior carried over from the source:
 - Buttons never sit inside the trigger.
 
 `UChatPlan` is a `UChatTraceLine` with `defaultOpen` whose body is an optional `content` and a `UChatTrace` of steps. Props `text`, `suffix` (defaults to `progressLabel`, "n of m done"), `content`, `steps`, `streaming`, `icon`, `doneIcon`, `runningIcon`, `pendingIcon`, `errorIcon`. A step is `{ text, suffix?, status }` with `status` one of `done`, `running`, `pending`, `error`, mapped onto line props: `done` sets the done icon, `running` sets the running icon and `streaming`, `pending` sets the pending icon and `pending`, `error` sets `error`. When the plan is not `streaming`, a step still marked `running` renders as pending. A pattern built on Trace composes `UChatTraceLine` and `UChatTrace` and adds its own small theme (`chatPlan`: `root`, `text`, `steps`, `step`) instead of restyling the line.
+
+## Icon keys
+
+No component names an icon. Each default is read from `appConfig.ui.icons`, so one line in `app.config.ts` changes it everywhere.
+
+Existing Nuxt UI keys we reuse: `loading`, `error`, `chevronDown`, `external`, and `success` for a plan step that is done.
+
+Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nuxt UI's `src/theme/icons.ts`:
+
+| Key | Default | Used for |
+| --- | --- | --- |
+| `plan` | `i-lucide-route` | The `UChatPlan` trigger icon. |
+| `stepRunning` | `i-lucide-circle-dot` | The plan step that is running. |
+| `stepPending` | `i-lucide-circle` | A plan step that has not started. |
+
+The module adds them to `nuxt.options.appConfig.ui.icons` without overwriting a value the app already set. It mutates that object in place on purpose: Nuxt UI keeps a reference to it and generates the `appConfig.ui.icons` key union in `.nuxt/types/ui.d.ts` from its keys, so our keys are typed and autocompleted with no separate declaration file. Replacing the object instead of mutating it drops them from the union.
 
 ## Locale keys
 
