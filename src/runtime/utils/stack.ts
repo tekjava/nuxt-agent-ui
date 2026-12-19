@@ -11,7 +11,8 @@ export interface StackFrame {
   line?: number
   column?: number
   /**
-   * Whether the frame belongs to a dependency or to the runtime, not to the code of the app.
+   * Whether the frame belongs to a dependency or to the runtime, not to the code of the app:
+   * it mentions `node_modules`, `node:`, `ext:` or a path that starts with `internal/`, or it has no file, as `(<anonymous>)`, `(native)` and `(index 0)`.
    */
   internal?: boolean
 }
@@ -23,7 +24,15 @@ export interface StackFrame {
 export const MAX_FRAME_LENGTH = 2000
 export const MAX_FRAMES = 1000
 
-const INTERNAL = /node_modules|\bnode:/
+// Dependencies, and the runtime itself: Node (`node:`, and `internal/` before Node 16) and Deno (`ext:`)
+const INTERNAL = /node_modules|\bnode:|\bext:|\(internal\/|^at internal\//
+// A frame with no file is the runtime's: `(<anonymous>)`, `(native)` and `(index 0)` of `Promise.all`
+const NO_FILE = /\((?:<anonymous>|native|index \d+)\)$/
+
+// Both patterns are alternations of fixed text with no nested repeat, read over a line that is already cut to the limit
+function isInternal(text: string) {
+  return INTERNAL.test(text) || NO_FILE.test(text)
+}
 
 function isDigits(text: string) {
   if (!text.length) return false
@@ -57,11 +66,11 @@ function parseFrame(line: string): StackFrame {
   if (line.length > MAX_FRAME_LENGTH) {
     const text = `${line.slice(0, MAX_FRAME_LENGTH)}...`
 
-    return { text, internal: INTERNAL.test(text) }
+    return { text, internal: isInternal(text) }
   }
 
   const text = line
-  const internal = INTERNAL.test(text)
+  const internal = isInternal(text)
 
   if (!text.startsWith('at ')) return { text, internal }
 

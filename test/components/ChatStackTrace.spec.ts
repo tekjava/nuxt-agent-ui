@@ -114,10 +114,22 @@ describe('ChatStackTrace', () => {
     })
 
     it('shows a frame with no function name as its place, and one it cannot read as its text', async () => {
-      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at file:///app/server.mjs:12:7\n    at async Promise.all (index 0)' } })
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at file:///app/server.mjs:12:7\n    Caused by: Error: y' } })
 
-      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['file:///app/server.mjs:12', 'at async Promise.all (index 0)'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['file:///app/server.mjs:12', 'Caused by: Error: y'])
       expect(wrapper.html()).not.toContain('undefined')
+    })
+
+    it('folds the frames of the runtime in with the internal ones, and does not ask frameTo for them', async () => {
+      const asked: string[] = []
+      const stack = 'Error: x\n    at main (src/main.ts:1:1)\n    at Array.map (<anonymous>)\n    at async Promise.all (index 0)\n    at tick (internal/process/task_queues.js:93:5)'
+      const frameTo = (frame: { text: string }) => void asked.push(frame.text)
+      const wrapper = await mountSuspended(ChatStackTrace, { props: { stack, frameTo } })
+
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['main in src/main.ts:1'])
+      expect(wrapper.find('[data-slot="internal"] [data-slot="label"]').text()).toBe('3 framework frames')
+      expect(wrapper.findAll('[data-slot="internalFrame"]').map(frame => frame.text())).toEqual(['at Array.map (<anonymous>)', 'at async Promise.all (index 0)', 'at tick (internal/process/task_queues.js:93:5)'])
+      expect(asked).toEqual(['at main (src/main.ts:1:1)'])
     })
 
     it('folds the internal frames into one closed line that counts them', async () => {

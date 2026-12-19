@@ -20,6 +20,35 @@ describe('parseStack', () => {
     expect(parseStack(stack).frames.map(frame => frame.internal)).toEqual([false, false, true, true])
   })
 
+  it.each([
+    'at Array.map (<anonymous>)',
+    'at JSON.parse (<anonymous>)',
+    'at new Promise (<anonymous>)',
+    'at async Promise.all (index 0)',
+    'at async Promise.all (index 12)',
+    'at Array.forEach (native)',
+    'at processTicksAndRejections (internal/process/task_queues.js:93:5)',
+    'at internal/main/run_main_module.js:17:47',
+    'at Object.op_read (ext:core/01_core.js:254:13)',
+    'at ext:deno_web/02_timers.js:38:11',
+    'at Module._compile (node:internal/modules/cjs/loader:1554:14)',
+    'at run (/app/node_modules/tsx/dist/register.cjs:3:1104)'
+  ])('marks a frame of the runtime as internal: %s', (line) => {
+    expect(parseStack(`Error: x\n    ${line}`).frames[0]).toMatchObject({ text: line, internal: true })
+  })
+
+  it.each([
+    'at seedUsers (prisma/seed.ts:27:34)',
+    'at render (src/internal/render.ts:3:1)',
+    'at next (src/index 0.ts:3:1)',
+    'at native (src/native.ts:3:1)',
+    'at text (src/text:1:1)',
+    'at eval (<anonymous>:1:26)',
+    'at file:///app/internal/server.mjs:12:7'
+  ])('leaves a frame of the app as it is: %s', (line) => {
+    expect(parseStack(`Error: x\n    ${line}`).frames[0]).toMatchObject({ text: line, internal: false })
+  })
+
   it('reads a frame with no function name', () => {
     expect(parseStack('Error: x\n    at file:///app/server.mjs:12:7').frames[0]).toEqual({ text: 'at file:///app/server.mjs:12:7', file: 'file:///app/server.mjs', line: 12, column: 7, internal: false })
   })
@@ -44,7 +73,7 @@ describe('parseStack', () => {
   it('keeps a line it cannot read as a frame with only its text', () => {
     const { frames } = parseStack('Error: x\n    at async Promise.all (index 0)\n    at main (a.ts:1:1)\nCaused by: Error: y')
 
-    expect(frames[0]).toEqual({ text: 'at async Promise.all (index 0)', internal: false })
+    expect(frames[0]).toEqual({ text: 'at async Promise.all (index 0)', internal: true })
     expect(frames[2]).toEqual({ text: 'Caused by: Error: y', internal: false })
   })
 
