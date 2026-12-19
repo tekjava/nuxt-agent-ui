@@ -392,7 +392,7 @@ const approved = ref<boolean>()
       :approved="approved"
       @respond="approved = $event"
     >
-      $ rm -rf dist
+      <span>$ rm -rf dist</span>
     </UChatConfirmation>
   </UChatTrace>
 </template>
