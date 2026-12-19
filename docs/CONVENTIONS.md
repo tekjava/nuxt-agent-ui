@@ -202,9 +202,9 @@ Reused from Nuxt UI by all four: `ChatShimmer` (through the line), `Icon`, `Link
 | Title | the goal, plus "2 of 4 done" | "2 to do", "1 completed" | what it is doing, then what it did | "Ran the research agent" | "Ran pnpm build" |
 | Starts open | yes | To do yes, Completed no | while running, closing after it | yes | once output arrives, closing after the command |
 | A row still running when the chat stops | shown as pending | shown as pending | shown as failed | the caller sets `error` | the caller sets `error` |
+| Per reply | one | one | one or more | one or more | one or more |
 
 The stopped row rule is ours in both cases, not the source's. Plan and Queue have a pending state, so a step that stopped before it finished goes back to pending. Task has no pending state, so a stopped step can only read as done or failed, and it shows as failed.
-| Per reply | one | one | one or more | one or more | one or more |
 
 Task and Terminal open themselves while work runs (`open ?? running` in the source). That logic is one shared composable, `src/runtime/composables/useAutoOpen.ts`, and both components expose it under the prop names and meanings of Nuxt UI's `ChatReasoning` 4.13.3, read from `dist/runtime/components/ChatReasoning.vue`:
 
