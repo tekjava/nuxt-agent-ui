@@ -27,26 +27,89 @@ const timing: ChatQuestionnaireQuestion = {
   options: ['Start now', 'Next cycle', 'Add it to the backlog']
 }
 
-const questions = [approach, context]
+// One questionnaire, as an AI SDK tool part would carry it: the questions, then the output
+function example(questions: ChatQuestionnaireQuestion[]) {
+  return reactive({
+    questions,
+    answers: {} as ChatQuestionnaireAnswers,
+    loading: false,
+    answered: false,
+    dismissed: false,
+    sent: undefined as string | undefined
+  })
+}
 
-// Replay: the questions stream in, the script answers, and the form locks. The same for the buttons
-type Scripted = { questions: ChatQuestionnaireQuestion[], answers: ChatQuestionnaireAnswers, loading: boolean, answered: boolean }
+type Example = ReturnType<typeof example>
+
+function send(target: Example, answers: ChatQuestionnaireAnswers) {
+  target.answers = answers
+  target.answered = true
+  target.sent = JSON.stringify({ answers })
+}
+
+function dismiss(target: Example) {
+  target.dismissed = true
+  target.sent = JSON.stringify({ dismissed: true })
+}
+
+// What binds an example to the component: its state in, the reader's answer out
+function bind(target: Example) {
+  return {
+    'questions': target.questions,
+    'modelValue': target.answers,
+    'loading': target.loading,
+    'answered': target.answered,
+    'dismissed': target.dismissed,
+    'onUpdate:modelValue': (answers: ChatQuestionnaireAnswers) => {
+      target.answers = answers
+    },
+    'onSubmit': (answers: ChatQuestionnaireAnswers) => send(target, answers),
+    'onDismiss': () => dismiss(target)
+  }
+}
+
+const all = [approach, context]
+
+const scripted = { form: example(all), buttons: example([timing]) }
+const examples = {
+  form: example(all),
+  buttons: example([timing]),
+  optional: example([{ ...timing, required: false, description: 'Optional: send with nothing chosen for an empty answer.' }]),
+  slot: example([timing]),
+  retry: example([timing])
+}
 
 const formAnswers: ChatQuestionnaireAnswers = { approach: 'Refactor one module at a time', context: ['source', 'tests'] }
 const buttonAnswers: ChatQuestionnaireAnswers = { timing: 'Next cycle' }
 
-const form = reactive<Scripted>({ questions, answers: formAnswers, loading: false, answered: true })
-const buttons = reactive<Scripted>({ questions: [timing], answers: buttonAnswers, loading: false, answered: true })
+send(scripted.form, formAnswers)
+send(scripted.buttons, buttonAnswers)
+
+// The failed example: the first answer is lost, and Try again asks anew
+const failed = ref(true)
+examples.retry.answers = { timing: 'Start now' }
+
+function retry() {
+  failed.value = false
+  Object.assign(examples.retry, example([timing]))
+}
+
 const replaying = ref(false)
 
 let timers: ReturnType<typeof setTimeout>[] = []
 
+// Replay: the questions stream in and the script answers, unless the reader answered first
 function replay() {
   timers.forEach(clearTimeout)
   replaying.value = true
 
-  Object.assign(form, { questions: [], answers: {}, loading: true, answered: false })
-  Object.assign(buttons, { questions: [], answers: {}, loading: true, answered: false })
+  Object.assign(scripted.form, example([]), { loading: true })
+  Object.assign(scripted.buttons, example([]), { loading: true })
+
+  const { form, buttons } = scripted
+  const unless = (target: Example, run: () => void) => () => {
+    if (!target.answered && !target.dismissed) run()
+  }
 
   const steps: [number, () => void][] = [
     [500, () => {
@@ -54,25 +117,24 @@ function replay() {
       buttons.questions = [timing]
     }],
     [1000, () => {
-      form.questions = questions
+      form.questions = all
     }],
     [1400, () => {
       form.loading = false
       buttons.loading = false
     }],
-    [2400, () => {
+    [2600, unless(form, () => {
       form.answers = { approach: 'Refactor one module at a time' }
-    }],
-    [3000, () => {
+    })],
+    [3200, unless(form, () => {
       form.answers = { ...form.answers, context: ['source'] }
-    }],
-    [3400, () => {
+    })],
+    [3600, unless(form, () => {
       form.answers = formAnswers
-    }],
-    [4200, () => {
-      form.answered = true
-      buttons.answers = buttonAnswers
-      buttons.answered = true
+    })],
+    [4400, () => {
+      unless(form, () => send(form, formAnswers))()
+      unless(buttons, () => send(buttons, buttonAnswers))()
       replaying.value = false
     }]
   ]
@@ -80,30 +142,16 @@ function replay() {
   timers = steps.map(([delay, run]) => setTimeout(run, delay))
 }
 
-// Try it: the reader answers
-const live = reactive({ answers: {} as ChatQuestionnaireAnswers, answered: false, dismissed: false })
-const liveButtons = reactive({ answers: {} as ChatQuestionnaireAnswers, answered: false })
-
-// One example that the reader answers: what it holds and what it sent
-function example() {
-  return reactive({ answers: {} as ChatQuestionnaireAnswers, answered: false, dismissed: false, sent: undefined as ChatQuestionnaireAnswers | undefined })
-}
-
-type Example = ReturnType<typeof example>
-
-function send(target: Example, answers: ChatQuestionnaireAnswers) {
-  target.sent = answers
-  target.answered = true
-}
-
-const optional = example()
-
 function reset() {
-  Object.assign(optional, example())
+  for (const target of Object.values(examples)) {
+    Object.assign(target, example(target.questions))
+  }
 
-  Object.assign(live, { answers: {}, answered: false, dismissed: false })
-  Object.assign(liveButtons, { answers: {}, answered: false })
+  failed.value = true
+  examples.retry.answers = { timing: 'Start now' }
 }
+
+const isAnswered = computed(() => !failed.value || Object.values(examples).some(target => target.answered || target.dismissed))
 
 onBeforeUnmount(() => timers.forEach(clearTimeout))
 </script>
@@ -112,10 +160,17 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatQuestionnaire"
-      description="Questions with options, answered once and then locked. Both panels render the same markup, one forced light and one forced dark."
+      description="Questions with options, answered once and then locked. Both panels render the same markup, one forced light and one forced dark. Every example answers to its controls unless it says it is static."
       class="py-0 pb-6"
     >
       <template #links>
+        <UButton
+          label="Reset answers"
+          color="neutral"
+          variant="subtle"
+          :disabled="!isAnswered"
+          @click="reset"
+        />
         <UButton
           label="Replay"
           icon="i-lucide-rotate-ccw"
@@ -128,91 +183,74 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
     </UPageHeader>
 
     <ThemePanels>
-      <ExampleBlock title="Replay: the questions stream in, are answered, and lock with the answers marked">
-        <UChatQuestionnaire
-          :questions="form.questions"
-          :model-value="form.answers"
-          :loading="form.loading"
-          :answered="form.answered"
-          class="max-w-sm"
-        />
+      <ExampleBlock title="Replay: the questions stream in, are answered, and lock with the answers marked. Answer first if you are faster">
+        <UChatQuestionnaire v-bind="bind(scripted.form)" class="max-w-sm" />
       </ExampleBlock>
 
       <ExampleBlock title="Replay, buttons: one single choice question, answered with one click">
-        <UChatQuestionnaire
-          variant="buttons"
-          :questions="buttons.questions"
-          :model-value="buttons.answers"
-          :loading="buttons.loading"
-          :answered="buttons.answered"
-          class="max-w-sm"
-        />
+        <UChatQuestionnaire variant="buttons" v-bind="bind(scripted.buttons)" class="max-w-sm" />
       </ExampleBlock>
 
-      <ExampleBlock title="Try it: single choice, multiple choice and a free text option">
-        <UChatQuestionnaire
-          v-model="live.answers"
-          :questions="questions"
-          :answered="live.answered"
-          :dismissed="live.dismissed"
-          dismissible
-          class="max-w-sm"
-          @submit="live.answered = true"
-          @dismiss="live.dismissed = true"
-        />
-        <pre class="text-xs text-muted">{{ live.dismissed ? '{ dismissed: true }' : live.answers }}</pre>
+      <ExampleBlock title="Try it: single choice, multiple choice, a free text option and Skip">
+        <UChatQuestionnaire v-bind="bind(examples.form)" dismissible class="max-w-sm" />
+        <pre class="text-xs text-muted">{{ examples.form.sent ?? examples.form.answers }}</pre>
       </ExampleBlock>
 
       <ExampleBlock title="Try it, buttons: the click is the answer">
-        <UChatQuestionnaire
-          v-model="liveButtons.answers"
-          variant="buttons"
-          :questions="[timing]"
-          :answered="liveButtons.answered"
-          class="max-w-sm"
-          @submit="liveButtons.answered = true"
-        />
+        <UChatQuestionnaire variant="buttons" v-bind="bind(examples.buttons)" dismissible class="max-w-sm" />
+        <pre v-if="examples.buttons.sent" class="text-xs text-muted">{{ examples.buttons.sent }}</pre>
+      </ExampleBlock>
+
+      <ExampleBlock title="An optional question and a custom submit label">
+        <UChatQuestionnaire v-bind="bind(examples.optional)" submit-label="Send answer" class="max-w-sm" />
+        <pre v-if="examples.optional.sent" class="text-xs text-muted">{{ examples.optional.sent }}</pre>
+      </ExampleBlock>
+
+      <ExampleBlock title="Actions slot, with submit, dismiss and valid from the slot props">
+        <UChatQuestionnaire v-bind="bind(examples.slot)" class="max-w-sm">
+          <template #actions="{ submit, dismiss: skip, valid }">
+            <UButton
+              size="xs"
+              color="neutral"
+              variant="ghost"
+              label="Not now"
+              @click="skip"
+            />
+            <UButton
+              size="xs"
+              label="Send"
+              icon="i-lucide-send"
+              :disabled="!valid"
+              @click="submit"
+            />
+          </template>
+        </UChatQuestionnaire>
+        <pre v-if="examples.slot.sent" class="text-xs text-muted">{{ examples.slot.sent }}</pre>
+      </ExampleBlock>
+
+      <ExampleBlock title="The answer could not be sent: locked, until the app asks again">
+        <UChatQuestionnaire v-bind="bind(examples.retry)" :error="failed" class="max-w-sm" />
         <UButton
-          label="Reset both"
+          v-if="failed"
+          label="Try again"
           size="xs"
           color="neutral"
           variant="subtle"
           class="self-start"
-          @click="reset"
+          @click="retry"
         />
+        <pre v-else-if="examples.retry.sent" class="text-xs text-muted">{{ examples.retry.sent }}</pre>
       </ExampleBlock>
 
-      <ExampleBlock title="Answered with a typed answer, restored from the stored answers alone">
+      <ExampleBlock title="Answered with a typed answer, restored from the stored answers alone" static="already answered">
         <UChatQuestionnaire :questions="[approach]" :model-value="{ approach: 'Ask me before touching each file' }" answered class="max-w-sm" />
       </ExampleBlock>
 
-      <ExampleBlock title="Skipped">
+      <ExampleBlock title="Skipped" static="already skipped">
         <UChatQuestionnaire :questions="[timing]" dismissed class="max-w-sm" />
       </ExampleBlock>
 
-      <ExampleBlock title="The answer could not be sent">
-        <UChatQuestionnaire :questions="[timing]" :model-value="{ timing: 'Start now' }" error class="max-w-sm" />
-      </ExampleBlock>
-
-      <ExampleBlock title="An optional question, custom labels and the actions slot">
-        <UChatQuestionnaire
-          v-model="optional.answers"
-          :questions="[{ ...timing, required: false, description: 'Optional: send with nothing chosen for an empty answer.' }]"
-          :answered="optional.answered"
-          submit-label="Send answer"
-          class="max-w-sm"
-          @submit="send(optional, $event)"
-        />
-        <pre v-if="optional.sent" class="text-xs text-muted">submit: {{ optional.sent }}</pre>
-        <UChatQuestionnaire :questions="[timing]" class="max-w-sm">
-          <template #actions="{ submit, dismiss, valid }">
-            <UButton size="xs" color="neutral" variant="ghost" label="Not now" @click="dismiss" />
-            <UButton size="xs" label="Send" icon="i-lucide-send" :disabled="!valid" @click="submit" />
-          </template>
-        </UChatQuestionnaire>
-      </ExampleBlock>
-
-      <ExampleBlock title="Disabled">
+      <ExampleBlock title="Disabled" static="the controls and the buttons are disabled">
         <UChatQuestionnaire :questions="[timing]" disabled dismissible class="max-w-sm" />
       </ExampleBlock>
     </ThemePanels>

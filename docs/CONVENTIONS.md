@@ -714,7 +714,8 @@ No icon key is added by the batch.
 - **Questionnaire: `status` is a computed text.** Unlike Confirmation's it is not held back at mount, because `dismissedLabel` and `errorLabel` are visible text that an old message must show. A live region that is already filled when it mounts is not announced.
 - **Questionnaire: questions that stream in.** When the number of questions changes, the answers given so far are kept and the new question starts empty.
 - **Questionnaire: keyboard and pointer.** The form notes on `keydown` and `pointerdown` which of the two the reader last used, to decide whether choosing Other moves the focus. Tested in happy-dom with synthetic events only.
-- **Not reviewed in a browser.** The browser used for the Batch 1 review does not start in this environment without turning off its sandbox, which is not allowed here. Layout, focus ring and the live region were checked through the tests and the rendered markup only.
+- **Playground examples answer, or say they do not.** After the browser check, every example on the Confirmation and Questionnaire pages keeps local state and responds to its buttons and controls, the Replay examples included, where the reader can answer before the script does. An example that cannot respond, because it shows an answered, skipped, loading or disabled state, carries a "Static" badge with the reason, through the `static` prop of the playground's `ExampleBlock`. Each page has a Reset answers button.
+- **Browser review.** The agent that built the batch could not review it in a browser: the one used for the Batch 1 review does not start in that environment without turning off its sandbox, which is not allowed here. The review was done by hand afterwards and its findings are the entries above marked as changed, checked or decided after the browser check. The fixes themselves were verified through the tests and the server-rendered markup, not looked at again in a browser.
 
 ## Vue without Nuxt
 

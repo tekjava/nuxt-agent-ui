@@ -1,88 +1,105 @@
 <script setup lang="ts">
-// The states of an AI SDK tool part that asks for approval, in the order a chat goes through them
-type State = 'input-available' | 'approval-requested' | 'approval-responded' | 'output-available' | 'output-denied'
+// One request, as an AI SDK tool part would carry it: asked, answered, then run
+type Request = { asked: boolean, approved?: boolean, running: boolean }
 
-const command = 'rm -rf dist'
+const request = (asked = true): Request => reactive({ asked, approved: undefined, running: false })
 
-function lineProps(state: State, approved?: boolean) {
-  if (state === 'input-available') return { text: `Checking ${command}`, loading: true }
-  if (state === 'approval-requested') return { text: `Run ${command}?`, description: 'The command runs in this project.' }
-  if (state === 'output-denied' || approved === false) return { text: `Denied ${command}`, approved: false }
-  if (state === 'approval-responded') return { text: `Running ${command}`, approved: true, streaming: true }
+const timers = new Map<Request, ReturnType<typeof setTimeout>[]>()
 
-  return { text: `Ran ${command}`, approved: true }
+function later(target: Request, delay: number, run: () => void) {
+  timers.set(target, [...(timers.get(target) ?? []), setTimeout(run, delay)])
 }
 
-// Replay: the agent asks, the script answers after a moment, and the request locks
-const scripted = reactive({
-  approve: { state: 'output-available' as State, approved: true as boolean | undefined },
-  deny: { state: 'output-denied' as State, approved: false as boolean | undefined }
-})
-const replaying = ref(false)
-
-let timers: ReturnType<typeof setTimeout>[] = []
-
-function replay() {
-  timers.forEach(clearTimeout)
-  replaying.value = true
-
-  scripted.approve = { state: 'input-available', approved: undefined }
-  scripted.deny = { state: 'input-available', approved: undefined }
-
-  const steps: [number, () => void][] = [
-    [800, () => {
-      scripted.approve.state = 'approval-requested'
-      scripted.deny.state = 'approval-requested'
-    }],
-    [2800, () => {
-      scripted.approve = { state: 'approval-responded', approved: true }
-      scripted.deny = { state: 'output-denied', approved: false }
-    }],
-    [4300, () => {
-      scripted.approve.state = 'output-available'
-      replaying.value = false
-    }]
-  ]
-
-  timers = steps.map(([delay, run]) => setTimeout(run, delay))
+function cancel(target: Request) {
+  timers.get(target)?.forEach(clearTimeout)
+  timers.delete(target)
 }
 
-// Try it: the reader answers
-const live = reactive({ state: 'approval-requested' as State, approved: undefined as boolean | undefined })
-
-let liveTimer: ReturnType<typeof setTimeout> | undefined
-
-function respond(approved: boolean) {
-  live.approved = approved
-  live.state = approved ? 'approval-responded' : 'output-denied'
+// The reader's answer, or the script's. An approved tool runs for a moment
+function answer(target: Request, approved: boolean) {
+  cancel(target)
+  target.asked = true
+  target.approved = approved
+  target.running = approved
 
   if (approved) {
-    liveTimer = setTimeout(() => {
-      live.state = 'output-available'
-    }, 1500)
+    later(target, 1500, () => {
+      target.running = false
+    })
   }
 }
 
-function reset() {
-  clearTimeout(liveTimer)
-  live.state = 'approval-requested'
-  live.approved = undefined
+function lineProps(target: Request, subject: string, verbs = ['Run', 'Running', 'Ran']) {
+  if (!target.asked) return { text: `Checking ${subject}`, loading: true }
+  if (target.approved === undefined) return { text: `${verbs[0]} ${subject}?` }
+  if (!target.approved) return { text: `Denied ${subject}`, approved: false }
+  if (target.running) return { text: `${verbs[1]} ${subject}`, approved: true, streaming: true }
+
+  return { text: `${verbs[2]} ${subject}`, approved: true }
 }
 
-onBeforeUnmount(() => {
-  timers.forEach(clearTimeout)
-  clearTimeout(liveTimer)
-})
+const scripted = { approve: request(), deny: request() }
+const examples = {
+  live: request(),
+  bare: request(),
+  labels: request(),
+  actions: request(),
+  slot: request()
+}
+
+answer(scripted.approve, true)
+answer(scripted.deny, false)
+cancel(scripted.approve)
+scripted.approve.running = false
+
+const replaying = ref(false)
+
+// Replay: the agent asks, and the script answers after two seconds unless the reader was faster
+function replay() {
+  replaying.value = true
+
+  for (const [target, approved] of [[scripted.approve, true], [scripted.deny, false]] as const) {
+    cancel(target)
+    Object.assign(target, { asked: false, approved: undefined, running: false })
+
+    later(target, 800, () => {
+      target.asked = true
+    })
+    later(target, 2800, () => answer(target, approved))
+  }
+
+  setTimeout(() => {
+    replaying.value = false
+  }, 4400)
+}
+
+function reset() {
+  for (const target of Object.values(examples)) {
+    cancel(target)
+    Object.assign(target, { asked: true, approved: undefined, running: false })
+  }
+}
+
+const isAnswered = computed(() => Object.values(examples).some(target => target.approved !== undefined))
+
+onBeforeUnmount(() => [...timers.keys()].forEach(cancel))
 </script>
 
 <template>
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatConfirmation"
-      description="A yes or no the agent asks for before a tool runs. Both panels render the same markup, one forced light and one forced dark."
+      description="A yes or no the agent asks for before a tool runs. Both panels render the same markup, one forced light and one forced dark. Every example answers to its buttons unless it says it is static."
       class="py-0 pb-6"
     >
       <template #links>
+        <UButton
+          label="Reset answers"
+          color="neutral"
+          variant="subtle"
+          :disabled="!isAnswered"
+          @click="reset"
+        />
         <UButton
           label="Replay"
           icon="i-lucide-rotate-ccw"
@@ -95,68 +112,118 @@ onBeforeUnmount(() => {
     </UPageHeader>
 
     <ThemePanels>
-      <ExampleBlock title="Replay: asked, approved after two seconds, then a plain line">
+      <ExampleBlock title="Replay: asked, approved after two seconds, then a plain line. Answer first if you are faster">
         <UChatTrace class="max-w-sm">
           <UChatTraceLine text="Thought for 3 seconds" icon="i-lucide-brain" />
-          <UChatConfirmation icon="i-lucide-terminal" v-bind="lineProps(scripted.approve.state, scripted.approve.approved)">$ {{ command }}</UChatConfirmation>
+          <UChatConfirmation
+            icon="i-lucide-terminal"
+            description="The command runs in this project."
+            v-bind="lineProps(scripted.approve, 'rm -rf dist')"
+            @respond="answer(scripted.approve, $event)"
+          >
+            <span>$ rm -rf dist</span>
+          </UChatConfirmation>
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Replay: asked, then denied">
+      <ExampleBlock title="Replay: asked, then denied after two seconds">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation icon="i-lucide-terminal" v-bind="lineProps(scripted.deny.state, scripted.deny.approved)" />
+          <UChatConfirmation
+            icon="i-lucide-terminal"
+            description="The command runs in this project."
+            v-bind="lineProps(scripted.deny, 'git push --force')"
+            @respond="answer(scripted.deny, $event)"
+          />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Try it: answer, and the buttons are gone for good">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation icon="i-lucide-terminal" v-bind="lineProps(live.state, live.approved)" @respond="respond">$ {{ command }}</UChatConfirmation>
-        </UChatTrace>
-        <UButton
-          label="Reset"
-          size="xs"
-          color="neutral"
-          variant="subtle"
-          class="self-start"
-          :disabled="live.state === 'approval-requested'"
-          @click="reset"
-        />
-      </ExampleBlock>
-
-      <ExampleBlock title="Waiting, with no description and no detail">
-        <UChatTrace class="max-w-sm">
-          <UChatConfirmation text="Send the email to the team?" icon="i-lucide-mail" />
+          <UChatConfirmation
+            icon="i-lucide-terminal"
+            description="The command runs in this project."
+            v-bind="lineProps(examples.live, 'rm -rf dist')"
+            @respond="answer(examples.live, $event)"
+          >
+            <span>$ rm -rf dist</span>
+          </UChatConfirmation>
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Answered, denied and failed">
+      <ExampleBlock title="With no description and no detail">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation text="Ran rm -rf dist" icon="i-lucide-terminal" approved />
-          <UChatConfirmation text="Denied git push --force" icon="i-lucide-terminal" :approved="false">Not on the main branch.</UChatConfirmation>
-          <UChatConfirmation text="Failed to run pnpm deploy" icon="i-lucide-terminal" approved error>spawn pnpm ENOENT</UChatConfirmation>
+          <UChatConfirmation icon="i-lucide-mail" v-bind="lineProps(examples.bare, 'the email to the team', ['Send', 'Sending', 'Sent'])" @respond="answer(examples.bare, $event)" />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Decided by the server: loading, no buttons">
+      <ExampleBlock title="Custom labels">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation text="Checking rm -rf /tmp/cache" icon="i-lucide-terminal" loading />
+          <UChatConfirmation
+            icon="i-lucide-trash"
+            approve-label="Delete"
+            deny-label="Keep"
+            description="This cannot be undone."
+            v-bind="lineProps(examples.labels, '3 files', ['Delete', 'Deleting', 'Deleted'])"
+            @respond="answer(examples.labels, $event)"
+          />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Custom labels, custom actions and the actions slot">
+      <ExampleBlock title="Custom actions: each button brings its own click handler">
         <UChatTrace class="max-w-sm">
-          <UChatConfirmation text="Delete 3 files?" icon="i-lucide-trash" approve-label="Delete" deny-label="Keep" description="This cannot be undone." />
-          <UChatConfirmation text="Read ~/.gitconfig?" icon="i-lucide-file-text" :actions="[{ label: 'Always allow' }, { label: 'Allow once', color: 'neutral', variant: 'soft' }, { label: 'Deny', color: 'neutral', variant: 'ghost' }]" />
-          <UChatConfirmation text="Install lodash?" icon="i-lucide-package">
+          <UChatConfirmation
+            icon="i-lucide-file-text"
+            v-bind="lineProps(examples.actions, '~/.gitconfig', ['Read', 'Reading', 'Read'])"
+            :actions="[
+              { label: 'Always allow', onClick: () => answer(examples.actions, true) },
+              { label: 'Allow once', color: 'neutral', variant: 'soft', onClick: () => answer(examples.actions, true) },
+              { label: 'Deny', color: 'neutral', variant: 'ghost', onClick: () => answer(examples.actions, false) }
+            ]"
+          />
+        </UChatTrace>
+      </ExampleBlock>
+
+      <ExampleBlock title="Actions slot, with approve and deny from the slot props">
+        <UChatTrace class="max-w-sm">
+          <UChatConfirmation icon="i-lucide-package" v-bind="lineProps(examples.slot, 'lodash', ['Install', 'Installing', 'Installed'])" @respond="answer(examples.slot, $event)">
             <template #actions="{ approve, deny }">
-              <UButton size="xs" color="neutral" variant="outline" label="No" @click="deny" />
-              <UButton size="xs" label="Yes, install" icon="i-lucide-download" @click="approve" />
+              <UButton
+                size="xs"
+                color="neutral"
+                variant="outline"
+                label="No"
+                @click="deny"
+              />
+              <UButton
+                size="xs"
+                label="Yes, install"
+                icon="i-lucide-download"
+                @click="approve"
+              />
             </template>
           </UChatConfirmation>
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Disabled">
+      <ExampleBlock title="Answered, denied and failed" static="already answered, only the lines with a detail expand">
+        <UChatTrace class="max-w-sm">
+          <UChatConfirmation text="Ran rm -rf dist" icon="i-lucide-terminal" approved />
+          <UChatConfirmation text="Denied git push --force" icon="i-lucide-terminal" :approved="false">
+            <span>Not on the main branch.</span>
+          </UChatConfirmation>
+          <UChatConfirmation text="Failed to run pnpm deploy" icon="i-lucide-terminal" approved error>
+            <span>spawn pnpm ENOENT</span>
+          </UChatConfirmation>
+        </UChatTrace>
+      </ExampleBlock>
+
+      <ExampleBlock title="Decided by the server" static="loading, so there are no buttons">
+        <UChatTrace class="max-w-sm">
+          <UChatConfirmation text="Checking rm -rf /tmp/cache" icon="i-lucide-terminal" loading />
+        </UChatTrace>
+      </ExampleBlock>
+
+      <ExampleBlock title="Disabled" static="the buttons are disabled">
         <UChatTrace class="max-w-sm">
           <UChatConfirmation text="Run pnpm publish?" icon="i-lucide-terminal" disabled />
         </UChatTrace>
