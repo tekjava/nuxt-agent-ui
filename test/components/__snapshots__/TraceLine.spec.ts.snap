@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`TraceLine > renders with chevron leading and icon correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -13,7 +13,7 @@ exports[`TraceLine > renders with chevron leading and icon correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with chevron leading correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
@@ -25,7 +25,7 @@ exports[`TraceLine > renders with chevron leading correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with chevronIcon correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0">
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:arrow-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
@@ -46,7 +46,7 @@ exports[`TraceLine > renders with class correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with content and defaultOpen correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0">
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
@@ -58,7 +58,7 @@ exports[`TraceLine > renders with content and defaultOpen correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with content and disabled correctly 1`] = `
-"<div data-state="closed" data-disabled="" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-disabled="" disabled="" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0">
+"<div data-state="closed" data-disabled="" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-disabled="" disabled="" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
@@ -70,7 +70,7 @@ exports[`TraceLine > renders with content and disabled correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with content and status error correctly 1`] = `
-"<div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors hover:text-error disabled:hover:text-error" aria-controls="reka-collapsible-content-v-0-0-0">
+"<div data-state="closed" data-slot="root" data-status="error" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors hover:text-error disabled:hover:text-error">
     <!--v-if--><span data-slot="title" class="min-w-0 truncate">Failed to run pnpm lint<!--v-if--></span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
@@ -82,7 +82,7 @@ exports[`TraceLine > renders with content and status error correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with content correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0">
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
@@ -94,7 +94,7 @@ exports[`TraceLine > renders with content correctly 1`] = `
 `;
 
 exports[`TraceLine > renders with default slot correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors" aria-controls="reka-collapsible-content-v-0-0-0">
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
     <!--v-if--><span data-slot="title" class="min-w-0 truncate">Ran pnpm install<!--v-if--></span>
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span>
