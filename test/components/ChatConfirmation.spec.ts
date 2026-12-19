@@ -160,6 +160,53 @@ describe('ChatConfirmation', () => {
     expect(wrapper.text().split(text).length - 1).toBe(1)
   })
 
+  it.each([
+    ['disabled', { disabled: true }],
+    ['approved', { approved: true }],
+    ['denied', { approved: false }],
+    ['loading', { loading: true }],
+    ['failed', { error: true }]
+  ])('does not emit from the approve and deny of the actions slot when %s', async (_name, state) => {
+    let given: { approve: () => void, deny: () => void } | undefined
+
+    const wrapper = await mountSuspended(ChatConfirmation, {
+      props,
+      slots: {
+        actions: (slotProps: { approve: () => void, deny: () => void }) => {
+          given = slotProps
+
+          return h('button', { type: 'button' }, 'Yes')
+        }
+      }
+    })
+
+    await wrapper.setProps(state)
+
+    given!.approve()
+    given!.deny()
+
+    expect(wrapper.emitted('respond')).toBeUndefined()
+  })
+
+  it('emits from the approve and deny of the actions slot while it waits', async () => {
+    const wrapper = await mountSuspended(ChatConfirmation, {
+      props,
+      slots: { actions: ({ approve, deny }: { approve: () => void, deny: () => void }) => [h('button', { type: 'button', onClick: deny }, 'No'), h('button', { type: 'button', onClick: approve }, 'Yes')] }
+    })
+    const buttons = wrapper.findAll('[data-slot="actions"] button')
+
+    await buttons[0]!.trigger('click')
+    await buttons[1]!.trigger('click')
+
+    expect(wrapper.emitted('respond')).toEqual([[false], [true]])
+  })
+
+  it('shows Approve and Deny when actions is an empty list', async () => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, actions: [] } })
+
+    expect(wrapper.findAll('[data-slot="actions"] button').map(button => button.text())).toEqual(['Approve', 'Deny'])
+  })
+
   it('does not color a denial as an error and keeps the icon', async () => {
     const wrapper = await mountSuspended(ChatConfirmation, { props: { text: 'Denied rm -rf dist', icon: 'i-lucide-terminal', approved: false } })
 

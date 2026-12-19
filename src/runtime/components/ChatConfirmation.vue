@@ -90,16 +90,25 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatConfirmation
   waiting: isWaiting.value
 }))
 
-const approve = () => emits('respond', true)
-const deny = () => emits('respond', false)
+// The `actions` slot gets these too, so they hold the same rule as the buttons: one answer, and none while disabled
+function respond(approved: boolean) {
+  if (!isWaiting.value || props.disabled) return
+
+  emits('respond', approved)
+}
+
+const approve = () => respond(true)
+const deny = () => respond(false)
 
 const resolvedActions = computed<ButtonProps[] | undefined>(() => {
   if (!isWaiting.value) return undefined
 
-  const actions = props.actions ?? [
+  // An empty list would leave a prompt with no way to answer it, so it is taken as not set
+  const defaults: ButtonProps[] = [
     { label: props.approveLabel, onClick: approve },
     { label: props.denyLabel, color: 'neutral', variant: 'soft', onClick: deny }
   ]
+  const actions = props.actions?.length ? props.actions : defaults
 
   return props.disabled ? actions.map(action => ({ ...action, disabled: true })) : actions
 })
