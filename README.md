@@ -639,6 +639,23 @@ function complete(questions: Partial<ChatQuestionnaireQuestion>[] = []) {
 
 The part stays `input-available` until the reader answers, also after the chat has stopped streaming. That is a question still waiting, not a failure. A skipped questionnaire is sent as an output, `{ dismissed: true }`, and not as an error, so the model can act on it. Add `variant="buttons"` for the one click flow.
 
+### Confirmation and Questionnaire in one chat
+
+Each flow has its own `sendAutomaticallyWhen` helper, and a chat that uses both needs both. The AI SDK docs show each helper alone and never the two together. Neither covers the other's case: the tool call helper does not count an answered approval as complete, and the approval helper needs at least one answered approval. Combine them in one predicate:
+
+```ts
+import { useChat } from '@ai-sdk/vue'
+import { lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls } from 'ai'
+import type { UIMessage } from 'ai'
+
+const { messages, status, addToolOutput, addToolApprovalResponse } = useChat({
+  sendAutomaticallyWhen: ({ messages }: { messages: UIMessage[] }) =>
+    lastAssistantMessageIsCompleteWithToolCalls({ messages }) || lastAssistantMessageIsCompleteWithApprovalResponses({ messages })
+})
+```
+
+When the last step of a message holds both a question and an approval, the chat is sent only once both are answered: with one still waiting, neither helper returns true. This predicate is tested in `test/sendAutomaticallyWhen.spec.ts` against `ai` 7.1.15, with a message for each combination.
+
 ### With the AI SDK
 
 The AI SDK notes in this README target AI SDK v7. The part types, tool states and fields they read have the same names in v6, which Nuxt UI also accepts.
