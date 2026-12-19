@@ -84,7 +84,23 @@ function replay() {
 const live = reactive({ answers: {} as ChatQuestionnaireAnswers, answered: false, dismissed: false })
 const liveButtons = reactive({ answers: {} as ChatQuestionnaireAnswers, answered: false })
 
+// One example that the reader answers: what it holds and what it sent
+function example() {
+  return reactive({ answers: {} as ChatQuestionnaireAnswers, answered: false, dismissed: false, sent: undefined as ChatQuestionnaireAnswers | undefined })
+}
+
+type Example = ReturnType<typeof example>
+
+function send(target: Example, answers: ChatQuestionnaireAnswers) {
+  target.sent = answers
+  target.answered = true
+}
+
+const optional = example()
+
 function reset() {
+  Object.assign(optional, example())
+
   Object.assign(live, { answers: {}, answered: false, dismissed: false })
   Object.assign(liveButtons, { answers: {}, answered: false })
 }
@@ -180,10 +196,14 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
 
       <ExampleBlock title="An optional question, custom labels and the actions slot">
         <UChatQuestionnaire
-          :questions="[{ ...timing, required: false, description: 'Optional.' }]"
+          v-model="optional.answers"
+          :questions="[{ ...timing, required: false, description: 'Optional: send with nothing chosen for an empty answer.' }]"
+          :answered="optional.answered"
           submit-label="Send answer"
           class="max-w-sm"
+          @submit="send(optional, $event)"
         />
+        <pre v-if="optional.sent" class="text-xs text-muted">submit: {{ optional.sent }}</pre>
         <UChatQuestionnaire :questions="[timing]" class="max-w-sm">
           <template #actions="{ submit, dismiss, valid }">
             <UButton size="xs" color="neutral" variant="ghost" label="Not now" @click="dismiss" />

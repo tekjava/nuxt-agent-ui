@@ -101,6 +101,35 @@ describe('ChatQuestionnaire', () => {
     expect(wrapper.emitted('submit')).toEqual([[{ approach: 'Smallest safe change' }]])
   })
 
+  it('submits an empty answer when nothing is chosen and no question is required', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, required: false }, { ...multiple, required: false, other: true }] } })
+
+    expect(submitButton(wrapper).attributes('disabled')).toBeUndefined()
+
+    await wrapper.trigger('submit')
+
+    expect(wrapper.emitted('submit')).toEqual([[{}]])
+  })
+
+  it('leaves a question out of the answers when its choices are taken back', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...multiple, required: false, other: true }] } })
+
+    await checkboxes(wrapper)[0]!.trigger('click')
+    await checkboxes(wrapper)[0]!.trigger('click')
+    await otherInput(wrapper).setValue('  ')
+    await wrapper.trigger('submit')
+
+    expect(wrapper.emitted('submit')).toEqual([[{}]])
+  })
+
+  it('shows an empty answer as answered, with nothing marked', async () => {
+    const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [{ ...single, required: false }], modelValue: {}, answered: true } })
+
+    expect(checked(wrapper)).toEqual(['false', 'false', 'false'])
+    expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="status"]').text()).toBe('Answered')
+  })
+
   it('emits the answers on submit: a string for a single choice, an array in option order for a multiple choice', async () => {
     const wrapper = await mountSuspended(ChatQuestionnaire, { props: { questions: [single, multiple] } })
 

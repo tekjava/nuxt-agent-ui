@@ -518,7 +518,7 @@ A question is `{ name, text, description?, options, multiple?, other?, required?
 | `multiple: true` | `UCheckboxGroup` | An array, in the order of the options |
 | `other: true` | A last option, "Other", with a `UInput` under the group | The typed text, in place of an option, or last in the array |
 
-The answers are one object keyed by question `name`, bound with `v-model` and passed to the `submit` event. Typing in the input chooses the Other option. An empty text is not an answer. Submit is disabled until every question has an answer, except those with `required: false`. `dismissible` adds a Skip button, which emits `dismiss`.
+The answers are one object keyed by question `name`, bound with `v-model` and passed to the `submit` event. Typing in the input chooses the Other option. An empty text is not an answer. Submit is disabled until every question has an answer, except those with `required: false`. A question left without an answer is absent from the answers, so a form whose questions are all optional can be submitted with nothing chosen, and `submit` then carries `{}`. `dismissible` adds a Skip button, which emits `dismiss`.
 
 | State | Prop | What shows |
 | --- | --- | --- |
