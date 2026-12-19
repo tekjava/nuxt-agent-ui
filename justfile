@@ -15,7 +15,10 @@ typecheck:
 test:
     pnpm test
 
-check: prepare lint typecheck test
+build:
+    pnpm prepack
+
+check: prepare lint typecheck test build
 
 dev:
     pnpm dev
