@@ -18,5 +18,11 @@
       icon="i-lucide-list-todo"
       to="/chat-queue"
     />
+    <UPageCard
+      title="ChatTask"
+      description="The steps the agent takes, as it takes them."
+      icon="i-lucide-circle-check"
+      to="/chat-task"
+    />
   </UPageGrid>
 </template>

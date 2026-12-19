@@ -1,0 +1,260 @@
+import { afterEach, describe, it, expect, vi } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import ChatTask from '../../src/runtime/components/ChatTask.vue'
+import type { ChatTaskStep } from '../../src/runtime/components/ChatTask.vue'
+import { iconName, renderEach } from '../component-render'
+
+describe('ChatTask', () => {
+  const done: ChatTaskStep[] = [
+    { text: 'Searched for generateMetadata' },
+    { text: 'Read app/layout.tsx', icon: 'i-lucide-file-text', suffix: '48 lines' },
+    { text: 'Read app/page.tsx', to: '/files/app/page.tsx' }
+  ]
+
+  const running: ChatTaskStep[] = [
+    { text: 'Searched for generateMetadata', status: 'done' },
+    { text: 'Reading app/layout.tsx', status: 'running' }
+  ]
+
+  const failed: ChatTaskStep[] = [
+    { text: 'Edited app/layout.tsx', status: 'done' },
+    { text: 'Failed to edit app/page.tsx', status: 'error' }
+  ]
+
+  const props = {
+    text: 'Found the project files',
+    steps: done
+  }
+
+  const state = (wrapper: { find: (selector: string) => { attributes: (key: string) => string | undefined } }) => wrapper.find('[data-slot="root"]').attributes('data-state')
+  const icon = (wrapper: Parameters<typeof iconName>[0]) => iconName(wrapper, '[data-slot="trigger"] [data-slot="leadingIcon"]')
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  renderEach(ChatTask, [
+    // Props
+    ['with text and steps', { props }],
+    ['with suffix', { props: { ...props, suffix: '12s' } }],
+    ['with defaultOpen', { props: { ...props, defaultOpen: true } }],
+    ['with a running step while streaming', { props: { text: 'Finding the project files', steps: running, streaming: true } }],
+    ['with a running step after streaming stopped', { props: { text: 'Finding the project files', steps: running, defaultOpen: true } }],
+    ['with a failed step', { props: { text: 'Failed to update the page metadata', steps: failed, defaultOpen: true } }],
+    ['with autoOpen false', { props: { text: 'Finding the project files', steps: running, streaming: true, autoOpen: false } }],
+    ['with icon', { props: { ...props, icon: 'i-lucide-folder-search' } }],
+    ['with loadingIcon', { props: { text: 'Finding the project files', steps: running, streaming: true, loadingIcon: 'i-lucide-loader' } }],
+    ['with errorIcon', { props: { text: 'Failed to update the page metadata', steps: failed, defaultOpen: true, errorIcon: 'i-lucide-circle-alert' } }],
+    ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
+    ['without steps', { props: { text: props.text } }],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, defaultOpen: true, ui: { steps: 'gap-1', step: 'ps-1' } } }]
+  ])
+
+  it('lists one line per step', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { ...props, defaultOpen: true } })
+
+    expect(wrapper.findAll('[data-slot="step"]').map(step => step.find('[data-slot="label"]').text())).toEqual(done.map(step => step.text))
+  })
+
+  it('renders a step with to as a link and passes its icon and suffix', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { ...props, defaultOpen: true } })
+    const steps = wrapper.findAll('[data-slot="step"]')
+
+    expect(steps[2]!.find('[data-slot="trigger"]').element.tagName).toBe('A')
+    expect(steps[2]!.find('[data-slot="trigger"]').attributes('href')).toBe('/files/app/page.tsx')
+    expect(iconName(steps[1]!, '[data-slot="leadingIcon"]')).toBe('i-lucide-file-text')
+    expect(steps[1]!.find('[data-slot="suffix"]').text()).toBe('48 lines')
+    expect(steps[0]!.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+  })
+
+  it('is done and closed when every step is done', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(icon(wrapper)).toBe('i-lucide-circle-check')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('text-error')
+    expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
+  })
+
+  it('is running while a step runs and the task streams', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+    const leading = wrapper.find('[data-slot="trigger"] [data-slot="leadingIcon"]')
+
+    expect(icon(wrapper)).toBe('i-lucide-loader-circle')
+    expect(leading.classes()).toContain('animate-spin')
+    expect(wrapper.find('[data-slot="trigger"] [data-slot="base"]').text()).toBe('Finding the project files')
+    expect(wrapper.find('[data-slot="step"] [data-slot="base"]').text()).toBe('Reading app/layout.tsx')
+  })
+
+  it('shows a step left running as failed once streaming stopped', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    await wrapper.setProps({ streaming: false })
+
+    const step = wrapper.findAll('[data-slot="step"]')[1]!
+
+    expect(icon(wrapper)).toBe('i-lucide-circle-x')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
+    expect(step.find('[data-slot="trigger"]').classes()).toContain('text-error')
+    expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
+  })
+
+  it('lets a failed step win over a running one', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Updating the page metadata', steps: [...failed, ...running], streaming: true } })
+
+    expect(icon(wrapper)).toBe('i-lucide-circle-x')
+    expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
+    expect(wrapper.find('[data-slot="trigger"]').find('[data-slot="base"]').exists()).toBe(false)
+    expect(wrapper.findAll('[data-slot="step"]')[3]!.find('[data-slot="base"]').exists()).toBe(true)
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('opens when a step starts running and emits update:open', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: [], streaming: true } })
+
+    expect(state(wrapper)).toBe('closed')
+
+    await wrapper.setProps({ steps: running })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('starts open when mounted while running', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('does not open by itself with autoOpen false', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true, autoOpen: false } })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('closes after autoCloseDelay once the work ends', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ text: 'Found the project files', steps: done })
+
+    vi.advanceTimersByTime(499)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+
+    vi.advanceTimersByTime(1)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
+  })
+
+  it('waits for a custom autoCloseDelay', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true, autoCloseDelay: 2000 } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ steps: done })
+
+    vi.advanceTimersByTime(1999)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+
+    vi.advanceTimersByTime(1)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('closed')
+  })
+
+  it('stays open with autoCloseDelay 0', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true, autoCloseDelay: 0 } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ steps: done })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('does not close by itself when the reader toggled it while it ran', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+
+    await wrapper.setProps({ steps: done })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('cancels a waiting close when the work starts again', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    vi.useFakeTimers()
+
+    await wrapper.setProps({ steps: done })
+    vi.advanceTimersByTime(300)
+    await wrapper.setProps({ steps: [...done, { text: 'Reading app/robots.ts', status: 'running' as const }] })
+
+    vi.advanceTimersByTime(5000)
+    await wrapper.vm.$nextTick()
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('starts as defaultOpen says when it is not running', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { ...props, defaultOpen: true } })
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('toggles on click and emits update:open', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props })
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+
+    expect(state(wrapper)).toBe('open')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('is controlled by the open prop', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true, open: false } })
+
+    expect(state(wrapper)).toBe('closed')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+
+    await wrapper.setProps({ open: true })
+
+    expect(state(wrapper)).toBe('open')
+  })
+
+  it('is a plain line without steps', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: props.text } })
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="steps"]').exists()).toBe(false)
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: running, streaming: true } })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})

@@ -18,6 +18,7 @@ Early and unreleased. The package is not on npm yet, so install it from a tarbal
 | `UChatTrace`, `UChatTraceLine` | Available |
 | `UChatPlan` | Available |
 | `UChatQueue` | Available |
+| `UChatTask` | Available |
 
 ## Install
 
@@ -249,6 +250,36 @@ const todos = message.parts
   .filter(part => part.type === 'tool-writeTodos' && part.state !== 'input-streaming')
   .at(-1)?.input?.todos
 ```
+
+### Task
+
+`UChatTask` is a piece of work whose steps appear as the agent takes them. Use `UChatPlan` when the agent decides every step before it starts, and `UChatTask` when each step is only known once the last one is done: a task has no pending steps and no progress count.
+
+```vue
+<script setup lang="ts">
+import type { ChatTaskStep } from 'nuxt-agent-ui'
+
+const steps: ChatTaskStep[] = [
+  { text: 'Searched for generateMetadata' },
+  { text: 'Read app/layout.tsx', icon: 'i-lucide-file-text' },
+  { text: 'Reading app/page.tsx', status: 'running' }
+]
+</script>
+
+<template>
+  <UChatTrace>
+    <UChatTask text="Finding the project files" :steps="steps" streaming />
+  </UChatTrace>
+</template>
+```
+
+The task takes its state from its steps. While a step is `running` it shows the loading icon and shimmers. When a step is `error` it shows the error icon and color. Otherwise it is done. A step is `done` unless it says otherwise, and can carry an `icon`, a `suffix` and a `to` link. Pass `streaming` while the agent is still working: once it is false, a step still marked `running` is shown as failed, because a task has no pending state to fall back to.
+
+Write `text` in the present tense while the task runs and in the past tense once it is done: "Finding the project files", then "Found the project files".
+
+A task opens when it starts running and closes half a second after it is done, unless the reader toggled it meanwhile. These are the `auto-open` (default `true`) and `auto-close-delay` (default `500`, `0` to keep it open) props, with the same meaning as on Nuxt UI's `UChatReasoning`. `default-open`, `open` and `update:open` work as on a trace line.
+
+With the AI SDK, stream each task as a data part with its own `id`, for example `{ type: 'data-task', id: 'update', data: { text, steps } }`. Writing the part again with one more step updates the task in place.
 
 ### With the AI SDK
 

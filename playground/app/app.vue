@@ -2,7 +2,8 @@
 const items = [
   { label: 'ChatTrace', to: '/chat-trace' },
   { label: 'ChatPlan', to: '/chat-plan' },
-  { label: 'ChatQueue', to: '/chat-queue' }
+  { label: 'ChatQueue', to: '/chat-queue' },
+  { label: 'ChatTask', to: '/chat-task' }
 ]
 </script>
 

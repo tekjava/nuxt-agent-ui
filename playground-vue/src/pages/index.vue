@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { ChatPlanStep, ChatQueueItem } from 'nuxt-agent-ui'
+import type { ChatPlanStep, ChatQueueItem, ChatTaskStep } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -18,6 +18,9 @@ const steps = computed<ChatPlanStep[]>(() => titles.map((text, index) => ({
 })))
 
 const todos = computed<ChatQueueItem[]>(() => steps.value.map(({ text, status }) => ({ text, status: status === 'error' ? 'pending' : status })))
+
+// A task only lists the steps taken so far
+const taken = computed<ChatTaskStep[]>(() => steps.value.filter(step => step.status !== 'pending').map(({ text, status }) => ({ text, status: status === 'running' ? 'running' : 'done' })))
 
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -76,6 +79,12 @@ onBeforeUnmount(() => clearInterval(timer))
 
     <UPageCard title="ChatQueue" variant="subtle">
       <UChatQueue :items="todos" :streaming="streaming" default-open />
+    </UPageCard>
+
+    <UPageCard title="ChatTask" variant="subtle">
+      <UChatTrace>
+        <UChatTask :text="streaming ? 'Migrating the dialog' : 'Migrated the dialog'" :steps="taken" :streaming="streaming" />
+      </UChatTrace>
     </UPageCard>
   </div>
 </template>
