@@ -307,14 +307,14 @@ A piece of work whose steps appear as the agent takes them. The task's state com
 - **Icon keys added:** none. Reused: `success`, `loading`, `error`.
 - **English text:** none. The title is the caller's.
 
-AI SDK: stream each task as a data part with its own `id`, so writing it again with one more step updates it in place.
+AI SDK: stream each task as a data part with its own `id`, so writing it again with one more step updates it in place. The part's `data` uses the names of the component props, `{ text, steps: [{ text, status }] }`, as in the README, so it can be bound as it is.
 
 | `data-task` part | Props |
 | --- | --- |
-| `data.title` | `text` |
-| `data.steps[].title`, `.status` | `steps[].text`, `.status` |
+| `data.text` | `text` |
+| `data.steps[].text`, `.status` | `steps[].text`, `.status` |
 | `id` | `key` |
-| chat is streaming and this is the last message | `streaming` |
+| chat is streaming, this is the last message and this is its last `data-task` part | `streaming` |
 
 ### UChatSubagent
 
