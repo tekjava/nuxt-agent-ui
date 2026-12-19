@@ -2,15 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import TraceLine from '../../src/runtime/components/TraceLine.vue'
+import ChatTraceLine from '../../src/runtime/components/ChatTraceLine.vue'
 import { renderEach } from '../component-render'
 
-describe('TraceLine', () => {
+describe('ChatTraceLine', () => {
   const props = {
     title: 'Ran pnpm install'
   }
 
-  renderEach(TraceLine, [
+  renderEach(ChatTraceLine, [
     // Props
     ['with title', { props }],
     ['with description', { props: { ...props, description: '14s' } }],
@@ -42,7 +42,7 @@ describe('TraceLine', () => {
   ])
 
   it('is plain text and not a tab stop without content or link', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props })
+    const wrapper = await mountSuspended(ChatTraceLine, { props })
     const line = wrapper.find('[data-slot="line"]')
 
     expect(line.element.tagName).toBe('SPAN')
@@ -52,7 +52,7 @@ describe('TraceLine', () => {
   })
 
   it('becomes a button that expands when it has content', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s' } })
     const line = wrapper.find('[data-slot="line"]')
 
     expect(line.element.tagName).toBe('BUTTON')
@@ -68,13 +68,13 @@ describe('TraceLine', () => {
   })
 
   it('starts open with defaultOpen', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } })
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
   })
 
   it('is controlled by the open prop', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s', open: false } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', open: false } })
 
     await wrapper.find('[data-slot="line"]').trigger('click')
 
@@ -87,7 +87,7 @@ describe('TraceLine', () => {
   })
 
   it('does not expand when disabled', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s', disabled: true } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', disabled: true } })
 
     await wrapper.find('[data-slot="line"]').trigger('click')
 
@@ -98,7 +98,7 @@ describe('TraceLine', () => {
     const ready = ref(false)
     const Parent = defineComponent({
       setup() {
-        return () => h(TraceLine, props, ready.value ? { default: () => 'Output' } : {})
+        return () => h(ChatTraceLine, props, ready.value ? { default: () => 'Output' } : {})
       }
     })
 
@@ -113,7 +113,7 @@ describe('TraceLine', () => {
   })
 
   it('renders a link with to', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Read the pnpm docs', to: '/docs' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Read the pnpm docs', to: '/docs' } })
     const line = wrapper.find('[data-slot="line"]')
 
     expect(line.element.tagName).toBe('A')
@@ -122,7 +122,7 @@ describe('TraceLine', () => {
   })
 
   it('announces a link that opens in a new tab', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } })
 
     expect(wrapper.find('[data-slot="line"]').attributes('target')).toBe('_blank')
     expect(wrapper.find('[data-slot="external"]').text()).toBe('(opens in a new tab)')
@@ -131,13 +131,13 @@ describe('TraceLine', () => {
   })
 
   it('prefers the collapsible over the link when it has both', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { ...props, to: '/docs', content: 'Done in 2.1s' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, to: '/docs', content: 'Done in 2.1s' } })
 
     expect(wrapper.find('[data-slot="line"]').element.tagName).toBe('BUTTON')
   })
 
   it('exposes the status and shimmers the title only while running', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBe('running')
     expect(wrapper.find('[data-slot="title"] [data-slot="base"]').exists()).toBe(true)
@@ -150,18 +150,18 @@ describe('TraceLine', () => {
   })
 
   it('keeps the trailing chevron visible and swaps the icon for a leading chevron on hover', async () => {
-    const trailing = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s' } })
+    const trailing = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s' } })
 
     expect(trailing.find('[data-slot="chevronIcon"]').classes()).not.toContain('opacity-0')
 
-    const leading = await mountSuspended(TraceLine, { props: { ...props, content: 'Done in 2.1s', chevron: 'leading', icon: 'i-lucide-terminal' } })
+    const leading = await mountSuspended(ChatTraceLine, { props: { ...props, content: 'Done in 2.1s', chevron: 'leading', icon: 'i-lucide-terminal' } })
 
     expect(leading.find('[data-slot="leading"] [data-slot="chevronIcon"]').classes()).toContain('opacity-0')
     expect(leading.find('[data-slot="leadingIcon"]').classes()).toContain('group-hover:opacity-0')
   })
 
   it('shows a spinning loading icon while running without an icon', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm build', status: 'running' } })
     const icon = wrapper.find('[data-slot="leadingIcon"]')
 
     expect(icon.classes()).toContain('i-lucide:loader-circle')
@@ -173,14 +173,14 @@ describe('TraceLine', () => {
   })
 
   it('uses loadingIcon for the spinner', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm build', status: 'running', loadingIcon: 'i-lucide-loader' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm build', status: 'running', loadingIcon: 'i-lucide-loader' } })
 
     expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('i-lucide:loader')
     expect(wrapper.find('[data-slot="leadingIcon"]').classes()).toContain('animate-spin')
   })
 
   it('keeps an icon set by the user while running, without spinning it', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Running pnpm publish', status: 'running', icon: 'i-lucide-package' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Running pnpm publish', status: 'running', icon: 'i-lucide-package' } })
     const icon = wrapper.find('[data-slot="leadingIcon"]')
 
     expect(icon.classes()).toContain('i-lucide:package')
@@ -188,13 +188,13 @@ describe('TraceLine', () => {
   })
 
   it('does not show a loading icon for other statuses', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { title: 'Run pnpm test', status: 'pending' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { title: 'Run pnpm test', status: 'pending' } })
 
     expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
   })
 
   it('hides the leading icon from assistive tech', async () => {
-    const wrapper = await mountSuspended(TraceLine, { props: { ...props, icon: 'i-lucide-terminal' } })
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, icon: 'i-lucide-terminal' } })
 
     expect(wrapper.find('[data-slot="leading"]').attributes('aria-hidden')).toBe('true')
   })
@@ -204,7 +204,7 @@ describe('TraceLine', () => {
     ['collapsible', { props: { ...props, content: 'Done in 2.1s', defaultOpen: true } }],
     ['link', { props: { title: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }]
   ])('passes accessibility tests when %s', async (_name, options) => {
-    const wrapper = await mountSuspended(TraceLine, options)
+    const wrapper = await mountSuspended(ChatTraceLine, options)
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })

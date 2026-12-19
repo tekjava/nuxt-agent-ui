@@ -3,11 +3,11 @@ import type { CollapsibleRootProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps, LinkProps, ChatShimmerProps } from '@nuxt/ui'
-import theme from '#build/agent-ui/trace-line'
+import theme from '#build/agent-ui/chat-trace-line'
 
-type TraceLine = ComponentConfig<typeof theme, AppConfig, 'traceLine'>
+type ChatTraceLine = ComponentConfig<typeof theme, AppConfig, 'chatTraceLine'>
 
-export interface TraceLineProps extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'> {
+export interface ChatTraceLineProps extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'> {
   /**
    * One sentence that says what happened. It truncates on one line.
    */
@@ -36,7 +36,7 @@ export interface TraceLineProps extends Pick<CollapsibleRootProps, 'defaultOpen'
   /**
    * The state of the work the line reports. Leave empty for work that is done.
    */
-  status?: TraceLine['variants']['status']
+  status?: ChatTraceLine['variants']['status']
   /**
    * The detail text revealed when the line expands. Use the default slot for rich content.
    */
@@ -62,14 +62,14 @@ export interface TraceLineProps extends Pick<CollapsibleRootProps, 'defaultOpen'
    */
   shimmer?: Partial<Omit<ChatShimmerProps, 'text'>>
   class?: any
-  ui?: TraceLine['slots']
+  ui?: ChatTraceLine['slots']
 }
 
-export interface TraceLineEmits {
+export interface ChatTraceLineEmits {
   'update:open': [value: boolean]
 }
 
-export interface TraceLineSlots {
+export interface ChatTraceLineSlots {
   leading?(props?: {}): VNode[]
   title?(props?: {}): VNode[]
   description?(props?: {}): VNode[]
@@ -91,20 +91,20 @@ import UChatShimmer from '@nuxt/ui/components/ChatShimmer.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<TraceLineProps>(), {
+const _props = withDefaults(defineProps<ChatTraceLineProps>(), {
   open: undefined,
   chevron: 'trailing',
   unmountOnHide: false
 })
-const emits = defineEmits<TraceLineEmits>()
-const slots = defineSlots<TraceLineSlots>()
+const emits = defineEmits<ChatTraceLineEmits>()
+const slots = defineSlots<ChatTraceLineSlots>()
 
-const props = useComponentProps('traceLine', _props)
+const props = useComponentProps('chatTraceLine', _props)
 
-const appConfig = useAppConfig() as TraceLine['AppConfig']
+const appConfig = useAppConfig() as ChatTraceLine['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.traceLine || {}) })({
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTraceLine || {}) })({
   status: props.status,
   loading: isLoading.value,
   chevron: props.chevron

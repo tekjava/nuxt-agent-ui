@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import Plan from '../../src/runtime/components/Plan.vue'
-import type { PlanStep } from '../../src/runtime/components/Plan.vue'
+import ChatPlan from '../../src/runtime/components/ChatPlan.vue'
+import type { ChatPlanStep } from '../../src/runtime/components/ChatPlan.vue'
 import { renderEach } from '../component-render'
 
-describe('Plan', () => {
-  const steps: PlanStep[] = [
+describe('ChatPlan', () => {
+  const steps: ChatPlanStep[] = [
     { title: 'Install @base-ui/react', status: 'done' },
     { title: 'Replace the Radix imports', status: 'done' },
     { title: 'Rename asChild to render', status: 'running' },
@@ -18,7 +18,7 @@ describe('Plan', () => {
     steps
   }
 
-  renderEach(Plan, [
+  renderEach(ChatPlan, [
     // Props
     ['with title and steps', { props }],
     ['with streaming', { props: { ...props, streaming: true } }],
@@ -36,18 +36,18 @@ describe('Plan', () => {
     ['with title slot', { props, slots: { title: () => 'Custom title' } }],
     ['with description slot', { props, slots: { description: ({ done, total }: { done: number, total: number }) => `${done}/${total}` } }],
     ['with content slot', { props, slots: { content: () => 'Custom details' } }],
-    ['with step slot', { props, slots: { step: ({ step, index }: { step: PlanStep, index: number }) => `${index + 1}. ${step.title}` } }]
+    ['with step slot', { props, slots: { step: ({ step, index }: { step: ChatPlanStep, index: number }) => `${index + 1}. ${step.title}` } }]
   ])
 
   it('starts open and lists one line per step', async () => {
-    const wrapper = await mountSuspended(Plan, { props })
+    const wrapper = await mountSuspended(ChatPlan, { props })
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
     expect(wrapper.findAll('[data-slot="step"]')).toHaveLength(steps.length)
   })
 
   it('counts the steps that are done in the description', async () => {
-    const wrapper = await mountSuspended(Plan, { props })
+    const wrapper = await mountSuspended(ChatPlan, { props })
 
     expect(wrapper.find('[data-slot="description"]').text()).toBe('2 of 4 done')
 
@@ -57,13 +57,13 @@ describe('Plan', () => {
   })
 
   it('lets the description prop replace the count', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { ...props, description: 'Half way' } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, description: 'Half way' } })
 
     expect(wrapper.find('[data-slot="description"]').text()).toBe('Half way')
   })
 
   it('maps each step status to an icon and a line status', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { ...props, streaming: true } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true } })
     const lines = wrapper.findAll('[data-slot="step"]')
 
     expect(lines.map(line => line.attributes('data-step-status'))).toEqual(['done', 'done', 'running', 'pending'])
@@ -77,7 +77,7 @@ describe('Plan', () => {
   })
 
   it('renders a running step as pending when not streaming', async () => {
-    const wrapper = await mountSuspended(Plan, { props })
+    const wrapper = await mountSuspended(ChatPlan, { props })
     const step = wrapper.findAll('[data-slot="step"]')[2]!
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-status')).toBeUndefined()
@@ -91,7 +91,7 @@ describe('Plan', () => {
   })
 
   it('shows the running step again when streaming resumes', async () => {
-    const wrapper = await mountSuspended(Plan, { props })
+    const wrapper = await mountSuspended(ChatPlan, { props })
 
     await wrapper.setProps({ streaming: true })
 
@@ -105,7 +105,7 @@ describe('Plan', () => {
   })
 
   it('stops running once every step is done, even while streaming', async () => {
-    const wrapper = await mountSuspended(Plan, {
+    const wrapper = await mountSuspended(ChatPlan, {
       props: { ...props, streaming: true, steps: steps.map(step => ({ ...step, status: 'done' as const })) }
     })
 
@@ -113,7 +113,7 @@ describe('Plan', () => {
   })
 
   it('keeps the plan icon while running instead of the spinner', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { ...props, streaming: true } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true } })
     const icon = wrapper.find('[data-slot="line"] [data-slot="leadingIcon"]')
 
     expect(icon.classes()).toContain('i-lucide:route')
@@ -121,7 +121,7 @@ describe('Plan', () => {
   })
 
   it('renders the content above the steps', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { ...props, content: 'Move one component at a time.' } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, content: 'Move one component at a time.' } })
     const body = wrapper.find('[data-slot="body"]')
 
     expect(body.element.firstElementChild?.getAttribute('data-slot')).toBe('text')
@@ -130,14 +130,14 @@ describe('Plan', () => {
   })
 
   it('is a plain line without steps or content', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { title: props.title } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { title: props.title } })
 
     expect(wrapper.find('[data-slot="line"]').element.tagName).toBe('SPAN')
     expect(wrapper.find('[data-slot="description"]').exists()).toBe(false)
   })
 
   it('collapses and emits update:open', async () => {
-    const wrapper = await mountSuspended(Plan, { props })
+    const wrapper = await mountSuspended(ChatPlan, { props })
 
     await wrapper.find('[data-slot="line"]').trigger('click')
 
@@ -146,7 +146,7 @@ describe('Plan', () => {
   })
 
   it('is controlled by the open prop', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { ...props, open: false } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, open: false } })
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
 
@@ -156,7 +156,7 @@ describe('Plan', () => {
   })
 
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(Plan, { props: { ...props, streaming: true, content: 'Move one component at a time.' } })
+    const wrapper = await mountSuspended(ChatPlan, { props: { ...props, streaming: true, content: 'Move one component at a time.' } })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })

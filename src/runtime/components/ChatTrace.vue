@@ -2,31 +2,31 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig } from '@nuxt/ui'
-import theme from '#build/agent-ui/trace'
-import type { TraceLineProps } from './TraceLine.vue'
+import theme from '#build/agent-ui/chat-trace'
+import type { ChatTraceLineProps } from './ChatTraceLine.vue'
 
-type Trace = ComponentConfig<typeof theme, AppConfig, 'trace'>
+type ChatTrace = ComponentConfig<typeof theme, AppConfig, 'chatTrace'>
 
-export interface TraceProps {
+export interface ChatTraceProps {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
    */
   as?: any
   /**
-   * The lines to display. Use the default slot to compose `TraceLine` components yourself.
+   * The lines to display. Use the default slot to compose `ChatTraceLine` components yourself.
    */
-  items?: TraceLineProps[]
+  items?: ChatTraceLineProps[]
   class?: any
-  ui?: Trace['slots']
+  ui?: ChatTrace['slots']
 }
 
-export interface TraceSlots {
+export interface ChatTraceSlots {
   default?(props?: {}): VNode[]
   /**
    * Render the detail of each item that has a `content`.
    */
-  content?(props: { item: TraceLineProps, index: number }): VNode[]
+  content?(props: { item: ChatTraceLineProps, index: number }): VNode[]
 }
 </script>
 
@@ -36,29 +36,29 @@ import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
-import UTraceLine from './TraceLine.vue'
+import UChatTraceLine from './ChatTraceLine.vue'
 
-const _props = withDefaults(defineProps<TraceProps>(), {
+const _props = withDefaults(defineProps<ChatTraceProps>(), {
   as: 'div'
 })
-const slots = defineSlots<TraceSlots>()
+const slots = defineSlots<ChatTraceSlots>()
 
-const props = useComponentProps('trace', _props)
+const props = useComponentProps('chatTrace', _props)
 
-const appConfig = useAppConfig() as Trace['AppConfig']
+const appConfig = useAppConfig() as ChatTrace['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.trace || {}) })())
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTrace || {}) })())
 </script>
 
 <template>
   <Primitive :as="props.as" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot>
-      <UTraceLine v-for="(item, index) in props.items" :key="index" v-bind="item">
+      <UChatTraceLine v-for="(item, index) in props.items" :key="index" v-bind="item">
         <template v-if="item.content !== undefined && !!slots.content" #default>
           <slot name="content" :item="item" :index="index" />
         </template>
-      </UTraceLine>
+      </UChatTraceLine>
     </slot>
   </Primitive>
 </template>

@@ -11,8 +11,8 @@ Early and unreleased. The package is not on npm yet.
 
 | Component | Status |
 | --- | --- |
-| `UTrace`, `UTraceLine` | Available |
-| `UPlan` | Available |
+| `UChatTrace`, `UChatTraceLine` | Available |
+| `UChatPlan` | Available |
 
 ## Install
 
@@ -44,12 +44,12 @@ Then import the styles after Nuxt UI in your main CSS file. Without this line Ta
 
 ```vue
 <template>
-  <UTrace>
-    <UTraceLine title="Searched for useChat" icon="i-lucide-search" description="8 results" />
-    <UTraceLine title="Ran pnpm --version" icon="i-lucide-terminal" content="11.1.1" />
-    <UTraceLine title="Running pnpm build" status="running" />
-    <UTraceLine title="Run pnpm test" icon="i-lucide-circle" status="pending" />
-  </UTrace>
+  <UChatTrace>
+    <UChatTraceLine title="Searched for useChat" icon="i-lucide-search" description="8 results" />
+    <UChatTraceLine title="Ran pnpm --version" icon="i-lucide-terminal" content="11.1.1" />
+    <UChatTraceLine title="Running pnpm build" status="running" />
+    <UChatTraceLine title="Run pnpm test" icon="i-lucide-circle" status="pending" />
+  </UChatTrace>
 </template>
 ```
 
@@ -57,13 +57,13 @@ A line is plain text by default. Give it a `content` prop or a default slot and 
 
 ### Plan
 
-`UPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running` or `pending`, and the description counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished.
+`UChatPlan` is a trace line that opens onto a list of steps. Each step is `done`, `running` or `pending`, and the description counts how many are done. Pass `streaming` while the agent is still working. Once `streaming` is false, a step still marked `running` is shown as pending, because the plan stopped before it finished.
 
 ```vue
 <script setup lang="ts">
-import type { PlanStep } from 'nuxt-agent-ui'
+import type { ChatPlanStep } from 'nuxt-agent-ui'
 
-const steps: PlanStep[] = [
+const steps: ChatPlanStep[] = [
   { title: 'Install the package', status: 'done' },
   { title: 'Replace the imports', status: 'running' },
   { title: 'Run the type checker', status: 'pending' }
@@ -71,16 +71,16 @@ const steps: PlanStep[] = [
 </script>
 
 <template>
-  <UTrace>
-    <UPlan title="Plan: migrate the dialog" :steps="steps" streaming />
-  </UTrace>
+  <UChatTrace>
+    <UChatPlan title="Plan: migrate the dialog" :steps="steps" streaming />
+  </UChatTrace>
 </template>
 ```
 
 With the AI SDK, stream the plan as a data part with a fixed `id` so it updates in place, then render it from the `#part` slot of `UChatMessages`:
 
 ```vue
-<UPlan
+<UChatPlan
   v-if="part.type === 'data-plan'"
   :title="part.data.title"
   :steps="part.data.steps"
@@ -96,12 +96,12 @@ Components read `app.config.ts` under the same `ui` key as Nuxt UI, and accept t
 // app.config.ts
 export default defineAppConfig({
   ui: {
-    traceLine: {
+    chatTraceLine: {
       slots: {
         description: 'font-mono text-xs'
       }
     },
-    plan: {
+    chatPlan: {
       slots: {
         text: 'text-default'
       }

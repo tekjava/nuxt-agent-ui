@@ -1,6 +1,6 @@
 export default defineAppConfig({
   ui: {
-    traceLine: {
+    chatTraceLine: {
       slots: {
         description: 'font-mono text-xs'
       }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { UButton, UTrace, UTraceLine } from '#components'
+import { UButton, UChatTrace, UChatTraceLine } from '#components'
 import { componentNames } from '#build/component-names'
 import module from '../src/module'
 
@@ -19,12 +19,12 @@ describe('module', () => {
   })
 
   it('registers the components under the default U prefix', async () => {
-    expect(componentNames).toContain('UTrace')
-    expect(componentNames).toContain('UTraceLine')
-    expect(componentNames).toContain('UPlan')
-    expect(UTraceLine).toBeDefined()
+    expect(componentNames).toContain('UChatTrace')
+    expect(componentNames).toContain('UChatTraceLine')
+    expect(componentNames).toContain('UChatPlan')
+    expect(UChatTraceLine).toBeDefined()
 
-    const wrapper = await mountSuspended(UTrace, { props: { items: [{ title: 'Ran pnpm install' }] } })
+    const wrapper = await mountSuspended(UChatTrace, { props: { items: [{ title: 'Ran pnpm install' }] } })
 
     expect(wrapper.find('[data-slot="title"]').text()).toBe('Ran pnpm install')
   })

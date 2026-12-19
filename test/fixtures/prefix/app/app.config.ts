@@ -1,11 +1,11 @@
 export default defineAppConfig({
   ui: {
-    trace: {
+    chatTrace: {
       slots: {
         root: 'gap-4'
       }
     },
-    traceLine: {
+    chatTraceLine: {
       slots: {
         description: 'font-mono'
       }

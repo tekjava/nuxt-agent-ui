@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Trace > renders with as correctly 1`] = `
+exports[`ChatTrace > renders with as correctly 1`] = `
 "<section data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
@@ -34,7 +34,7 @@ exports[`Trace > renders with as correctly 1`] = `
 </section>"
 `;
 
-exports[`Trace > renders with class correctly 1`] = `
+exports[`ChatTrace > renders with class correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2 max-w-sm">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
@@ -68,7 +68,7 @@ exports[`Trace > renders with class correctly 1`] = `
 </div>"
 `;
 
-exports[`Trace > renders with content slot correctly 1`] = `
+exports[`ChatTrace > renders with content slot correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
@@ -102,7 +102,7 @@ exports[`Trace > renders with content slot correctly 1`] = `
 </div>"
 `;
 
-exports[`Trace > renders with default slot correctly 1`] = `
+exports[`ChatTrace > renders with default slot correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="title" class="min-w-0 truncate">Created branch fix/frozen-lockfile<!--v-if--></span>
     <!--v-if-->
@@ -113,7 +113,7 @@ exports[`Trace > renders with default slot correctly 1`] = `
 </div>"
 `;
 
-exports[`Trace > renders with items correctly 1`] = `
+exports[`ChatTrace > renders with items correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-2">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>
@@ -147,7 +147,7 @@ exports[`Trace > renders with items correctly 1`] = `
 </div>"
 `;
 
-exports[`Trace > renders with ui correctly 1`] = `
+exports[`ChatTrace > renders with ui correctly 1`] = `
 "<div data-slot="root" class="flex w-full min-w-0 flex-col gap-1">
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="line" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" aria-hidden="true" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
     <!--v-if--></span><span data-slot="title" class="min-w-0 truncate">Searched for minimumReleaseAge<!--v-if--></span><span data-slot="description" class="shrink-0 text-dimmed tabular-nums">8 results</span>

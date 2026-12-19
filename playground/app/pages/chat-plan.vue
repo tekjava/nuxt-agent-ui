@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PlanStep } from 'nuxt-agent-ui'
+import type { ChatPlanStep } from 'nuxt-agent-ui'
 
 const titles = [
   'Install @base-ui/react',
@@ -8,7 +8,7 @@ const titles = [
   'Run the type checker'
 ]
 
-function stepsAt(current: number): PlanStep[] {
+function stepsAt(current: number): ChatPlanStep[] {
   return titles.map((title, index) => ({
     title,
     status: index < current ? 'done' : index === current ? 'running' : 'pending'
@@ -38,7 +38,7 @@ function replay() {
 
 onBeforeUnmount(() => clearInterval(timer))
 
-const darkModeSteps: PlanStep[] = [
+const darkModeSteps: ChatPlanStep[] = [
   { title: 'Add a dark variant to the theme tokens', status: 'done' },
   { title: 'Read the theme from a cookie on the server', status: 'pending' },
   { title: 'Add a toggle to the settings page', status: 'pending' },
@@ -49,7 +49,7 @@ const darkModeSteps: PlanStep[] = [
 <template>
   <div class="flex flex-col gap-6">
     <UPageHeader
-      title="Plan"
+      title="ChatPlan"
       description="The steps the agent plans to take, and how far it has got. Both panels render the same markup, one forced light and one forced dark."
       class="py-0 pb-6"
     >
@@ -67,42 +67,42 @@ const darkModeSteps: PlanStep[] = [
 
     <ThemePanels>
       <ExampleBlock title="Streaming">
-        <UTrace class="max-w-sm">
-          <UPlan title="Plan: migrate to Base UI" :steps="steps" :streaming="streaming" />
-        </UTrace>
+        <UChatTrace class="max-w-sm">
+          <UChatPlan title="Plan: migrate to Base UI" :steps="steps" :streaming="streaming" />
+        </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="In progress">
-        <UTrace class="max-w-sm">
-          <UPlan title="Plan: migrate to Base UI" :steps="stepsAt(2)" streaming />
-        </UTrace>
+        <UChatTrace class="max-w-sm">
+          <UChatPlan title="Plan: migrate to Base UI" :steps="stepsAt(2)" streaming />
+        </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Stopped: the running step shows as pending">
-        <UTrace class="max-w-sm">
-          <UPlan title="Plan: migrate to Base UI" :steps="stepsAt(2)" />
-        </UTrace>
+        <UChatTrace class="max-w-sm">
+          <UChatPlan title="Plan: migrate to Base UI" :steps="stepsAt(2)" />
+        </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Details">
-        <UTrace class="max-w-sm">
-          <UPlan
+        <UChatTrace class="max-w-sm">
+          <UChatPlan
             title="Plan: add dark mode"
             content="Store the theme in a cookie so the server renders the right one and the page does not flash on load."
             :steps="darkModeSteps"
           />
-        </UTrace>
+        </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Closed by default">
-        <UTrace class="max-w-sm">
-          <UPlan title="Plan: migrate to Base UI" :steps="stepsAt(4)" :default-open="false" />
-        </UTrace>
+        <UChatTrace class="max-w-sm">
+          <UChatPlan title="Plan: migrate to Base UI" :steps="stepsAt(4)" :default-open="false" />
+        </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Custom icons and leading chevron">
-        <UTrace class="max-w-sm">
-          <UPlan
+        <UChatTrace class="max-w-sm">
+          <UChatPlan
             title="Release checklist"
             icon="i-lucide-list-checks"
             done-icon="i-lucide-check"
@@ -112,15 +112,15 @@ const darkModeSteps: PlanStep[] = [
             :steps="stepsAt(1)"
             streaming
           />
-        </UTrace>
+        </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Inside a turn">
-        <UTrace class="max-w-sm">
-          <UTraceLine title="Read components/ui/dialog.tsx" icon="i-lucide-file-text" />
-          <UPlan title="Plan: migrate to Base UI" :steps="stepsAt(1)" streaming />
-          <UTraceLine title="Ran pnpm add @base-ui/react" icon="i-lucide-terminal" description="3s" content="Done in 3.1s using pnpm v11.1.1" />
-        </UTrace>
+        <UChatTrace class="max-w-sm">
+          <UChatTraceLine title="Read components/ui/dialog.tsx" icon="i-lucide-file-text" />
+          <UChatPlan title="Plan: migrate to Base UI" :steps="stepsAt(1)" streaming />
+          <UChatTraceLine title="Ran pnpm add @base-ui/react" icon="i-lucide-terminal" description="3s" content="Done in 3.1s using pnpm v11.1.1" />
+        </UChatTrace>
       </ExampleBlock>
     </ThemePanels>
   </div>

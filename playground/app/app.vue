@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const items = [
-  { label: 'Trace', to: '/trace' },
-  { label: 'Plan', to: '/plan' }
+  { label: 'ChatTrace', to: '/chat-trace' },
+  { label: 'ChatPlan', to: '/chat-plan' }
 ]
 </script>
 

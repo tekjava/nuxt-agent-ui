@@ -1,3 +1,3 @@
-export * from '../components/Plan.vue'
-export * from '../components/Trace.vue'
-export * from '../components/TraceLine.vue'
+export * from '../components/ChatPlan.vue'
+export * from '../components/ChatTrace.vue'
+export * from '../components/ChatTraceLine.vue'
