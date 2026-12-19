@@ -62,12 +62,12 @@ describe('ChatConfirmation', () => {
     ['failed', { error: true }],
     ['loading', { loading: true }]
   ])('keeps the same box when %s, with a transparent border, so the line does not move', async (_name, state) => {
-    const box = (classes: string[]) => classes.filter(name => /^(?:p|m|rounded|ring|border|gap)[a-z]?(?:-|$)/.test(name) && !/^ring-(?:default|transparent)$/.test(name)).sort()
+    const box = (classes: string[]) => classes.filter(name => /^-?(?:[pmw]|rounded|ring|border|gap)[a-z]?(?:-|$)/.test(name) && !/^ring-(?:default|transparent)$/.test(name)).sort()
     const wrapper = await mountSuspended(ChatConfirmation, { props })
     const root = wrapper.find('[data-slot="root"]')
     const waiting = root.classes()
 
-    expect(box(waiting)).toEqual(['p-2', 'ring', 'ring-inset', 'rounded-md'])
+    expect(box(waiting)).toEqual(['-m-2', 'p-2', 'ring', 'ring-inset', 'rounded-md', 'w-[calc(100%+--spacing(4))]'])
 
     await wrapper.setProps(state)
 
@@ -78,6 +78,40 @@ describe('ChatConfirmation', () => {
     const mounted = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
 
     expect(mounted.find('[data-slot="root"]').classes().sort()).toEqual(root.classes().sort())
+  })
+
+  it.each([
+    ['waiting', {}],
+    ['approved', { approved: true }],
+    ['denied', { approved: false }],
+    ['failed', { error: true }],
+    ['loading', { loading: true }]
+  ])('offsets its own padding with a negative margin when %s, so the text lines up with the lines around it', async (_name, state) => {
+    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, ...state } })
+    const classes = wrapper.find('[data-slot="root"]').classes()
+    const padding = classes.filter(name => /^p[a-z]?-/.test(name))
+    const margin = classes.filter(name => /^-?m[a-z]?-/.test(name))
+
+    expect(padding).toEqual(['p-2'])
+    expect(margin).toEqual(['-m-2'])
+    expect(margin[0]).toBe(`-m-${padding[0]!.slice(2)}`)
+    // The negative margin on both sides takes twice the padding off the width, which the width gives back
+    expect(classes).toContain('w-[calc(100%+--spacing(4))]')
+    expect(classes).not.toContain('w-full')
+  })
+
+  it.each([
+    ['approved', { approved: true }],
+    ['denied', { approved: false }]
+  ])('keeps every class that places the text when %s', async (_name, state) => {
+    const position = (wrapper: { find: (selector: string) => { classes: () => string[] } }) => ['[data-slot="root"]', line, '[data-slot="trigger"]', '[data-slot="leading"]', '[data-slot="label"]']
+      .map(selector => wrapper.find(selector).classes().filter(name => !/^(?:ring-(?:default|transparent)|text-(?:muted|default|error)|hover:|opacity-)/.test(name)).sort())
+    const wrapper = await mountSuspended(ChatConfirmation, { props: { ...props, description: 'The command runs in this project.' } })
+    const waiting = position(wrapper)
+
+    await wrapper.setProps(state)
+
+    expect(position(wrapper)).toEqual(waiting)
   })
 
   it('emits respond with the answer', async () => {
