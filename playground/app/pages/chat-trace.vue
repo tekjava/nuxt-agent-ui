@@ -87,6 +87,13 @@ const open = ref(true)
         </UChatTrace>
       </ExampleBlock>
 
+      <ExampleBlock title="Actions: buttons under the line, which opens to show what they are about">
+        <UChatTrace class="max-w-sm">
+          <UChatTraceLine text="Run pnpm lint?" icon="i-lucide-terminal" :actions="[{ label: 'Approve' }, { label: 'Deny', color: 'neutral', variant: 'soft' }]">$ pnpm lint</UChatTraceLine>
+          <UChatTraceLine text="Failed to run pnpm build" error :actions="[{ label: 'Retry', color: 'neutral', variant: 'soft', icon: 'i-lucide-rotate-ccw' }]" />
+        </UChatTrace>
+      </ExampleBlock>
+
       <ExampleBlock title="Controlled">
         <UChatTrace class="max-w-sm">
           <UChatTraceLine v-model:open="open" text="Ran git status" icon="i-lucide-terminal">nothing to commit, working tree clean</UChatTraceLine>

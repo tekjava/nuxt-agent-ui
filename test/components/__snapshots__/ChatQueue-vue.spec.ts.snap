@@ -17,12 +17,14 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -35,10 +37,12 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -55,10 +59,12 @@ exports[`ChatQueue > renders with an empty defaultValue correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -81,12 +87,14 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out"></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="chevronIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none"></svg></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -100,10 +108,12 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out"></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="chevronIcon" class="size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none"></svg></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -121,10 +131,12 @@ exports[`ChatQueue > renders with chevron leading correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -146,12 +158,14 @@ exports[`ChatQueue > renders with class correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -164,10 +178,12 @@ exports[`ChatQueue > renders with class correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -184,10 +200,12 @@ exports[`ChatQueue > renders with class correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -209,12 +227,14 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -227,10 +247,12 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -247,10 +269,12 @@ exports[`ChatQueue > renders with defaultValue for Completed only correctly 1`] 
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -272,12 +296,14 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -290,10 +316,12 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -310,10 +338,12 @@ exports[`ChatQueue > renders with defaultValue for both sections correctly 1`] =
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -335,12 +365,14 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -353,10 +385,12 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->About: Check contrast on the charts
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -373,10 +407,12 @@ exports[`ChatQueue > renders with description slot correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -398,12 +434,14 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -416,10 +454,12 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -436,10 +476,12 @@ exports[`ChatQueue > renders with item icons correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -460,10 +502,12 @@ exports[`ChatQueue > renders with item suffix correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -485,12 +529,14 @@ exports[`ChatQueue > renders with items correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -503,10 +549,12 @@ exports[`ChatQueue > renders with items correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -523,10 +571,12 @@ exports[`ChatQueue > renders with items correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -548,12 +598,14 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -566,10 +618,12 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="open" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -586,10 +640,12 @@ exports[`ChatQueue > renders with modelValue correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -611,10 +667,12 @@ exports[`ChatQueue > renders with only completed correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -636,12 +694,14 @@ exports[`ChatQueue > renders with only todos correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -654,10 +714,12 @@ exports[`ChatQueue > renders with only todos correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -679,12 +741,14 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -697,10 +761,12 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -717,10 +783,12 @@ exports[`ChatQueue > renders with section icons correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -742,12 +810,14 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -760,10 +830,12 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -780,10 +852,12 @@ exports[`ChatQueue > renders with streaming correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -805,12 +879,14 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -823,10 +899,12 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 terminées</span>
       <!--v-if-->
@@ -843,10 +921,12 @@ exports[`ChatQueue > renders with todoLabel and completedLabel correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -868,12 +948,14 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col ps-2"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Add a toggle to the settings page</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="item" class="flex w-full min-w-0 flex-col ps-2"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Check contrast on the charts</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -886,10 +968,12 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Six charts use the old palette.
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="section" class="flex w-full min-w-0 flex-col ps-1"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">1 completed</span>
       <!--v-if-->
@@ -906,10 +990,12 @@ exports[`ChatQueue > renders with ui correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;

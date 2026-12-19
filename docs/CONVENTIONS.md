@@ -114,7 +114,7 @@ The source pattern has eight composed parts. Nuxt UI folds trigger, line and con
 | Line wrapped in an anchor | `to` and `target`, rendered through `ULink`. |
 | Nested `Trace` inside content | A `UChatTrace` in the default slot. Content is indented with a start border. |
 
-Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`. Variants shared: `chevron`, `loading`, `error`, `alone`.
+Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`, `actions`. Variants shared: `chevron`, `loading`, `error`, `alone`.
 
 What `UChatTraceLine` has that `ChatTool` lacks:
 
@@ -124,7 +124,7 @@ What `UChatTraceLine` has that `ChatTool` lacks:
 - **Trigger element.** A row with no slot and no `to` is a `span`, plain text and not a tab stop, where `ChatTool` renders a disabled button. The `interactive` variant holds the hover and focus classes. A slot wins over `to`.
 - **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree. It has `whitespace-pre-wrap` like `ChatTool`, so line breaks in output are kept. The cost is the same as upstream: text written on its own line in a template keeps one leading space, so wrap output in an element or bind it.
 
-What `ChatTool` has that `UChatTraceLine` lacks: `variant` (`inline`, `card`), `actions` and its auto-open on actions.
+What `ChatTool` has that `UChatTraceLine` lacks: `variant` (`inline`, `card`). `actions`, its slot and its auto-open on actions were added for Batch 2, see "ChatTraceLine gets `actions` first".
 
 Behavior carried over from the source:
 
@@ -500,12 +500,12 @@ Decided: yes, as its own commit before Confirmation. Options considered:
 2. **Confirmation renders its own row of buttons under a line.** Loses because the `actions` vocabulary would exist twice, once in `ChatTool` and once in Confirmation, and a plain tool line still could not carry a Retry or an Open button.
 3. **Add `actions` to `UChatTraceLine`, as `ChatTool` has it. Chosen.** It closes the gap already listed under "What `ChatTool` has that `UChatTraceLine` lacks", and Confirmation becomes a thin component on top of it.
 
-What is added, copied from `ChatTool` 4.13.3:
+Built. What was added, copied from `ChatTool` 4.13.3:
 
 - **Prop:** `actions?: ButtonProps[]`, each rendered as a `UButton` with `size="xs"` before the action's own props, so an action can override the size.
 - **Slot:** `actions?(props?: {}): VNode[]`, which replaces the buttons. The row renders when the prop has items or the slot is given.
 - **Theme key:** `actions`, `flex items-center justify-end gap-1.5 pt-2`, the `ChatTool` base plus its `inline` variant. The element carries `data-slot="actions"` and `data-state` `open` or `closed`, and sits after the collapsible content, outside the trigger.
-- **Auto open:** when actions appear on a line that has a default slot and neither `open` nor `defaultOpen` was given, the line opens, so the reader sees what they are asked to approve. This needs the open state held in the component (`internalOpen`, as `ChatTool` does) where the line today hands `open` and `defaultOpen` straight to the collapsible. `update:open` keeps firing only for the reader's toggle.
+- **Auto open:** when actions appear on a line that has a default slot and neither `open` nor `defaultOpen` was given, the line opens, so the reader sees what they are asked to approve. For this the line holds its open state itself (`internalOpen`, as `ChatTool` does) where it used to hand `open` and `defaultOpen` straight to the collapsible, and `defaultOpen` is `undefined` when not given, so that an explicit `false` keeps the line closed. `update:open` fires only for the reader's toggle, not for this opening. The line does not close again when the actions go. Checked against `ChatTool` 4.13.3 in a test: with actions and a default slot it mounts open.
 - **Not copied:** `variant` (`inline`, `card`). The line stays inline. Confirmation draws its own border while it waits.
 
 `UChatTask` and `UChatTerminal` drive `open` through `useAutoOpen`, so the auto open on actions never applies to them: their `open` is always set.

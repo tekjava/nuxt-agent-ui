@@ -8,6 +8,7 @@ exports[`plain Vue app > renders the auto-imported components with the icons fro
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 48px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Plan: migrate the dialog</span></span>
       <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">1 of 3 done</span>
@@ -24,12 +25,14 @@ exports[`plain Vue app > renders the auto-imported components with the icons fro
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 38px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Replace the imports</span></span><span data-slot="statusLabel" class="sr-only"> (in progress)</span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if--></span>
+            <!--v-if-->
             <!--v-if-->
           </div>
           <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -38,10 +41,12 @@ exports[`plain Vue app > renders the auto-imported components with the icons fro
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
       </div>
     </div>
+    <!--v-if-->
   </div>
 </div>"
 `;

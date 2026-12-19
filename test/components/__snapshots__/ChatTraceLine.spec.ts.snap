@@ -18,10 +18,63 @@ exports[`ChatTraceLine > renders with a nested trace correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`ChatTraceLine > renders with actions and content correctly 1`] = `
+"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
+    <!--v-if--><span data-slot="label" class="truncate">Run pnpm lint?</span>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
+  </button>
+  <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
+    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
+  </div>
+  <div data-slot="actions" data-state="open" class="flex items-center justify-end gap-1.5 pt-2"><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+      <!--v-if-->
+    </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+      <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`ChatTraceLine > renders with actions correctly 1`] = `
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Run pnpm lint?</span>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if--></span>
+  <!--v-if-->
+  <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2"><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Approve</span>
+      <!--v-if-->
+    </button><button type="button" data-slot="base" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors px-2 py-1 text-xs gap-1 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated">
+      <!--v-if--><span data-slot="label" class="truncate">Deny</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`ChatTraceLine > renders with actions slot correctly 1`] = `
+"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate">Run pnpm lint?</span>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if--></span>
+  <!--v-if-->
+  <div data-slot="actions" data-state="closed" class="flex items-center justify-end gap-1.5 pt-2"><button type="button">Retry</button></div>
 </div>"
 `;
 
@@ -36,6 +89,7 @@ exports[`ChatTraceLine > renders with chevron leading and icon correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -50,6 +104,7 @@ exports[`ChatTraceLine > renders with chevron leading correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -64,6 +119,7 @@ exports[`ChatTraceLine > renders with chevronIcon correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -74,6 +130,7 @@ exports[`ChatTraceLine > renders with class correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -89,6 +146,7 @@ exports[`ChatTraceLine > renders with default slot correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -103,6 +161,7 @@ exports[`ChatTraceLine > renders with defaultOpen correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -117,6 +176,7 @@ exports[`ChatTraceLine > renders with disabled correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" data-disabled="" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -131,6 +191,7 @@ exports[`ChatTraceLine > renders with error and content correctly 1`] = `
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">Done in 2.1s</div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -142,6 +203,7 @@ exports[`ChatTraceLine > renders with error and errorIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -155,6 +217,7 @@ exports[`ChatTraceLine > renders with error correctly 1`] = `
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -166,6 +229,7 @@ exports[`ChatTraceLine > renders with icon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -179,6 +243,7 @@ exports[`ChatTraceLine > renders with loading and loadingIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -191,6 +256,7 @@ exports[`ChatTraceLine > renders with loading correctly 1`] = `
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -200,6 +266,7 @@ exports[`ChatTraceLine > renders with long text and suffix correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -213,6 +280,7 @@ exports[`ChatTraceLine > renders with pending correctly 1`] = `
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -223,6 +291,7 @@ exports[`ChatTraceLine > renders with streaming and shimmer correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -235,6 +304,7 @@ exports[`ChatTraceLine > renders with streaming correctly 1`] = `
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -244,6 +314,7 @@ exports[`ChatTraceLine > renders with suffix correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -256,6 +327,7 @@ exports[`ChatTraceLine > renders with text correctly 1`] = `
   <!--v-if-->
   <!--v-if--></span>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -266,6 +338,7 @@ exports[`ChatTraceLine > renders with to and target correctly 1`] = `
     <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
     <!--v-if-->
   </a>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -280,6 +353,7 @@ exports[`ChatTraceLine > renders with to correctly 1`] = `
     <!--v-if-->
   </a>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -290,6 +364,7 @@ exports[`ChatTraceLine > renders with to, target and externalIcon correctly 1`] 
     <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:external-link size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
     <!--v-if-->
   </a>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -302,6 +377,7 @@ exports[`ChatTraceLine > renders with to, target and externalLabel correctly 1`]
     <!--v-if-->
   </a>
   <!--v-if-->
+  <!--v-if-->
 </div>"
 `;
 
@@ -311,6 +387,7 @@ exports[`ChatTraceLine > renders with ui correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;

@@ -26,6 +26,7 @@ exports[`ChatSubagent > renders with chevron leading correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -35,6 +36,7 @@ exports[`ChatSubagent > renders with chevron leading correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -43,6 +45,7 @@ exports[`ChatSubagent > renders with chevron leading correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -72,6 +75,7 @@ exports[`ChatSubagent > renders with class correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -81,6 +85,7 @@ exports[`ChatSubagent > renders with class correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -89,6 +94,7 @@ exports[`ChatSubagent > renders with class correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -118,6 +124,7 @@ exports[`ChatSubagent > renders with content slot correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Output of: Ran grep -rn cacheKey scripts
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -127,6 +134,7 @@ exports[`ChatSubagent > renders with content slot correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -135,6 +143,7 @@ exports[`ChatSubagent > renders with content slot correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -166,12 +175,14 @@ exports[`ChatSubagent > renders with default slot correctly 1`] = `
                 </div>
               </div>
             </div>
+            <!--v-if-->
           </div>
         </div>
         <!--v-if-->
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -201,6 +212,7 @@ exports[`ChatSubagent > renders with defaultOpen false correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -210,6 +222,7 @@ exports[`ChatSubagent > renders with defaultOpen false correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -218,6 +231,7 @@ exports[`ChatSubagent > renders with defaultOpen false correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -247,6 +261,7 @@ exports[`ChatSubagent > renders with error correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -256,12 +271,14 @@ exports[`ChatSubagent > renders with error correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <!--v-if-->
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -273,6 +290,7 @@ exports[`ChatSubagent > renders with errorIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -303,6 +321,7 @@ exports[`ChatSubagent > renders with icon correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -312,6 +331,7 @@ exports[`ChatSubagent > renders with icon correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -320,6 +340,7 @@ exports[`ChatSubagent > renders with icon correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -349,6 +370,7 @@ exports[`ChatSubagent > renders with loading and streaming correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -358,12 +380,14 @@ exports[`ChatSubagent > renders with loading and streaming correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <!--v-if-->
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -375,6 +399,7 @@ exports[`ChatSubagent > renders with loadingIcon correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -411,6 +436,7 @@ exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -420,6 +446,7 @@ exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -428,6 +455,7 @@ exports[`ChatSubagent > renders with model, tools and prompt correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -451,6 +479,7 @@ exports[`ChatSubagent > renders with only a result correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -482,6 +511,7 @@ exports[`ChatSubagent > renders with prompt slot correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -491,6 +521,7 @@ exports[`ChatSubagent > renders with prompt slot correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -499,6 +530,7 @@ exports[`ChatSubagent > renders with prompt slot correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -528,6 +560,7 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -537,6 +570,7 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -545,6 +579,7 @@ exports[`ChatSubagent > renders with result slot correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -573,6 +608,7 @@ exports[`ChatSubagent > renders with suffix correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -582,6 +618,7 @@ exports[`ChatSubagent > renders with suffix correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -590,6 +627,7 @@ exports[`ChatSubagent > renders with suffix correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -619,6 +657,7 @@ exports[`ChatSubagent > renders with text, items and result correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -628,6 +667,7 @@ exports[`ChatSubagent > renders with text, items and result correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="">
@@ -636,6 +676,7 @@ exports[`ChatSubagent > renders with text, items and result correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -671,6 +712,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
                 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->scripts/optimize-images.ts:14: const cacheKey = process.env.COMMIT_SHA
               </div>
             </div>
+            <!--v-if-->
           </div>
           <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:terminal size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
             <!--v-if--></span><span data-slot="label" class="truncate">Ran ls public/images | wc -l</span>
@@ -680,6 +722,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
             <!--v-if-->
             <!--v-if--></span>
             <!--v-if-->
+            <!--v-if-->
           </div>
         </div>
         <div data-slot="result" class="text-default">
@@ -688,6 +731,7 @@ exports[`ChatSubagent > renders with ui correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -699,6 +743,7 @@ exports[`ChatSubagent > renders without content correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;

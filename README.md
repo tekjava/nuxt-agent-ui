@@ -206,7 +206,7 @@ Both setups were tested from a packed tarball in a fresh `pnpm create vite --tem
 </template>
 ```
 
-`UChatTraceLine` uses the same prop names as Nuxt UI's `UChatTool`: `text`, `suffix`, `icon`, `loading`, `error`, `streaming`, `chevron` and the rest. A line is plain text by default. Give it a default slot and it expands. Give it a `to` prop and it becomes a link. `pending` dims a line for work that has not started.
+`UChatTraceLine` uses the same prop names as Nuxt UI's `UChatTool`: `text`, `suffix`, `icon`, `loading`, `error`, `streaming`, `chevron` and the rest. A line is plain text by default. Give it a default slot and it expands. Give it a `to` prop and it becomes a link. `pending` dims a line for work that has not started. `actions` is a list of `UButton` props rendered under the line, with an `actions` slot to replace them, as on `UChatTool`: a line that has a default slot opens when actions appear, unless `open` or `default-open` is set.
 
 The expanded content keeps line breaks (`whitespace-pre-wrap`, as in `UChatTool`), so write plain text on the same line as the tags, or wrap it in an element.
 

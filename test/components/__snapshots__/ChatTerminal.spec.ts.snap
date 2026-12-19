@@ -16,6 +16,7 @@ exports[`ChatTerminal > renders with autoOpen false correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -35,6 +36,7 @@ exports[`ChatTerminal > renders with chevron leading correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -54,6 +56,7 @@ exports[`ChatTerminal > renders with class correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -73,6 +76,7 @@ exports[`ChatTerminal > renders with command and output correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -91,6 +95,7 @@ exports[`ChatTerminal > renders with default slot correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -110,6 +115,7 @@ exports[`ChatTerminal > renders with defaultOpen correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -128,6 +134,7 @@ exports[`ChatTerminal > renders with error correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -147,6 +154,7 @@ exports[`ChatTerminal > renders with exitCode 0 correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -166,6 +174,7 @@ exports[`ChatTerminal > renders with exitCode 1 correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -185,6 +194,7 @@ exports[`ChatTerminal > renders with icon correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -204,6 +214,7 @@ exports[`ChatTerminal > renders with labels correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -215,6 +226,7 @@ exports[`ChatTerminal > renders with streaming and no output correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
@@ -235,6 +247,7 @@ exports[`ChatTerminal > renders with streaming correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -253,6 +266,7 @@ exports[`ChatTerminal > renders with suffix correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -272,6 +286,7 @@ exports[`ChatTerminal > renders with text correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -291,6 +306,7 @@ exports[`ChatTerminal > renders with ui correctly 1`] = `
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -302,6 +318,7 @@ exports[`ChatTerminal > renders without output correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;

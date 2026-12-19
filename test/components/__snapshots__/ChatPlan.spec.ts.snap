@@ -18,6 +18,7 @@ exports[`ChatPlan > renders with a failed step correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (failed)</span>
@@ -25,6 +26,7 @@ exports[`ChatPlan > renders with a failed step correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -34,10 +36,12 @@ exports[`ChatPlan > renders with a failed step correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -59,6 +63,7 @@ exports[`ChatPlan > renders with chevron leading correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -66,6 +71,7 @@ exports[`ChatPlan > renders with chevron leading correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -75,6 +81,7 @@ exports[`ChatPlan > renders with chevron leading correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -83,10 +90,12 @@ exports[`ChatPlan > renders with chevron leading correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -108,6 +117,7 @@ exports[`ChatPlan > renders with class correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -115,6 +125,7 @@ exports[`ChatPlan > renders with class correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -124,6 +135,7 @@ exports[`ChatPlan > renders with class correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -132,10 +144,12 @@ exports[`ChatPlan > renders with class correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -159,6 +173,7 @@ exports[`ChatPlan > renders with content correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -166,6 +181,7 @@ exports[`ChatPlan > renders with content correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -175,6 +191,7 @@ exports[`ChatPlan > renders with content correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -183,10 +200,12 @@ exports[`ChatPlan > renders with content correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -210,6 +229,7 @@ exports[`ChatPlan > renders with content slot correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -217,6 +237,7 @@ exports[`ChatPlan > renders with content slot correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -226,6 +247,7 @@ exports[`ChatPlan > renders with content slot correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -234,10 +256,12 @@ exports[`ChatPlan > renders with content slot correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -259,6 +283,7 @@ exports[`ChatPlan > renders with defaultOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -266,6 +291,7 @@ exports[`ChatPlan > renders with defaultOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -275,6 +301,7 @@ exports[`ChatPlan > renders with defaultOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -283,10 +310,12 @@ exports[`ChatPlan > renders with defaultOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -308,6 +337,7 @@ exports[`ChatPlan > renders with icon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -315,6 +345,7 @@ exports[`ChatPlan > renders with icon correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -324,6 +355,7 @@ exports[`ChatPlan > renders with icon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -332,10 +364,12 @@ exports[`ChatPlan > renders with icon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -357,6 +391,7 @@ exports[`ChatPlan > renders with progressLabel correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -364,6 +399,7 @@ exports[`ChatPlan > renders with progressLabel correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -373,6 +409,7 @@ exports[`ChatPlan > renders with progressLabel correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -381,10 +418,12 @@ exports[`ChatPlan > renders with progressLabel correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -406,6 +445,7 @@ exports[`ChatPlan > renders with step icons correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (failed)</span>
@@ -413,6 +453,7 @@ exports[`ChatPlan > renders with step icons correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:minus size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -422,10 +463,12 @@ exports[`ChatPlan > renders with step icons correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -446,10 +489,12 @@ exports[`ChatPlan > renders with step suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -471,6 +516,7 @@ exports[`ChatPlan > renders with streaming correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -478,6 +524,7 @@ exports[`ChatPlan > renders with streaming correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-dot size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -487,6 +534,7 @@ exports[`ChatPlan > renders with streaming correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -495,10 +543,12 @@ exports[`ChatPlan > renders with streaming correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -520,6 +570,7 @@ exports[`ChatPlan > renders with suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -527,6 +578,7 @@ exports[`ChatPlan > renders with suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -536,6 +588,7 @@ exports[`ChatPlan > renders with suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -544,10 +597,12 @@ exports[`ChatPlan > renders with suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -569,6 +624,7 @@ exports[`ChatPlan > renders with text and steps correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -576,6 +632,7 @@ exports[`ChatPlan > renders with text and steps correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -585,6 +642,7 @@ exports[`ChatPlan > renders with text and steps correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -593,10 +651,12 @@ exports[`ChatPlan > renders with text and steps correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -620,6 +680,7 @@ exports[`ChatPlan > renders with ui correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Replace the Radix imports</span><span data-slot="statusLabel" class="sr-only"> (done)</span>
@@ -627,6 +688,7 @@ exports[`ChatPlan > renders with ui correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -636,6 +698,7 @@ exports[`ChatPlan > renders with ui correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Run the type checker</span><span data-slot="statusLabel" class="sr-only"> (not started)</span>
@@ -644,10 +707,12 @@ exports[`ChatPlan > renders with ui correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -659,6 +724,7 @@ exports[`ChatPlan > renders without steps correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;

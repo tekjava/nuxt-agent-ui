@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { axe } from 'vitest-axe'
+import type { VueWrapper } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import UButton from '@nuxt/ui/components/Button.vue'
 import ChatTrace from '../../src/runtime/components/ChatTrace.vue'
 import ChatTraceLine from '../../src/runtime/components/ChatTraceLine.vue'
 import { iconName, renderEach } from '../component-render'
@@ -14,6 +16,8 @@ describe('ChatTraceLine', () => {
   const slots = {
     default: () => 'Done in 2.1s'
   }
+
+  const actions = [{ label: 'Approve' }, { label: 'Deny', color: 'neutral' as const, variant: 'soft' as const }]
 
   renderEach(ChatTraceLine, [
     // Props
@@ -38,10 +42,13 @@ describe('ChatTraceLine', () => {
     ['with to and target', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }],
     ['with to, target and externalIcon', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank', externalIcon: 'i-lucide-external-link' } }],
     ['with to, target and externalLabel', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank', externalLabel: '(ouvre un nouvel onglet)' } }],
+    ['with actions', { props: { text: 'Run pnpm lint?', actions } }],
+    ['with actions and content', { props: { text: 'Run pnpm lint?', actions }, slots }],
     ['with class', { props: { ...props, class: 'my-5' } }],
     ['with ui', { props: { ...props, suffix: '14s', ui: { suffix: 'font-mono' } } }],
     // Slots
     ['with default slot', { props, slots }],
+    ['with actions slot', { props: { text: 'Run pnpm lint?' }, slots: { actions: () => h('button', { type: 'button' }, 'Retry') } }],
     ['with a nested trace', { props: { ...props, defaultOpen: true }, slots: { default: () => h(ChatTrace, { items: [{ text: 'Read package.json' }] }) } }]
   ])
 
@@ -254,6 +261,79 @@ describe('ChatTraceLine', () => {
     expect(leading.find('[data-slot="leadingIcon"]').classes()).toContain('group-hover:opacity-0')
   })
 
+  it('renders actions as extra small buttons after the content, outside the trigger', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Run pnpm lint?', actions: [{ label: 'Approve', onClick }, { label: 'Deny', size: 'sm' as const }] }, slots })
+    const row = wrapper.find('[data-slot="actions"]')
+    const buttons = row.findAllComponents(UButton) as VueWrapper[]
+
+    expect(buttons.map(button => button.text())).toEqual(['Approve', 'Deny'])
+    expect(buttons.map(button => (button.props() as { size?: string }).size)).toEqual(['xs', 'sm'])
+    expect(wrapper.find('[data-slot="trigger"] [data-slot="actions"]').exists()).toBe(false)
+    expect(row.element.previousElementSibling).toBe(wrapper.find('[data-slot="content"]').element)
+    expect(row.classes()).toEqual(expect.arrayContaining(['flex', 'justify-end', 'gap-1.5', 'pt-2']))
+
+    await buttons[0]!.trigger('click')
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders no actions element without actions', async () => {
+    const empty = await mountSuspended(ChatTraceLine, { props: { ...props, actions: [] } })
+    const none = await mountSuspended(ChatTraceLine, { props })
+
+    expect(empty.find('[data-slot="actions"]').exists()).toBe(false)
+    expect(none.find('[data-slot="actions"]').exists()).toBe(false)
+  })
+
+  it('replaces the buttons with the actions slot', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions }, slots: { actions: () => h('button', { type: 'button' }, 'Retry') } })
+
+    expect(wrapper.find('[data-slot="actions"]').text()).toBe('Retry')
+  })
+
+  it('stays plain text with actions and no content', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions } })
+
+    expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
+    expect(wrapper.find('[data-slot="actions"]').attributes('data-state')).toBe('closed')
+  })
+
+  it('opens when it has actions and content', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions }, slots })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
+    expect(wrapper.find('[data-slot="actions"]').attributes('data-state')).toBe('open')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
+
+  it('opens when actions appear later, and stays as the reader left it when they go', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props, slots })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
+
+    await wrapper.setProps({ actions })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    await wrapper.find('[data-slot="trigger"]').trigger('click')
+    await wrapper.setProps({ actions: undefined })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it.each([
+    ['defaultOpen is false', { defaultOpen: false }],
+    ['open is false', { open: false }]
+  ])('does not open for actions when %s', async (_name, extra) => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, actions, ...extra }, slots })
+
+    expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
+    expect(wrapper.find('[data-slot="actions"]').attributes('data-state')).toBe('closed')
+  })
+
   it('leaves aria-hidden to the icons', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, icon: 'i-lucide-terminal' }, slots })
 
@@ -266,7 +346,8 @@ describe('ChatTraceLine', () => {
     ['static', { props }],
     ['collapsible', { props: { ...props, defaultOpen: true }, slots }],
     ['error', { props: { text: 'Failed to run pnpm lint', error: true }, slots }],
-    ['link', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }]
+    ['link', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank' } }],
+    ['actions', { props: { text: 'Run pnpm lint?', actions }, slots }]
   ])('passes accessibility tests when %s', async (_name, options) => {
     const wrapper = await mountSuspended(ChatTraceLine, options)
 

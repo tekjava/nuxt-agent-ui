@@ -2,7 +2,7 @@
 import type { CollapsibleRootProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ComponentConfig, IconProps, LinkProps, ChatShimmerProps } from '@nuxt/ui'
+import type { ButtonProps, ComponentConfig, IconProps, LinkProps, ChatShimmerProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-trace-line'
 
 type ChatTraceLine = ComponentConfig<typeof theme, AppConfig, 'chatTraceLine'>
@@ -88,6 +88,11 @@ export interface ChatTraceLineProps extends Pick<CollapsibleRootProps, 'defaultO
    * Customize the [`ChatShimmer`](https://ui.nuxt.com/docs/components/chat-shimmer) component when streaming.
    */
   shimmer?: Partial<Omit<ChatShimmerProps, 'text'>>
+  /**
+   * Display a list of actions below the trigger, useful for tool approval flows.
+   * `{ size: 'xs' }`{lang="ts-type"}
+   */
+  actions?: ButtonProps[]
   class?: any
   ui?: ChatTraceLine['slots']
 }
@@ -98,16 +103,18 @@ export interface ChatTraceLineEmits {
 
 export interface ChatTraceLineSlots {
   default?(props: { open: boolean }): VNode[]
+  actions?(props?: {}): VNode[]
 }
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent, Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { omitUnsafeAttrs } from '@nuxt/ui/utils'
 import { tv } from '@nuxt/ui/utils/tv'
+import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import ULink from '@nuxt/ui/components/Link.vue'
 import UChatShimmer from '@nuxt/ui/components/ChatShimmer.vue'
@@ -116,6 +123,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ChatTraceLineProps>(), {
   open: undefined,
+  defaultOpen: undefined,
   loading: false,
   error: false,
   streaming: false,
@@ -141,6 +149,23 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTraceLine ||
 
 // Read on every render, `slots` isn't reactive and a conditional default slot can appear later
 const hasContent = () => !!slots.default
+const hasActions = () => !!props.actions?.length || !!slots.actions
+
+const internalOpen = ref(props.defaultOpen ?? false)
+const resolvedOpen = computed(() => props.open !== undefined ? props.open : internalOpen.value)
+
+function setOpen(value: boolean) {
+  internalOpen.value = value
+  emits('update:open', value)
+}
+
+// Actions ask the reader to decide, so the line shows what they decide about
+watch(() => !!props.actions?.length, (value) => {
+  if (value && hasContent() && props.open === undefined && props.defaultOpen === undefined) {
+    internalOpen.value = true
+  }
+}, { immediate: true })
+
 const isExternal = () => !hasContent() && !!props.to && props.target === '_blank'
 
 // A line is plain text, a link when it has `to`, and a button when it has content to reveal
@@ -168,14 +193,13 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
 <template>
   <CollapsibleRoot
     v-slot="{ open: isOpen }"
-    :open="props.open"
-    :default-open="props.defaultOpen"
+    :open="resolvedOpen"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
     data-slot="root"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     v-bind="omitUnsafeAttrs($attrs)"
-    @update:open="emits('update:open', $event)"
+    @update:open="setOpen"
   >
     <Primitive
       v-bind="getTrigger()"
@@ -226,5 +250,16 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
         <slot :open="isOpen" />
       </div>
     </CollapsibleContent>
+
+    <div
+      v-if="hasActions()"
+      data-slot="actions"
+      :data-state="hasContent() && isOpen ? 'open' : 'closed'"
+      :class="ui.actions({ class: props.ui?.actions })"
+    >
+      <slot name="actions">
+        <UButton v-for="(action, index) in props.actions" :key="index" size="xs" v-bind="action" />
+      </slot>
+    </div>
   </CollapsibleRoot>
 </template>

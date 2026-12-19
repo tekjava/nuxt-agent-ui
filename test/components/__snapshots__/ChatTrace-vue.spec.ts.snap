@@ -8,6 +8,7 @@ exports[`ChatTrace > renders with as correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
       <!--v-if-->
@@ -20,6 +21,7 @@ exports[`ChatTrace > renders with as correctly 1`] = `
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Done in 2.1s
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
     <!--v-if-->
@@ -28,6 +30,7 @@ exports[`ChatTrace > renders with as correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
     <!--v-if-->
@@ -35,6 +38,7 @@ exports[`ChatTrace > renders with as correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
+    <!--v-if-->
     <!--v-if-->
   </div>
 </section>"
@@ -48,6 +52,7 @@ exports[`ChatTrace > renders with class correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
       <!--v-if-->
@@ -60,6 +65,7 @@ exports[`ChatTrace > renders with class correctly 1`] = `
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Done in 2.1s
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
     <!--v-if-->
@@ -68,6 +74,7 @@ exports[`ChatTrace > renders with class correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
     <!--v-if-->
@@ -75,6 +82,7 @@ exports[`ChatTrace > renders with class correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
+    <!--v-if-->
     <!--v-if-->
   </div>
 </div>"
@@ -88,6 +96,7 @@ exports[`ChatTrace > renders with content slot correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
       <!--v-if-->
@@ -100,6 +109,7 @@ exports[`ChatTrace > renders with content slot correctly 1`] = `
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Output: Done in 2.1s
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
     <!--v-if-->
@@ -108,6 +118,7 @@ exports[`ChatTrace > renders with content slot correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
     <!--v-if-->
@@ -115,6 +126,7 @@ exports[`ChatTrace > renders with content slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
+    <!--v-if-->
     <!--v-if-->
   </div>
 </div>"
@@ -129,6 +141,7 @@ exports[`ChatTrace > renders with default slot correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
 </div>"
 `;
@@ -140,6 +153,7 @@ exports[`ChatTrace > renders with items correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
+    <!--v-if-->
     <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
@@ -153,6 +167,7 @@ exports[`ChatTrace > renders with items correctly 1`] = `
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Done in 2.1s
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
     <!--v-if-->
@@ -161,6 +176,7 @@ exports[`ChatTrace > renders with items correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
     <!--v-if-->
@@ -168,6 +184,7 @@ exports[`ChatTrace > renders with items correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
+    <!--v-if-->
     <!--v-if-->
   </div>
 </div>"
@@ -181,6 +198,7 @@ exports[`ChatTrace > renders with ui correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Ran pnpm install</span>
       <!--v-if-->
@@ -193,6 +211,7 @@ exports[`ChatTrace > renders with ui correctly 1`] = `
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Done in 2.1s
       </div>
     </div>
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Failed to run pnpm lint</span>
     <!--v-if-->
@@ -201,6 +220,7 @@ exports[`ChatTrace > renders with ui correctly 1`] = `
     <!--v-if-->
     <!--v-if--></span>
     <!--v-if-->
+    <!--v-if-->
   </div>
   <div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start opacity-60"><span data-slot="leading" class="relative size-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="size-4 shrink-0"></svg><!--v-if--></span><span data-slot="label" class="truncate">Run pnpm test</span>
     <!--v-if-->
@@ -208,6 +228,7 @@ exports[`ChatTrace > renders with ui correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if--></span>
+    <!--v-if-->
     <!--v-if-->
   </div>
 </div>"

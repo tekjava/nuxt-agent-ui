@@ -18,6 +18,7 @@ exports[`ChatTask > renders with a failed step correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Failed to edit app/page.tsx</span>
@@ -27,10 +28,12 @@ exports[`ChatTask > renders with a failed step correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -52,6 +55,7 @@ exports[`ChatTask > renders with a running step after streaming stopped correctl
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Reading app/layout.tsx</span>
@@ -61,10 +65,12 @@ exports[`ChatTask > renders with a running step after streaming stopped correctl
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -86,6 +92,7 @@ exports[`ChatTask > renders with a running step while streaming correctly 1`] = 
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 44px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Reading app/layout.tsx</span></span>
           <!--v-if-->
@@ -94,10 +101,12 @@ exports[`ChatTask > renders with a running step while streaming correctly 1`] = 
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -119,6 +128,7 @@ exports[`ChatTask > renders with autoOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 44px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Reading app/layout.tsx</span></span>
           <!--v-if-->
@@ -127,10 +137,12 @@ exports[`ChatTask > renders with autoOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -152,6 +164,7 @@ exports[`ChatTask > renders with chevron leading correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -159,6 +172,7 @@ exports[`ChatTask > renders with chevron leading correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -170,10 +184,12 @@ exports[`ChatTask > renders with chevron leading correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -195,6 +211,7 @@ exports[`ChatTask > renders with class correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -202,6 +219,7 @@ exports[`ChatTask > renders with class correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -213,10 +231,12 @@ exports[`ChatTask > renders with class correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -238,6 +258,7 @@ exports[`ChatTask > renders with defaultOpen correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -245,6 +266,7 @@ exports[`ChatTask > renders with defaultOpen correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -256,10 +278,12 @@ exports[`ChatTask > renders with defaultOpen correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -281,6 +305,7 @@ exports[`ChatTask > renders with errorIcon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Failed to edit app/page.tsx</span>
@@ -290,10 +315,12 @@ exports[`ChatTask > renders with errorIcon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -315,6 +342,7 @@ exports[`ChatTask > renders with icon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -322,6 +350,7 @@ exports[`ChatTask > renders with icon correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -333,10 +362,12 @@ exports[`ChatTask > renders with icon correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -358,6 +389,7 @@ exports[`ChatTask > renders with loadingIcon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><!--v-if--><span data-slot="label" class="truncate"><span style="--spread: 44px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Reading app/layout.tsx</span></span>
           <!--v-if-->
@@ -366,10 +398,12 @@ exports[`ChatTask > renders with loadingIcon correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -390,6 +424,7 @@ exports[`ChatTask > renders with suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -397,6 +432,7 @@ exports[`ChatTask > renders with suffix correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -408,10 +444,12 @@ exports[`ChatTask > renders with suffix correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -433,6 +471,7 @@ exports[`ChatTask > renders with text and steps correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -440,6 +479,7 @@ exports[`ChatTask > renders with text and steps correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -451,10 +491,12 @@ exports[`ChatTask > renders with text and steps correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -476,6 +518,7 @@ exports[`ChatTask > renders with ui correctly 1`] = `
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
+          <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:file-text size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
           <!--v-if--></span><span data-slot="label" class="truncate">Read app/layout.tsx</span>
@@ -483,6 +526,7 @@ exports[`ChatTask > renders with ui correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
+          <!--v-if-->
           <!--v-if-->
         </div>
         <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><a href="/files/app/page.tsx" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors">
@@ -494,10 +538,12 @@ exports[`ChatTask > renders with ui correctly 1`] = `
             <!--v-if-->
           </a>
           <!--v-if-->
+          <!--v-if-->
         </div>
       </div>
     </div>
   </div>
+  <!--v-if-->
 </div>"
 `;
 
@@ -509,6 +555,7 @@ exports[`ChatTask > renders without steps correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if--></span>
+  <!--v-if-->
   <!--v-if-->
 </div>"
 `;
