@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { FunctionalComponent, VNode } from 'vue'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-test-results'
@@ -168,14 +168,14 @@ export interface ChatTestResultsSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, h, reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
 import { fillLabel } from '../utils/label'
-import { ScrollBlock } from '../utils/scrollBlock'
+import UChatTestResultsTest from './ChatTestResultsTest.vue'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -313,27 +313,17 @@ function getTestLine(test: ChatTest): ChatTraceLineProps {
   return { text: test.name, suffix: test.suffix, icon: passedIconName.value, statusLabel: props.testPassedLabel }
 }
 
-// The same rows under a suite and for the tests that have none
-const TestRows: FunctionalComponent<{ tests?: ChatTest[], suite?: ChatTestSuite }> = ({ tests = [], suite }) => tests.map((test, index) => h(UChatTraceLine, {
-  ...getTestLine(test),
-  'key': index,
-  'unmountOnHide': props.unmountOnHide,
-  'chevron': props.chevron,
-  'chevronIcon': props.chevronIcon,
-  'data-slot': 'test',
-  'class': ui.value.test({ class: props.ui?.test })
-}, test.status === 'failed' && test.error !== undefined
-  ? {
-      default: () => h('div', { 'data-slot': 'error', 'class': ui.value.error({ class: props.ui?.error }) }, [
-        h(ScrollBlock, {
-          'as': 'pre',
-          'label': fillLabel(props.errorLabel, { name: test.name }),
-          'data-slot': 'errorBody',
-          'class': ui.value.errorBody({ class: props.ui?.errorBody })
-        }, () => slots.error?.({ test, suite }) ?? test.error)
-      ])
-    }
-  : undefined))
+// The props of one test, the same under a suite and for the tests that have none
+function getTestProps(test: ChatTest, suite?: ChatTestSuite) {
+  return {
+    test,
+    suite,
+    line: { ...getTestLine(test), unmountOnHide: props.unmountOnHide, chevron: props.chevron, chevronIcon: props.chevronIcon },
+    errorLabel: fillLabel(props.errorLabel, { name: test.name }),
+    ui: ui.value,
+    uiOverride: props.ui
+  }
+}
 
 // There is no run to follow here: only the failure rule of `useAutoOpen` is used.
 // Unlike a task or a terminal, a run that is mounted with a failed test starts open: the failure is the result
@@ -382,12 +372,20 @@ const { open, onUpdateOpen } = useAutoOpen({
         >
           <template v-if="suite.tests?.length" #default>
             <UChatTrace data-slot="tests" :class="ui.tests({ class: props.ui?.tests })">
-              <TestRows :tests="suite.tests" :suite="suite" />
+              <UChatTestResultsTest v-for="(test, index) in suite.tests" :key="index" v-bind="getTestProps(test, suite)">
+                <template v-if="slots.error" #error="slotProps">
+                  <slot name="error" v-bind="slotProps" />
+                </template>
+              </UChatTestResultsTest>
             </UChatTrace>
           </template>
         </UChatTraceLine>
 
-        <TestRows :tests="props.tests" />
+        <UChatTestResultsTest v-for="(test, index) in props.tests" :key="index" v-bind="getTestProps(test)">
+          <template v-if="slots.error" #error="slotProps">
+            <slot name="error" v-bind="slotProps" />
+          </template>
+        </UChatTestResultsTest>
       </UChatTrace>
     </template>
   </UChatTraceLine>

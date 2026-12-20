@@ -71,7 +71,7 @@ exports[`ChatTestResults > renders with a failed test correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -171,7 +171,7 @@ exports[`ChatTestResults > renders with autoOpen false correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -275,7 +275,7 @@ exports[`ChatTestResults > renders with chevron leading correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -375,7 +375,7 @@ exports[`ChatTestResults > renders with class correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -475,7 +475,7 @@ exports[`ChatTestResults > renders with defaultOpen false correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -587,7 +587,7 @@ exports[`ChatTestResults > renders with error slot correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none"><code>payment.test.ts: Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none"><code>payment.test.ts: Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</code></pre>
                       </div>
@@ -795,7 +795,7 @@ exports[`ChatTestResults > renders with icons correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -895,7 +895,7 @@ exports[`ChatTestResults > renders with labels correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -1085,7 +1085,7 @@ exports[`ChatTestResults > renders with suffix correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -1176,7 +1176,7 @@ exports[`ChatTestResults > renders with suites and tests correctly 1`] = `
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-2" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
             <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected status 200, received 500</pre>
+              <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected status 200, received 500</pre>
               </div>
             </div>
           </div>
@@ -1214,7 +1214,7 @@ exports[`ChatTestResults > renders with tests and no suites correctly 1`] = `
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-1" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
             <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected status 200, received 500</pre>
+              <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected status 200, received 500</pre>
               </div>
             </div>
           </div>
@@ -1298,7 +1298,7 @@ exports[`ChatTestResults > renders with text correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre dir="ltr" data-slot="errorBody" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden rounded-md border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3"><pre data-slot="errorBody" dir="ltr" class="max-h-64 overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
@@ -1398,7 +1398,7 @@ exports[`ChatTestResults > renders with ui correctly 1`] = `
                   </button>
                   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-3" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
                     <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-                      <div data-slot="error" class="overflow-hidden border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3 rounded-lg"><pre dir="ltr" data-slot="errorBody" class="overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none max-h-32">Expected 2 charge attempts, received 1
+                      <div data-slot="error" class="overflow-hidden border border-muted bg-muted outline-primary/25 has-focus-visible:border-primary has-focus-visible:outline-3 rounded-lg"><pre data-slot="errorBody" dir="ltr" class="overflow-auto px-3 py-2 font-mono text-xs/relaxed text-default text-start whitespace-pre-wrap wrap-break-word focus:outline-none max-h-32">Expected 2 charge attempts, received 1
 
   at Object.&lt;anonymous&gt; (src/payment.test.ts:58:22)</pre>
                       </div>
