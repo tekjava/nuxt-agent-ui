@@ -434,4 +434,20 @@ describe('ChatTraceLine', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('suffixTitle', () => {
+    it('is the title of the suffix', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'charge', suffix: '.../api/checkout.ts:12', suffixTitle: '/home/app/server/api/checkout.ts:12' } })
+
+      expect(wrapper.find('[data-slot="suffix"]').attributes('title')).toBe('/home/app/server/api/checkout.ts:12')
+    })
+
+    it('leaves the suffix without a title when it is not given, and renders nothing with no suffix', async () => {
+      const one = await mountSuspended(ChatTraceLine, { props: { text: 'charge', suffix: '12s' } })
+      const two = await mountSuspended(ChatTraceLine, { props: { text: 'charge', suffixTitle: 'whole' } })
+
+      expect(one.find('[data-slot="suffix"]').attributes('title')).toBeUndefined()
+      expect(two.html()).not.toContain('title=')
+    })
+  })
 })

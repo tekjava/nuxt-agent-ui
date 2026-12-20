@@ -56,6 +56,7 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
   /**
    * The suffix of a frame of the app: where it is. `{file}`, `{line}` and `{column}` are replaced.
    * It is a suffix so that it stays readable when the text truncates, and `{file}` is cut to its last parts when it is long.
+   * A suffix with a cut path has the same text with the whole path as its `title`.
    * @defaultValue '{file}:{line}'
    */
   frameSuffixLabel?: string
@@ -157,17 +158,24 @@ function getFrameText(frame: ChatStackTraceFrame) {
   return fillLabel(props.frameLabel, { name: frame.name, file: frame.file, line: frame.line, column: frame.column })
 }
 
-function getFrameSuffix(frame: ChatStackTraceFrame) {
-  if (frame.file === undefined) return undefined
-
-  const file = shortenPath(frame.file)
+function getFrameSuffix(frame: ChatStackTraceFrame, file = frame.file) {
+  if (file === undefined) return undefined
 
   return frame.line === undefined ? file : fillLabel(props.frameSuffixLabel, { file, line: frame.line, column: frame.column })
 }
 
+// The suffix with the path cut to its last parts and, only when it was cut, the same with the whole path, for the `title`
+function getFramePlace(frame: ChatStackTraceFrame) {
+  if (frame.file === undefined) return {}
+
+  const short = shortenPath(frame.file)
+
+  return { suffix: getFrameSuffix(frame, short), suffixTitle: short === frame.file ? undefined : getFrameSuffix(frame) }
+}
+
 const lines = computed(() => appFrames.value.map((frame): ChatTraceLineProps => ({
   text: getFrameText(frame),
-  suffix: getFrameSuffix(frame),
+  ...getFramePlace(frame),
   icon: frameIconName.value,
   to: frame.to ?? props.frameTo?.(frame)
 })))

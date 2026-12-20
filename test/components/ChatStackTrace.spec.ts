@@ -144,6 +144,30 @@ describe('ChatStackTrace', () => {
         expect(suffix(wrapper).text()).toBe('.../chunks/routes/api/checkout.post.mjs:1412')
       })
 
+      it('has the whole place as its title when the path was cut, to read on hover', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `Error: x\n    at charge (${long}:1412:9)` } })
+
+        expect(suffix(wrapper).text()).toBe('.../chunks/routes/api/checkout.post.mjs:1412')
+        expect(suffix(wrapper).attributes('title')).toBe(`${long}:1412`)
+      })
+
+      it('has no title when the path is shown whole', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at main (src/main.ts:3:14)\n    at file:///app/server.mjs:12:7\n    Caused by: Error: y' } })
+
+        expect(frames(wrapper).slice(0, 2).map(frame => frame.find('[data-slot="suffix"]').text())).toEqual(['src/main.ts:3', 'file:///app/server.mjs:12'])
+        expect(frames(wrapper).slice(0, 2).map(frame => frame.find('[data-slot="suffix"]').attributes('title'))).toEqual([undefined, undefined])
+        expect(wrapper.find('[data-slot="frames"]').html()).not.toContain('title=')
+      })
+
+      it('writes the title in the form of frameSuffixLabel, and as the file alone for a frame with no line', async () => {
+        const one = await mountSuspended(ChatStackTrace, { props: { stack: `Error: x\n    at charge (${long}:1412:9)`, frameSuffixLabel: '{file} ({line}, {column})' } })
+        const two = await mountSuspended(ChatStackTrace, { props: { frames: [{ text: 'in charge', name: 'charge', file: long }] } })
+
+        expect(suffix(one).attributes('title')).toBe(`${long} (1412, 9)`)
+        expect(suffix(two).text()).toBe('.../chunks/routes/api/checkout.post.mjs')
+        expect(suffix(two).attributes('title')).toBe(long)
+      })
+
       it('gives frameTo the whole path all the same', async () => {
         const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `Error: x\n    at charge (${long}:1412:9)`, frameTo: (frame: { file?: string, line?: number }) => `vscode://file/${frame.file}:${frame.line}` } })
 
