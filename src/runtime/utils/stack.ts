@@ -103,6 +103,23 @@ function parseFrame(line: string): StackFrame {
   return location ? { text, ...location, internal } : { text, internal }
 }
 
+/**
+ * A path short enough to stand whole in a suffix, which does not truncate: at most `max` characters,
+ * made of its last parts, after `.../`. The file name is always kept, whatever its length.
+ */
+export function shortenPath(path: string, max = 40) {
+  if (path.length <= max) return path
+
+  const parts = path.split(/[\\/]/)
+  let kept = parts.pop()!
+
+  while (parts.length && kept.length + parts.at(-1)!.length + 5 <= max) {
+    kept = `${parts.pop()}/${kept}`
+  }
+
+  return parts.length ? `.../${kept}` : kept
+}
+
 function isFrameLine(line: string, indented: boolean) {
   const text = line.trimStart()
 

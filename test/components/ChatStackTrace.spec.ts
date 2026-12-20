@@ -77,7 +77,8 @@ describe('ChatStackTrace', () => {
     it('lists the frames of the app as lines, in order', async () => {
       const wrapper = await mountSuspended(ChatStackTrace, { props })
 
-      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['seedUsers in prisma/seed.ts:27', 'main in prisma/seed.ts:51'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['seedUsers', 'main'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="suffix"]').exists() ? frame.find('[data-slot="suffix"]').text() : undefined)).toEqual(['prisma/seed.ts:27', 'prisma/seed.ts:51'])
       expect(iconName(frames(wrapper)[0], '[data-slot="leadingIcon"]')).toBe('i-lucide-file-code')
     })
 
@@ -116,8 +117,63 @@ describe('ChatStackTrace', () => {
     it('shows a frame with no function name as its place, and one it cannot read as its text', async () => {
       const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at file:///app/server.mjs:12:7\n    Caused by: Error: y' } })
 
-      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['file:///app/server.mjs:12', 'Caused by: Error: y'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['server.mjs', 'Caused by: Error: y'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="suffix"]').exists() ? frame.find('[data-slot="suffix"]').text() : undefined)).toEqual(['file:///app/server.mjs:12', undefined])
       expect(wrapper.html()).not.toContain('undefined')
+    })
+
+    describe('where a frame is', () => {
+      const long = 'file:///home/deploy/apps/storefront/.output/server/chunks/routes/api/checkout.post.mjs'
+      const suffix = (wrapper: any) => frames(wrapper)[0]!.find('[data-slot="suffix"]')
+
+      it('is in the suffix, after the label and not inside it, so the line number is not cut with the text', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `Error: x\n    at chargeTheCardAndSendTheReceipt (${long}:1412:9)` } })
+        const frame = frames(wrapper)[0]!
+
+        expect(frame.find('[data-slot="label"]').text()).toBe('chargeTheCardAndSendTheReceipt')
+        expect(frame.find('[data-slot="label"]').text()).not.toContain('1412')
+        expect(frame.find('[data-slot="label"]').classes()).toContain('truncate')
+        expect(suffix(wrapper).text().endsWith('checkout.post.mjs:1412')).toBe(true)
+        expect(suffix(wrapper).classes()).toEqual(expect.arrayContaining(['shrink-0', 'whitespace-nowrap']))
+        expect(suffix(wrapper).element.parentElement).toBe(frame.find('[data-slot="label"]').element.parentElement)
+      })
+
+      it('cuts a long path to its last parts, so the suffix has a size', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `Error: x\n    at charge (${long}:1412:9)` } })
+
+        expect(suffix(wrapper).text()).toBe('.../chunks/routes/api/checkout.post.mjs:1412')
+      })
+
+      it('gives frameTo the whole path all the same', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: `Error: x\n    at charge (${long}:1412:9)`, frameTo: (frame: { file?: string, line?: number }) => `vscode://file/${frame.file}:${frame.line}` } })
+
+        expect(frames(wrapper)[0]!.find('a').attributes('href')).toBe(`vscode://file/${long}:1412`)
+      })
+
+      it('takes its form from frameSuffixLabel, with the column', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at main (src/main.ts:3:14)', frameSuffixLabel: '{file} ({line}, {column})' } })
+
+        expect(suffix(wrapper).text()).toBe('src/main.ts (3, 14)')
+      })
+
+      it('is the file alone for a frame given with no line', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { frames: [{ text: 'in main', name: 'main', file: 'src/main.ts' }] } })
+
+        expect(suffix(wrapper).text()).toBe('src/main.ts')
+      })
+
+      it('has no suffix for a frame that could not be read', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at main (a.ts:1:1)\n    Caused by: Error: y' } })
+
+        expect(frames(wrapper)[1]!.find('[data-slot="suffix"]').exists()).toBe(false)
+      })
+
+      it('names a frame with no function by its file, also for a Windows path', async () => {
+        const wrapper = await mountSuspended(ChatStackTrace, { props: { stack: 'Error: x\n    at C:\\app\\src\\server.ts:12:7' } })
+
+        expect(frames(wrapper)[0]!.find('[data-slot="label"]').text()).toBe('server.ts')
+        expect(suffix(wrapper).text()).toBe('C:\\app\\src\\server.ts:12')
+      })
     })
 
     it('folds the frames of the runtime in with the internal ones, and does not ask frameTo for them', async () => {
@@ -126,7 +182,8 @@ describe('ChatStackTrace', () => {
       const frameTo = (frame: { text: string }) => void asked.push(frame.text)
       const wrapper = await mountSuspended(ChatStackTrace, { props: { stack, frameTo } })
 
-      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['main in src/main.ts:1'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['main'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="suffix"]').exists() ? frame.find('[data-slot="suffix"]').text() : undefined)).toEqual(['src/main.ts:1'])
       expect(wrapper.find('[data-slot="internal"] [data-slot="label"]').text()).toBe('3 framework frames')
       expect(wrapper.findAll('[data-slot="internalFrame"]').map(frame => frame.text())).toEqual(['at Array.map (<anonymous>)', 'at async Promise.all (index 0)', 'at tick (internal/process/task_queues.js:93:5)'])
       expect(asked).toEqual(['at main (src/main.ts:1:1)'])
@@ -180,7 +237,8 @@ describe('ChatStackTrace', () => {
     it('takes frames in place of the parsed ones, with their internal flag', async () => {
       const wrapper = await mountSuspended(ChatStackTrace, { props: { stack, message: 'KeyError: \'email\'', frames: pythonFrames } })
 
-      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['seed_users in app/seed.py:27'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="label"]').text())).toEqual(['seed_users'])
+      expect(frames(wrapper).map(frame => frame.find('[data-slot="suffix"]').exists() ? frame.find('[data-slot="suffix"]').text() : undefined)).toEqual(['app/seed.py:27'])
       expect(wrapper.findAll('[data-slot="internalFrame"]').map(frame => frame.text())).toEqual([pythonFrames[1]!.text])
     })
 

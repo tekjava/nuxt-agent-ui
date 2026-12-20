@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { MAX_FRAMES, MAX_FRAME_LENGTH, parseStack } from '../../src/runtime/utils/stack'
+import { MAX_FRAMES, MAX_FRAME_LENGTH, parseStack, shortenPath } from '../../src/runtime/utils/stack'
 
 describe('parseStack', () => {
   const stack = `TypeError: Cannot read properties of undefined (reading 'email')
@@ -277,5 +277,35 @@ describe('parseStack', () => {
       expect(ms).toBeLessThan(100)
       expect(result).toEqual({ message, frames: [], omitted: 0 })
     })
+  })
+})
+
+describe('shortenPath', () => {
+  it.each([
+    ['prisma/seed.ts', 'prisma/seed.ts'],
+    ['file:///app/server.mjs', 'file:///app/server.mjs'],
+    ['src/runtime/components/ChatTestResults.vue', '.../components/ChatTestResults.vue'],
+    ['file:///home/deploy/apps/storefront/.output/server/chunks/routes/api/checkout.post.mjs', '.../chunks/routes/api/checkout.post.mjs'],
+    ['C:\\Users\\deploy\\apps\\storefront\\src\\server\\api\\checkout.post.ts', '.../src/server/api/checkout.post.ts'],
+    ['/a/very/long/path/to/' + 'x'.repeat(60) + '.ts', '.../' + 'x'.repeat(60) + '.ts'],
+    ['x'.repeat(60) + '.ts', 'x'.repeat(60) + '.ts'],
+    ['', '']
+  ])('%s', (path, short) => {
+    expect(shortenPath(path)).toBe(short)
+  })
+
+  it('returns at most the given length, unless the file name alone is longer', () => {
+    for (const path of ['a/b/c/d/e/f/g/h/i/j/k/l/m/n/o/p/q/r/s/t/u/v/w/x/y/z.ts', '/home/deploy/apps/storefront/server/api/checkout.post.ts']) {
+      expect(shortenPath(path).length).toBeLessThanOrEqual(40)
+      expect(shortenPath(path, 20).length).toBeLessThanOrEqual(20)
+    }
+  })
+
+  it('takes a 1 MB path well under 100 ms', () => {
+    const start = performance.now()
+
+    shortenPath('a/'.repeat(500_000))
+
+    expect(performance.now() - start).toBeLessThan(100)
   })
 })

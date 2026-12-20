@@ -952,7 +952,7 @@ A failed tool call with its stack: the error as the title, the caller's own fram
 | `frames` | `ChatStackTraceFrame[]`: `{ text, name?, file?, line?, column?, internal?, to? }`. Replaces the frames parsed from `stack`, for a stack that is not in the V8 format. |
 | `frameTo` | `(frame) => LinkProps['to'] \| undefined`. Turns one of the caller's frames into a link, for example to open the file in an editor. |
 | `text`, `suffix` | `text` replaces the title built from `failedLabel`. |
-| `failedLabel`, `frameLabel`, `internalLabel`, `framesLabel`, `moreLabel` | English text, see below. |
+| `failedLabel`, `frameLabel`, `frameSuffixLabel`, `internalLabel`, `framesLabel`, `moreLabel` | English text, see below. |
 | `icon`, `frameIcon`, `internalIcon` | The line's icon, kept in the error color, the icon of a frame, and the icon of the folded line. |
 | `open`, `defaultOpen` (default `true`), `disabled`, `unmountOnHide`, `chevron`, `chevronIcon` | As on the line. |
 | `class`, `ui` | |
@@ -965,7 +965,7 @@ A failed tool call with its stack: the error as the title, the caller's own fram
 - **Theme keys (`chatStackTrace`):** `root`, `wrapper`, `message`, `frames`, `frame`, `internal`, `internalFrames`, `internalBody`, `internalFrame`, and, added while building and after the review, `internalList` and `more`. `internalFrames` and `internalBody` are the two elements of the scroll block, as `output` and `outputBody` are in Terminal.
 - **Reuses:** `UChatTraceLine`, `UChatTrace`, `useScrollBlock`.
 - **Icon keys added:** `stackFrame` (`i-lucide-file-code`), `stackFrames` (`i-lucide-layers`). Reused: `error`.
-- **English text:** `failedLabel` (`'Failed: {error}'`), `frameLabel` (`'{name} in {file}:{line}'`), `internalLabel` (`'{count} framework frame | {count} framework frames'`), `framesLabel` (`'Framework frames'`, the accessible name of the block when it scrolls), `moreLabel` (`'and {count} more frame | and {count} more frames'`, the last line when the stack has more frames than are read, added after the review).
+- **English text:** `failedLabel` (`'Failed: {error}'`), `frameLabel` (`'{name}'`, designed as `'{name} in {file}:{line}'`), `frameSuffixLabel` (`'{file}:{line}'`, added after the review), `internalLabel` (`'{count} framework frame | {count} framework frames'`), `framesLabel` (`'Framework frames'`, the accessible name of the block when it scrolls), `moreLabel` (`'and {count} more frame | and {count} more frames'`, the last line when the stack has more frames than are read, added after the review).
 - **Accessibility.** The failure is in the title's text. The error is repeated in full in the body. Frame links are named by their text. The folded block is a tab stop with `role="region"` and a name only while it scrolls, as in Terminal. It is `dir="ltr"`. No live region.
 
 AI SDK v7: a tool that throws ends in `output-error`, and by default `errorText` is only the message. To send the frames, return the stack from the `onError` option of `toUIMessageStream`. A stack shows file paths of the server, so do it in development only.
@@ -1038,7 +1038,7 @@ The Vite section's list of our icon keys grows by these six.
 | `chatChainOfThought.done` | `doneLabel` | `Finished {count} step \| Finished {count} steps` |
 | `chatChainOfThought.failed` | `failedLabel` | `Finished {count} step, {failed} failed \| Finished {count} steps, {failed} failed` |
 | `chatStackTrace.failed` | `failedLabel` | `Failed: {error}` |
-| `chatStackTrace.frame` | `frameLabel` | `{name} in {file}:{line}` |
+| `chatStackTrace.frame` | `frameLabel` | `{name}` |
 | `chatStackTrace.internal` | `internalLabel` | `{count} framework frame \| {count} framework frames` |
 | `chatStackTrace.frames` | `framesLabel` | `Framework frames` |
 | `chatStackTrace.more` | `moreLabel` | `and {count} more frame \| and {count} more frames` |
@@ -1111,7 +1111,7 @@ The Vite section's list of our icon keys grows by these six.
 - **Chain of Thought playground.** The Replay example streams three tool calls and then the reply, with a result list, badges and a log in the `content` slot. Examples that hold one state for good, such as Running, carry the Static badge with the reason; their lines still open and close.
 - **Stack Trace: the parser is a util.** `src/runtime/utils/stack.ts` exports `parseStack`, internal like `fillLabel`, with its own spec in `test/utils`. A frame is internal when its text matches `node_modules` or `node:` at a word boundary. A name is read as written, so `new Client` and `Object.<anonymous>` are names, and a Windows path keeps its drive letter. `line` and `column` are numbers.
 - **Stack Trace: one more theme key.** `internalList`, the `ol`. The design had the scrolling element be the list. A scrolling block gets `role="region"` while it scrolls, which on an `ol` would replace its list role, so the element that scrolls, `internalBody`, is a `div` around the list. The keys are `root`, `wrapper`, `message`, `frames`, `frame`, `internal`, `internalFrames`, `internalBody`, `internalList`, `internalFrame`.
-- **Stack Trace: frame text.** A frame with a function name is `frameLabel`, which can also use `{column}`. A frame with a file and no name is `file:line`. A frame with neither is its raw text. `frameTo` is only asked about the caller's frames, never the internal ones, and a frame's own `to` wins over it.
+- **Stack Trace: frame text.** A frame with a function name is `frameLabel`, which can also use `{column}`. A frame with a file and no name is `file:line`. A frame with neither is its raw text. `frameTo` is only asked about the caller's frames, never the internal ones, and a frame's own `to` wins over it. That is replaced, see Fixes after the Batch 3 review: the place of a frame is now its suffix.
 - **Stack Trace: nothing to show.** With no `stack`, `message` or `frames` the line reads "Failed:" and is plain text. It is still rendered, because the caller chose to show a failure.
 - **Stack Trace: the development check is tested.** Decision 2 for the batch. The README shows `toErrorText(error, dev)`, called as `toErrorText(error, import.meta.dev)`, under a warning. `test/readmeMappings.spec.ts` holds the same function, checks that the README shows it word for word, that the call passes `import.meta.dev`, that the warning comes before the code, and that with `dev` false the result holds the message and no frame.
 - **Stack Trace playground.** The Replay example runs two commands as `UChatTerminal` rows, and the second turns into a `UChatStackTrace` when it throws. The frame links example records the frame the reader followed. The disabled example carries the Static badge.
@@ -1186,6 +1186,11 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
 
   One change to the code came with the note: the element was passed on as `el as Ref<HTMLElement | null>`, a cast that `useScrollShadow` never needed, since its parameter already allows `undefined`. The cast is removed.
 - **Every field of a stack frame has a description.** `file`, `line` and `column` of `StackFrame` had no JSDoc, so the props table generated for `ChatStackTraceFrame` would have had three empty cells. They are described now, as `text`, `name` and `internal` already were.
+- **Stack Trace: where a frame is, is its suffix.** A frame read `'{name} in {file}:{line}'`, all of it in the label, and the label truncates. With a real path, `file:///home/deploy/...`, the end of the text was cut and the line number with it, which is the one part a reader needs. This repo's own rule, A suffix that survives truncation, puts such a part in `suffix`. A frame of the caller is now:
+  - `text`: `frameLabel`, whose default is now `'{name}'`. It still takes `{file}`, `{line}` and `{column}`. A frame with no function name shows the name of its file, the last part of the path.
+  - `suffix`: the new prop `frameSuffixLabel`, `'{file}:{line}'`, which also takes `{column}`. A frame given with no `line` shows the file alone, and a frame that could not be read has no suffix.
+
+  A suffix does not truncate, so a long path in it would push the line off the chat. `{file}` in the suffix is therefore cut by `shortenPath` of `src/runtime/utils/stack.ts`: a path of at most 40 characters is whole, and a longer one is `.../` and as many of its last parts as fit, never less than the file name. It splits on `/` and `\`, with no regular expression that can backtrack. The whole path is still what `frameTo` and `frame.file` hold. When it is cut, the whole path is not shown anywhere: a reader who needs it gets it from the frame's link. `frameSuffixLabel` has no locale key: it holds no words. Tests that pinned the old text now pin the label and the suffix apart, and the snapshots of the component changed with them.
 
 ## Vue without Nuxt
 

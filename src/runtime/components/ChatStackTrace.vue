@@ -49,9 +49,16 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
   failedLabel?: string
   /**
    * The text of a frame of the app that has a function name. `{name}`, `{file}`, `{line}` and `{column}` are replaced.
-   * @defaultValue '{name} in {file}:{line}'
+   * A frame with no function name shows the name of its file.
+   * @defaultValue '{name}'
    */
   frameLabel?: string
+  /**
+   * The suffix of a frame of the app: where it is. `{file}`, `{line}` and `{column}` are replaced.
+   * It is a suffix so that it stays readable when the text truncates, and `{file}` is cut to its last parts when it is long.
+   * @defaultValue '{file}:{line}'
+   */
+  frameSuffixLabel?: string
   /**
    * The text of the line that holds the internal frames. `{count}` is replaced.
    * Holds a singular and a plural form, separated by ` | `.
@@ -102,7 +109,7 @@ import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useScrollBlock } from '../composables/useScrollBlock'
 import { fillLabel } from '../utils/label'
-import { parseStack } from '../utils/stack'
+import { parseStack, shortenPath } from '../utils/stack'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -112,7 +119,8 @@ const _props = withDefaults(defineProps<ChatStackTraceProps>(), {
   unmountOnHide: false,
   chevron: 'trailing',
   failedLabel: 'Failed: {error}',
-  frameLabel: '{name} in {file}:{line}',
+  frameLabel: '{name}',
+  frameSuffixLabel: '{file}:{line}',
   internalLabel: '{count} framework frame | {count} framework frames',
   framesLabel: 'Framework frames',
   moreLabel: 'and {count} more frame | and {count} more frames'
@@ -141,16 +149,25 @@ const resolvedText = computed(() => props.text ?? fillLabel(props.failedLabel, {
 const frameIconName = computed(() => props.frameIcon || appConfig.ui.icons?.stackFrame)
 const internalIconName = computed(() => props.internalIcon || appConfig.ui.icons?.stackFrames)
 
+// A frame that could not be read is its text. One that could is its function, or the name of its file, with the place as the suffix
 function getFrameText(frame: ChatStackTraceFrame) {
   if (frame.file === undefined) return frame.text
+  if (frame.name === undefined) return frame.file.split(/[\\/]/).pop() || frame.file
 
-  const location = frame.line === undefined ? frame.file : `${frame.file}:${frame.line}`
+  return fillLabel(props.frameLabel, { name: frame.name, file: frame.file, line: frame.line, column: frame.column })
+}
 
-  return frame.name === undefined ? location : fillLabel(props.frameLabel, { name: frame.name, file: frame.file, line: frame.line, column: frame.column })
+function getFrameSuffix(frame: ChatStackTraceFrame) {
+  if (frame.file === undefined) return undefined
+
+  const file = shortenPath(frame.file)
+
+  return frame.line === undefined ? file : fillLabel(props.frameSuffixLabel, { file, line: frame.line, column: frame.column })
 }
 
 const lines = computed(() => appFrames.value.map((frame): ChatTraceLineProps => ({
   text: getFrameText(frame),
+  suffix: getFrameSuffix(frame),
   icon: frameIconName.value,
   to: frame.to ?? props.frameTo?.(frame)
 })))
