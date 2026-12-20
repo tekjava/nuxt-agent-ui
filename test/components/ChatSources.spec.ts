@@ -235,4 +235,29 @@ describe('ChatSources', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('links that open a new tab', () => {
+    const sources = [{ url: 'https://pnpm.io/cli/install', title: 'pnpm install' }]
+    const link = (wrapper: any) => wrapper.find('[data-slot="item"] a')
+
+    it('do not hand the opened page a way back to this one', async () => {
+      const wrapper = await mountSuspended(ChatSources, { props: { sources, defaultOpen: true } })
+
+      expect(link(wrapper).attributes('target')).toBe('_blank')
+      expect(link(wrapper).attributes('rel')!.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']))
+    })
+
+    it('keep that for a relative address', async () => {
+      const wrapper = await mountSuspended(ChatSources, { props: { sources: [{ url: '//example.com/docs', title: 'Docs' }], defaultOpen: true } })
+
+      expect(link(wrapper).attributes('target')).toBe('_blank')
+      expect(link(wrapper).attributes('rel')!.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']))
+    })
+
+    it('follow the target prop', async () => {
+      const wrapper = await mountSuspended(ChatSources, { props: { sources, defaultOpen: true, target: '_self' } })
+
+      expect(link(wrapper).attributes('target')).toBe('_self')
+    })
+  })
 })
