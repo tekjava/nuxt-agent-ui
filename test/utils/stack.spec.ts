@@ -165,8 +165,38 @@ describe('parseStack', () => {
       expect(parseStack('').omitted).toBe(0)
     })
 
-    it('does not count empty lines, and counts a line the parser could not have read', () => {
-      expect(parseStack(`${stackOf(MAX_FRAMES)}\n\n   \n    at last (a.ts:1:1)\n\n    not a frame\n`).omitted).toBe(2)
+    it('does not count empty lines', () => {
+      expect(parseStack(`${stackOf(MAX_FRAMES)}\n\n   \n    at last (a.ts:1:1)\n\n`).omitted).toBe(1)
+    })
+
+    it('counts only the lines that start with "at ": not a Caused by line, nor the lines of its message', () => {
+      const rest = [
+        'Caused by: Error: connection refused',
+        '  the pool was closed',
+        '  attempt 3 of 3',
+        '    at connect (src/db.ts:4:9)',
+        '    at async retry (src/db.ts:20:5)',
+        '',
+        'Caused by: TypeError: fetch failed',
+        '    at node:internal/deps/undici/undici:13510:13',
+        '    ... 7 lines matching cause stack trace ...',
+        '    at Array.map (<anonymous>)',
+        '    {',
+        '      code: \'ECONNREFUSED\'',
+        '    }'
+      ].join('\n')
+      const result = parseStack(`${stackOf(MAX_FRAMES)}\n${rest}`)
+
+      expect(result.frames.length).toBe(MAX_FRAMES)
+      expect(result.omitted).toBe(4)
+    })
+
+    it('counts a frame past the limit that the parser could not have read, without reading it', () => {
+      expect(parseStack(`${stackOf(MAX_FRAMES)}\n    at ${'x'.repeat(5000)}\n    at eval (eval at run (a.ts:1:1), <anonymous>:1:1)`).omitted).toBe(2)
+    })
+
+    it('counts nothing when only other lines are past the limit', () => {
+      expect(parseStack(`${stackOf(MAX_FRAMES)}\nCaused by: Error: y\n  attempt 3`).omitted).toBe(0)
     })
   })
 

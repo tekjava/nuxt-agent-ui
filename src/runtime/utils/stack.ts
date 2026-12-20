@@ -104,7 +104,7 @@ function isFrameLine(line: string, indented: boolean) {
  * The lines before the first frame are the error, which can span several lines.
  * A frame is an indented line that starts with `at `, as V8 prints it, so a line of the error that starts with "at " is not taken for one.
  * Only when no line is indented that way, in a stack whose indent was removed, is a line that starts with `at ` a frame.
- * At most `MAX_FRAMES` frames are read. The lines after them are counted in `omitted` and not read.
+ * At most `MAX_FRAMES` frames are read. The lines after them are not read, and those that start with `at ` are counted in `omitted`.
  */
 export function parseStack(stack: string): { message: string, frames: StackFrame[], omitted: number } {
   const lines = stack.split('\n')
@@ -124,9 +124,10 @@ export function parseStack(stack: string): { message: string, frames: StackFrame
 
     if (!line) continue
 
-    // Past the limit a line is counted by the same test, that it is not empty, and nothing more is done with it
     if (frames.length < MAX_FRAMES) frames.push(parseFrame(line))
-    else omitted++
+    // Past the limit a line is not read. It is counted when it is a frame by the test used above, that it starts with `at `,
+    // so the lines of a `Caused by:` and of its message are not counted as frames
+    else if (line.startsWith('at ')) omitted++
   }
 
   return { message: lines.slice(0, first).join('\n').trim(), frames, omitted }
