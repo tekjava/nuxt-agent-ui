@@ -1185,6 +1185,7 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
   - It takes `el` as a `Ref<HTMLElement | null | undefined>`, where `useScrollShadow` takes a `MaybeRef` of the same. A ref is enough for its three callers, each of which has a template ref, and the watcher needs one. A port may widen it to `MaybeRef` with `toRef`, to match.
 
   One change to the code came with the note: the element was passed on as `el as Ref<HTMLElement | null>`, a cast that `useScrollShadow` never needed, since its parameter already allows `undefined`. The cast is removed.
+- **Every field of a stack frame has a description.** `file`, `line` and `column` of `StackFrame` had no JSDoc, so the props table generated for `ChatStackTraceFrame` would have had three empty cells. They are described now, as `text`, `name` and `internal` already were.
 
 ## Vue without Nuxt
 

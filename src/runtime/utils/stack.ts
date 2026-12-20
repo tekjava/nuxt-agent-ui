@@ -7,8 +7,18 @@ export interface StackFrame {
    * The function the frame is in.
    */
   name?: string
+  /**
+   * The file the frame is in, as the stack writes it: a path, or an address such as `file:///app/server.mjs`.
+   * Not set for a frame that could not be read.
+   */
   file?: string
+  /**
+   * The line in `file`, counted from 1.
+   */
   line?: number
+  /**
+   * The column in `line`, counted from 1.
+   */
   column?: number
   /**
    * Whether the frame belongs to a dependency or to the runtime, not to the code of the app:
