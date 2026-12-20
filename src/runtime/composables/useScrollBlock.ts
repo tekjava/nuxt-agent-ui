@@ -6,9 +6,13 @@ import { useScrollShadow } from '@nuxt/ui/composables/useScrollShadow'
  * A block of preformatted text that may outgrow its box: the scroll shadow of Nuxt UI's
  * `useScrollShadow`, kept up to date, and the attributes that make the block reachable
  * from the keyboard only while it scrolls.
+ *
+ * Port note: inside Nuxt UI the `ResizeObserver` below is `useResizeObserver(el, measure)` of `@vueuse/core`,
+ * as in `useScrollShadow`, and `el` is a `MaybeRef` as it is there. `@vueuse/core` is a dependency of Nuxt UI
+ * and not of this package, so the observer is written out here, and `el` is a ref because every caller has one.
  */
 export function useScrollBlock(el: Ref<HTMLElement | null | undefined>, label: () => string) {
-  const { style } = useScrollShadow(el as Ref<HTMLElement | null>)
+  const { style } = useScrollShadow(el)
 
   // A block that scrolls must be reachable from the keyboard, and one that does not must not be a tab stop
   const isScrollable = ref(false)

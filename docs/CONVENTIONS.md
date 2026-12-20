@@ -1180,6 +1180,11 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
   | `chatTestResults.error` locale key | `chatTestResults.testError` | The same label, once it moves to a locale. |
 
   The slot, the two keys and the label now share one stem, as `output`, `outputBody` and `outputLabel` do on Terminal, and a prop, a slot and a theme key of this component no longer share a name for different things. `error` on a test, `{ name, status, error }`, is data and keeps its name. The rule for later components: before naming a slot or a theme key, check the props of the component and the same name on the other components.
+- **`useScrollBlock`: the port note.** Two things in `src/runtime/composables/useScrollBlock.ts` are not how Nuxt UI would write them, and both are now said in the file, as was done for `useVModel` in Questionnaire:
+  - It sets up a `ResizeObserver` by hand, in a watcher on the element with a cleanup. Nuxt UI uses `useResizeObserver` of `@vueuse/core`, and `useScrollShadow`, which this composable wraps, does exactly that on the same element. `@vueuse/core` is a dependency of Nuxt UI and not of this package, so it is not imported here. A port into nuxt/ui replaces the watcher with `useResizeObserver(el, measure)`, and can then drop the check for an environment with no `ResizeObserver`, which that function makes itself.
+  - It takes `el` as a `Ref<HTMLElement | null | undefined>`, where `useScrollShadow` takes a `MaybeRef` of the same. A ref is enough for its three callers, each of which has a template ref, and the watcher needs one. A port may widen it to `MaybeRef` with `toRef`, to match.
+
+  One change to the code came with the note: the element was passed on as `el as Ref<HTMLElement | null>`, a cast that `useScrollShadow` never needed, since its parameter already allows `undefined`. The cast is removed.
 
 ## Vue without Nuxt
 
