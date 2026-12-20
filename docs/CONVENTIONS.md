@@ -860,7 +860,7 @@ Proposed as its own commit before the components, like `actions` on the line in 
 
 ### Counted labels
 
-Every title in this batch counts something, and the source writes "Used 1 sources" and "Ran 1 tests". Proposed: a label prop that counts can hold two forms separated by ` | `, singular first, as in vue-i18n: `'Used {count} source | Used {count} sources'`. `fillLabel` picks the first form when the count is 1 and the second otherwise, and a label with no ` | ` works as today. One prop per label, and English is right by default. See Open question 1.
+Every title in this batch counts something, and the source writes "Used 1 sources" and "Ran 1 tests". Proposed: a label prop that counts can hold two forms separated by ` | `, singular first: `'Used {count} source | Used {count} sources'`. The separator is the one vue-i18n uses, and that is all that is taken from it: two forms and no more, see Fixes after the Batch 3 review. `fillLabel` picks the first form when the count is 1 and the second otherwise, and a label with no ` | ` works as today. One prop per label, and English is right by default. See Open question 1.
 
 ### UChatSources
 
@@ -1167,6 +1167,7 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
   - It has no theme file and no `app.config` key: it is styled through `chatTestResults`.
 
   The same holds for any later internal part: the file may sit in `components/`, and none of the above follows from that.
+- **A counted label holds two forms, and says so.** The comment on `fillLabel` said "as in vue-i18n", which reads three forms as none, one and many. `fillLabel` takes the first form for a count of 1 and the second for every other, so a label written with three forms in the vue-i18n way came out wrong for every count with no warning. The code is unchanged: the comment and the design text now say two forms and no more, and the spec pins what a third form does, which is nothing. Handling three forms loses to this because no label of this package needs a form for zero, and a locale that needs more than two plural forms needs the rules of its language, which is what `useLocale` is for once these labels move to locale keys.
 
 ## Vue without Nuxt
 

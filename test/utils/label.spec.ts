@@ -33,6 +33,14 @@ describe('fillLabel', () => {
     expect(fillLabel('{count} failed', { count: 2 }, 2)).toBe('2 failed')
   })
 
+  it('holds two forms and no more: a third form is never used', () => {
+    const label = 'no sources | {count} source | {count} sources'
+
+    expect(fillLabel(label, { count: 0 }, 0)).toBe('0 source')
+    expect(fillLabel(label, { count: 1 }, 1)).toBe('no sources')
+    expect(fillLabel(label, { count: 5 }, 5)).toBe('5 source')
+  })
+
   it('does not split a value that holds a pipe', () => {
     expect(fillLabel('{name}, {count} test | {name}, {count} tests', { name: 'a | b', count: 2 }, 2)).toBe('a | b, 2 tests')
   })
