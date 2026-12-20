@@ -152,7 +152,7 @@ export interface ChatTestResultsProps extends Pick<ChatTraceLineProps, 'open' | 
    * The accessible name of an error block when it scrolls and can take focus. `{name}` is replaced with the test.
    * @defaultValue 'Error of {name}'
    */
-  errorLabel?: string
+  testErrorLabel?: string
   class?: any
   ui?: ChatTestResults['slots']
 }
@@ -163,7 +163,7 @@ export interface ChatTestResultsSlots {
   /**
    * Render the error of each failed test that has an `error`.
    */
-  error?(props: { test: ChatTest, suite?: ChatTestSuite }): VNode[]
+  'test-error'?(props: { test: ChatTest, suite?: ChatTestSuite }): VNode[]
 }
 </script>
 
@@ -197,7 +197,7 @@ const _props = withDefaults(defineProps<ChatTestResultsProps>(), {
   testPassedLabel: '(passed)',
   testFailedLabel: '(failed)',
   testSkippedLabel: 'Skipped {name}',
-  errorLabel: 'Error of {name}'
+  testErrorLabel: 'Error of {name}'
 })
 const emits = defineEmits<ChatTestResultsEmits>()
 const slots = defineSlots<ChatTestResultsSlots>()
@@ -319,7 +319,7 @@ function getTestProps(test: ChatTest, suite?: ChatTestSuite) {
     test,
     suite,
     line: { ...getTestLine(test), unmountOnHide: props.unmountOnHide, chevron: props.chevron, chevronIcon: props.chevronIcon },
-    errorLabel: fillLabel(props.errorLabel, { name: test.name }),
+    testErrorLabel: fillLabel(props.testErrorLabel, { name: test.name }),
     ui: ui.value,
     uiOverride: props.ui
   }
@@ -373,8 +373,8 @@ const { open, onUpdateOpen } = useAutoOpen({
           <template v-if="suite.tests?.length" #default>
             <UChatTrace data-slot="tests" :class="ui.tests({ class: props.ui?.tests })">
               <UChatTestResultsTest v-for="(test, index) in suite.tests" :key="index" v-bind="getTestProps(test, suite)">
-                <template v-if="slots.error" #error="slotProps">
-                  <slot name="error" v-bind="slotProps" />
+                <template v-if="slots['test-error']" #test-error="slotProps">
+                  <slot name="test-error" v-bind="slotProps" />
                 </template>
               </UChatTestResultsTest>
             </UChatTrace>
@@ -382,8 +382,8 @@ const { open, onUpdateOpen } = useAutoOpen({
         </UChatTraceLine>
 
         <UChatTestResultsTest v-for="(test, index) in props.tests" :key="index" v-bind="getTestProps(test)">
-          <template v-if="slots.error" #error="slotProps">
-            <slot name="error" v-bind="slotProps" />
+          <template v-if="slots['test-error']" #test-error="slotProps">
+            <slot name="test-error" v-bind="slotProps" />
           </template>
         </UChatTestResultsTest>
       </UChatTrace>

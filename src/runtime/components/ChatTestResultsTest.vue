@@ -14,7 +14,7 @@ type ChatTestResults = ComponentConfig<typeof theme, AppConfig, 'chatTestResults
 export interface ChatTestResultsTestProps {
   test: ChatTest
   /**
-   * The suite the test is in, passed on to the `error` slot.
+   * The suite the test is in, passed on to the `test-error` slot.
    */
   suite?: ChatTestSuite
   /**
@@ -24,12 +24,12 @@ export interface ChatTestResultsTestProps {
   /**
    * The accessible name of the error block when it scrolls and can take focus.
    */
-  errorLabel: string
+  testErrorLabel: string
   ui: ChatTestResults['ui']
   uiOverride?: ChatTestResults['slots']
 }
 
-export type ChatTestResultsTestSlots = Pick<ChatTestResultsSlots, 'error'>
+export type ChatTestResultsTestSlots = Pick<ChatTestResultsSlots, 'test-error'>
 </script>
 
 <script setup lang="ts">
@@ -41,21 +41,21 @@ const props = defineProps<ChatTestResultsTestProps>()
 defineSlots<ChatTestResultsTestSlots>()
 
 const errorRef = useTemplateRef<HTMLElement>('errorRef')
-const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(errorRef, () => props.errorLabel)
+const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(errorRef, () => props.testErrorLabel)
 </script>
 
 <template>
   <UChatTraceLine v-bind="props.line" data-slot="test" :class="props.ui.test({ class: props.uiOverride?.test })">
     <template v-if="props.test.status === 'failed' && props.test.error !== undefined" #default>
-      <div data-slot="error" :class="props.ui.error({ class: props.uiOverride?.error })">
+      <div data-slot="testError" :class="props.ui.testError({ class: props.uiOverride?.testError })">
         <pre
           ref="errorRef"
-          data-slot="errorBody"
+          data-slot="testErrorBody"
           dir="ltr"
           v-bind="scrollAttrs"
-          :class="props.ui.errorBody({ class: props.uiOverride?.errorBody })"
+          :class="props.ui.testErrorBody({ class: props.uiOverride?.testErrorBody })"
           :style="scrollShadowStyle"
-        ><slot name="error" :test="props.test" :suite="props.suite">{{ props.test.error }}</slot></pre>
+        ><slot name="test-error" :test="props.test" :suite="props.suite">{{ props.test.error }}</slot></pre>
       </div>
     </template>
   </UChatTraceLine>

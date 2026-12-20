@@ -63,9 +63,9 @@ describe('ChatTestResults', () => {
     ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
     ['without results', { props: {} }],
     ['with class', { props: { ...props, class: 'max-w-sm' } }],
-    ['with ui', { props: { ...props, ui: { suites: 'gap-1', suite: 'ps-1', tests: 'gap-1', test: 'ps-1', error: 'rounded-lg', errorBody: 'max-h-32' } } }],
+    ['with ui', { props: { ...props, ui: { suites: 'gap-1', suite: 'ps-1', tests: 'gap-1', test: 'ps-1', testError: 'rounded-lg', testErrorBody: 'max-h-32' } } }],
     // Slots
-    ['with error slot', { props, slots: { error: ({ test, suite }: { test: ChatTest, suite?: ChatTestSuite }) => h('code', `${suite?.name}: ${test.error}`) } }]
+    ['with test-error slot', { props, slots: { 'test-error': ({ test, suite }: { test: ChatTest, suite?: ChatTestSuite }) => h('code', `${suite?.name}: ${test.error}`) } }]
   ])
 
   describe('title', () => {
@@ -237,13 +237,13 @@ describe('ChatTestResults', () => {
 
       it('keeps the scroll position of an error block when its suite changes', async () => {
         const wrapper = await mountSuspended(ChatTestResults, { props: { suites: [payment], streaming: true } })
-        const kept = wrapper.find('[data-slot="errorBody"]').element
+        const kept = wrapper.find('[data-slot="testErrorBody"]').element
 
         kept.scrollTop = 40
 
         await wrapper.setProps({ suites: [{ name: payment.name, tests: [...payment.tests!, { name: 'voids a charge', status: 'passed' as const }] }] })
 
-        expect(wrapper.find('[data-slot="errorBody"]').element).toBe(kept)
+        expect(wrapper.find('[data-slot="testErrorBody"]').element).toBe(kept)
         expect(kept.scrollTop).toBe(40)
       })
 
@@ -365,22 +365,22 @@ describe('ChatTestResults', () => {
 
       expect(test.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
       expect(test.attributes('data-state')).toBe('open')
-      expect(test.find('[data-slot="errorBody"]').element.tagName).toBe('PRE')
-      expect(test.find('[data-slot="errorBody"]').element.textContent).toBe(error)
-      expect(test.find('[data-slot="errorBody"]').attributes('dir')).toBe('ltr')
+      expect(test.find('[data-slot="testErrorBody"]').element.tagName).toBe('PRE')
+      expect(test.find('[data-slot="testErrorBody"]').element.textContent).toBe(error)
+      expect(test.find('[data-slot="testErrorBody"]').attributes('dir')).toBe('ltr')
     })
 
     it('leaves a failed test with no error as plain text', async () => {
       const wrapper = await mountSuspended(ChatTestResults, { props: { tests: [{ name: 'times out', status: 'failed' as const }] } })
 
       expect(tests(wrapper)[0].find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
-      expect(wrapper.find('[data-slot="error"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="testError"]').exists()).toBe(false)
     })
 
     it('does not show the error of a test that did not fail', async () => {
       const wrapper = await mountSuspended(ChatTestResults, { props: { tests: [{ name: 'passes', status: 'passed' as const, error: 'left over' }], defaultOpen: true } })
 
-      expect(wrapper.find('[data-slot="error"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="testError"]').exists()).toBe(false)
     })
 
     it('shows the suffix of a test', async () => {
@@ -397,10 +397,10 @@ describe('ChatTestResults', () => {
       expect(wrapper.find('[data-slot="suites"]').element.lastElementChild).toBe(direct[1]!.element)
     })
 
-    it('passes the test and its suite to the error slot', async () => {
+    it('passes the test and its suite to the test-error slot', async () => {
       const wrapper = await mountSuspended(ChatTestResults, {
         props: { suites: failing, tests: flat },
-        slots: { error: ({ test, suite }: { test: ChatTest, suite?: ChatTestSuite }) => h('code', { 'data-test': 'detail' }, `${suite?.name ?? 'none'}: ${test.name}`) }
+        slots: { 'test-error': ({ test, suite }: { test: ChatTest, suite?: ChatTestSuite }) => h('code', { 'data-test': 'detail' }, `${suite?.name ?? 'none'}: ${test.name}`) }
       })
 
       expect(wrapper.findAll('[data-test="detail"]').map(detail => detail.text())).toEqual(['payment.test.ts: retries a declined card', 'none: updates a user profile'])
@@ -423,12 +423,12 @@ describe('ChatTestResults', () => {
     it('is not a tab stop while it fits', async () => {
       const wrapper = await mountSuspended(ChatTestResults, { props })
 
-      expect(wrapper.find('[data-slot="errorBody"]').attributes('tabindex')).toBeUndefined()
+      expect(wrapper.find('[data-slot="testErrorBody"]').attributes('tabindex')).toBeUndefined()
     })
 
     it('is a region named after its test once it scrolls, each block by itself', async () => {
       const wrapper = await mountSuspended(ChatTestResults, { props: { tests: [flat[1]!, { name: 'deletes a user', status: 'failed' as const, error: 'short' }] } })
-      const [first, second] = wrapper.findAll('[data-slot="errorBody"]')
+      const [first, second] = wrapper.findAll('[data-slot="testErrorBody"]')
 
       size(first!.element, { scrollHeight: 500 })
       await wrapper.setProps({ tests: [{ ...flat[1]!, error: `${flat[1]!.error}\n${'at step\n'.repeat(40)}` }, { name: 'deletes a user', status: 'failed' as const, error: 'short' }] })
@@ -544,7 +544,7 @@ describe('ChatTestResults', () => {
     const wrapper = await mountSuspended(ChatTestResults, { props: { command: 'pnpm test auth', suites: output.suites } })
 
     expect(title(wrapper)).toBe('Ran 2 tests, 1 failed')
-    expect(wrapper.find('[data-slot="errorBody"]').text()).toBe('Expected 200, received 401')
+    expect(wrapper.find('[data-slot="testErrorBody"]').text()).toBe('Expected 200, received 401')
   })
 
   it('has no live region of its own', async () => {
