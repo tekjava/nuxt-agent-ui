@@ -113,15 +113,27 @@ function getHostname(url: string) {
   }
 }
 
+// Two spellings of one address are one source: `https://a.com` and `https://A.com/`
+function getKey(url: string) {
+  try {
+    return new URL(url).href
+  } catch {
+    return url
+  }
+}
+
 // The agent can cite the same page more than once
 const unique = computed(() => {
   const seen = new Set<string>()
 
   return (props.sources ?? []).filter((source) => {
     if (!source.url) return true
-    if (seen.has(source.url)) return false
 
-    seen.add(source.url)
+    const key = getKey(source.url)
+
+    if (seen.has(key)) return false
+
+    seen.add(key)
 
     return true
   })

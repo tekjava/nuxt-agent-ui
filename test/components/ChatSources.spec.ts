@@ -260,4 +260,41 @@ describe('ChatSources', () => {
       expect(link(wrapper).attributes('target')).toBe('_self')
     })
   })
+
+  describe('repeats', () => {
+    const labels = (wrapper: any) => items(wrapper).map((item: any) => item.find('[data-slot="label"]').text())
+
+    it.each([
+      ['a trailing slash after the host', 'https://a.com', 'https://a.com/'],
+      ['the case of the host', 'https://a.com/docs', 'https://A.COM/docs'],
+      ['the case of the scheme', 'https://a.com/docs', 'HTTPS://a.com/docs'],
+      ['the default port', 'https://a.com/docs', 'https://a.com:443/docs'],
+      ['a space around it', 'https://a.com/docs', ' https://a.com/docs ']
+    ])('shows one source for two spellings that differ by %s, the first one', async (_name, first, second) => {
+      const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: first, title: 'First' }, { url: second, title: 'Second' }] } })
+
+      expect(labels(wrapper)).toEqual(['First'])
+      expect(wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()).toBe('Used 1 source')
+      expect(items(wrapper)[0].find('a').attributes('href')).toBe(first)
+    })
+
+    it.each([
+      ['the path', 'https://a.com/docs', 'https://a.com/docs/'],
+      ['the case of the path', 'https://a.com/docs', 'https://a.com/Docs'],
+      ['the query', 'https://a.com/docs?page=1', 'https://a.com/docs?page=2'],
+      ['the fragment', 'https://a.com/docs#install', 'https://a.com/docs#usage'],
+      ['the scheme', 'http://a.com/docs', 'https://a.com/docs'],
+      ['a relative address and an absolute one', '/docs', 'https://a.com/docs']
+    ])('keeps two sources that differ by %s', async (_name, first, second) => {
+      const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: first, title: 'First' }, { url: second, title: 'Second' }] } })
+
+      expect(labels(wrapper)).toEqual(['First', 'Second'])
+    })
+
+    it('still matches text that is not an address by the string', async () => {
+      const wrapper = await mountSuspended(ChatSources, { props: { defaultOpen: true, sources: [{ url: 'not a url' }, { url: 'not a url' }, { url: 'Not a url' }, { url: '/docs' }, { url: '/docs' }] } })
+
+      expect(labels(wrapper)).toEqual(['not a url', 'Not a url', '/docs'])
+    })
+  })
 })
