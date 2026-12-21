@@ -1,21 +1,29 @@
 <script setup lang="ts">
 import type { ChatStackTraceFrame } from 'nuxt-agent-ui'
 
-const stack = `TypeError: Cannot read properties of undefined (reading 'email')
-    at seedUsers (prisma/seed.ts:27:34)
-    at main (prisma/seed.ts:51:9)
-    at Module._compile (node:internal/modules/cjs/loader:1554:14)
-    at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)
-    at Module.load (node:internal/modules/cjs/loader:1289:32)
+const stack = `TypeError: Cannot read properties of null (reading 'toFixed')
+    at formatTotal (server/utils/invoice.ts:42:23)
+    at exportInvoices (scripts/export-invoices.ts:18:15)
+    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:547:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:116:5)
     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)`
 
-const migrated = `Database reset successful
+const fetched = `Fetched 312 invoices from the billing service
 
-The following migrations have been applied:
+  paid       287
+  open        21
+  draft        4
 
-migrations/
-  20260912_init/
-  20260920_add_profiles/`
+Saved to .data/invoices.json`
+
+const reply = 'The invoices were fetched, but the export stopped in formatTotal. A draft invoice has no total yet, so there is nothing to format.'
+
+// The same error from a workspace: the first path is too long for the row and is cut to its last parts after .../
+const longStack = `TypeError: Cannot read properties of null (reading 'toFixed')
+    at formatTotal (packages/billing/server/utils/invoices/formatTotal.ts:42:23)
+    at exportInvoices (scripts/export-invoices.ts:18:15)
+    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)`
 
 // A recursion that never ends: more frames than the component reads
 const deepStack = `RangeError: Maximum call stack size exceeded
@@ -25,8 +33,8 @@ ${Array.from({ length: 1250 }, () => '    at walk (src/tree.ts:14:10)').join('\n
 type Call = { id: string, command: string, state: 'running' | 'done' | 'error' }
 
 const done: Call[] = [
-  { id: 'reset', command: 'pnpm prisma migrate reset --skip-seed', state: 'done' },
-  { id: 'seed', command: 'pnpm prisma db seed', state: 'error' }
+  { id: 'fetch', command: 'pnpm run invoices:fetch', state: 'done' },
+  { id: 'export', command: 'pnpm run invoices:export', state: 'error' }
 ]
 
 const calls = ref<Call[]>(done)
@@ -70,47 +78,61 @@ function frameTo(frame: ChatStackTraceFrame) {
 }
 
 const pythonFrames: ChatStackTraceFrame[] = [
-  { text: 'File "app/seed.py", line 27, in seed_users', name: 'seed_users', file: 'app/seed.py', line: 27 },
-  { text: 'File "app/seed.py", line 51, in main', name: 'main', file: 'app/seed.py', line: 51 },
-  { text: 'File "site-packages/sqlalchemy/orm/session.py", line 2262, in execute', internal: true },
-  { text: 'File "site-packages/sqlalchemy/engine/base.py", line 1416, in execute', internal: true }
+  { text: 'File "billing/export.py", line 42, in format_total', name: 'format_total', file: 'billing/export.py', line: 42 },
+  { text: 'File "billing/export.py", line 18, in main', name: 'main', file: 'billing/export.py', line: 18 },
+  { text: 'File "site-packages/click/core.py", line 1157, in __call__', internal: true },
+  { text: 'File "site-packages/click/core.py", line 783, in invoke', internal: true }
 ]
 
-const messageOnly = 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with package.json'
+const messageOnly = 'The billing service answered 503 for GET /invoices?status=draft after 3 attempts'
 </script>
 
 <template>
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatStackTrace"
-      description="A failed tool call and its stack frames. Both panels render the same markup, one forced light and one forced dark."
+      description="A failed tool call and its stack frames."
       class="py-0 pb-6"
-    >
-      <template #links>
-        <UButton
-          label="Replay"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="subtle"
-          :disabled="streaming"
-          @click="replay"
-        />
-      </template>
-    </UPageHeader>
+    />
 
-    <ThemePanels>
-      <ExampleBlock title="Streaming: the second command throws and its line becomes a stack trace">
+    <div class="flex flex-col gap-10">
+      <ExampleBlock title="Replay: the second command throws and its line becomes a stack trace, and the reply follows" :replaying="streaming" @replay="replay">
+        <div class="flex max-w-sm flex-col gap-4 text-sm">
+          <UChatMessage
+            id="question"
+            role="user"
+            side="right"
+            variant="soft"
+            :parts="[]"
+            content="Fetch the invoices and export them."
+          />
+          <UChatTrace>
+            <template v-for="call in calls" :key="call.id">
+              <UChatStackTrace v-if="call.state === 'error'" :stack="stack" />
+              <UChatTerminal
+                v-else
+                :command="call.command"
+                :output="call.state === 'done' ? fetched : undefined"
+                :streaming="call.state === 'running'"
+                :exit-code="call.state === 'done' ? 0 : undefined"
+              />
+            </template>
+          </UChatTrace>
+          <UChatMessage
+            v-if="!streaming"
+            id="reply"
+            role="assistant"
+            side="left"
+            variant="naked"
+            :parts="[]"
+            :content="reply"
+          />
+        </div>
+      </ExampleBlock>
+
+      <ExampleBlock title="A long path is shortened: the first frame is cut to its last parts after .../, with the whole place in its tooltip">
         <UChatTrace class="max-w-sm">
-          <template v-for="call in calls" :key="call.id">
-            <UChatStackTrace v-if="call.state === 'error'" :stack="stack" />
-            <UChatTerminal
-              v-else
-              :command="call.command"
-              :output="call.state === 'done' ? migrated : undefined"
-              :streaming="call.state === 'running'"
-              :exit-code="call.state === 'done' ? 0 : undefined"
-            />
-          </template>
+          <UChatStackTrace :stack="longStack" />
         </UChatTrace>
       </ExampleBlock>
 
@@ -146,7 +168,7 @@ const messageOnly = 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-loc
       <ExampleBlock title="Another format: message and frames given as props">
         <UChatTrace class="max-w-sm">
           <UChatStackTrace
-            message="KeyError: 'email'"
+            message="TypeError: unsupported format string passed to NoneType.__format__"
             :frames="pythonFrames"
             internal-label="{count} library frame | {count} library frames"
           />
@@ -157,8 +179,7 @@ const messageOnly = 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-loc
         <UChatTrace class="max-w-sm">
           <UChatStackTrace
             :stack="stack"
-            text="Failed to run pnpm prisma db seed"
-            suffix="1.2s"
+            text="Could not run pnpm run invoices:export"
             icon="i-lucide-terminal"
             frame-icon="i-lucide-file"
             internal-icon="i-lucide-package"
@@ -172,6 +193,12 @@ const messageOnly = 'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-loc
           <UChatStackTrace :stack="stack" disabled />
         </UChatTrace>
       </ExampleBlock>
-    </ThemePanels>
+
+      <ExampleBlock title="Card variant">
+        <UChatTrace class="max-w-sm">
+          <UChatStackTrace variant="card" :stack="stack" />
+        </UChatTrace>
+      </ExampleBlock>
+    </div>
   </div>
 </template>

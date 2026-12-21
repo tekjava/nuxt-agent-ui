@@ -8,9 +8,9 @@ import type { ChatTraceLineEmits, ChatTraceLineProps } from './ChatTraceLine.vue
 
 type ChatSubagent = ComponentConfig<typeof theme, AppConfig, 'chatSubagent'>
 
-export interface ChatSubagentProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer' | 'loading' | 'loadingIcon' | 'error' | 'errorIcon' | 'streaming'> {
+export interface ChatSubagentProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'shimmer' | 'loading' | 'loadingIcon' | 'error' | 'errorIcon' | 'streaming'> {
   /**
-   * The text of the run, like "Ran the research agent".
+   * The text of the run, like "Ran the log reader".
    */
   text?: string
   /**
@@ -49,7 +49,12 @@ export interface ChatSubagentProps extends Pick<ChatTraceLineProps, 'open' | 'di
    */
   defaultOpen?: boolean
   class?: any
-  ui?: ChatSubagent['slots']
+  ui?: ChatSubagent['slots'] & {
+    /**
+     * The `ui` of the line of each item. An item's own `ui` is applied over it.
+     */
+    itemLine?: ChatTraceLineProps['ui']
+  }
 }
 
 export interface ChatSubagentEmits extends ChatTraceLineEmits {}
@@ -72,6 +77,10 @@ export interface ChatSubagentSlots {
    * What the subagent reported.
    */
   result?(props?: {}): VNode[]
+  /**
+   * Buttons displayed under the line, as the `actions` slot of `UChatTraceLine`.
+   */
+  actions?(props?: {}): VNode[]
 }
 </script>
 
@@ -82,6 +91,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import UBadge from '@nuxt/ui/components/Badge.vue'
+import { lineUi } from '../utils/lineUi'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -111,6 +121,9 @@ const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.success)
 const hasBadges = () => !!props.model || !!props.tools?.length
 const hasPrompt = () => !!props.prompt || !!slots.prompt
 const hasItems = () => !!props.items?.length || !!slots.default
+
+// The rows the component renders are disabled with it. Rows composed in the default slot are the caller's
+const lines = computed(() => props.ui?.itemLine || props.disabled ? props.items?.map(item => ({ ...item, disabled: props.disabled || item.disabled, ui: { ...props.ui?.itemLine, ...item.ui } })) : props.items)
 const hasResult = () => !!props.result || !!slots.result
 const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
 </script>
@@ -129,11 +142,13 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
     :default-open="props.defaultOpen"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
     v-bind="listeners"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui)"
   >
     <template v-if="hasBody()" #default="{ open: isOpen }">
       <div data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
@@ -142,8 +157,8 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
             v-if="props.model"
             :label="props.model"
             color="neutral"
-            variant="subtle"
-            size="sm"
+            variant="soft"
+            size="md"
             data-slot="model"
             :class="ui.model({ class: props.ui?.model })"
           />
@@ -153,7 +168,7 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
             :label="tool"
             color="neutral"
             variant="outline"
-            size="sm"
+            size="md"
             data-slot="tool"
             :class="ui.tool({ class: props.ui?.tool })"
           />
@@ -164,7 +179,7 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
           <slot name="prompt">{{ props.prompt }}</slot>
         </div>
 
-        <UChatTrace v-if="hasItems()" :items="props.items" data-slot="items" :class="ui.items({ class: props.ui?.items })">
+        <UChatTrace v-if="hasItems()" :items="lines" data-slot="items" :class="ui.items({ class: props.ui?.items })">
           <template v-if="slots.default" #default>
             <slot :open="isOpen" />
           </template>
@@ -178,6 +193,10 @@ const hasBody = () => hasBadges() || hasPrompt() || hasItems() || hasResult()
           <slot name="result">{{ props.result }}</slot>
         </div>
       </div>
+    </template>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
     </template>
   </UChatTraceLine>
 </template>

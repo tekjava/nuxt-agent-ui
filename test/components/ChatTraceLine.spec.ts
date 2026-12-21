@@ -4,6 +4,7 @@ import { axe } from 'vitest-axe'
 import type { VueWrapper } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import UButton from '@nuxt/ui/components/Button.vue'
+import UIcon from '@nuxt/ui/components/Icon.vue'
 import ChatTrace from '../../src/runtime/components/ChatTrace.vue'
 import ChatTraceLine from '../../src/runtime/components/ChatTraceLine.vue'
 import { iconName, renderEach } from '../component-render'
@@ -23,7 +24,7 @@ describe('ChatTraceLine', () => {
     // Props
     ['with text', { props }],
     ['with suffix', { props: { ...props, suffix: '14s' } }],
-    ['with long text and suffix', { props: { text: 'Edited components/settings/notification-preferences-form.vue and its tests', suffix: '+48 -12' } }],
+    ['with long text and suffix', { props: { text: 'Edited app/components/dashboard/WeeklyActivityOverviewChart.vue and its tests', suffix: '+31 -9' } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-terminal' } }],
     ['with streaming', { props: { text: 'Running pnpm build', streaming: true } }],
     ['with streaming and shimmer', { props: { text: 'Running pnpm build', streaming: true, shimmer: { duration: 3, spread: 4 } } }],
@@ -44,6 +45,9 @@ describe('ChatTraceLine', () => {
     ['with to, target and externalLabel', { props: { text: 'Read the pnpm docs', to: 'https://pnpm.io', target: '_blank', externalLabel: '(ouvre un nouvel onglet)' } }],
     ['with actions', { props: { text: 'Run pnpm lint?', actions } }],
     ['with actions and content', { props: { text: 'Run pnpm lint?', actions }, slots }],
+    ['with variant card', { props: { ...props, variant: 'card' as const, icon: 'i-lucide-terminal' }, slots }],
+    ['with variant card and actions', { props: { text: 'Run pnpm lint?', variant: 'card' as const, actions }, slots }],
+    ['with variant card and no content', { props: { ...props, variant: 'card' as const } }],
     ['with class', { props: { ...props, class: 'my-5' } }],
     ['with ui', { props: { ...props, suffix: '14s', ui: { suffix: 'font-mono' } } }],
     // Slots
@@ -96,6 +100,22 @@ describe('ChatTraceLine', () => {
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('open')
   })
 
+  // `ChatTool` gives a disabled trigger a default cursor and no hover color, and nothing else:
+  // no opacity, no `cursor-not-allowed`, and the chevron stays, since it shows whenever there is content
+  it('looks disabled as the trigger of ChatTool does: the disabled classes of its theme, and the chevron stays', async () => {
+    const chatTool = (await import('#build/ui/chat-tool')).default
+    const disabledOf = (classes: string[]) => classes.filter(name => name.startsWith('disabled:')).sort()
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, disabled: true }, slots })
+    const failed = await mountSuspended(ChatTraceLine, { props: { ...props, disabled: true, error: true }, slots })
+    const trigger = wrapper.find('[data-slot="trigger"]')
+
+    expect(disabledOf(trigger.classes())).toEqual(disabledOf([chatTool.slots.trigger].flat().join(' ').split(' ')))
+    expect(disabledOf(failed.find('[data-slot="trigger"]').classes())).toEqual(disabledOf([chatTool.slots.trigger, chatTool.variants.error.true.trigger].flat().join(' ').split(' ').filter(name => name !== 'disabled:hover:text-muted')))
+    expect(trigger.classes().filter(name => name.includes('opacity') || name.includes('not-allowed'))).toEqual([])
+    expect(trigger.attributes('disabled')).toBe('')
+    expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(true)
+  })
+
   it('does not expand when disabled', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, disabled: true }, slots })
 
@@ -123,22 +143,18 @@ describe('ChatTraceLine', () => {
     expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(true)
   })
 
-  it('truncates a long text and keeps the suffix whole', async () => {
-    const text = 'Edited components/settings/notification-preferences-form.vue and its tests'
-    const wrapper = await mountSuspended(ChatTraceLine, { props: { text, suffix: '+48 -12' } })
+  it('puts the suffix inside the label, as ChatTool does, so a long text truncates with it', async () => {
+    const text = 'Edited app/components/dashboard/WeeklyActivityOverviewChart.vue and its tests'
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text, suffix: '+31 -9' } })
     const label = wrapper.find('[data-slot="label"]')
     const suffix = wrapper.find('[data-slot="suffix"]')
 
     expect(label.classes()).toContain('truncate')
-    expect(label.text()).toBe(text)
-    expect(label.find('[data-slot="suffix"]').exists()).toBe(false)
-    expect(suffix.element.parentElement).toBe(wrapper.find('[data-slot="trigger"]').element)
-    expect(suffix.element.previousElementSibling).toBe(label.element)
-    expect(suffix.classes()).toEqual(expect.arrayContaining(['shrink-0', 'whitespace-nowrap']))
-    expect(suffix.classes()).not.toContain('truncate')
-    expect(suffix.classes().filter(name => /^m[sexy]?-/.test(name))).toEqual([])
+    expect(label.text()).toBe(`${text}+31 -9`)
+    expect(suffix.element.parentElement).toBe(label.element)
+    expect([...suffix.classes()].sort()).toEqual(['ms-1', 'text-dimmed'])
     expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('gap-1.5')
-    expect(suffix.text()).toBe('+48 -12')
+    expect(suffix.text()).toBe('+31 -9')
   })
 
   it('renders a link with to', async () => {
@@ -160,14 +176,14 @@ describe('ChatTraceLine', () => {
     expect(iconName(wrapper, '[data-slot="externalIcon"]')).toBe('i-lucide-arrow-up-right')
   })
 
-  it('announces statusLabel after the text without showing it', async () => {
+  it('announces statusLabel after the label without showing it', async () => {
     const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Read the theme from a cookie', statusLabel: '(in progress)', suffix: '2s' } })
     const status = wrapper.find('[data-slot="statusLabel"]')
 
     expect(status.text()).toBe('(in progress)')
     expect(status.classes()).toContain('sr-only')
-    expect(wrapper.find('[data-slot="trigger"]').element.textContent).toBe('Read the theme from a cookie (in progress)2s')
-    expect(wrapper.find('[data-slot="label"]').text()).toBe('Read the theme from a cookie')
+    expect(wrapper.find('[data-slot="trigger"]').element.textContent).toBe('Read the theme from a cookie2s (in progress)')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('Read the theme from a cookie2s')
   })
 
   it('renders no statusLabel element without the prop', async () => {
@@ -259,6 +275,122 @@ describe('ChatTraceLine', () => {
     expect(leading.find('[data-slot="trailingIcon"]').exists()).toBe(false)
     expect(leading.find('[data-slot="chevronIcon"]').classes()).toContain('opacity-0')
     expect(leading.find('[data-slot="leadingIcon"]').classes()).toContain('group-hover:opacity-0')
+  })
+
+  it('lets the title and the suffix each take the direction of their own text', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Move the blog to the CMS', suffix: '4 of 4 done' }, attrs: { dir: 'rtl' } })
+
+    expect(wrapper.find('[data-slot="label"]').attributes('dir')).toBe('auto')
+    expect(wrapper.find('[data-slot="suffix"]').attributes('dir')).toBe('auto')
+    expect(wrapper.find('[data-slot="trigger"]').attributes('dir')).toBeUndefined()
+  })
+
+  it('shows the body flat under the trigger, as ChatTool does, with no guide line or indent', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props: { ...props, defaultOpen: true }, slots })
+    const classes = wrapper.find('[data-slot="body"]').classes()
+
+    expect([...classes].sort()).toEqual(['pt-2', 'text-dimmed', 'text-sm', 'whitespace-pre-wrap'])
+  })
+
+  describe('variant', () => {
+    const card = ['rounded-md', 'ring', 'ring-default', 'overflow-hidden', 'has-focus-visible:outline-3', 'has-focus-visible:ring-primary']
+
+    it('is inline by default: no ring, the focus outline on the trigger, the body and actions 8px under it', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Run pnpm lint?', actions }, slots })
+
+      expect(wrapper.find('[data-slot="root"]').classes()).not.toContain('ring')
+      expect(wrapper.find('[data-slot="trigger"]').classes()).toEqual(expect.arrayContaining(['rounded-sm', 'outline-primary/25', 'focus-visible:outline-3']))
+      expect(wrapper.find('[data-slot="body"]').classes()).toContain('pt-2')
+      expect(wrapper.find('[data-slot="actions"]').classes()).toContain('pt-2')
+      expect(wrapper.find('[data-slot="trailingIcon"]').classes()).not.toContain('ms-auto')
+    })
+
+    it('is a card with the classes of the card of ChatTool', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Run pnpm lint?', variant: 'card', actions }, slots })
+
+      expect(wrapper.find('[data-slot="root"]').classes()).toEqual(expect.arrayContaining(card))
+      expect(wrapper.find('[data-slot="trigger"]').classes()).toEqual(expect.arrayContaining(['px-2', 'py-1', 'focus:outline-none']))
+      expect(wrapper.find('[data-slot="trigger"]').classes()).not.toContain('focus-visible:outline-3')
+      expect(wrapper.find('[data-slot="trailingIcon"]').classes()).toContain('ms-auto')
+      expect(wrapper.find('[data-slot="body"]').classes()).toEqual(expect.arrayContaining(['border-t', 'border-default', 'p-2', 'max-h-[200px]', 'overflow-y-auto']))
+      expect(wrapper.find('[data-slot="body"]').classes()).not.toContain('pt-2')
+      expect(wrapper.find('[data-slot="actions"]').classes()).toEqual(expect.arrayContaining(['border-t', 'border-default', 'p-2']))
+    })
+
+    it('keeps a line in the body of a card inline, so a card never holds a card', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, {
+        props: { ...props, variant: 'card', defaultOpen: true },
+        slots: { default: () => h(ChatTraceLine, { 'text': 'Read package.json', 'data-test': 'inner' }, { default: () => 'private' }) }
+      })
+
+      expect(wrapper.find('[data-slot="root"]').classes()).toContain('ring')
+      expect(wrapper.find('[data-test="inner"]').classes()).not.toContain('ring')
+    })
+
+    it('lets a line in the body of a card be a card when it asks for it', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, {
+        props: { ...props, variant: 'card', defaultOpen: true },
+        slots: { default: () => h(ChatTraceLine, { 'text': 'Read package.json', 'variant': 'card', 'data-test': 'inner' }) }
+      })
+
+      expect(wrapper.find('[data-test="inner"]').classes()).toContain('ring')
+    })
+
+    it('passes axe as a card', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, { props: { text: 'Run pnpm lint?', variant: 'card', actions }, slots })
+
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+    })
+  })
+
+  it('makes the trigger as wide as the line, as ChatTool does', async () => {
+    const wrapper = await mountSuspended(ChatTraceLine, { props, slots })
+    const classes = wrapper.find('[data-slot="trigger"]').classes()
+
+    expect(classes).toEqual(expect.arrayContaining(['w-full', 'min-w-0']))
+    expect(classes).not.toContain('w-fit')
+    expect(classes).not.toContain('max-w-full')
+  })
+
+  it('has no cursor or text alignment class on the trigger, which ChatTool does not have either', async () => {
+    const button = await mountSuspended(ChatTraceLine, { props, slots })
+    const link = await mountSuspended(ChatTraceLine, { props: { ...props, to: '/docs' } })
+
+    for (const wrapper of [button, link]) {
+      const classes = wrapper.find('[data-slot="trigger"]').classes()
+
+      expect(classes).not.toContain('cursor-pointer')
+      expect(classes.filter(name => /^text-(?:start|left|center|end|right)$/.test(name))).toEqual([])
+      expect(classes).toEqual(expect.arrayContaining(['flex', 'items-center', 'hover:text-default']))
+    }
+
+    expect(button.find('[data-slot="trigger"]').classes()).toContain('disabled:cursor-default')
+    expect(button.find('[data-slot="label"]').classes()).toContain('truncate')
+  })
+
+  it('gives every icon the gap of ChatTool, with no margin of its own', async () => {
+    const collapsible = await mountSuspended(ChatTraceLine, { props: { ...props, icon: 'i-lucide-terminal' }, slots })
+    const link = await mountSuspended(ChatTraceLine, { props: { ...props, to: 'https://example.com', target: '_blank' } })
+
+    expect(collapsible.find('[data-slot="trigger"]').classes()).toContain('gap-1.5')
+    expect(collapsible.find('[data-slot="trigger"]').classes()).not.toContain('gap-2')
+
+    for (const icon of [collapsible.find('[data-slot="trailingIcon"]'), link.find('[data-slot="externalIcon"]'), collapsible.find('[data-slot="leadingIcon"]')]) {
+      expect(icon.classes().filter(name => /^-?m[sexy]?-/.test(name))).toEqual([])
+    }
+  })
+
+  it('shows the down chevron of ChatTool that turns over when open, in both positions', async () => {
+    const trailing = await mountSuspended(ChatTraceLine, { props, slots })
+    const leading = await mountSuspended(ChatTraceLine, { props: { ...props, chevron: 'leading' }, slots })
+
+    for (const [wrapper, slot] of [[trailing, 'trailingIcon'], [leading, 'chevronIcon']] as const) {
+      const icon = wrapper.find(`[data-slot="${slot}"]`)
+
+      expect(wrapper.findAllComponents(UIcon).find(item => item.attributes('data-slot') === slot)?.props('name')).toBe('i-lucide-chevron-down')
+      expect(icon.classes()).toContain('group-data-[state=open]:rotate-180')
+      expect(icon.classes().filter(name => name.startsWith('rtl:'))).toEqual([])
+    }
   })
 
   it('renders actions as extra small buttons after the content, outside the trigger', async () => {
@@ -413,6 +545,44 @@ describe('ChatTraceLine', () => {
 
     expect(wrapper.find('[data-slot="root"]').attributes('data-state')).toBe('closed')
     expect(wrapper.find('[data-slot="actions"]').attributes('data-state')).toBe('closed')
+  })
+
+  describe('a body that scrolls', () => {
+    const overflow = (el: Element) => {
+      Object.defineProperty(el, 'scrollHeight', { configurable: true, get: () => 500 })
+      Object.defineProperty(el, 'clientHeight', { configurable: true, get: () => 200 })
+    }
+
+    it('is not a tab stop when its text overflows a body that is not a scroll container', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, { attachTo: document.body, props: { text: 'Ran pnpm install', defaultOpen: true }, slots: { default: () => 'one' } })
+      const body = wrapper.find('[data-slot="body"]')
+
+      overflow(body.element)
+      await wrapper.setProps({ suffix: '2s' })
+      await new Promise(resolve => setTimeout(resolve, 0))
+
+      expect(body.attributes('tabindex')).toBeUndefined()
+      expect(body.attributes('role')).toBeUndefined()
+
+      wrapper.unmount()
+    })
+
+    it('is a tab stop named by the text in a card, with no scroll shadow, as the card of ChatTool has none', async () => {
+      const wrapper = await mountSuspended(ChatTraceLine, { attachTo: document.body, props: { text: 'Ran pnpm install', variant: 'card', defaultOpen: true }, slots: { default: () => 'one' } })
+      const body = wrapper.find('[data-slot="body"]')
+
+      ;(body.element as HTMLElement).style.overflowY = 'auto'
+      overflow(body.element)
+      await wrapper.setProps({ suffix: '2s' })
+      await new Promise(resolve => setTimeout(resolve, 0))
+
+      expect(body.attributes('tabindex')).toBe('0')
+      expect(body.attributes('role')).toBe('region')
+      expect(body.attributes('aria-label')).toBe('Ran pnpm install')
+      expect(body.attributes('style')).not.toContain('mask-image')
+
+      wrapper.unmount()
+    })
   })
 
   it('leaves aria-hidden to the icons', async () => {

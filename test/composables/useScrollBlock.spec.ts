@@ -6,11 +6,12 @@ import { useScrollBlock } from '../../src/runtime/composables/useScrollBlock'
 const Harness = defineComponent({
   props: {
     text: { type: String, default: '' },
-    label: { type: String, default: 'Output' }
+    label: { type: String, default: 'Output' },
+    whenContainer: { type: Boolean, default: false }
   },
   setup(props) {
     const el = ref<HTMLElement>()
-    const { style, attrs, isScrollable } = useScrollBlock(el, () => props.label)
+    const { style, attrs, isScrollable } = useScrollBlock(el, () => props.label, { whenContainer: props.whenContainer })
 
     return () => h('pre', { 'ref': el, ...attrs.value, 'style': style.value, 'data-scrollable': String(isScrollable.value) }, props.text)
   }
@@ -84,6 +85,25 @@ describe('useScrollBlock', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.attributes('tabindex')).toBe('0')
+  })
+
+  it('with whenContainer, is a tab stop only while the element is a scroll container', async () => {
+    const wrapper = mount(Harness, { props: { text: 'one', whenContainer: true }, attachTo: document.body })
+
+    size(wrapper.element, { scrollHeight: 500 })
+    await wrapper.setProps({ text: 'one\ntwo' })
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.attributes('tabindex')).toBeUndefined()
+
+    ;(wrapper.element as HTMLElement).style.overflowY = 'auto'
+    await wrapper.setProps({ text: 'one\ntwo\nthree' })
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.attributes('tabindex')).toBe('0')
+    expect(wrapper.attributes('role')).toBe('region')
+
+    wrapper.unmount()
   })
 
   it('stops being a tab stop when the text fits again', async () => {

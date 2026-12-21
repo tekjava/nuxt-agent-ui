@@ -2,34 +2,37 @@
 import type { ChatChainOfThoughtStep } from 'nuxt-agent-ui'
 
 const results = [
-  { title: 'Image component', url: 'https://nextjs.org/docs/app/api-reference/components/image' },
-  { title: 'Troubleshooting a build', url: 'https://vercel.com/docs/deployments/troubleshoot-a-build' }
+  { title: 'EXPLAIN', url: 'https://www.postgresql.org/docs/current/sql-explain.html' },
+  { title: 'Indexes on expressions', url: 'https://www.postgresql.org/docs/current/indexes-expressional.html' }
 ]
-const files = ['next.config.ts', 'scripts/optimize-images.ts']
+const files = ['server/api/search.get.ts', 'server/db/schema.ts']
 
 // One tool call per step: what it says while it runs, once it is done, and what it found
 const calls = [
-  { id: 'log', text: ['Reading the build log for dpl_8Kx2', 'Read the build log for dpl_8Kx2'], content: 'install    41s\ncompile    38s\nimages   3m 52s', defaultOpen: true },
-  { id: 'web', text: ['Searching the web for next.js image cache key', 'Searched the web for next.js image cache key'], content: 'results', suffix: `${results.length} results` },
-  { id: 'code', text: ['Searching the code for cacheKey', 'Searched the code for cacheKey'], content: 'files', suffix: `${files.length} files` }
+  { id: 'log', text: ['Reading the slow query log', 'Read the slow query log'], content: 'GET /api/search   1840ms\n  read the term      2ms\n  select notes    1831ms', defaultOpen: true },
+  { id: 'web', text: ['Searching the web for postgres index on lower', 'Searched the web for postgres index on lower'], content: 'results' },
+  { id: 'code', text: ['Searching the code for ilike', 'Searched the code for ilike'], content: 'files' }
 ]
 
-const reply = 'Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.'
+// The summary in words that fit this chain
+const labels = {
+  runningLabel: 'Looking into it',
+  doneLabel: 'Looked into it in {count} step | Looked into it in {count} steps',
+  failedLabel: 'Looked into it in {count} step, {failed} failed | Looked into it in {count} steps, {failed} failed'
+}
+
+const reply = 'The search takes 1.8 seconds because it matches titles with ilike, which reads every row. With an index on the lowercased title, the database looks the term up.'
 
 function stepsAt(done: number, runningStep = true): ChatChainOfThoughtStep[] {
   return calls.slice(0, runningStep ? done + 1 : done).map((call, index) => index < done
-    ? { text: call.text[1]!, status: 'done', content: call.content, suffix: call.suffix, defaultOpen: call.defaultOpen }
+    ? { text: call.text[1]!, status: 'done', content: call.content, defaultOpen: call.defaultOpen }
     : { text: call.text[0]!, status: 'running' })
 }
 
 const finished = stepsAt(calls.length, false)
 
 const steps = ref<ChatChainOfThoughtStep[]>(finished)
-const text = ref(reply)
-const busy = ref(false)
-
-// The chain runs until the reply starts
-const streaming = computed(() => busy.value && !text.value)
+const streaming = ref(false)
 
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -39,22 +42,19 @@ function replay() {
   let frame = 0
 
   steps.value = stepsAt(0)
-  text.value = ''
-  busy.value = true
+  streaming.value = true
 
   timer = setInterval(() => {
     frame++
 
     if (frame < calls.length) {
       steps.value = stepsAt(frame)
-    } else if (frame === calls.length) {
-      steps.value = finished
-      text.value = reply
     } else {
+      steps.value = finished
       clearInterval(timer)
-      busy.value = false
+      streaming.value = false
     }
-  }, 1100)
+  }, 900)
 }
 
 onBeforeUnmount(() => clearInterval(timer))
@@ -62,14 +62,14 @@ onBeforeUnmount(() => clearInterval(timer))
 const runningSteps = stepsAt(1)
 
 const failedSteps: ChatChainOfThoughtStep[] = [
-  { text: 'Read the build log for dpl_8Kx2' },
-  { text: 'Failed to search the web for next.js image cache key', status: 'error', content: 'The search timed out after 30 seconds.' },
-  { text: 'Searched the code for cacheKey', suffix: '2 files' }
+  { text: 'Read the slow query log' },
+  { text: 'Could not search the web for postgres index on lower', status: 'error', content: 'The search tool gave no answer within 30 seconds.' },
+  { text: 'Searched the code for ilike' }
 ]
 
 const linkSteps: ChatChainOfThoughtStep[] = [
-  { text: 'Searched the web for next.js image cache key', icon: 'i-lucide-search', suffix: '2 results' },
-  { text: 'Read the Image component docs', icon: 'i-lucide-globe', to: 'https://nextjs.org/docs/app/api-reference/components/image', target: '_blank' }
+  { text: 'Searched the web for postgres index on lower', icon: 'i-lucide-search' },
+  { text: 'Indexes on expressions', icon: 'i-lucide-globe', to: 'https://www.postgresql.org/docs/current/indexes-expressional.html', target: '_blank' }
 ]
 </script>
 
@@ -77,26 +77,23 @@ const linkSteps: ChatChainOfThoughtStep[] = [
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatChainOfThought"
-      description="A summary that opens into the steps the agent took before it answered. Both panels render the same markup, one forced light and one forced dark."
+      description="A summary that opens into the steps the agent took before it answered."
       class="py-0 pb-6"
-    >
-      <template #links>
-        <UButton
-          label="Replay"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="subtle"
-          :disabled="busy"
-          @click="replay"
-        />
-      </template>
-    </UPageHeader>
+    />
 
-    <ThemePanels>
-      <ExampleBlock title="Streaming: open while the steps run, closed once the reply starts">
+    <div class="flex flex-col gap-10">
+      <ExampleBlock title="Replay: a step every 0.9 seconds. Open while the steps run and closed once they are done, and the reply follows" :replaying="streaming" @replay="replay">
         <div class="flex max-w-sm flex-col gap-4 text-sm">
+          <UChatMessage
+            id="question"
+            role="user"
+            side="right"
+            variant="soft"
+            :parts="[]"
+            content="Why is the search so slow?"
+          />
           <UChatTrace>
-            <UChatChainOfThought :steps="steps" :streaming="streaming">
+            <UChatChainOfThought :steps="steps" :streaming="streaming" v-bind="labels">
               <template #content="{ step }">
                 <UChatTrace v-if="step.content === 'results'">
                   <UChatTraceLine
@@ -114,7 +111,7 @@ const linkSteps: ChatChainOfThoughtStep[] = [
                     :key="file"
                     :label="file"
                     color="neutral"
-                    variant="subtle"
+                    variant="soft"
                     class="font-mono"
                   />
                 </div>
@@ -124,33 +121,39 @@ const linkSteps: ChatChainOfThoughtStep[] = [
               </template>
             </UChatChainOfThought>
           </UChatTrace>
-          <p v-if="text">
-            {{ text }}
-          </p>
+          <UChatMessage
+            v-if="!streaming"
+            id="reply"
+            role="assistant"
+            side="left"
+            variant="naked"
+            :parts="[]"
+            :content="reply"
+          />
         </div>
       </ExampleBlock>
 
       <ExampleBlock title="Running" static="the state is fixed, the lines still open and close">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought :steps="runningSteps" streaming />
+          <UChatChainOfThought :steps="runningSteps" streaming v-bind="labels" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Stopped: the running step shows as failed" static="the state is fixed, the lines still open and close">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought :steps="runningSteps" default-open />
+          <UChatChainOfThought :steps="runningSteps" default-open v-bind="labels" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Failed step: counted in the title, with its reason inside">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought :steps="failedSteps" default-open />
+          <UChatChainOfThought :steps="failedSteps" default-open v-bind="labels" />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Done, with a suffix, step icons and a link">
+      <ExampleBlock title="Done, with step icons and a link">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought :steps="linkSteps" suffix="6s" default-open />
+          <UChatChainOfThought :steps="linkSteps" default-open v-bind="labels" />
         </UChatTrace>
       </ExampleBlock>
 
@@ -160,27 +163,25 @@ const linkSteps: ChatChainOfThoughtStep[] = [
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="The words of the source: custom labels">
+      <ExampleBlock title="The default labels: Working, then Finished">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought
-            :steps="failedSteps"
-            done-label="Researched in {count} step | Researched in {count} steps"
-            failed-label="Researched in {count} steps, {failed} failed"
-          />
+          <UChatChainOfThought :steps="runningSteps" streaming :auto-open="false" />
+          <UChatChainOfThought :steps="finished" />
+          <UChatChainOfThought :steps="failedSteps" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="autoOpen off: stays closed while it runs" static="the state is fixed, the lines still open and close">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought :steps="runningSteps" streaming :auto-open="false" />
+          <UChatChainOfThought :steps="runningSteps" streaming :auto-open="false" v-bind="labels" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Custom icon and leading chevron">
         <UChatTrace class="max-w-sm">
-          <UChatChainOfThought :steps="finished" icon="i-lucide-brain" chevron="leading" />
+          <UChatChainOfThought :steps="finished" icon="i-lucide-brain" chevron="leading" v-bind="labels" />
         </UChatTrace>
       </ExampleBlock>
-    </ThemePanels>
+    </div>
   </div>
 </template>

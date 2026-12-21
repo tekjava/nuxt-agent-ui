@@ -1,19 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`ChatChainOfThought > renders with a failed step correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps, 1 failed</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps, 1 failed<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -21,23 +19,21 @@ exports[`ChatChainOfThought > renders with a failed step correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Failed to search the web for next.js image cache key</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Failed to search the web for postgres index on lower<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
               <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Request timed out
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the code for cacheKey</span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the code for ilike<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -53,19 +49,18 @@ exports[`ChatChainOfThought > renders with a failed step correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with a failed step while streaming correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span></span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span>
+    <!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -73,23 +68,21 @@ exports[`ChatChainOfThought > renders with a failed step while streaming correct
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Failed to search the web for next.js image cache key</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Failed to search the web for postgres index on lower<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
               <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Request timed out
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the code for cacheKey</span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the code for ilike<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -105,19 +98,17 @@ exports[`ChatChainOfThought > renders with a failed step while streaming correct
 `;
 
 exports[`ChatChainOfThought > renders with a running step after streaming stopped correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 2 steps, 1 failed</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 2 steps, 1 failed<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -125,9 +116,8 @@ exports[`ChatChainOfThought > renders with a running step after streaming stoppe
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searching the web for next.js image cache key</span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-x size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searching the web for postgres index on lower<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -143,19 +133,18 @@ exports[`ChatChainOfThought > renders with a running step after streaming stoppe
 `;
 
 exports[`ChatChainOfThought > renders with a running step while streaming correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span></span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span>
+    <!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -163,9 +152,9 @@ exports[`ChatChainOfThought > renders with a running step while streaming correc
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 90px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Searching the web for next.js image cache key</span></span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 90px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Searching the web for postgres index on lower</span>
+          <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -181,28 +170,25 @@ exports[`ChatChainOfThought > renders with a running step while streaming correc
 `;
 
 exports[`ChatChainOfThought > renders with a step open from the start correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 1 step</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 1 step<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="open" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="open" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
@@ -215,19 +201,18 @@ exports[`ChatChainOfThought > renders with a step open from the start correctly 
 `;
 
 exports[`ChatChainOfThought > renders with autoOpen false correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span></span>
-    <!--v-if-->
+"<div data-state="closed" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span>
+    <!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -235,9 +220,9 @@ exports[`ChatChainOfThought > renders with autoOpen false correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 90px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Searching the web for next.js image cache key</span></span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader-circle size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 90px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Searching the web for postgres index on lower</span>
+          <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -253,44 +238,40 @@ exports[`ChatChainOfThought > renders with autoOpen false correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with chevron leading correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 absolute inset-0 group-hover:opacity-0 group-data-[state=open]:opacity-0 transition-opacity duration-200 ease-out" aria-hidden="true" data-slot="leadingIcon"></span><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[state=open]:opacity-100 transition-[rotate,opacity] duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="chevronIcon"></span></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
             <!--v-if-->
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -305,44 +286,40 @@ exports[`ChatChainOfThought > renders with chevron leading correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with class correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col max-w-sm"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="closed" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col max-w-sm"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -357,44 +334,40 @@ exports[`ChatChainOfThought > renders with class correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with content slot correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><code>0: install    41s
-compile    38s
-images   3m 52s</code>
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline --><code>0: GET /api/search   1840ms
+  select notes    1831ms</code>
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -409,44 +382,40 @@ images   3m 52s</code>
 `;
 
 exports[`ChatChainOfThought > renders with defaultOpen correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -461,19 +430,17 @@ exports[`ChatChainOfThought > renders with defaultOpen correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with errorIcon correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps, 1 failed</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps, 1 failed<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -481,23 +448,21 @@ exports[`ChatChainOfThought > renders with errorIcon correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-start cursor-pointer rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Failed to search the web for next.js image cache key</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm rounded-sm outline-primary/25 focus-visible:outline-3 disabled:cursor-default transition-colors text-error hover:text-error disabled:hover:text-error"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-alert size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Failed to search the web for postgres index on lower<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
               <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->Request timed out
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the code for cacheKey</span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the code for ilike<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -513,44 +478,40 @@ exports[`ChatChainOfThought > renders with errorIcon correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with icon correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:brain size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:brain size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:brain size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:brain size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:brain size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:brain size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -565,44 +526,40 @@ exports[`ChatChainOfThought > renders with icon correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with labels correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Researched in 3 steps</span>
-    <!--v-if-->
+"<div data-state="closed" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Researched in 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -617,19 +574,18 @@ exports[`ChatChainOfThought > renders with labels correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with loadingIcon correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span></span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 14px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Working</span>
+    <!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-          <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -637,9 +593,9 @@ exports[`ChatChainOfThought > renders with loadingIcon correctly 1`] = `
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:loader size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate"><span style="--spread: 90px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Searching the web for next.js image cache key</span></span>
-          <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:loader size-4 shrink-0 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate"><span style="--spread: 90px; --duration: 2s;" data-slot="base" class="text-transparent bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted">Searching the web for postgres index on lower</span>
+          <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
           <!--v-if-->
@@ -655,28 +611,25 @@ exports[`ChatChainOfThought > renders with loadingIcon correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with one step correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 1 step</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 1 step<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
@@ -689,44 +642,40 @@ exports[`ChatChainOfThought > renders with one step correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with steps correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="closed" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -741,43 +690,40 @@ exports[`ChatChainOfThought > renders with steps correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with suffix correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">12s</span>
+"<div data-state="closed" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">12s</span></span>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -792,44 +738,40 @@ exports[`ChatChainOfThought > renders with suffix correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with text correctly 1`] = `
-"<div data-state="closed" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Researched in 3 steps</span>
-    <!--v-if-->
+"<div data-state="closed" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Researched in 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-2 ps-5.5">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>
@@ -844,44 +786,40 @@ exports[`ChatChainOfThought > renders with text correctly 1`] = `
 `;
 
 exports[`ChatChainOfThought > renders with ui correctly 1`] = `
-"<div data-state="open" data-slot="root" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-    <!--v-if--></span><span data-slot="label" class="truncate">Finished 3 steps</span>
-    <!--v-if-->
+"<div data-state="open" data-slot="root" data-variant="inline" class="flex w-full min-w-0 flex-col"><button type="button" aria-controls="" aria-expanded="true" data-state="open" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+    <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Finished 3 steps<!--v-if--></span>
     <!--v-if-->
     <!--v-if-->
     <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
   </button>
   <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">
-    <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-      <div data-slot="steps" class="flex w-full min-w-0 flex-col gap-1">
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the build log for dpl_8Kx2</span>
-            <!--v-if-->
+    <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2">
+      <div data-slot="steps" class="flex w-full min-w-0 flex-col ps-5.5 gap-1">
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col ps-1"><button type="button" aria-controls="" aria-expanded="false" data-state="closed" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the slow query log<!--v-if--></span>
             <!--v-if-->
             <!--v-if-->
             <!--v-if--><span class="iconify i-lucide:chevron-down size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="trailingIcon"></span>
           </button>
           <div data-slot="content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-1" hidden="" data-state="closed" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px;">
-            <div data-slot="body" class="mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s border-default ps-4 pe-1 text-sm/relaxed text-muted whitespace-pre-wrap wrap-break-word">
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->install 41s
-              compile 38s
-              images 3m 52s
+            <div data-slot="body" class="text-sm text-dimmed whitespace-pre-wrap pt-2 max-h-[200px] in-data-[variant=card]:max-h-none overflow-y-auto rounded-sm outline-primary/25 focus-visible:outline-3">
+              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->GET /api/search 1840ms
+              select notes 1831ms
             </div>
           </div>
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><span data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-          <!--v-if--></span><span data-slot="label" class="truncate">Searched the web for next.js image cache key</span>
-          <!--v-if--><span data-slot="suffix" class="shrink-0 whitespace-nowrap text-dimmed tabular-nums">2 results</span>
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col ps-1"><span data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:search size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Searched the web for postgres index on lower<span data-slot="suffix" dir="auto" class="text-dimmed ms-1">2 results</span></span>
+          <!--v-if-->
           <!--v-if-->
           <!--v-if-->
           <!--v-if--></span>
           <!--v-if-->
           <!--v-if-->
         </div>
-        <div data-state="closed" data-slot="step" class="flex w-full min-w-0 flex-col ps-1"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-fit max-w-full min-w-0 items-center gap-1.5 text-sm text-muted text-start cursor-pointer rounded-sm outline-primary/25 hover:text-default focus-visible:outline-3 disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
-            <!--v-if--></span><span data-slot="label" class="truncate">Read the Image component docs</span>
-            <!--v-if-->
+        <div data-state="closed" data-slot="step" data-variant="inline" class="flex w-full min-w-0 flex-col ps-1"><a href="https://nextjs.org/docs/app/api-reference/components/image" rel="noopener noreferrer" target="_blank" data-slot="trigger" class="group flex w-full min-w-0 items-center gap-1.5 text-sm text-muted rounded-sm outline-primary/25 focus-visible:outline-3 hover:text-default disabled:cursor-default disabled:hover:text-muted transition-colors"><span data-slot="leading" class="relative flex size-4 shrink-0"><span class="iconify i-lucide:circle-check size-4 shrink-0" aria-hidden="true" data-slot="leadingIcon"></span>
+            <!--v-if--></span><span data-slot="label" dir="auto" class="truncate">Read the Image component docs<!--v-if--></span>
             <!--v-if--><span data-slot="externalLabel" class="sr-only"> (opens in a new tab)</span><span class="iconify i-lucide:arrow-up-right size-4 shrink-0" aria-hidden="true" data-slot="externalIcon"></span>
             <!--v-if-->
           </a>

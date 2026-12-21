@@ -15,3 +15,12 @@ export function renderEach<T>(component: T, cases: [string, MountOptions<T>][]) 
 export function iconName(wrapper: { findComponent: (selector: string) => { props: (key: string) => unknown } }, selector: string) {
   return wrapper.findComponent(selector).props('name')
 }
+
+// The text of a line without its suffix, which is inside the label as in ChatTool
+export function labelText(wrapper: { find: (selector: string) => { element: Element } }) {
+  const label = wrapper.find('[data-slot="label"]').element.cloneNode(true) as Element
+
+  label.querySelector('[data-slot="suffix"]')?.remove()
+
+  return label.textContent?.trim() ?? ''
+}

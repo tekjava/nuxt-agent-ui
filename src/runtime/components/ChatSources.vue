@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps, LinkProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-sources'
@@ -26,7 +27,7 @@ export interface ChatSource {
   icon?: IconProps['name']
 }
 
-export interface ChatSourcesProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'externalIcon' | 'externalLabel'> {
+export interface ChatSourcesProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'externalIcon' | 'externalLabel'> {
   /**
    * The sources of the reply. The names are those of a `source-url` part of the AI SDK.
    * A `url` that appears more than once is displayed once.
@@ -57,7 +58,19 @@ export interface ChatSourcesProps extends Pick<ChatTraceLineProps, 'open' | 'def
    */
   target?: LinkProps['target']
   class?: any
-  ui?: ChatSources['slots']
+  ui?: ChatSources['slots'] & {
+    /**
+     * The `ui` of the line of each source.
+     */
+    itemLine?: ChatTraceLineProps['ui']
+  }
+}
+
+export interface ChatSourcesSlots {
+  /**
+   * Buttons displayed under the line, as the `actions` slot of `UChatTraceLine`.
+   */
+  actions?(props?: {}): VNode[]
 }
 
 export interface ChatSourcesEmits extends ChatTraceLineEmits {}
@@ -70,6 +83,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { fillLabel } from '../utils/label'
+import { lineUi } from '../utils/lineUi'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -82,6 +96,7 @@ const _props = withDefaults(defineProps<ChatSourcesProps>(), {
   label: 'Used {count} source | Used {count} sources'
 })
 const emits = defineEmits<ChatSourcesEmits>()
+const slots = defineSlots<ChatSourcesSlots>()
 
 const props = useComponentProps('chatSources', _props)
 const listeners = useEmitAsProps(emits)
@@ -110,6 +125,15 @@ function getHostname(url: string) {
     return new URL(url).hostname || url
   } catch {
     return url
+  }
+}
+
+// The host of an absolute address without a leading "www.", and nothing for an address of the app's own
+function getHost(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '') || undefined
+  } catch {
+    return undefined
   }
 }
 
@@ -148,6 +172,11 @@ const lines = computed(() => unique.value.map((source): ChatTraceLineProps => {
 
   if (!source.url || !isLink(source.url)) return line
 
+  // The host follows the title as the suffix of the line. A row with no title already shows it, and a suffix of the caller's stays
+  if (source.title) {
+    line.suffix ??= getHost(source.url)
+  }
+
   return { ...line, to: source.url, target: props.target, externalIcon: props.externalIcon, externalLabel: props.externalLabel }
 }))
 
@@ -165,10 +194,12 @@ const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.sources)
     :default-open="props.defaultOpen"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     v-bind="listeners"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui)"
   >
     <UChatTrace data-slot="items" :class="ui.items({ class: props.ui?.items })">
       <UChatTraceLine
@@ -177,7 +208,12 @@ const resolvedIcon = computed(() => props.icon || appConfig.ui.icons?.sources)
         v-bind="line"
         data-slot="item"
         :class="ui.item({ class: props.ui?.item })"
+        :ui="props.ui?.itemLine"
       />
     </UChatTrace>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
+    </template>
   </UChatTraceLine>
 </template>

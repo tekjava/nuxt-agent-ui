@@ -25,7 +25,7 @@ export interface ChatQueueItem {
   status: 'pending' | 'running' | 'done'
 }
 
-export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer'> {
+export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'shimmer'> {
   /**
    * The todos. `pending` and `running` todos are listed under To do, `done` todos under Completed.
    */
@@ -37,12 +37,12 @@ export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide'
   streaming?: boolean
   /**
    * The title of the To do section. `{count}` is replaced with the number of todos in it.
-   * @defaultValue '{count} to do'
+   * @defaultValue 'To do ({count})'
    */
   todoLabel?: string
   /**
    * The title of the Completed section. `{count}` is replaced with the number of todos in it.
-   * @defaultValue '{count} completed'
+   * @defaultValue 'Completed ({count})'
    */
   completedLabel?: string
   /**
@@ -100,7 +100,16 @@ export interface ChatQueueProps extends Pick<ChatTraceLineProps, 'unmountOnHide'
    */
   doneLabel?: string
   class?: any
-  ui?: ChatQueue['slots']
+  ui?: ChatQueue['slots'] & {
+    /**
+     * The `ui` of the line of each section.
+     */
+    sectionLine?: ChatTraceLineProps['ui']
+    /**
+     * The `ui` of the line of each item.
+     */
+    itemLine?: ChatTraceLineProps['ui']
+  }
 }
 
 export interface ChatQueueEmits {
@@ -128,8 +137,8 @@ const _props = withDefaults(defineProps<ChatQueueProps>(), {
   streaming: false,
   unmountOnHide: false,
   chevron: 'trailing',
-  todoLabel: '{count} to do',
-  completedLabel: '{count} completed',
+  todoLabel: 'To do ({count})',
+  completedLabel: 'Completed ({count})',
   pendingLabel: '(not started)',
   runningLabel: '(in progress)',
   doneLabel: '(done)'
@@ -187,7 +196,7 @@ const sections = computed(() => {
 </script>
 
 <template>
-  <UChatTrace :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <UChatTrace :variant="props.variant" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <UChatTraceLine
       v-for="section in sections"
       :key="section.key"
@@ -199,6 +208,7 @@ const sections = computed(() => {
       :chevron-icon="props.chevronIcon"
       data-slot="section"
       :class="ui.section({ class: props.ui?.section })"
+      :ui="props.ui?.sectionLine"
       @update:open="setOpen(section.key, $event)"
     >
       <UChatTrace data-slot="items" :class="ui.items({ class: props.ui?.items })">
@@ -212,6 +222,7 @@ const sections = computed(() => {
           :shimmer="props.shimmer"
           data-slot="item"
           :class="ui.item({ class: props.ui?.item })"
+          :ui="props.ui?.itemLine"
         >
           <template v-if="item.description !== undefined" #default>
             <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->

@@ -11,7 +11,18 @@ import { useScrollShadow } from '@nuxt/ui/composables/useScrollShadow'
  * as in `useScrollShadow`, and `el` is a `MaybeRef` as it is there. `@vueuse/core` is a dependency of Nuxt UI
  * and not of this package, so the observer is written out here, and `el` is a ref because every caller has one.
  */
-export function useScrollBlock(el: Ref<HTMLElement | null | undefined>, label: () => string) {
+function isContainer(block: HTMLElement) {
+  const { overflowX, overflowY } = getComputedStyle(block)
+
+  return [overflowX, overflowY].some(overflow => overflow === 'auto' || overflow === 'scroll')
+}
+
+export function useScrollBlock(el: Ref<HTMLElement | null | undefined>, label: () => string, options: {
+  /**
+   * For an element that only scrolls when its theme says so, such as the body of a line: content that overflows it counts only while the element is a scroll container.
+   */
+  whenContainer?: boolean
+} = {}) {
   const { style } = useScrollShadow(el)
 
   // A block that scrolls must be reachable from the keyboard, and one that does not must not be a tab stop
@@ -20,7 +31,7 @@ export function useScrollBlock(el: Ref<HTMLElement | null | undefined>, label: (
   function measure() {
     const block = el.value
 
-    isScrollable.value = !!block && (block.scrollHeight > block.clientHeight || block.scrollWidth > block.clientWidth)
+    isScrollable.value = !!block && (block.scrollHeight > block.clientHeight || block.scrollWidth > block.clientWidth) && (!options.whenContainer || isContainer(block))
 
     // `useScrollShadow` only looks at where the block is scrolled to when it scrolls or is resized.
     // Text that grows inside a block of the same size is neither, so it is told here

@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ComponentConfig, IconProps, LinkProps } from '@nuxt/ui'
 import theme from '#build/agent-ui/chat-stack-trace'
@@ -14,7 +15,7 @@ export interface ChatStackTraceFrame extends StackFrame {
   to?: LinkProps['to']
 }
 
-export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon'> {
+export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon'> {
   /**
    * The stack as text, in the V8 format: the error, then one `at ...` line per frame.
    * At most 1000 frames are read, and a line longer than 2000 characters is kept as text and cut there.
@@ -44,7 +45,7 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
   suffix?: string
   /**
    * The text of the line. `{error}` is replaced with the first line of the error.
-   * @defaultValue 'Failed: {error}'
+   * @defaultValue 'Threw {error}'
    */
   failedLabel?: string
   /**
@@ -54,7 +55,7 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
    */
   frameLabel?: string
   /**
-   * The suffix of a frame of the app: where it is. `{file}`, `{line}` and `{column}` are replaced.
+   * The suffix of a frame of the app: where it is, read on from the frame's text. `{file}`, `{line}` and `{column}` are replaced.
    * It is a suffix so that it stays readable when the text truncates, and `{file}` is cut to its last parts when it is long.
    * A suffix with a cut path has the same text with the whole path as its `title`.
    * @defaultValue '{file}:{line}'
@@ -63,12 +64,12 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
   /**
    * The text of the line that holds the internal frames. `{count}` is replaced.
    * Holds a singular and a plural form, separated by ` | `.
-   * @defaultValue '{count} framework frame | {count} framework frames'
+   * @defaultValue '{count} frame outside the app | {count} frames outside the app'
    */
   internalLabel?: string
   /**
    * The accessible name of the block of internal frames when it scrolls and can take focus.
-   * @defaultValue 'Framework frames'
+   * @defaultValue 'Frames outside the app'
    */
   framesLabel?: string
   /**
@@ -96,7 +97,19 @@ export interface ChatStackTraceProps extends Pick<ChatTraceLineProps, 'open' | '
    */
   internalIcon?: IconProps['name']
   class?: any
-  ui?: ChatStackTrace['slots']
+  ui?: ChatStackTrace['slots'] & {
+    /**
+     * The `ui` of the line of each frame.
+     */
+    frameLine?: ChatTraceLineProps['ui']
+  }
+}
+
+export interface ChatStackTraceSlots {
+  /**
+   * Buttons displayed under the line, as the `actions` slot of `UChatTraceLine`.
+   */
+  actions?(props?: {}): VNode[]
 }
 
 export interface ChatStackTraceEmits extends ChatTraceLineEmits {}
@@ -110,6 +123,7 @@ import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useScrollBlock } from '../composables/useScrollBlock'
 import { fillLabel } from '../utils/label'
+import { lineUi } from '../utils/lineUi'
 import { parseStack, shortenPath } from '../utils/stack'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
@@ -119,14 +133,15 @@ const _props = withDefaults(defineProps<ChatStackTraceProps>(), {
   defaultOpen: true,
   unmountOnHide: false,
   chevron: 'trailing',
-  failedLabel: 'Failed: {error}',
+  failedLabel: 'Threw {error}',
   frameLabel: '{name}',
   frameSuffixLabel: '{file}:{line}',
-  internalLabel: '{count} framework frame | {count} framework frames',
-  framesLabel: 'Framework frames',
+  internalLabel: '{count} frame outside the app | {count} frames outside the app',
+  framesLabel: 'Frames outside the app',
   moreLabel: 'and {count} more frame | and {count} more frames'
 })
 const emits = defineEmits<ChatStackTraceEmits>()
+const slots = defineSlots<ChatStackTraceSlots>()
 
 const props = useComponentProps('chatStackTrace', _props)
 const listeners = useEmitAsProps(emits)
@@ -177,7 +192,8 @@ const lines = computed(() => appFrames.value.map((frame): ChatTraceLineProps => 
   text: getFrameText(frame),
   ...getFramePlace(frame),
   icon: frameIconName.value,
-  to: frame.to ?? props.frameTo?.(frame)
+  to: frame.to ?? props.frameTo?.(frame),
+  ui: { ...props.ui?.frameLine, suffix: ui.value.frameSuffix({ class: [props.ui?.frameLine?.suffix, props.ui?.frameSuffix] }) }
 })))
 
 const internalText = computed(() => fillLabel(props.internalLabel, { count: internalFrames.value.length }, internalFrames.value.length))
@@ -202,10 +218,12 @@ const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(internal
     :default-open="props.defaultOpen"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     v-bind="listeners"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui)"
   >
     <template v-if="hasBody" #default>
       <div data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
@@ -225,6 +243,7 @@ const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(internal
             v-if="internalFrames.length"
             :text="internalText"
             :icon="internalIconName"
+            :disabled="props.disabled"
             :unmount-on-hide="props.unmountOnHide"
             :chevron="props.chevron"
             :chevron-icon="props.chevronIcon"
@@ -262,6 +281,10 @@ const { style: scrollShadowStyle, attrs: scrollAttrs } = useScrollBlock(internal
           />
         </UChatTrace>
       </div>
+    </template>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
     </template>
   </UChatTraceLine>
 </template>

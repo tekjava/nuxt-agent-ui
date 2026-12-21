@@ -2,19 +2,19 @@
 import type { ChatTaskStep } from 'nuxt-agent-ui'
 
 const tasks = [{
-  id: 'find',
-  text: ['Finding the project files', 'Found the project files'],
+  id: 'look',
+  text: ['Looking at the routes', 'Looked at the routes'],
   steps: [
-    ['Searching for generateMetadata', 'Searched for generateMetadata'],
-    ['Reading app/layout.tsx', 'Read app/layout.tsx'],
-    ['Reading app/page.tsx', 'Read app/page.tsx']
+    ['Listing app/pages', 'Listed app/pages'],
+    ['Reading nuxt.config.ts', 'Read nuxt.config.ts'],
+    ['Reading public/robots.txt', 'Read public/robots.txt']
   ]
 }, {
-  id: 'update',
-  text: ['Updating the page metadata', 'Updated the page metadata'],
+  id: 'write',
+  text: ['Writing the sitemap', 'Wrote the sitemap'],
   steps: [
-    ['Editing app/layout.tsx', 'Edited app/layout.tsx'],
-    ['Editing app/page.tsx', 'Edited app/page.tsx']
+    ['Creating server/routes/sitemap.xml.ts', 'Created server/routes/sitemap.xml.ts'],
+    ['Editing public/robots.txt', 'Edited public/robots.txt']
   ]
 }]
 
@@ -65,17 +65,16 @@ function replay() {
 
 onBeforeUnmount(() => clearInterval(timer))
 
-const runningTask = taskAt(tasks[0]!, 1)
+const runningTask = taskAt(tasks[1]!, 1)
 
 const failedSteps: ChatTaskStep[] = [
-  { text: 'Edited app/layout.tsx' },
-  { text: 'Failed to edit app/page.tsx', status: 'error', suffix: 'file is read only' }
+  { text: 'Created server/routes/sitemap.xml.ts' },
+  { text: 'Could not edit public/robots.txt', status: 'error', suffix: 'no write access' }
 ]
 
 const detailedSteps: ChatTaskStep[] = [
-  { text: 'Searched for app/page.tsx', icon: 'i-lucide-search', suffix: '3 results' },
-  { text: 'Read app/page.tsx', icon: 'i-lucide-file-text', to: 'https://github.com/vercel/next.js', target: '_blank' },
-  { text: 'Read app/layout.tsx', icon: 'i-lucide-file-text' }
+  { text: 'Listed app/pages', icon: 'i-lucide-search' },
+  { text: 'Read the sitemap protocol', icon: 'i-lucide-file-text', to: 'https://www.sitemaps.org/protocol.html', target: '_blank' }
 ]
 </script>
 
@@ -83,35 +82,43 @@ const detailedSteps: ChatTaskStep[] = [
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatTask"
-      description="The steps the agent takes, as it takes them. Both panels render the same markup, one forced light and one forced dark."
+      description="The steps the agent takes, as it takes them."
       class="py-0 pb-6"
-    >
-      <template #links>
-        <UButton
-          label="Replay"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="subtle"
-          :disabled="streaming"
-          @click="replay"
-        />
-      </template>
-    </UPageHeader>
+    />
 
-    <ThemePanels>
-      <ExampleBlock title="Streaming: the running task is open and closes when it is done">
-        <UChatTrace class="max-w-sm">
-          <UChatTask
-            v-for="(task, index) in streamed"
-            :key="task.id"
-            :text="task.text"
-            :steps="task.steps"
-            :streaming="streaming && index === streamed.length - 1"
+    <div class="flex flex-col gap-10">
+      <ExampleBlock title="Replay: a step every 0.9 seconds. The running task is open and closes when it is done, and the reply follows" :replaying="streaming" @replay="replay">
+        <div class="flex max-w-sm flex-col gap-4 text-sm">
+          <UChatMessage
+            id="question"
+            role="user"
+            side="right"
+            variant="soft"
+            :parts="[]"
+            content="Add a sitemap to the site."
           />
-        </UChatTrace>
+          <UChatTrace>
+            <UChatTask
+              v-for="(task, index) in streamed"
+              :key="task.id"
+              :text="task.text"
+              :steps="task.steps"
+              :streaming="streaming && index === streamed.length - 1"
+            />
+          </UChatTrace>
+          <UChatMessage
+            v-if="!streaming"
+            id="reply"
+            role="assistant"
+            side="left"
+            variant="naked"
+            :parts="[]"
+            content="The sitemap is served at /sitemap.xml with all 18 pages, and robots.txt points to it."
+          />
+        </div>
       </ExampleBlock>
 
-      <ExampleBlock title="Running">
+      <ExampleBlock title="Running: the title is in the present tense">
         <UChatTrace class="max-w-sm">
           <UChatTask :text="runningTask.text" :steps="runningTask.steps" streaming />
         </UChatTrace>
@@ -123,15 +130,15 @@ const detailedSteps: ChatTaskStep[] = [
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Failed step">
+      <ExampleBlock title="Failed step: the title says so">
         <UChatTrace class="max-w-sm">
-          <UChatTask text="Failed to update the page metadata" :steps="failedSteps" default-open />
+          <UChatTask text="Could not write the sitemap" :steps="failedSteps" default-open />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Done, with a suffix, step icons and a link">
+      <ExampleBlock title="Done, with step icons and a link">
         <UChatTrace class="max-w-sm">
-          <UChatTask text="Found the project files" suffix="4s" :steps="detailedSteps" default-open />
+          <UChatTask text="Looked at the routes" :steps="detailedSteps" default-open />
         </UChatTrace>
       </ExampleBlock>
 
@@ -144,13 +151,13 @@ const detailedSteps: ChatTaskStep[] = [
       <ExampleBlock title="Custom icons and leading chevron">
         <UChatTrace class="max-w-sm">
           <UChatTask
-            text="Found the project files"
+            text="Looked at the routes"
             icon="i-lucide-folder-search"
             chevron="leading"
             :steps="detailedSteps"
           />
         </UChatTrace>
       </ExampleBlock>
-    </ThemePanels>
+    </div>
   </div>
 </template>

@@ -5,6 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { getToolName, isToolUIPart } from 'ai'
 import type { DeepPartial, ToolUIPart, UIMessage } from 'ai'
 import { isToolStreaming } from '@nuxt/ui/utils/ai'
+import { labelText } from './component-render'
 import ChatConfirmation from '../src/runtime/components/ChatConfirmation.vue'
 import type { ChatQuestionnaireQuestion } from '../src/runtime/components/ChatQuestionnaire.vue'
 import ChatChainOfThought from '../src/runtime/components/ChatChainOfThought.vue'
@@ -114,7 +115,7 @@ function written(name: string) {
   return source.slice(start, source.indexOf('\n}\n', start) + 3)
 }
 
-const part = (state: string, extra: object = {}) => ({ type: 'tool-runCommand', toolCallId: 'call-1', state, input: { command: 'rm -rf dist' }, ...extra }) as unknown as ToolUIPart
+const part = (state: string, extra: object = {}) => ({ type: 'tool-runCommand', toolCallId: 'call-1', state, input: { command: 'dropdb staging_copy' }, ...extra }) as unknown as ToolUIPart
 
 describe('the mapping functions of the README', () => {
   it.each(['confirmation', 'complete', 'toErrorText', 'testResults', 'getSources', 'isLastSource', 'getSteps', 'isThinking'])('%s is the function the README shows', (name) => {
@@ -141,7 +142,7 @@ describe('the mapping functions of the README', () => {
       const props = confirmation(part(state, extra), true)
       const wrapper = await mountSuspended(ChatConfirmation, { props })
 
-      expect(props).toEqual({ text: 'Checking rm -rf dist', loading: true })
+      expect(props).toEqual({ text: 'Checking dropdb staging_copy', loading: true })
       expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
     })
 
@@ -153,7 +154,7 @@ describe('the mapping functions of the README', () => {
       const props = confirmation(part(state, extra), false)
       const wrapper = await mountSuspended(ChatConfirmation, { props })
 
-      expect(props).toEqual({ text: 'Failed to run rm -rf dist', error: true })
+      expect(props).toEqual({ text: 'Failed to run dropdb staging_copy', error: true })
       expect(wrapper.find('[data-slot="actions"]').exists()).toBe(false)
       expect(wrapper.find('button').exists()).toBe(false)
     })
@@ -162,7 +163,7 @@ describe('the mapping functions of the README', () => {
       const props = confirmation(part('approval-requested', { approval: { id: 'approval-1', requestReason: 'It deletes files.' } }), streaming)
       const wrapper = await mountSuspended(ChatConfirmation, { props })
 
-      expect(props).toEqual({ text: 'Run rm -rf dist?', description: 'It deletes files.' })
+      expect(props).toEqual({ text: 'Run dropdb staging_copy?', description: 'It deletes files.' })
       expect(wrapper.findAll('[data-slot="actions"] button').map(button => button.text())).toEqual(['Approve', 'Deny'])
       expect(wrapper.find('[data-slot="description"]').text()).toBe('It deletes files.')
     })
@@ -170,8 +171,8 @@ describe('the mapping functions of the README', () => {
     it('is approved and running once approved while the chat streams, and only approved before the chat is sent again', () => {
       const approved = part('approval-responded', { approval: { id: 'approval-1', approved: true } })
 
-      expect(confirmation(approved, true)).toEqual({ text: 'Running rm -rf dist', approved: true, streaming: true })
-      expect(confirmation(approved, false)).toEqual({ text: 'Approved rm -rf dist', approved: true, streaming: false })
+      expect(confirmation(approved, true)).toEqual({ text: 'Running dropdb staging_copy', approved: true, streaming: true })
+      expect(confirmation(approved, false)).toEqual({ text: 'Approved dropdb staging_copy', approved: true, streaming: false })
     })
 
     it.each([
@@ -179,14 +180,14 @@ describe('the mapping functions of the README', () => {
       ['output-denied', { approval: { id: 'approval-1', approved: false } }],
       ['output-denied', {}]
     ])('is denied for %s, whether the chat streams or not', (state, extra) => {
-      expect(confirmation(part(state, extra), true)).toEqual({ text: 'Denied rm -rf dist', approved: false })
-      expect(confirmation(part(state, extra), false)).toEqual({ text: 'Denied rm -rf dist', approved: false })
+      expect(confirmation(part(state, extra), true)).toEqual({ text: 'Denied dropdb staging_copy', approved: false })
+      expect(confirmation(part(state, extra), false)).toEqual({ text: 'Denied dropdb staging_copy', approved: false })
     })
 
     it('is approved for output-available and an error for output-error, with or without the approval on the part', () => {
-      expect(confirmation(part('output-available', { output: {} }), false)).toEqual({ text: 'Ran rm -rf dist', approved: true })
-      expect(confirmation(part('output-available', { output: {}, approval: { id: 'approval-1', approved: true } }), true)).toEqual({ text: 'Ran rm -rf dist', approved: true })
-      expect(confirmation(part('output-error', { errorText: 'ENOENT', approval: { id: 'approval-1', approved: true } }), false)).toEqual({ text: 'Failed to run rm -rf dist', error: true })
+      expect(confirmation(part('output-available', { output: {} }), false)).toEqual({ text: 'Ran dropdb staging_copy', approved: true })
+      expect(confirmation(part('output-available', { output: {}, approval: { id: 'approval-1', approved: true } }), true)).toEqual({ text: 'Ran dropdb staging_copy', approved: true })
+      expect(confirmation(part('output-error', { errorText: 'ENOENT', approval: { id: 'approval-1', approved: true } }), false)).toEqual({ text: 'Failed to run dropdb staging_copy', error: true })
     })
 
     it('never leaves a state but approval-requested for the reader as a waiting confirmation', () => {
@@ -350,7 +351,7 @@ describe('the mapping functions of the README', () => {
       const wrapper = await mountSuspended(ChatSources, { props: { sources, defaultOpen: true } })
 
       expect(wrapper.find('[data-slot="trigger"] [data-slot="label"]').text()).toBe('Used 3 sources')
-      expect(wrapper.findAll('[data-slot="item"] [data-slot="label"]').map(label => label.text())).toEqual(['pnpm install', 'pnpm.io', 'Handbook'])
+      expect(wrapper.findAll('[data-slot="item"]').map(item => labelText(item))).toEqual(['pnpm install', 'pnpm.io', 'Handbook'])
     })
 
     it('is true at the last source part of a message and at no other part', () => {

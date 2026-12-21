@@ -18,8 +18,6 @@ const items = [
 <template>
   <UApp>
     <UHeader title="nuxt-agent-ui">
-      <UNavigationMenu :items="items" />
-
       <template #right>
         <UColorModeButton />
       </template>
@@ -30,8 +28,18 @@ const items = [
     </UHeader>
 
     <UMain>
-      <UContainer class="py-8">
-        <NuxtPage />
+      <UContainer>
+        <UPage>
+          <template #left>
+            <UPageAside>
+              <UNavigationMenu :items="items" orientation="vertical" highlight class="-mx-2.5" />
+            </UPageAside>
+          </template>
+
+          <UPageBody>
+            <NuxtPage />
+          </UPageBody>
+        </UPage>
       </UContainer>
     </UMain>
   </UApp>

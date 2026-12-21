@@ -5,12 +5,14 @@ Two Nuxt UI versions are named in this file, and they are different things:
 - **4.13.1** is the nuxt/ui source the general rules were read from: the `v4` branch at commit a1c8e47 (2026-12-18), whose `package.json` says 4.13.1.
 - **4.13.3** is the `@nuxt/ui` release installed here. `just check` runs against it, and the `ChatTool` and `ChatReasoning` props, slots and themes this module copies were read from it. Their prop names are the same in both.
 
-Where the two could disagree, 4.13.3 wins, because it is what the code is tested with. The shadcn/ui AI Elements docs were read as markdown on 2026-12-19. Every rule below was read from one of these sources, not assumed.
+Where the two could disagree, 4.13.3 wins, because it is what the code is tested with. Every rule below was read from one of these two, from Reka UI or from the AI SDK docs, not assumed.
+
+The sections are in the order the work was done. The batches record how each component was first designed, and Aligned with Nuxt UI records what changed after them. Where the two disagree, the later section holds.
 
 ## Project rules
 
 - No em dashes or en dashes anywhere: files, comments, commits, docs.
-- "shadcn" never appears in the package name, logo or component names. Credit lives in LICENSE and README only.
+- Nuxt UI is the source of truth, see decision 13. No other library is named, credited or copied from in any tracked file.
 - Conventional commits, one logical change per commit, `just check` green before each commit.
 - No explanatory comments unless the logic is not obvious.
 
@@ -48,27 +50,14 @@ export default (options: Required<ModuleOptions>) => ({
 })
 ```
 
-- A theme is a tailwind-variants config: `slots`, `variants`, `compoundVariants`, `defaultVariants`. It is either a plain object or a function of module options, so it can read `options.theme.colors` and `options.theme.transitions`.
+- A theme is a tailwind-variants config: `slots`, `variants`, `compoundVariants`, `defaultVariants`. It is either a plain object or a function of module options, so it can read `options.theme.transitions`.
 - Nuxt UI writes each theme to `.nuxt/ui/<kebab>.ts` as a build template (`write: true`), and components import it as `#build/ui/<kebab>`. Tailwind sees the classes through `@source "./ui";` in the generated `#build/ui.css`.
 - This module does the same under its own folder: `.nuxt/agent-ui/<kebab>.ts`, imported as `#build/agent-ui/<kebab>`, scanned through `#build/agent-ui.css`, which the consumer pulls in with `@import "nuxt-agent-ui";`. Classes must live in the theme file, never in a component template, or Tailwind will not see them.
 - `.nuxt/types/agent-ui.d.ts` augments `#build/ui` with our themes, which is what types `ui.chatTrace` in `app.config.ts`.
 - Nuxt UI internals are imported from its public subpaths: `@nuxt/ui/utils/tv`, `@nuxt/ui/composables/useComponentProps`, `@nuxt/ui/components/Icon.vue`, and types from `@nuxt/ui`.
 - In the component: `type ChatTrace = ComponentConfig<typeof theme, AppConfig, 'chatTrace'>`, then `const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTrace || {}) })({ ...variants }))`, and each element uses `ui.slot({ class: props.ui?.slot })`. Root also merges `props.class`.
 - Override order, weakest to strongest: theme file, `app.config.ts` `ui.<name>`, the `ui` prop, the `class` prop (root only). `useComponentProps('<name>', props)` adds `UTheme` and `defaultVariants` from app.config to the prop defaults.
-- Use Nuxt UI semantic tokens only, never raw palette classes. Mapping from the source pattern:
-
-| shadcn/ui token | Nuxt UI class |
-| --- | --- |
-| `text-muted-foreground` | `text-muted` |
-| `text-muted-foreground/70` | `text-dimmed` |
-| `hover:text-foreground` | `hover:text-default` |
-| `text-destructive` | `text-error` |
-| `border-l` | `border-s border-default` |
-| `focus-visible:ring-3 ring-ring/30` | `outline-primary/25 focus-visible:outline-3` |
-| `rounded-lg` | `rounded-sm` (driven by `--ui-radius`) |
-| `ml-*`, `pl-*`, `text-left` | `ms-*`, `ps-*`, `text-start` (RTL safe) |
-| `shimmer` utility | `UChatShimmer` |
-| collapsible height transition | `animate-[collapsible-down_200ms_var(--ease-out)]` and `collapsible-up` |
+- Use Nuxt UI semantic tokens only, never raw palette classes: `text-muted`, `text-dimmed`, `hover:text-default`, `text-error`, `border-default`, and for focus `outline-primary/25 focus-visible:outline-3`, as `ChatTool` does. Logical properties (`ms-*`, `ps-*`, `text-start`) keep the layout right in RTL. Streaming text renders through `UChatShimmer`, and a collapsible animates with `animate-[collapsible-down_200ms_var(--ease-out)]` and `collapsible-up`.
 
 Light and dark need no extra classes: the semantic tokens resolve through `--ui-*` CSS variables.
 
@@ -101,32 +90,32 @@ On the server a data part is written with `writer.write({ type: 'data-plan', id:
 
 ## How Trace maps onto Nuxt UI
 
-The source pattern has eight composed parts. Nuxt UI folds trigger, line and content into one component per job (`ChatTool`, `ChatReasoning`) that share prop names and theme keys. `UChatTraceLine` uses the same names with the same meaning, so a reader of `ChatTool` already knows it.
+Nuxt UI has one component per job (`ChatTool`, `ChatReasoning`), and they share prop names and theme keys. `UChatTraceLine` uses the same names with the same meaning, so a reader of `ChatTool` already knows it. `UChatTrace` is the list that holds lines.
 
-| Source part | Here |
+| Part | Here |
 | --- | --- |
-| `Trace` | `UChatTrace`: the list root. Default slot, or `items: ChatTraceItem[]` (line props plus `content`). |
-| `TraceLine`, `TraceTitle` | `UChatTraceLine` with `text`. Truncates. Shimmers while `streaming`. |
-| `TraceDescription` | `suffix`. Sits after the label, not inside it, so the text truncates and the suffix stays whole. |
-| `TraceIcon` | `icon`. `loading` shows `loadingIcon` spinning and `error` shows `errorIcon`, both in place of `icon`, as in `ChatTool`. |
-| `status` | Booleans: `loading`, `error`, `streaming`, `pending`. `loading` wins over `error`, and both win over `pending`. |
-| `TraceCollapsible` + `Trigger` + `Content` | Default slot. With a slot the row is a button with `aria-expanded`; `defaultOpen`, `open`, `disabled`, `unmountOnHide`, `update:open`. |
-| Line wrapped in an anchor | `to` and `target`, rendered through `ULink`. |
-| Nested `Trace` inside content | A `UChatTrace` in the default slot. Content is indented with a start border. |
+| The list | `UChatTrace`: the list root. Default slot, or `items: ChatTraceItem[]` (line props plus `content`). |
+| The text | `UChatTraceLine` with `text`. Truncates. Shimmers while `streaming`. |
+| The suffix | `suffix`. Inside the label, as in `ChatTool`, with its classes `text-dimmed ms-1`. |
+| The icon | `icon`. `loading` shows `loadingIcon` spinning and `error` shows `errorIcon`, both in place of `icon`, as in `ChatTool`. |
+| The state | Booleans: `loading`, `error`, `streaming`, `pending`. `loading` wins over `error`, and both win over `pending`. |
+| The body | Default slot. With a slot the row is a button with `aria-expanded`; `defaultOpen`, `open`, `disabled`, `unmountOnHide`, `update:open`. |
+| A link | `to` and `target`, rendered through `ULink`. |
+| A list in a line | A `UChatTrace` in the default slot of a line. |
 
-Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`, `actions`. Variants shared: `chevron`, `loading`, `error`, `alone`.
+Theme keys shared with `ChatTool`: `root`, `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`, `actions`. Variants shared: `variant`, `chevron`, `loading`, `error`, `alone`.
 
 What `UChatTraceLine` has that `ChatTool` lacks:
 
 - **Link support.** `to`, `target` and `externalIcon` props, an `externalLabel` prop for the sr-only "(opens in a new tab)" text, and theme keys `externalIcon` and `externalLabel`.
-- **A suffix that survives truncation.** In `ChatTool` 4.13.3 the `suffix` span is a child of the `label` span, and `label` is `truncate`, so a long `text` pushes the suffix past the ellipsis and hides it. Here the same two theme keys are used, but `suffix` is a sibling after `label` with `shrink-0 whitespace-nowrap`: the text gives up the width and a count, duration or diff stat is always readable. This is a deliberate improvement and a possible upstream fix for `ChatTool`. The sr-only `externalLabel` follows the suffix for the same reason.
+- **The suffix is ChatTool's, and its truncation is an upstream fix.** Aligned on 2026-12-19, by decision 13. The `suffix` span is a child of the `label` span with `text-dimmed ms-1`, as in `ChatTool` 4.13.3 (`ChatTool.vue` line 104, theme key `suffix`). `label` is `truncate`, so a long `text` pushes the suffix past the ellipsis and hides it. The line used to keep the suffix as a sibling after the label so that it stayed whole. That is a bug fix, neither accessibility nor security, so it is not a difference this library keeps: it is recorded as a fix to propose for `ChatTool` itself, and the line takes it when `ChatTool` does. Our only additions on the element are `dir="auto"` and the `title` from `suffixTitle`. The sr-only `statusLabel` and `externalLabel` follow the label.
 - **`pending`.** A boolean for work that has not started, with a `pending` variant that dims the trigger. Plan steps need it.
 - **Trigger element.** A row with no slot and no `to` is a `span`, plain text and not a tab stop, where `ChatTool` renders a disabled button. The `interactive` variant holds the hover and focus classes. A slot wins over `to`.
-- **Guide line.** `body` keeps the source's indent and start border so nested traces read as a tree. It has `whitespace-pre-wrap` like `ChatTool`, so line breaks in output are kept. The cost is the same as upstream: text written on its own line in a template keeps one leading space, so wrap output in an element or bind it.
+- **Body.** Aligned on 2026-12-19, by decision 13. `body` is ChatTool's flat body, `text-sm text-dimmed whitespace-pre-wrap` with `pt-2`, with no indent and no start border. A list or a line in a body is indented under the text of its parent (2026-12-20, see After the browser check). It has `whitespace-pre-wrap` like `ChatTool`, so line breaks in output are kept. The cost is the same as upstream: text written on its own line in a template keeps one leading space, so wrap output in an element or bind it.
 
-What `ChatTool` has that `UChatTraceLine` lacks: `variant` (`inline`, `card`). `actions`, its slot and its auto-open on actions were added for Batch 2, see "ChatTraceLine gets `actions` first".
+Nothing `ChatTool` has is missing from `UChatTraceLine`. `variant` (`inline`, `card`) was built on 2026-12-19, see decision 11. `actions`, its slot and its auto-open on actions were added for Batch 2, see "ChatTraceLine gets `actions` first".
 
-Behavior carried over from the source:
+Rules of behavior:
 
 - State is also written in the text ("Running pnpm build", "Failed to run pnpm build"), because color and motion alone are not accessible.
 - Where the caller's text cannot carry the state, a visually hidden label does. The rows of `UChatQueue` and the steps of `UChatPlan` keep one text through every status, and the icon that shows the status is hidden from screen readers, so each row ends with a `statusLabel`: "(not started)", "(in progress)", "(done)" or "(failed)". `statusLabel` is a prop of `UChatTraceLine`, rendered like `externalLabel` in an `sr-only` span after the text. Queue and Plan set it from `pendingLabel`, `runningLabel`, `doneLabel` and, on Plan, `errorLabel`. An empty string removes it. A row follows the same stopped rule as its icon: a step left running reads "(not started)" once streaming stopped. Task steps need none, because the caller writes their state in the text.
@@ -138,7 +127,7 @@ Behavior carried over from the source:
 
 No component names an icon. Each default is read from `appConfig.ui.icons`, so one line in `app.config.ts` changes it everywhere.
 
-Existing Nuxt UI keys we reuse: `loading`, `error`, `chevronDown`, `external`, and `success` for a plan step that is done.
+Existing Nuxt UI keys we reuse: `loading`, `error`, `chevronDown` (as `ChatTool`), `external`, and `success` for a plan step that is done.
 
 Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nuxt UI's `src/theme/icons.ts`:
 
@@ -152,7 +141,7 @@ Keys this module adds, defined in `src/icons.ts`. On adoption they move into Nux
 | `terminal` | `i-lucide-terminal` | `UChatTerminal`. |
 | `sources` | `i-lucide-globe` | `UChatSources`. |
 | `stackFrame` | `i-lucide-file-code` | One of the caller's frames in `UChatStackTrace`. |
-| `stackFrames` | `i-lucide-layers` | The folded framework frames of `UChatStackTrace`. |
+| `stackFrames` | `i-lucide-layers` | The folded frames outside the app of `UChatStackTrace`. |
 | `tests` | `i-lucide-flask-conical` | `UChatTestResults`. |
 | `testSuite` | `i-lucide-file-code` | A suite of `UChatTestResults`. |
 | `testSkipped` | `i-lucide-circle-dashed` | A skipped test. |
@@ -186,36 +175,29 @@ messages: {
 ## Tests and docs
 
 - Tests mirror Nuxt UI: Vitest, `mountSuspended` from `@nuxt/test-utils/runtime`, a `renderEach` table of prop and slot cases snapshotting HTML, behavior tests on `data-slot` and `data-state`, and one `vitest-axe` accessibility test per component.
-- Docs pages follow the article structure of the shadcn/ui AI Elements docs, built with Nuxt UI components. See Docs page format.
+- Docs pages follow the Nuxt UI component page. See Docs page format.
 
 ## Docs page format
 
-Decided on 2026-12-19. This replaces the earlier rule, under which a docs page followed the Nuxt UI component page (frontmatter with `category` and `links`, `## Usage` with one `###` per prop using `::component-code`, `## Examples`, `## API`, `## Theme`, `## Changelog`) and the playground pages kept that section order.
+No docs site exists yet and none is built by this section. It fixes the shape of a page for when one is. On 2026-12-19 a page was first given another article structure. Decision 13 withdrew that the same day, and a docs page is a Nuxt UI component page again.
 
-No docs site exists yet and none is built by this decision. It fixes the shape of a page for when one is.
+**The structure is Nuxt UI's.** A docs page follows the component pages of the Nuxt UI docs, `ChatTool` and `ChatReasoning` first. In order:
 
-**The structure is the source's.** A docs page mirrors a shadcn/ui AI Elements article, as read from the pages listed under each batch (`sources.md`, `test-results.md` and the others). In order:
+1. **Frontmatter.** `title`, `description`, `category` and `links`, as on a Nuxt UI component page.
+2. **Usage.** The smallest example, then one `###` per prop, each with `::component-code`.
+3. **Examples.** One per thing the component does, with the AI SDK mapping as a table and one example, and the server side where it matters. A streaming example has a Replay control.
+4. **Accessibility.** What the component does for keyboard and screen reader users, and what is left to the caller.
+5. **API.** Props, slots and emits.
+6. **Theme.** The theme keys and the `app.config.ts` example.
+7. **Changelog.**
 
-1. **Title.** The pattern's name, "Sources", with the tag, `UChatSources`, in the text.
-2. **Description.** One line, the sentence the source page has in its frontmatter: "Displays the links the agent used for a reply."
-3. **Framework tabs, Nuxt and Vue.** One choice for the whole page, kept across pages. It switches every block that differs between the two setups: the install steps and the config file. Component usage is the same in both and is written once.
-4. **Preview with a code view.** The live example first, with a Replay control where the example streams, and a tab or toggle that shows its code. It stands above the intro, as on the source pages.
-5. **Intro paragraph.** What the pattern is and what it is built with, two or three sentences.
-6. **Installation.** With package manager tabs (pnpm, npm, yarn, bun), then the config lines for the chosen framework.
-7. **Usage.** The smallest example, then one subsection for each thing the component does, named for the thing and not for the prop: "Frame links", "Suites", "Open state".
-8. **AI SDK.** The part to props mapping, as a table and one example, with the server side where it matters.
-9. **Accessibility.** What the component does for keyboard and screen reader users, and what is left to the caller.
-10. **API Reference.** Props, slots, emits, then the theme keys and the app.config example.
-
-**The layout is the source's.** The article is a center column, and an "On This Page" outline of its headings is on the right, following the scroll position. Navigation between pages is on the left.
-
-**Everything on the page is a Nuxt UI component.** The structure is taken from the source, the building blocks are not: no shadcn/ui component, class or token is used. All of the following were checked to exist in `@nuxt/ui` 4.13.3:
+**Everything on the page is a Nuxt UI component.** All of the following were checked to exist in `@nuxt/ui` 4.13.3:
 
 | Part of the page | Nuxt UI component |
 | --- | --- |
 | Center column and right rail | `UPage` with its `right` slot, `UPageBody` |
 | Title and description | `UPageHeader` |
-| "On This Page" outline | `UContentToc` in the `right` slot, with `title` set to "On This Page" |
+| Outline of the page | `UContentToc` in the `right` slot |
 | Left navigation, previous and next | `UContentNavigation`, `UContentSurround` |
 | Framework tabs | `UTabs` |
 | Package manager tabs | The prose code group (`ProseCodeGroup`), synced across the page |
@@ -225,27 +207,21 @@ No docs site exists yet and none is built by this decision. It fixes the shape o
 
 The prose components only exist when prose is enabled, which a docs site built on Nuxt Content does. That limit applies to the docs site alone: the components of this module still depend on none of them, for the reason given for Terminal.
 
-What follows from the decision, and what does not change:
+What does not change:
 
-- **Sections the source has and we leave out.** "Migrating from AI SDK Elements" has no place here: there is no earlier wrapper to migrate from. The source's "API Reference" is a link to Trace; ours is a real reference, because each pattern here is a component with props of its own.
-- **Sections the earlier rule had.** Theme moves under API Reference. Changelog is dropped from the page. One `###` per prop is replaced by one subsection per behavior, with the full prop list in API Reference.
-- **"Where these designs leave the source"** stays in this document. On a docs page, a difference from the source that a reader would trip over goes where it applies, in Usage or Accessibility.
-- **The credit rule still holds.** "shadcn" appears in LICENSE and README only, so a docs page does not name it, in text or in class names. The structure is mirrored, not attributed on each page.
 - **The README** keeps its own shape, one section per component. It is not a docs page.
-- **The playground pages are not changed by this.** They are the review surface, a grid of examples in a light and a dark panel, and no longer stand in for a docs page. The earlier sentence that they follow the docs section order is withdrawn.
-- **Not decided here:** the docs framework, the URL scheme, whether the framework choice is stored per reader, and how the preview's code view is produced from the example's source. They belong to the commit that builds the site.
+- **The playground pages** are the review surface and do not stand in for a docs page, but they borrow its format: a left sidebar for navigation, and per page a title, a description and one preview per example that follows the site's color mode, with its code under it. Replay and Reset live inside each example, no page header holds a control, and the code view is read from the page source.
+- **Not decided here:** the docs framework, the URL scheme, and how the preview's code view is produced from the example's source. They belong to the commit that builds the site.
 
-## Patterns on the source list
+## Components
 
-Built on Trace: Chain of Thought, Plan, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Terminal, Test Results, Tool. Other patterns: Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Suggestion.
+Built on the line and the list: Plan (`UChatPlan`), Queue (`UChatQueue`), Task (`UChatTask`), Terminal (`UChatTerminal`), Subagent (`UChatSubagent`), Confirmation (`UChatConfirmation`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`), Stack Trace (`UChatStackTrace`), Test Results (`UChatTestResults`). Built from Nuxt UI's form components: Questionnaire (`UChatQuestionnaire`).
 
-Built here so far: Plan (`UChatPlan`), Queue (`UChatQueue`), Subagent (`UChatSubagent`), Task (`UChatTask`), Terminal (`UChatTerminal`), Confirmation (`UChatConfirmation`), Questionnaire (`UChatQuestionnaire`), Sources (`UChatSources`), Chain of Thought (`UChatChainOfThought`), Stack Trace (`UChatStackTrace`), Test Results (`UChatTestResults`).
-
-Nuxt UI already ships equivalents for Chat (`ChatMessages`), Message, Prompt Input (`ChatPrompt`), Reasoning (`ChatReasoning`), Tool (`ChatTool`), Attachment and shimmer. Those are not rebuilt here.
+Nuxt UI already ships `ChatMessages`, `ChatMessage`, `ChatPrompt`, `ChatReasoning`, `ChatTool` and `ChatShimmer`. Those are not rebuilt here.
 
 ## Batch 1: Queue, Task, Subagent, Terminal
 
-Read on 2026-12-19 from the shadcn/ui AI Elements pages as markdown (`queue.md`, `task.md`, `subagent.md`, `terminal.md` under `https://ui.shadcn.com/docs/ai-elements/base/`), the Trace docs page, and the registry sources `trace` and `code-block` in the `base-rhea` style. None of the four has a registry item of its own: each page builds the pattern in its example from the Trace parts, and Terminal and Subagent also use Code Block. All four are built as designed here, with the changes listed under As built.
+Designed on 2026-12-19. All four are built as designed here, with the changes listed under As built.
 
 Each component follows `UChatPlan`: one component configured by props, built from `UChatTraceLine` and `UChatTrace`, with its own small theme and no restyling of the line.
 
@@ -267,14 +243,14 @@ Reused from Nuxt UI by all four: `ChatShimmer` (through the line), `Icon`, `Link
 | Root | one line | a trace of up to two lines | one line | one line | one line |
 | List | every step, from the start | every todo, in two sections | each step once taken | tool calls so far | none, an output block |
 | Pending rows | yes | yes | none | none | none |
-| Title | the goal, plus "2 of 4 done" | "2 to do", "1 completed" | what it is doing, then what it did | "Ran the research agent" | "Ran pnpm build" |
+| Title | the goal, plus "2 of 4 done" | "To do (2)", "Completed (1)" | what it is doing, then what it did | "Ran the log reader" | "Ran pnpm build" |
 | Starts open | yes | To do yes, Completed no | while running, closing after it | yes | once output arrives, closing after the command |
 | A row still running when the chat stops | shown as pending | shown as pending | shown as failed | the caller sets `error` | the caller sets `error` |
 | Per reply | one | one | one or more | one or more | one or more |
 
-The stopped row rule is ours in both cases, not the source's. Plan and Queue have a pending state, so a step that stopped before it finished goes back to pending. Task has no pending state, so a stopped step can only read as done or failed, and it shows as failed.
+The stopped row rule: Plan and Queue have a pending state, so a step that stopped before it finished goes back to pending. Task has no pending state, so a stopped step can only read as done or failed, and it shows as failed.
 
-Task and Terminal open themselves while work runs (`open ?? running` in the source). That logic is one shared composable, `src/runtime/composables/useAutoOpen.ts`, and both components expose it under the prop names and meanings of Nuxt UI's `ChatReasoning` 4.13.3, read from `dist/runtime/components/ChatReasoning.vue`:
+Task and Terminal open themselves while work runs. That logic is one shared composable, `src/runtime/composables/useAutoOpen.ts`, and both components expose it under the prop names and meanings of Nuxt UI's `ChatReasoning` 4.13.3, read from `dist/runtime/components/ChatReasoning.vue`:
 
 - `autoOpen` (default `true`): open when the work starts.
 - `autoCloseDelay` (default `500`): milliseconds to wait before closing when the work ends. `0` disables closing.
@@ -282,10 +258,10 @@ Task and Terminal open themselves while work runs (`open ?? running` in the sour
 - `defaultOpen` sets the first state of a line that is not running when it mounts. A line that mounts while its work runs opens whatever `defaultOpen` says, because the start of the work opens it, as in `ChatReasoning`; only `autoOpen` false keeps it closed, and then `defaultOpen` decides.
 - `open` makes the line controlled. `update:open` is emitted for the reader's clicks and for the automatic changes alike, as `ChatReasoning` does.
 - A new run cancels a close that was still waiting.
-- The reader's toggle wins for the life of the component, as in the source, where a click sets the open state for good. After the first click on the line, at any time, it no longer opens or closes by itself. This is a difference from `ChatReasoning`, which only skips the close when the toggle happened during the run and forgets it at the next run.
+- The reader's toggle wins for the life of the component. After the first click on the line, at any time, it no longer opens or closes by itself. This is a difference from `ChatReasoning`, which only skips the close when the toggle happened during the run and forgets it at the next run. The reason is accessibility: content that a reader opened or closed must not move again without them (WCAG 3.2.2, On Input).
 - The run of a Task is its `streaming` prop, while it has not failed, and not its running step. A gap between two steps is then not the end of the work, however long it is, so the line neither closes nor reopens there. `streaming` belongs to one task: pass it to the task being worked on and not to those already finished, or they stay open.
 
-Subagent does not use it. The source starts a subagent open and leaves it open so the result stays visible, which is a plain `defaultOpen`.
+Subagent does not use it. A subagent starts open and stays open so the result stays visible, which is a plain `defaultOpen`.
 
 **`useAutoOpen` stays internal.** It is imported by relative path by Task and Terminal, this module registers no auto-import for it, and it is not part of the documented API. It keeps its four positional arguments while it has two callers that we own.
 
@@ -319,7 +295,7 @@ The agent's todo list in two sections. A section with no items is not rendered. 
 - **Theme keys (`chatQueue`):** `root`, `section`, `items`, `item`.
 - **Reuses:** `UChatTrace` as the root and inside each section, `UChatTraceLine` for the two section lines and every item.
 - **Icon keys added:** `queueTodo` (`i-lucide-list-todo`), `queueCompleted` (`i-lucide-list-checks`). Reused: `stepPending`, `stepRunning`, `success`.
-- **English text:** `todoLabel` (`'{count} to do'`), `completedLabel` (`'{count} completed'`), and the status of each todo for screen readers: `pendingLabel` (`'(not started)'`), `runningLabel` (`'(in progress)'`), `doneLabel` (`'(done)'`).
+- **English text:** `todoLabel` (`'To do ({count})'`), `completedLabel` (`'Completed ({count})'`), and the status of each todo for screen readers: `pendingLabel` (`'(not started)'`), `runningLabel` (`'(in progress)'`), `doneLabel` (`'(done)'`).
 
 AI SDK: the agent writes the whole list with a tool on each call, so take the last call whose input is not still streaming. `input` is partial while the state is `input-streaming` and complete in every later state. If the tool is dynamic the part is `dynamic-tool` with `toolName: 'writeTodos'`.
 
@@ -375,7 +351,7 @@ A run handed to a subagent: the line, and under it what it was asked, the tool c
 
 | Props | |
 | --- | --- |
-| `text`, `suffix` | "Ran the research agent", and how long it took. |
+| `text`, `suffix` | "Ran the log reader", and how long it took. |
 | `loading`, `error`, `streaming` | The `ChatTool` booleans, passed to the line. |
 | `icon` | Shown when the run is done. |
 | `loadingIcon`, `errorIcon` | As on the line. |
@@ -418,7 +394,7 @@ A shell command, with its output streaming in underneath.
 | `suffix` | For example the duration. |
 | `output` | The output so far, rendered in a `pre`. |
 | `exitCode` | A number other than `0` marks the command as failed. |
-| `streaming` | The command is running: the title shimmers. The terminal icon stays, as in the source. |
+| `streaming` | The command is running: the title shimmers. The terminal icon stays. |
 | `error` | The command could not be run. |
 | `icon` | The terminal icon. It is kept on error. |
 | `runningLabel`, `ranLabel`, `exitedLabel`, `failedLabel` | Title templates. `{command}` and `{code}` are replaced. |
@@ -429,7 +405,7 @@ A shell command, with its output streaming in underneath.
 - **Title:** `runningLabel` while `streaming`, `failedLabel` on `error`, `exitedLabel` when `exitCode` is not `0`, otherwise `ranLabel`.
 - **Slots:** `default` (replaces the output text inside the `pre`).
 - **Emits:** `update:open`.
-- **Theme keys (`chatTerminal`):** `root`, `output`, `outputBody`. `output` is the block: `bg-muted` with `border-muted` and rounded corners like Nuxt UI's `ProsePre`, clipping what is inside, with the focus ring when the text inside has focus. `outputBody` is the `pre` inside it: monospace, small, not wrapped (`whitespace-pre`), with the padding, and the element that scrolls both ways with `max-h-64`. The scroll shadow mask and the `tabindex`, `role` and `aria-label` of a scrolling block are on `outputBody`.
+- **Theme keys (`chatTerminal`):** `root`, `output`, `outputBody`. `output` is the block, with the classes of Nuxt UI's `ProsePre`: `rounded-md border border-muted bg-muted`, clipping what is inside, and the outline and border in `primary` when the text inside has focus. `outputBody` is the `pre` inside it: `font-mono text-sm/6` with `px-4 py-3`, wrapped (`whitespace-pre-wrap wrap-break-word`), and the element that scrolls, at most 200px high, the height limit of the card body of `ChatTool`. Inside a card variant it has no height limit of its own (`in-data-[variant=card]:max-h-none`), so the card body is the only scroll area. The scroll shadow mask and the `tabindex`, `role` and `aria-label` of a scrolling block are on `outputBody`.
 - **Reuses:** `UChatTraceLine`.
 - **Icon keys added:** `terminal` (`i-lucide-terminal`).
 - **English text:** `runningLabel` (`'Running {command}'`), `ranLabel` (`'Ran {command}'`), `exitedLabel` (`'{command} exited with code {code}'`), `failedLabel` (`'Failed to run {command}'`), `outputLabel` (`'Output of {command}'`, the accessible name of the block when it scrolls).
@@ -462,8 +438,8 @@ Locale keys needed on adoption, in the form given under Locale keys:
 
 | Key | Prop today | Default |
 | --- | --- | --- |
-| `chatQueue.todo` | `todoLabel` | `{count} to do` |
-| `chatQueue.completed` | `completedLabel` | `{count} completed` |
+| `chatQueue.todo` | `todoLabel` | `To do ({count})` |
+| `chatQueue.completed` | `completedLabel` | `Completed ({count})` |
 | `chatQueue.pending` | `pendingLabel` | `(not started)` |
 | `chatQueue.running` | `runningLabel` | `(in progress)` |
 | `chatQueue.done` | `doneLabel` | `(done)` |
@@ -477,34 +453,22 @@ Locale keys needed on adoption, in the form given under Locale keys:
 | `chatTerminal.failed` | `failedLabel` | `Failed to run {command}` |
 | `chatTerminal.output` | `outputLabel` | `Output of {command}` |
 
-### Where these designs leave the source
-
-- **Icons on error.** The source shows `CircleAlertIcon`. We use Nuxt UI's `icons.error`, which is `i-lucide-circle-x`, as `ChatTool` does.
-- **Chevron and gap.** As for the line (Decision 6): `chevronDown` rotating, `gap-1.5`.
-- **Code Block.** The source renders output in its Code Block component. Nuxt UI has no equivalent that is always available, so `UChatTerminal` has its own `output` block, and a subagent row with output is a `UChatTerminal` in the default slot.
-- **Queue live demo.** The streaming demo on the source page opens both sections (`defaultOpen` on each); only its static usage example leaves Completed closed. Here Completed starts closed everywhere, in the live demo too, because `defaultValue` is `['todo']`: a finished todo is the part the reader needs least, and the count in the section title already says how many are done. Still true after Decision 1 was revised. Pass `:default-value="['todo', 'completed']"` for the source's live behavior.
-- **Terminal block with no output.** The source always renders the collapsible and its Code Block, so a command with no output opens onto an empty block. Here the line is not expandable until there is output or a default slot, by the rule that a line only becomes a button when it has something to show (`hasContent`, as in `ChatTool`).
-- **Closed content stays mounted.** The source's collapsible panel unmounts its content while closed. Here it stays in the DOM, hidden, because `unmountOnHide` defaults to `false` on the line as it does on `ChatTool` and every Nuxt UI collapsible. The Terminal also relies on it to keep its scroll position. Set `unmountOnHide` for the source's behavior.
-- **Delay before closing.** The source closes a Task or a Terminal the moment the work ends (`open ?? running`). Here they close `autoCloseDelay` later, 500 ms by default, because the open state follows `ChatReasoning` (Decision 11), which gives the reader a moment to see the last step. `:auto-close-delay="1"` is the closest to the source; `0` means never close. The source also closes after a failure, and here a failure opens the line and keeps it open.
-- **Model badge.** The source shows the model as a `secondary` badge and the tools as `outline`. Nuxt UI's `Badge` has no `secondary` variant, so the model is `color="neutral" variant="subtle"`, its nearest equivalent (a tinted neutral fill with a ring; the variants are `solid`, `outline`, `soft` and `subtle`), and the tools are `color="neutral" variant="outline"`.
-- **Legacy parts.** The AI SDK Elements wrappers had item actions and attachments on Queue, a file chip on Task, and a status, actions, copy and clear buttons and ANSI colors on Terminal. The shadcn pages keep or drop these in their migration prompts and none is part of the pattern. They are not designed here.
-
 ### As built
 
 - **Subagent theme.** Two keys were added to the design, `model` and `tool`, for the badges. `tool` holds `font-mono`, which would otherwise be a class in the template.
 - **Subagent `wrapper`.** The element around the whole body was first `chatSubagent.content` with `data-slot="content"`. It was renamed to `wrapper` because the `content` slot is the detail of one item, not that element, and the line's own collapsible is `data-slot="content"` too. A slot and a `ui` key with the same name now mean the same element (`prompt`, `result`). `chatPlan.content` is unchanged: there the slot, the prop and the key all name the text above the steps, though its `data-slot` still repeats the line's.
-- **Queue and a stopped todo.** In the source a todo left in progress keeps its dot icon when the chat stops and only stops shimmering. Here it goes back to the pending icon, by the rule above.
+- **Queue and a stopped todo.** A todo left in progress when the chat stops goes back to the pending icon, by the rule above.
 - **Queue open state.** First built as `defaultOpen`, a boolean or `{ todo, completed }`. The boolean opened Completed too, which read as a bug in the browser review, and neither form is a Nuxt UI shape. Replaced by `defaultValue` and `modelValue`, see Decision 1.
 - **No attribute to tell the Queue sections apart.** The section lines first carried `data-section="todo"` or `"completed"`. Nuxt UI components only use `data-slot` and `data-state`, so it was removed: both lines are `data-slot="section"`, like the items of an accordion, and To do always comes first. Style one of them through its order (`first:`, `last:`) or through the icon and label props.
-- **Queue pending todos are not dimmed.** The source dims pending plan steps but not pending todos, and `UChatQueue` follows it: it does not set `pending` on the line.
-- **Task step icons.** A failed step shows the error icon, because the line swaps its icon on `error`. The source step has no icon and only turns red.
+- **Queue pending todos are not dimmed.** `UChatQueue` does not set `pending` on the line. Every row of To do would be dimmed otherwise.
+- **Task step icons.** A failed step shows the error icon, because the line swaps its icon on `error`. Since 2026-12-20 every step has an icon, see F303 under After the browser check.
 - **Packing from a fresh checkout.** `prepack` is `nuxt-module-build build`, as in the Nuxt module starter and in Nuxt UI, and it fails in a fresh checkout until `pnpm dev:prepare` has generated `.nuxt/tsconfig.json`. The starter handles this with a documented step, not with a `prepack` that prepares, and so do we: the README lists `pnpm install`, `pnpm dev:prepare`, `pnpm pack`. `just check` already runs prepare before build.
 - **Emits, one way.** Every component built on the line declares its emits as `export interface ChatXEmits extends ChatTraceLineEmits {}` and turns them into listeners with reka-ui's `useEmitAsProps(emits)`, as `ChatPlan` did first. Plan and Subagent bind the listeners on the line (`v-bind="listeners"`). Task and Terminal cannot bind them, because `useAutoOpen` sits between the line's `update:open` and the component's own, so they hand `listeners['onUpdate:open']` to the composable as its emit. Queue is the exception: it emits `update:modelValue`, which the line does not have.
 - **Label placeholders.** Terminal fills `{command}` and `{code}` in one pass with a regex and a replacer function (`src/runtime/utils/label.ts`), as the `translate` of Nuxt UI's locale does. The command is inserted as it is, so `$$`, `$&` or a literal `{code}` in it are kept, and a placeholder with no value stays in place. Plan's `progressLabel` and Queue's `todoLabel` and `completedLabel` use the same helper, so every label prop fills its placeholders the same way, each as often as it appears.
 - **Terminal output in two elements.** First one `pre` carried the border, the background, the scrolling and the scroll shadow. The shadow is a CSS mask on the element that scrolls, so it faded the border and the rounded corners with the text. Now `output` is an outer `div` with the border, background and rounding, and `outputBody` is the `pre` that scrolls and carries the mask. This is how `ChatReasoning` uses `useScrollShadow`: its `body` scrolls and is masked, and has no border of its own. The scrollbars belong to the element that scrolls, so they are still inside the mask, as they are in `ChatReasoning`.
 - **Scrollbars inside the scroll shadow.** `useScrollShadow` returns a CSS `mask-image` for the element that scrolls, and a mask applies to everything the element paints, its scrollbars included. So the ends of the vertical scrollbar fade with the text, and the horizontal scrollbar, which sits in the bottom 24 px, fades while there are lines below it. Nuxt UI's `ChatReasoning` has the same effect on its `body`, and we keep it to stay on Nuxt UI's composable. Fading only the text would need overlay gradients in place of the mask: two elements pinned to the top and bottom edges of `output`, painted from the block's background color to transparent, inset from the scrollbars and shown from the same scroll position. That would no longer use `useScrollShadow`, and it depends on the background being one known color. Not built.
 - **Scroll shadow kept up to date.** `useScrollShadow` works out which edges to fade from where the element is scrolled to, and it only looks when the element scrolls or is resized. Output that grows inside a block that keeps its size is neither, so the bottom fade did not show until the reader scrolled once. The Terminal now sends the block a `scroll` event after it mounts, after every render and when it is resized, which makes the composable look again. It uses nothing but the composable's public behavior. `ChatReasoning` does not do this.
-- **Terminal output does not wrap.** Changed after the browser review: the block is `whitespace-pre` with `overflow-auto`, so columns of output stay aligned and a long line scrolls sideways. `ProsePre` in 4.13.3 has `overflow-x-auto` but also `whitespace-pre-wrap wrap-break-word`, so it wraps; here we differ from it on purpose.
+- **Terminal output wraps.** The block has `whitespace-pre-wrap wrap-break-word`, as `ProsePre` in 4.13.3 does, so columns of output no longer stay aligned once a line is wider than the block. It was first `whitespace-pre` with a sideways scroll.
 - **Terminal output.** A `pre`. It is a tab stop only while it scrolls, in either direction: then it gets `tabindex="0"`, `role="region"` and an `aria-label` from the `outputLabel` prop, so a keyboard reader can reach and scroll it and a screen reader hears what it is. `outputLabel` is a template, `'Output of {command}'`, filled with the label helper, so that several blocks on a page do not all have the same name; `{command}` is the command, or `text` when the line has no command. A block that fits is not focusable, as `ChatTool`'s card body is not. Whether it scrolls is measured after each render and when the block is resized. Text typed in the default slot of a template loses its line breaks to the Vue compiler, so bind it.
 - **`defaultOpen` with `autoOpen`.** As in `ChatReasoning`, a line mounted while its work runs opens even with `defaultOpen` false. Use `autoOpen` false to keep it closed.
 - **`disabled` and the automatic changes.** `disabled` stops the reader from toggling the line and nothing else: a disabled Task or Terminal still opens with its work and closes after it, as a disabled `ChatReasoning` does, where `disabled` goes to the collapsible and the open state is still set from `streaming`. Tested on both.
@@ -515,13 +479,13 @@ Locale keys needed on adoption, in the form given under Locale keys:
 
 1. **Queue open state.** Revised after the Batch 1 review. The Queue is two collapsible sections, which is `UAccordion` with `type="multiple"`, so it takes that component's props: `defaultValue` and `modelValue` as arrays of `'todo'` and `'completed'`, and it emits `update:modelValue`. `defaultValue` is `['todo']` when not given. A section that has no todos is not rendered but keeps its place in the array, so it comes back in the state it had. The first decision was `defaultOpen` only, as a boolean or one per section, with no controlled state; that form is removed.
 2. **`items` or `steps`.** `items` for Queue (a list of todos) and for Subagent (trace items), `steps` for Task, as Plan has.
-3. **Status names.** `pending`, `running`, `done`, the names `UChatPlan` uses, not the source's `in_progress` and `completed`.
+3. **Status names.** `pending`, `running`, `done`, the names `UChatPlan` uses, not the `in_progress` and `completed` that a todo tool usually writes.
 4. **A step still running when the chat stops.** Pending in Plan and Queue, failed in Task. The reason is the one given under the comparison table: only Plan and Queue have a pending state to fall back to.
 5. **Terminal title.** `command` plus four label props, with `text` winning, because the title rule (running, exit code, failed) is most of what Terminal adds over a plain line.
-6. **Subagent state props.** `loading` and `streaming` stay two booleans, to match `ChatTool`. The source has one running state for both.
-7. **Subagent icon.** The check when done, as in the source, with `icon` as the override. No `subagent` icon key.
-8. **Terminal follow output.** Revised after the Batch 1 review: built, as `ChatReasoning` 4.13.3 does it for its text. While `streaming`, when `output` changes and the block is scrolled to within 50 px of its bottom, it scrolls to the newest line; a reader who scrolled further up is left where they are. The block also takes the mask of Nuxt UI's public `useScrollShadow` (`@nuxt/ui/composables/useScrollShadow`, vertical), which fades the edge that has more to scroll to. The update that ends `streaming` is followed too when it brings output, because the last lines usually arrive with it; otherwise the block would stop one chunk short of the bottom. Only the `output` prop is followed: content given through the default slot cannot be watched. The source does not scroll the block to the newest line, so this is a difference from it. The first decision was not to build it.
-9. **A failed todo.** None. The source Queue has no error state.
+6. **Subagent state props.** `loading` and `streaming` stay two booleans, to match `ChatTool`.
+7. **Subagent icon.** The check when done, with `icon` as the override. No `subagent` icon key.
+8. **Terminal follow output.** Revised after the Batch 1 review: built, as `ChatReasoning` 4.13.3 does it for its text. While `streaming`, when `output` changes and the block is scrolled to within 50 px of its bottom, it scrolls to the newest line; a reader who scrolled further up is left where they are. The block also takes the mask of Nuxt UI's public `useScrollShadow` (`@nuxt/ui/composables/useScrollShadow`, vertical), which fades the edge that has more to scroll to. The update that ends `streaming` is followed too when it brings output, because the last lines usually arrive with it; otherwise the block would stop one chunk short of the bottom. Only the `output` prop is followed: content given through the default slot cannot be watched. The first decision was not to build it.
+9. **A failed todo.** None. A todo has no error state.
 10. **Build order.** Queue, Task, Terminal, Subagent, so the Subagent example can nest a `UChatTerminal`.
 11. **Open while running.** `autoOpen` and `autoCloseDelay`, with `ChatReasoning`'s names, meanings and defaults, on every component that uses `useAutoOpen`: Task and Terminal. One difference, decided after the build: work that ends in failure does not close by itself.
 
@@ -531,9 +495,6 @@ Two patterns that put a question in the chat and send the reader's answer back t
 
 Read on 2026-12-19:
 
-- shadcn/ui `https://ui.shadcn.com/docs/ai-elements/base/confirmation.md` and the Tool page it links for its state table. Confirmation has no component and no registry item of its own: the page composes `Item` and `Button`, and once answered the call becomes a Trace line.
-- shadcn/ui `https://ui.shadcn.com/docs/components/base/questionnaire.md` and the headless reference `https://ui.shadcn.com/docs/react/questionnaire`. The styled source (`questionnaire.tsx`, style `base-nova`) is not inlined in the page and its registry URL was not found, so its classes, its choice indicator and the default labels of Next and Submit were not read.
-- The legacy AI SDK Elements Confirmation, docs and registry source (`https://registry.ai-sdk.dev/confirmation.json`), for the seven `Confirmation*` parts the shadcn page migrates away from.
 - Nuxt UI 4.13.3 `ChatTool`: `dist/runtime/components/ChatTool.vue`, its theme, and the docs page sections Actions and With approval flow.
 - AI SDK v7 docs: Chatbot Tool Usage, the `useChat` and `UIMessage` references, Tools and Tool Calling, and the 6.x to 7.0 migration guide.
 - The user story, nuxt/ui discussion 6966, "Interactive UI options in AI chat". Its accepted answer hand-builds a question from a client-side tool with no `execute`, `UButton`s rendered from the `tool-askUser` part, `addToolOutput` on click, and `disabled` plus a `solid` variant once the part is `output-available`. `UChatQuestionnaire` is that answer as one component, with the differences listed under Where the Questionnaire leaves discussion 6966.
@@ -549,7 +510,7 @@ Read on 2026-12-19:
 
 Decided: yes, as its own commit before Confirmation. Options considered:
 
-1. **Do nothing: Confirmation is built on `UChatTool`.** Loses because a confirmation would then be the one pattern here not built on the line. It would lose the suffix that survives truncation, the guide line, `statusLabel` and nesting inside a `UChatTrace`, and a v5 port would have two collapsibles to move instead of one.
+1. **Do nothing: Confirmation is built on `UChatTool`.** Loses because a confirmation would then be the one pattern here not built on the line. It would lose `statusLabel`, link support and nesting inside a `UChatTrace`, and a v5 port would have two collapsibles to move instead of one.
 2. **Confirmation renders its own row of buttons under a line.** Loses because the `actions` vocabulary would exist twice, once in `ChatTool` and once in Confirmation, and a plain tool line still could not carry a Retry or an Open button.
 3. **Add `actions` to `UChatTraceLine`, as `ChatTool` has it. Chosen.** It closes the gap already listed under "What `ChatTool` has that `UChatTraceLine` lacks", and Confirmation becomes a thin component on top of it.
 
@@ -561,18 +522,18 @@ Built. What was added, copied from `ChatTool` 4.13.3:
 - **Auto open:** when actions appear on a line that has a default slot and neither `open` nor `defaultOpen` was given, the line opens, so the reader sees what they are asked to approve. For this the line holds its open state itself (`internalOpen`, as `ChatTool` does) where it used to hand `open` and `defaultOpen` straight to the collapsible, and `defaultOpen` is `undefined` when not given, so that an explicit `false` keeps the line closed. `update:open` fires only for the reader's toggle, not for this opening. Checked against `ChatTool` 4.13.3 in a test: with actions and a default slot it mounts open.
 - **Closes again, which `ChatTool` does not.** Changed after the browser check. A line that its actions opened closes when the actions go, so an answered line looks the same right after the answer as on a fresh load, where it mounts closed. It stays as it is if the reader toggled it at any point, if they had opened it before the actions came, or if `open` or `defaultOpen` was given. The reader's toggle at any time wins, as in `useAutoOpen`: once they have opened or closed the line, also before any actions came, actions neither open it nor close it for the life of the component. Until the Batch 2 review a line that the reader had opened and closed again was opened by actions that came later. Neither change of state emits `update:open`. In `ChatTool` 4.13.3 the line stays open after its actions are removed.
 - **Two gaps shared with `ChatTool`, left as they are.** The opening watches the `actions` prop. A line whose actions come only through the `actions` slot does not open by itself, because slots are not reactive and cannot be watched, and a default slot that arrives after the actions does not open it either. `ChatTool` 4.13.3 behaves the same in both cases. `UChatConfirmation` is not affected: it always passes the `actions` prop while it waits, also when its `actions` slot is used. A caller with slot-only actions sets `default-open`.
-- **Not copied:** `variant` (`inline`, `card`). The line stays inline. Confirmation draws its own border while it waits.
+- **`variant` came later.** `variant` (`inline`, `card`) was not copied then. It was built on 2026-12-19, see decision 11, and a waiting Confirmation is the `card` variant.
 
 `UChatTask` and `UChatTerminal` drive `open` through `useAutoOpen`, so the auto open on actions never applies to them: their `open` is always set.
 
 ### UChatConfirmation
 
-Asks for a yes or no before a tool runs. While it waits it is a bordered prompt with two buttons. Once answered it is a plain trace line, in the same place, so it can sit inside a `UChatTrace` from the start.
+Asks for a yes or no before a tool runs. While it waits it is a card, the `card` variant of the line, with two buttons. Once answered it is a plain trace line, in the same place, so it can sit inside a `UChatTrace` from the start.
 
 | Props | |
 | --- | --- |
-| `text`, `suffix` | The line. The caller writes the tense, as for Task: "Run rm -rf dist?", then "Running rm -rf dist", "Ran rm -rf dist", "Denied rm -rf dist". |
-| `description` | A sentence shown next to the buttons, only while waiting. For `approval.requestReason`, or a sentence such as "The command runs in this project." |
+| `text`, `suffix` | The line. The caller writes the tense, as for Task: "Run dropdb staging_copy?", then "Running dropdb staging_copy", "Ran dropdb staging_copy", "Denied dropdb staging_copy". |
+| `description` | A sentence shown in the body above the buttons (2026-12-20, F270), only while waiting. For `approval.requestReason`, or a sentence such as "This deletes the database and its data." |
 | `approved` | `boolean \| undefined`. `undefined`: no answer yet. `true`: approved. `false`: denied. |
 | `loading`, `error`, `streaming` | The `ChatTool` booleans, passed to the line. |
 | `icon`, `loadingIcon`, `errorIcon` | As on the line. `icon` is kept in every state that is not loading or failed. |
@@ -590,16 +551,16 @@ Asks for a yes or no before a tool runs. While it waits it is a bordered prompt 
 | denied | `approved: false` | A plain line with the caller's text. No error color: a denial is the reader's choice, not a failure. |
 | failed | `error` | The line in the error color with the error icon. No buttons, whatever `approved` is. |
 
-- **What locks.** The buttons exist only in the waiting state. They are removed, not disabled, when `approved` is set or `error` or `loading` becomes true, as in the `ChatTool` docs and in the source. There is no way to change an answer. The component holds no lock of its own: see Open question 4.
+- **What locks.** The buttons exist only in the waiting state. They are removed, not disabled, when `approved` is set or `error` or `loading` becomes true, as in the `ChatTool` docs. There is no way to change an answer. The component holds no lock of its own: see Open question 4.
 - **Slots:** `default({ open })`, the detail of the call (the command, the arguments), collapsible as on the line. `description`. `actions`, which replaces the buttons and receives `{ approve, deny }`, two functions that emit `respond`.
 - **Emits:** `respond: [approved: boolean]` and `update:open`.
-- **Theme keys (`chatConfirmation`):** `root`, `actions`, `description`. `root` has no padding, margin, border or ring in any state, and the one variant, `waiting`, draws the card's edge as an outline 8 px outside the box (`outline outline-offset-8 outline-default`, the color of `ChatTool`'s `card`). `actions` is added to the line's `actions` key through its `ui` prop.
+- **Theme keys (`chatConfirmation`):** `root`, the keys it passes to its line (`line`, `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`, `actions`), `description` for the sentence in the body, and `buttons` and `button` for the row under it. The theme has no variants: the card is the `card` variant of the line, which the component passes while it waits. It first drew its own edge, see As built for the batch.
 - **Reuses:** `UChatTraceLine` with `actions`. `UButton` through it.
 - **Default buttons:** `{ label: approveLabel }` and `{ label: denyLabel, color: 'neutral', variant: 'soft' }`, in that order, the ones the `ChatTool` docs use.
 - **Icon keys added:** none. Reused: `loading`, `error`.
 - **English text:** `approveLabel` (`'Approve'`), `denyLabel` (`'Deny'`).
 - **Keyboard.** The two buttons are native buttons after the trigger in the tab order, Approve first. Nothing is focused when the prompt appears: it arrives in a streaming message and must not take the focus from the prompt field. When the buttons are removed while one of them has focus, focus moves to the line's trigger if it is a button, and otherwise to the root, which gets `tabindex="-1"` for that moment, so the reader's place in the page is not lost.
-- **Screen readers.** While waiting, the root is `role="group"` labelled by the line's text and described by `description`, so the buttons are read as "Approve, button, Run rm -rf dist?". The component has no live region: the answer reaches a screen reader as the change of the line's text inside the `role="log"` of `UChatMessages` (see No live region of our own, under As built for the batch). The state is in the caller's text, by the rule under Behavior carried over from the source.
+- **Screen readers.** While waiting, the root is `role="group"` labelled by the line's text and described by `description`, so the buttons are read as "Approve, button, Run dropdb staging_copy?". The component has no live region: the answer reaches a screen reader as the change of the line's text inside the `role="log"` of `UChatMessages` (see No live region of our own, under As built for the batch). The state is in the caller's text, by the rule under Rules of behavior.
 
 AI SDK v7: approval is asked for on the server with `toolApproval: { runCommand: 'user-approval' }` on `streamText`. The reader's answer goes back with `addToolApprovalResponse({ id: part.approval.id, approved })`, where the id is the approval's, not the tool call's. With `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses` the chat continues by itself after the answer.
 
@@ -629,7 +590,7 @@ One or more questions with fixed options, answered once. It is a form built from
 | `modelValue`, `defaultValue` | The answers, `Record<string, string \| string[]>`, keyed by question `name`. Works with `v-model`. A single choice is a string, a multiple choice an array. |
 | `answered` | The answers were sent: every control is locked and the chosen options stay marked. |
 | `dismissed` | The reader skipped the questions: locked, nothing marked. |
-| `loading` | The questions are still streaming in: what has arrived is shown, locked, with no buttons. |
+| `loading` | The questions are still streaming in: what has arrived is shown as it will be once ready, one question at a time, with the controls and the buttons disabled (2026-12-20, F273). |
 | `error` | The answer could not be delivered: locked, with `errorLabel` shown. |
 | `disabled` | Locks the controls and the buttons without changing the state. |
 | `dismissible` | Shows the Skip button. Default `false`. |
@@ -654,7 +615,7 @@ interface ChatQuestionnaireQuestion {
 - **Single choice.** The default: a `URadioGroup` with `legend` set to `text`. The answer is the option's `value`, or the string itself for a string option.
 - **Multiple choice.** `multiple: true`: a `UCheckboxGroup`. The answer is an array, in the order of the options.
 - **Free text.** `other: true` adds a last option labelled `otherLabel`, with a `UInput` under it. The input sits under the group and is always enabled while the form waits: typing in it chooses the option, and choosing the option with the pointer focuses the input. Choosing it with the arrow keys does not move the focus, because in a radio group the arrows select as they pass. Text typed before another option was chosen is kept in the input but is not part of the answer. The answer is the typed text itself: for a single choice it replaces the option value, for a multiple choice it is the last entry of the array. An empty text does not count as an answer. Shown locked, a value that matches no option is the free text: that is how an old message gets its Other option back from the stored answer alone.
-- **`required`** defaults to `true`. Submit is disabled until every required question has an answer. It is not passed to the Nuxt UI group, which would add an asterisk to every legend: say in `description` that a question is optional.
+- **`required`** defaults to `true`. Submit stays enabled, and with a required answer missing it sends nothing and goes to the first question that lacks one (see Validation below). It is not passed to the Nuxt UI group, which would add an asterisk to every legend: say in `description` that a question is optional.
 - **Answer on click.** `variant="buttons"` renders the options of one single choice question as `UButton`s in a `role="group"` named by the question, with no Submit: a click sets the answer and emits `update:modelValue` and `submit` at once. Unchosen buttons are `neutral` `outline`. Once locked every button is disabled, the chosen one is `solid` in `color` with `aria-pressed="true"`, and the others are dimmed with `aria-pressed="false"`. It applies to exactly one question with no `multiple` and no `other`; anything else renders the form, so a caller can leave the variant set whatever the model asks. Skip still shows with `dismissible`. Option descriptions are not shown in this variant.
 - **States.**
 
@@ -715,6 +676,10 @@ A chat that uses both patterns needs both `sendAutomaticallyWhen` helpers. The v
 | `chatConfirmation.deny` | `denyLabel` | `Deny` |
 | `chatQuestionnaire.submit` | `submitLabel` | `Submit` |
 | `chatQuestionnaire.dismiss` | `dismissLabel` | `Skip` |
+| `chatQuestionnaire.previous` | `previousLabel` | `Previous` |
+| `chatQuestionnaire.next` | `nextLabel` | `Next` |
+| `chatQuestionnaire.progress` | `progressLabel` | `Question {current} of {total}` |
+| `chatQuestionnaire.required` | `requiredLabel` | `Choose an answer to continue.` |
 | `chatQuestionnaire.other` | `otherLabel` | `Other` |
 | `chatQuestionnaire.otherPlaceholder` | `otherPlaceholder` | `Type your answer` |
 | `chatQuestionnaire.answered` | `answeredLabel` | `Answered` |
@@ -723,45 +688,31 @@ A chat that uses both patterns needs both `sendAutomaticallyWhen` helpers. The v
 
 No icon key is added by the batch.
 
-### Where these designs leave the source
-
-- **Confirmation is a component.** The source has none: it composes `Item` and `Button` in the page. Here it is one component, by the rule under Props and slots.
-- **The prompt and the line are one element.** The source renders the pending approval as an `Item` outside `Trace` and replaces it with a `TraceLine` inside a `Trace` once answered. Here one `UChatConfirmation` is both, so the row does not move when it is answered, and its border is the only thing that goes.
-- **Button order and look.** The source puts Deny first, outlined, then Approve. Here Approve is first and Deny is `neutral` `soft`, as in the `ChatTool` docs.
-- **No icon box.** The source puts the icon in an `ItemMedia` tile. Here it is the line's leading icon.
-- **Questionnaire shows every question at once.** The source shows one question at a time, with a progress text and Previous, Next, Skip and Submit. Here the questions are stacked in one form with one Submit, and Skip dismisses the whole questionnaire, not one question. See Open question 1.
-- **No letter or number shortcuts.** The source assigns `A` to `Z` or `1` to `9` to the choices. Not designed here: a chat page has a prompt field that owns the keyboard.
-- **Free text is an option.** In the source the input is a sibling of the choices and shares their form field name, and the page does not say what a filled input does to a chosen radio. Here it is an explicit last option, so the answer is never ambiguous.
-- **Validation.** The source keeps Next and Submit enabled and shows an error message under an unanswered question. Here Submit is disabled until the required questions are answered, and there is no message.
-- **Locking is ours.** The source documents nothing after submit: no submitted state, prop or attribute. The locked state with the chosen options marked comes from the user story, nuxt/ui discussion 6966.
-- **Answers are an object.** The source reads native `FormData`. Here the answers are a `v-model` object and the payload of `submit`, because the next call is `addToolOutput` with that object.
-- **Not designed.** The source's controlled active item, resume, conditional items, custom progress and external validation. They belong to a survey, not to a question in a chat.
-
 ### Where the Questionnaire leaves discussion 6966
 
 The user story is the answer marked as accepted in nuxt/ui discussion 6966, read again on 2026-12-19. It is the only comment there. `UChatQuestionnaire` keeps its flow: a client-side tool named `askUser` with no `execute`, `addToolOutput` with the answer, `lastAssistantMessageIsCompleteWithToolCalls`, and buttons that lock with the chosen one `solid`. It differs in these points.
 
 | | Discussion 6966 | Here | Why |
 | --- | --- | --- | --- |
-| Tool input | `{ question, options }`: one question, a string, and 2 to 6 string options | `{ questions: [{ name, text, options, multiple?, other? }] }` | The source this batch ports, shadcn's Questionnaire, asks several questions in one call, and one tool call that asks three things is one turn, not three. An array needs a key for each answer, hence `name`, and `text` is the word every component here uses for its main string. One question is an array of one. |
+| Tool input | `{ question, options }`: one question, a string, and 2 to 6 string options | `{ questions: [{ name, text, options, multiple?, other? }] }` | A model often has several things to ask, and one tool call that asks three things is one turn, not three. An array needs a key for each answer, hence `name`, and `text` is the word every component here uses for its main string. One question is an array of one. |
 | Tool output | `{ choice }`, a string. Several choices are prose only there: "return `{ choices: string[] }`" | `{ answers }`, keyed by question `name`, each a string or an array, or `{ dismissed: true }` | The output has to hold an answer for each question, and a skip has to reach the model as a result and not as an error. `choice` and `choices` would be two shapes for one field. |
 | Answer on click | Always | `variant="buttons"`, for one single choice question with no free text. Submit is the default | See Decision 2 for the batch: a sent answer cannot be undone, and a radio group selects as the arrow keys move. |
 | Slot | `#content`, with a loop over `message.parts` and a branch for text parts | `#part` | `#part` gives one part and leaves the parts it does not render to their default output, so the example needs no text branch of its own. |
 | States | Renders in `input-available` and `output-available` only | Also `input-streaming` (`loading`, the questions appear as they stream) and `output-error` (`error` with `errorLabel`) | In the other states the discussion's template renders nothing, so a question that is still streaming or whose answer failed is invisible. |
 | Unchosen buttons | `outline` in the default color, which is `primary` | `outline` in `neutral` | The chosen button is `solid` in the control color. With the others in the same color only the fill tells them apart, and once locked every button is disabled and dimmed. Neutral leaves the color to the answer. |
-| After the answer | Every button `disabled`, the chosen one `solid` | The same, and the others are dimmed further and the chosen one keeps full contrast | Disabled buttons all look alike at Nuxt UI's `opacity-75`. |
-| Free text, required and optional questions, Skip | None | `other`, `required`, `dismissible` | From shadcn's Questionnaire, not from the discussion. |
+| After the answer | Every button `disabled`, the chosen one `solid` | The same, and the chosen one keeps full contrast. The others stay at Nuxt UI's `opacity-75` (2026-12-20, F269) | The answer is the part of a locked question that is read. |
+| Free text, required and optional questions, Skip | None | `other`, `required`, `dismissible` | Not in the discussion. A question in a chat needs an answer the options do not hold, a question that can stay empty, and a way out. |
 
 ### Open questions, with a recommendation for each
 
-1. **All questions at once, or one at a time as in the source?** Recommended: all at once. A model asks one to three questions, a stepper hides the later ones behind clicks, and one form with one Submit maps onto one `addToolOutput`. Do nothing is not an option here, one layout must be picked. One at a time loses because it needs Previous, Next and progress, their four labels and the focus moves between steps, for a case the user story does not have. It can be added later behind a prop without breaking the stacked form.
+1. **All questions at once, or one at a time?** Recommended: all at once. A model asks one to three questions, a stepper hides the later ones behind clicks, and one form with one Submit maps onto one `addToolOutput`. Do nothing is not an option here, one layout must be picked. One at a time loses because it needs Previous, Next and progress, their four labels and the focus moves between steps, for a case the user story does not have. It can be added later behind a prop without breaking the stacked form.
 2. **Should one single choice question answer on click, as the buttons in discussion 6966 do?** Decided otherwise, see Decision 2 for the batch: Submit is the default and `variant="buttons"` answers on click. The recommendation was: no, always a Submit button. In a radio group the arrow keys select, so a keyboard reader would answer by moving, and an answer cannot be undone once sent. Rendering options as `UButton`s instead of radios avoids that but makes a second control set with its own locked look. Doing nothing, the recommended option, costs the reader one extra click.
 3. **`respond` with a boolean, or `approve` and `deny` as two emits?** Recommended: one `respond`, because it is one SDK call with one boolean. Two emits lose only on that; they read slightly better in a template.
 4. **Should the components lock themselves on the first click, before the props change?** Recommended: no. `addToolApprovalResponse` and `addToolOutput` update the part as soon as the SDK's queue is free, so the props lock the component, and a local lock would have to be released again when a response fails. That is not always the same tick (corrected after the Batch 2 review, read from the source of `ai` 7.1.15): both calls run through the chat's serial job executor, which also runs the job of each stream chunk, so the update lands at once when the executor is idle and after the chunk job in progress otherwise. In that gap a second click still emits, which the specs pin. A caller for whom that matters, or who answers asynchronously, sets `disabled` meanwhile. The alternative, an internal flag, loses because it is state the caller cannot see or reset.
-5. **A reason with a denial?** The SDK accepts `reason` in the response and shows it to the model. Recommended: not in this batch. Neither the source nor the `ChatTool` docs collect one, and a caller who wants it can render an input in the `actions` slot and pass it along. Adding an input to every denial loses because it turns one click into a form.
+5. **A reason with a denial?** The SDK accepts `reason` in the response and shows it to the model. Recommended: not in this batch. The `ChatTool` docs do not collect one, and a caller who wants it can render an input in the `actions` slot and pass it along. Adding an input to every denial loses because it turns one click into a form.
 6. **Is `dismissed` an output or an `output-error`?** Recommended: an output, `{ dismissed: true }`. A skipped question is an answer the model should act on, and `output-error` would render as a failure in every other tool line. The cost is that the tool's `outputSchema` has to allow it.
 7. **`questions` and `options`, or `items` at both levels as `URadioGroup` has?** Recommended: `questions` and `options`, by Decision 2 of Batch 1 (the list is named for what it holds). `options` is the word of the user story's tool schema. `questions` is not: discussion 6966 has one `question`, a string, and the plural is ours because the tool here asks several (corrected after the Batch 2 review, which found this line calling both "the words of the user story's tool schema"). `items` loses because two nested `items` read badly in a tool schema the model has to fill in.
-8. **Should Confirmation keep its border after the answer?** Recommended: no, as in the source, where the answered call is a plain line. A caller who wants the card for good sets `ui.root`.
+8. **Should Confirmation keep its border after the answer?** Recommended: no. The answered call is a plain line. A caller who wants the card for good sets `ui.root`.
 
 ### Decisions for the batch (2026-12-19)
 
@@ -772,16 +723,16 @@ The user story is the answer marked as accepted in nuxt/ui discussion 6966, read
 ### As built for the batch
 
 - **Confirmation has a root of its own around the line.** The group role and the border need an element that stays while the buttons come and go, and the line has no slot outside its trigger, content and actions. So `root` is a `div` that holds the `UChatTraceLine`, and the line's own `data-slot="root"` is nested in it, as in `UChatSubagent`.
-- **The description is in the actions row.** The design put it on a second line under the text. The line has no place between its trigger and its content, so it is the first child of the line's `actions` row, pushed to the start with the buttons at the end, and the row wraps when they do not fit. This is also closer to the source, whose `Item` has the description on one side and the buttons on the other.
+- **The description is in the body.** Moved there on 2026-12-20, see After the browser check. What was built first, and no longer holds: The design put it on a second line under the text. The line has no place between its trigger and its content, so it is the first child of the line's `actions` row, pushed to the start with the buttons at the end, and the row wraps when they do not fit.
 - **`actions` prop and `disabled`.** The default buttons get `disabled` from the component. A caller's own `actions` get it too. Markup in the `actions` slot does not: the caller disables it.
 - **The card's edge is an outline, so the line never moves.** Third design, after the Batch 2 review. First the padding and the ring were in the `waiting` variant, and the line jumped 8 px when the answer removed them. Then the padding stayed in every state with a transparent ring, which left an answered confirmation 8 px further in than the lines around it, so a negative margin equal to the padding and a width of `calc(100% + 16px)` pulled it back. That worked, but no Nuxt UI theme puts a negative margin with a compensating width on a root. Now `root` has no padding, margin, border or ring at all, and `waiting` adds `outline outline-offset-8 outline-default`: an outline takes no layout space, so the edge is drawn 8 px outside the box, with the root's rounding, and the line's text is where a plain trace line's text is, waiting or answered, by construction. The snapshots of the waiting, approved, denied, failed and loading states hold the root's classes; the spec asserts none of them itself, as Nuxt UI leaves classes to its snapshots (three tests that compared exact class strings were removed after the Batch 2 review). What stays true from before: the card reaches 8 px outside the trace on each side, so a parent that clips its overflow needs that much room, and in a trace it takes the gap above and below it, so it touches a card that follows directly. Two things are new. In forced colors mode the edge is now visible, which a ring, a box shadow, is not. And the root's own focus outline, used when the focus falls back to it after the answer, shares the `outline` properties with the edge; they never show together, because the root takes the focus only once it no longer waits. To change the distance, set `ui.root` to another `outline-offset`. Not looked at in a browser. This replaces the answer to Open question 8 in one respect: the edge still goes with the answer, and nothing else changes.
-- **No live region of our own.** Changed after the Batch 2 review; this replaces two earlier designs, a hidden `approvedLabel` or `deniedLabel` in a `role="status"` element and then a copy of the line's text held there for three seconds. `UChatMessages` 4.13.3 has `role="log"` on its root, with `aria-busy` while the chat is submitted or streaming, and no Nuxt UI chat component has a live region of its own. `UChatConfirmation` and `UChatQuestionnaire` now follow that: neither renders `role="status"`, `aria-live` or a timer, and `approvedLabel` and `deniedLabel` are gone. Inside `UChatMessages` the log announces the change of the line's text, such as "Run rm -rf dist?" to "Denied rm -rf dist", once, which is one more reason the caller's `text` has to say what happened. A region of ours inside the log could announce the same sentence a second time, and after an approval the chat is sent again and the log goes busy, which could hold our copy back past its own removal. Outside `UChatMessages`, as in the playground pages, nothing announces the answer: a caller who renders these components elsewhere wraps them in a live region of their own, such as `role="log"`. Not checked with a screen reader. The component never builds the answered text: every state's sentence is the caller's `text`, as for Task and Plan, and the playground writes each one out.
+- **No live region of our own.** Changed after the Batch 2 review; this replaces two earlier designs, a hidden `approvedLabel` or `deniedLabel` in a `role="status"` element and then a copy of the line's text held there for three seconds. `UChatMessages` 4.13.3 has `role="log"` on its root, with `aria-busy` while the chat is submitted or streaming, and no Nuxt UI chat component has a live region of its own. `UChatConfirmation` and `UChatQuestionnaire` now follow that: neither renders `role="status"`, `aria-live` or a timer, and `approvedLabel` and `deniedLabel` are gone. Inside `UChatMessages` the log announces the change of the line's text, such as "Run dropdb staging_copy?" to "Denied dropdb staging_copy", once, which is one more reason the caller's `text` has to say what happened. A region of ours inside the log could announce the same sentence a second time, and after an approval the chat is sent again and the log goes busy, which could hold our copy back past its own removal. Outside `UChatMessages`, as in the playground pages, nothing announces the answer: a caller who renders these components elsewhere wraps them in a live region of their own, such as `role="log"`. Not checked with a screen reader. The component never builds the answered text: every state's sentence is the caller's `text`, as for Task and Plan, and the playground writes each one out.
 - **The focus goes to the line's own trigger, through a ref.** Changed after the Batch 2 review. When the answer removes a focused button, the focus moves to the line's trigger if it is an enabled button, and otherwise to the root. The trigger was found with `querySelector` for the first enabled `button[data-slot="trigger"]` inside the root, which for a disabled line with a trace nested in its default slot was a nested trigger, possibly hidden. `UChatTraceLine` now exposes `triggerRef`, its trigger element, as `USelect` does, and `UChatConfirmation` reads it from a ref on its line.
 - **Approve and Deny hold their rule wherever they are called from.** Fixed after the Batch 2 review. The `approve` and `deny` given to the `actions` slot emitted `respond` also when the confirmation was disabled or already answered, so a caller's own button could answer twice. They now emit only while it waits and is not disabled, as the Questionnaire's `submit` and `dismiss` already did. A caller's own `actions` list keeps its own `onClick` handlers and is not guarded. And `actions: []` rendered a bordered prompt with no button: an empty list is now taken as not set and shows Approve and Deny. To show a request with no buttons, use `loading`.
 - **Focus after the answer.** When the buttons are removed while one has focus, focus goes to the trigger if the line has a default slot, and otherwise to `root`, which gets `tabindex="-1"` until it loses focus again, and shows the focus ring meanwhile.
 - **`update:open`.** Forwarded with reka-ui's `useEmitAsProps`, as in the other components built on the line, so Confirmation has one more `reka-ui` import for a v5 port to replace.
 - **Questionnaire: the free text option is a value of its own inside the component.** The Other option is an item of the group with a reserved value, `__other__`, that never leaves the component: the answers carry the typed text. An option whose own value is `__other__` would clash with it.
-- **Questionnaire: locked look.** A locked group is `disabled`, which Nuxt UI dims to `opacity-75`. The `option` key then sets `opacity-100` on a chosen option and `opacity-50` on the others, through each item's `class`. The variant is named `locked` with the values `chosen` and `other`, not a boolean, because tailwind-variants applies the `false` side of a boolean variant when it is not set, which dimmed every option of a waiting form.
+- **Questionnaire: locked look.** A locked group is `disabled`, which Nuxt UI dims to `opacity-75`. The `option` key then sets `opacity-100` on a chosen option, through each item's `class`, and leaves the others at Nuxt UI's `opacity-75`: an `opacity-50` of ours on them was removed on 2026-12-20, see After the browser check. The variant is named `locked` with the values `chosen` and `other`, not a boolean, because tailwind-variants applies the `false` side of a boolean variant when it is not set, which dimmed every option of a waiting form.
 - **Questionnaire: `disabled` looks as it does in Nuxt UI.** Checked after the browser check, where the labels of a disabled form seemed not to dim. In 4.13.3 a disabled `URadioGroup` or `UCheckboxGroup` dims each option to `opacity-75` and sets `cursor-not-allowed` on the control and the label. The label keeps `text-default` and the legend is not dimmed at all. A disabled `UChatQuestionnaire` renders exactly those classes: our `option` key adds nothing until the form is locked, and a test compares the two. So the light dimming is Nuxt UI's, and it was left as it is. To dim more, set `ui.option`, or change `radioGroup` and `checkbox` in `app.config.ts` for the whole app.
 - **Questionnaire: once locked, what is marked is the answer that was sent.** Fixed after the Batch 2 review. A choice made before Skip stayed marked until the message was loaded again, and so did Other when it was ticked with nothing typed, although the answer that was sent does not hold it. The form now looks the same right after it locks as on a fresh load. With `dismissed`, nothing is marked and the typed texts are gone, whatever `modelValue` holds, also when it is mounted that way; taking `dismissed` back shows `modelValue` again. With `answered`, the marks are those of `modelValue`, or of the component's own answers when no model is given. Neither emits `update:modelValue`: the caller's model is theirs, and a skipped form simply does not show it.
 - **Questionnaire: an optional question submits without an answer.** Decided after the browser check: yes. A question with `required: false` and nothing chosen does not hold Submit back and is left out of the answers, so a form of optional questions submits `{}`. The component already did this; the playground example had no `submit` handler, so the button seemed dead. Tests now cover the empty submit and the locked look of an empty answer, which is the answered state with nothing marked. The alternative, an explicit `null` or `[]` per unanswered question, loses because the tool's `outputSchema` would have to allow it, and a missing key already says the same.
@@ -802,7 +753,6 @@ Status: the design was approved on 2026-12-19 with the recommendation of all nin
 
 Read on 2026-12-19:
 
-- shadcn/ui `chain-of-thought.md`, `sources.md`, `stack-trace.md` and `test-results.md` under `https://ui.shadcn.com/docs/ai-elements/base/`. None of the four has a registry item: `https://ui.shadcn.com/r/styles/base-rhea/<name>.json` answers 404 for each, and 200 for `trace` and `code-block`. Each page builds the pattern in its example from the Trace parts. Chain of Thought also uses Code Block and Badge, Stack Trace and Test Results use Code Block.
 - Nuxt UI 4.13.3 `dist/runtime/components/ChatReasoning.vue`, its theme and locale keys, and the docs pages of `ChatReasoning`, `ChatTool` and `ChatMessages` as markdown from `https://ui.nuxt.com/raw/docs/components/`.
 - The types of `ai` 7.1.15 installed here, for `source-url`, `source-document`, `reasoning` and the options of `toUIMessageStream`.
 
@@ -812,23 +762,23 @@ Decided for this design: Chain of Thought is its own component, `UChatChainOfTho
 
 The two share a name idea and nothing else. Read from `ChatReasoning.vue` 4.13.3:
 
-| | `ChatReasoning` 4.13.3 | Chain of Thought in the source |
+| | `ChatReasoning` 4.13.3 | Chain of Thought |
 | --- | --- | --- |
 | What it shows | The model's reasoning text, one `reasoning` part | The tool calls the agent made before it answered |
-| Title | Fixed by the locale: "Thinking...", "Thought", "Thought for 5 seconds". `text` is the body, not the title | Written from the steps: "Researching", then "Researched in 3 steps, 1 failed" |
+| Title | Fixed by the locale: "Thinking...", "Thought", "Thought for 5 seconds". `text` is the body, not the title | Written from the steps: "Working", then "Finished 3 steps, 1 failed" |
 | Body | One block of plain text, `max-h-[200px]`, scrolled to the newest line | A trace of lines, each with its own state, some expandable |
 | States | `streaming` only. No `loading`, no `error` | Running, done, failed, on the summary and on every step |
-| Open state | `autoOpen`, `autoCloseDelay` | Open while running (`open ?? running`), the same idea |
+| Open state | `autoOpen`, `autoCloseDelay` | Open while running, the same idea |
 
 Options considered:
 
-1. **Do nothing: leave it out, because `ChatReasoning` exists.** Loses because `ChatReasoning` cannot render it: its title cannot be set, it has no error state and its body is text, not lines. A reader of the source list would find the pattern missing with no replacement.
+1. **Do nothing: leave it out, because `ChatReasoning` exists.** Loses because `ChatReasoning` cannot render it: its title cannot be set, it has no error state and its body is text, not lines. An agent that makes tool calls before it answers would have nothing to show them with.
 2. **A recipe that composes `ChatReasoning`.** Loses for the same three reasons. The steps would sit in its default slot inside a body that is `text-dimmed`, `whitespace-pre-wrap`, 200 px high and scrolling, under a title that says "Thought for 5 seconds" about work that was tool calls.
-3. **A recipe on `UChatTask`.** The closest thing in this repository: a line, steps that appear as they are taken, state from the steps, `useAutoOpen`. Loses on three points. A Task step has no detail to open, and every example on the source page opens a step onto results, a log or file names. A Task stops being running at its first failed step, while a chain goes on past a failed step and reports it in the title. And the counted title would be the caller's to write on every use.
+3. **A recipe on `UChatTask`.** The closest thing in this repository: a line, steps that appear as they are taken, state from the steps, `useAutoOpen`. Loses on three points. A Task step has no detail to open, and a step of a chain opens onto results, a log or file names. A Task stops being running at its first failed step, while a chain goes on past a failed step and reports it in the title. And the counted title would be the caller's to write on every use.
 4. **Give `UChatTask` step content and a counted title, and document Chain of Thought as a Task.** Loses because it changes what a Task is for two of its rules (failure ends the run, the caller writes the title), behind props that would have to switch them off.
 5. **Its own component, built like Task. Chosen.** `UChatTraceLine`, `UChatTrace` and `useAutoOpen`, plus the three things above. `ChatReasoning` stays what renders a `reasoning` part, next to it or inside a step.
 
-The name stays `UChatChainOfThought`. `UChatSteps` describes it better, since it shows steps and not thoughts, but every other component here keeps the source's name and a reader who knows the pattern looks for that. See Open question 2.
+The name stays `UChatChainOfThought`. `UChatSteps` describes it better, since it shows steps and not thoughts, but chain of thought is the name the pattern is known by, and a reader who knows it looks for that. See Open question 2.
 
 ### What Nuxt UI 4.13.3 already covers
 
@@ -847,7 +797,7 @@ The name stays `UChatChainOfThought`. `UChatSteps` describes it better, since it
 | Root | one line | one line | one line | one line |
 | List | every source, once | each step once taken | the caller's frames, then one folded line for the rest | suites, each a line with its tests |
 | Rows expand | no, they are links | yes, when a step has content | only the folded frames | suites, and failed tests onto their error |
-| Title | "Used 3 sources" | "Working", then "Finished 3 steps" | "Failed: TypeError: ..." | "Running pnpm test", then "Ran 5 tests, 1 failed" |
+| Title | "Used 3 sources" | "Working", then "Finished 3 steps" | "Threw TypeError: ..." | "Running pnpm test", then "Ran 5 tests, 1 failed" |
 | Starts open | no | while running, closing after it | yes | when a test failed |
 | Uses `useAutoOpen` | no | yes | no | yes, for the failure rule only |
 | A row still running when the chat stops | none can be | shown as failed, as in Task | none can be | the caller sets `error`, as for Terminal |
@@ -860,7 +810,7 @@ Proposed as its own commit before the components, like `actions` on the line in 
 
 ### Counted labels
 
-Every title in this batch counts something, and the source writes "Used 1 sources" and "Ran 1 tests". Proposed: a label prop that counts can hold two forms separated by ` | `, singular first: `'Used {count} source | Used {count} sources'`. The separator is the one vue-i18n uses, and that is all that is taken from it: two forms and no more, see Fixes after the Batch 3 review. `fillLabel` picks the first form when the count is 1 and the second otherwise, and a label with no ` | ` works as today. One prop per label, and English is right by default. See Open question 1.
+Every title in this batch counts something, and one fixed form would read "Used 1 sources" and "Ran 1 tests". Proposed: a label prop that counts can hold two forms separated by ` | `, singular first: `'Used {count} source | Used {count} sources'`. The separator is the one vue-i18n uses, and that is all that is taken from it: two forms and no more, see Fixes after the Batch 3 review. `fillLabel` picks the first form when the count is 1 and the second otherwise, and a label with no ` | ` works as today. One prop per label, and English is right by default. See Open question 1.
 
 ### UChatSources
 
@@ -916,15 +866,15 @@ A summary line that opens into the steps the agent took before it answered.
 
 - **Derived state.** Running while `streaming`, whatever the steps say: a failed step does not end the chain. This is the difference from Task. Once not streaming: failed when any step is `error` or was left `running`, otherwise done. Running sets `loading` and `streaming` on the line, failed sets `error`.
 - **Title:** `runningLabel` while running, `failedLabel` when failed, otherwise `doneLabel`.
-- **Steps.** `done` shows `icon`, `running` shows the spinner and shimmers, `error` shows the error icon in the error color. The caller writes the tense, as in the source's table: "Searching for ...", "Searched for ...", "Failed to search for ...". A step with `content`, or for which the `content` slot renders, expands. A step with `to` and no content is a link.
+- **Steps.** `done` shows `icon`, `running` shows the spinner and shimmers, `error` shows the error icon in the error color. The caller writes the tense: "Searching for ...", "Searched for ...", "Failed to search for ...". A step with `content`, or for which the `content` slot renders, expands. A step with `to` and no content is a link.
 - **Step detail.** `content` is text, shown as the line's body shows it. The `content` slot replaces it for richer detail: a `UChatTrace` of result links, `UBadge`s, a `UChatTerminal`. The slot is forwarded to the nested trace, where it has the same name, as in Subagent.
-- **Steps keep their open state** when the summary closes, because `unmountOnHide` is `false`. The source needs `keepMounted` for this.
+- **Steps keep their open state** when the summary closes, because `unmountOnHide` is `false`.
 - **Slots:** `content({ step, index })`.
 - **Emits:** `update:open`.
-- **Theme keys (`chatChainOfThought`):** `root`, `steps`, `step`.
+- **Theme keys (`chatChainOfThought`):** `root`, `steps`, `step`, and since 2026-12-20 `stepBody`, the body of a step, see After the browser check.
 - **Reuses:** `UChatTraceLine`, `UChatTrace`, `useAutoOpen`.
 - **Icon keys added:** none. Reused: `success`, `loading`, `error`.
-- **English text:** `runningLabel` (`'Working'`), `doneLabel` (`'Finished {count} step | Finished {count} steps'`), `failedLabel` (`'Finished {count} step, {failed} failed | Finished {count} steps, {failed} failed'`). The source's "Researching" and "Researched" are the words of its demo, not of the pattern.
+- **English text:** `runningLabel` (`'Working'`), `doneLabel` (`'Finished {count} step | Finished {count} steps'`), `failedLabel` (`'Finished {count} step, {failed} failed | Finished {count} steps, {failed} failed'`).
 - **Open state:** `useAutoOpen` with the run being `streaming`, and failed being the derived failed state. So it opens when the work starts, closes `autoCloseDelay` after it, and by the rule of Batch 1 a chain that ends with a failed step stays open. See Open question 5.
 - **Accessibility.** The state of the chain and of each step is in the text. Steps are buttons, links or plain text by the line's rule. No live region.
 
@@ -957,7 +907,7 @@ A failed tool call with its stack: the error as the title, the caller's own fram
 | `open`, `defaultOpen` (default `true`), `disabled`, `unmountOnHide`, `chevron`, `chevronIcon` | As on the line. |
 | `class`, `ui` | |
 
-- **Parsing.** The lines before the first one that starts with `at ` are the error, and its first line is the title. Each later line is a frame. `at name (file:line:column)` and `at file:line:column` give `name`, `file`, `line` and `column`. A line in any other form is kept as a frame with only its `text`, where the source prints "undefined in undefined". A frame is `internal` when its text contains `node_modules` or `node:`, as in the source's demo.
+- **Parsing.** The lines before the first one that starts with `at ` are the error, and its first line is the title. Each later line is a frame. `at name (file:line:column)` and `at file:line:column` give `name`, `file`, `line` and `column`. A line in any other form is kept as a frame with only its `text`. A frame is `internal` when its text contains `node_modules` or `node:`.
 - **Body, in order.** The whole error in the error color and monospace, because the title truncates. Then the caller's frames, each a line: `frameLabel` filled with `name`, `file` and `line`, or the raw text when the frame was not parsed. A frame is a link when `frameTo` returns something or the frame has `to`, and plain text otherwise. Then, when there are internal frames, one closed line, `internalLabel`, that opens onto them as a monospace list in a scroll block.
 - **Nothing to parse.** With only an error and no frames, which is what the AI SDK sends by default, the line still opens onto the full error.
 - **Slots:** none.
@@ -965,7 +915,7 @@ A failed tool call with its stack: the error as the title, the caller's own fram
 - **Theme keys (`chatStackTrace`):** `root`, `wrapper`, `message`, `frames`, `frame`, `internal`, `internalFrames`, `internalBody`, `internalFrame`, and, added while building and after the review, `internalList` and `more`. `internalFrames` and `internalBody` are the two elements of the scroll block, as `output` and `outputBody` are in Terminal.
 - **Reuses:** `UChatTraceLine`, `UChatTrace`, `useScrollBlock`.
 - **Icon keys added:** `stackFrame` (`i-lucide-file-code`), `stackFrames` (`i-lucide-layers`). Reused: `error`.
-- **English text:** `failedLabel` (`'Failed: {error}'`), `frameLabel` (`'{name}'`, designed as `'{name} in {file}:{line}'`), `frameSuffixLabel` (`'{file}:{line}'`, added after the review), `internalLabel` (`'{count} framework frame | {count} framework frames'`), `framesLabel` (`'Framework frames'`, the accessible name of the block when it scrolls), `moreLabel` (`'and {count} more frame | and {count} more frames'`, the last line when the stack has more frames than are read, added after the review).
+- **English text:** `failedLabel` (`'Threw {error}'`), `frameLabel` (`'{name}'`, designed as `'{name} in {file}:{line}'`), `frameSuffixLabel` (`'{file}:{line}'`, added after the review), `internalLabel` (`'{count} frame outside the app | {count} frames outside the app'`), `framesLabel` (`'Frames outside the app'`, the accessible name of the block when it scrolls), `moreLabel` (`'and {count} more frame | and {count} more frames'`, the last line when the stack has more frames than are read, added after the review).
 - **Accessibility.** The failure is in the title's text. The error is repeated in full in the body. Frame links are named by their text. The folded block is a tab stop with `role="region"` and a name only while it scrolls, as in Terminal. It is `dir="ltr"`. No live region.
 
 AI SDK v7: a tool that throws ends in `output-error`, and by default `errorText` is only the message. To send the frames, return the stack from the `onError` option of `toUIMessageStream`. A stack shows file paths of the server, so do it in development only.
@@ -996,8 +946,8 @@ A test run by the agent: a line with the counts, opening into each suite, its te
 - **Counts.** Built from `countLabel`, then `failedCountLabel` and `skippedCountLabel` when they are not zero, joined with ", ": "5 tests, 1 failed, 1 skipped".
 - **Title:** `runningLabel` while `streaming`, `failedLabel` on `error`, otherwise `ranLabel` with the counts. The line is in the error color when a test failed or on `error`.
 - **Suites.** Each is a line, `suiteLabel` filled with its name and its own counts, in the error color when it has a failure. A suite with a failure starts open, the others closed.
-- **Tests.** A passed test is a plain line with `passedIcon`. A skipped test has `skippedIcon` and the text of `testSkippedLabel`. A failed test is in the error color with `failedIcon`, and with an `error` it expands, open from the start, onto the error in a scroll block that wraps and is at most `max-h-64` high. `suffix` is for a duration.
-- **Open state.** `defaultOpen`, when not given, is whether a test failed at the moment of mounting, as in the source. A failure that arrives while the line is mounted opens it, through the failure rule of `useAutoOpen`. Nothing closes it: there is no run to end. See Open question 7.
+- **Tests.** A passed test is a plain line with `passedIcon`. A skipped test has `skippedIcon` and the text of `testSkippedLabel`. A failed test is in the error color with `failedIcon`, and with an `error` it expands, open from the start, onto the error in a scroll block that wraps and is at most 200px high. `suffix` is for a duration.
+- **Open state.** `defaultOpen`, when not given, is whether a test failed at the moment of mounting. A failure that arrives while the line is mounted opens it, through the failure rule of `useAutoOpen`. Nothing closes it: there is no run to end. See Open question 7.
 - **Nothing to show.** The line does not expand until there is a suite or a test.
 - **Slots:** `test-error({ test, suite })`, which replaces the text inside the error block. Designed as `error` and renamed after the review.
 - **Emits:** `update:open`, for the root line.
@@ -1024,7 +974,7 @@ AI SDK v7: the tests run as a tool, and its output has the shape of the props, `
 | --- | --- | --- |
 | `sources` | `i-lucide-globe` | `UChatSources`. |
 | `stackFrame` | `i-lucide-file-code` | One of the caller's frames in `UChatStackTrace`. |
-| `stackFrames` | `i-lucide-layers` | The folded framework frames. |
+| `stackFrames` | `i-lucide-layers` | The folded frames outside the app. |
 | `tests` | `i-lucide-flask-conical` | `UChatTestResults`. |
 | `testSuite` | `i-lucide-file-code` | A suite. |
 | `testSkipped` | `i-lucide-circle-dashed` | A skipped test. |
@@ -1037,10 +987,10 @@ The Vite section's list of our icon keys grows by these six.
 | `chatChainOfThought.running` | `runningLabel` | `Working` |
 | `chatChainOfThought.done` | `doneLabel` | `Finished {count} step \| Finished {count} steps` |
 | `chatChainOfThought.failed` | `failedLabel` | `Finished {count} step, {failed} failed \| Finished {count} steps, {failed} failed` |
-| `chatStackTrace.failed` | `failedLabel` | `Failed: {error}` |
+| `chatStackTrace.failed` | `failedLabel` | `Threw {error}` |
 | `chatStackTrace.frame` | `frameLabel` | `{name}` |
-| `chatStackTrace.internal` | `internalLabel` | `{count} framework frame \| {count} framework frames` |
-| `chatStackTrace.frames` | `framesLabel` | `Framework frames` |
+| `chatStackTrace.internal` | `internalLabel` | `{count} frame outside the app \| {count} frames outside the app` |
+| `chatStackTrace.frames` | `framesLabel` | `Frames outside the app` |
 | `chatStackTrace.more` | `moreLabel` | `and {count} more frame \| and {count} more frames` |
 | `chatTestResults.running` | `runningLabel` | `Running {command}` |
 | `chatTestResults.ran` | `ranLabel` | `Ran {counts}` |
@@ -1054,42 +1004,16 @@ The Vite section's list of our icon keys grows by these six.
 | `chatTestResults.testSkipped` | `testSkippedLabel` | `Skipped {name}` |
 | `chatTestResults.testError` | `testErrorLabel` | `Error of {name}` |
 
-### Where these designs leave the source
-
-- **Four components.** The source has none: each page composes Trace parts. Here each is one component, by the rule under Props and slots.
-- **Singular titles.** "Used 1 source", where the source prints "Used 1 sources". See Counted labels.
-- **Sources starts closed.** The source's live demo opens it and its usage example does not. Here it is closed, as in the Nuxt UI docs example: the count is what the reader needs first.
-- **Sources removes repeats itself** and only links `http:` and `https:` addresses, and relative ones that start with `/`, `./`, `../`, `?` or `#`. The source links whatever `href` it is given and leaves repeats to the caller.
-- **Source rows have no icon.** The usage example gives each row a globe and the live demo gives none. Here none by default, with `icon` on a source.
-- **Chain of Thought words.** "Working" and "Finished 3 steps" in place of "Researching" and "Researched in 3 steps".
-- **A chain with a failed step stays open,** where the source closes it. And it closes `autoCloseDelay` after the work, not at once. Both as for Task and Terminal.
-- **Search results as badges.** The source page shows hostnames as `Badge`s in a step. Not a prop here: it is `UBadge` in the `content` slot.
-- **Stack Trace parses more.** Frames without a function name, a multi line error, and lines it cannot parse, which the source prints as "undefined".
-- **Stack Trace icon.** The error icon, as on every failed line here. The source's demo keeps the terminal icon because its row is a command, and its usage example uses the error icon.
-- **Frames that are not links are plain text.** The source links every frame of the caller to `#file:line`, an anchor that leads nowhere. Here a frame is a link only when `frameTo` or `to` gives it a target.
-- **The detail of a step is body text.** The source shows what a step returned in a code block, in the destructive color when the step failed. Here `content` is the body of a trace line: muted text that keeps its line breaks, in the page's font, with no box and no error color, the failed step's own line being what carries the color. A caller who wants a block puts one in the `content` slot, a `UChatTerminal` or a `UChatStackTrace`.
-- **A chain with no steps is not rendered.** As in the source, which renders the chain when `steps.length > 0`. Recorded here because the first build rendered "Finished 0 steps".
-- **No folded line with no framework frames.** The source prints its folded row whatever the count, so a stack with none reads "0 framework frames". Here the line is left out at zero.
-- **The framework frames have a height.** The source's block of framework frames grows with them and scrolls sideways only. Here it is a scroll block: at most `max-h-64` high, scrolling both ways, with the scroll shadow and the keyboard reach of `useScrollBlock`, so twenty frames of a framework do not push the reply off the screen.
-- **The name of a frame ends at the first ` (`.** The source reads a frame with one regular expression whose name group is greedy, so the name runs to the last ` (` of the line. Here there is no regular expression over a frame, for the reason under Fixes after the Batch 3 review, and the name is what stands before the first ` (`. The two differ only for a line with ` (` twice: a path that holds ` (`, as `at run (/Users/me/app (copy)/a.ts:1:1)`, is read whole here and cut in two by the source, and a name that holds ` (` is cut here and read whole by the source. V8 does not print such names for ordinary functions.
-- **A stack has limits.** The source reads every line, whatever its length. Here a line over 2000 characters is not read and at most 1000 frames are, with the rest counted in a last line.
-- **More frames are internal.** The source's demo marks `node_modules` and `node:`. Here also frames with no file, `(<anonymous>)`, `(native)` and `(index N)`, and the `internal/` and `ext:` paths of older Node and of Deno.
-- **Suites are keyed by name,** as in the source. Recorded here because the first build keyed them by index. Two suites with one name, which the source would give one key, get a number each here.
-- **A suite keeps its open state.** In the source a suite is a Trace row with `defaultOpen` and nothing else. Here its state is held by the component, so it opens when its first failure streams in.
-- **Test error block.** Our own scroll block, for the reason given for Terminal: Nuxt UI has no code block that is always available.
-- **Passed and failed for screen readers.** The sr-only status after each test is ours.
-- **Legacy parts.** The AI SDK Elements wrappers had an image and search result parts on Chain of Thought, copy and expand buttons on Stack Trace, and durations, a progress bar and per suite stats on Test Results. The shadcn pages keep them only in their migration prompts. Not designed here, except that `suffix` on a test can hold a duration.
-
 ### Open questions, with a recommendation for each
 
-1. **Singular and plural in counted labels?** Recommended: the two form label, `'singular | plural'`, picked by `fillLabel`. Options: do nothing, as the source, which loses because a reply with one source is common and "Used 1 sources" is wrong on screen; two props per label (`sourceLabel`, `sourcesLabel`), which loses because it doubles seven props; titles reworded to need no plural ("Sources: 3"), which loses because it leaves the wording of both the source and the Nuxt UI docs. The cost of the recommendation: a label cannot contain a literal ` | `, languages with more than two forms are not covered, and on adoption Nuxt UI's `t()` has no plural, so the helper would move with the components.
-2. **`UChatChainOfThought` or `UChatSteps`?** Recommended: `UChatChainOfThought`, the source's name. `UChatSteps` says what it shows and sits better next to `ChatReasoning`, but it loses the link to the pattern list and is close to Nuxt UI's `Stepper`. Do nothing is not an option, a name must be picked.
-3. **The scroll block: a composable, a component, or copies?** Recommended: the internal composable `useScrollBlock`, as its own commit first. Do nothing, three copies of the measuring code, loses for the reason given for `useAutoOpen`. A public `UChatOutput` component loses for now because it adds a component and an app.config key that no pattern on the source list names. The cost of the composable: the block's two class strings are repeated in three theme files.
+1. **Singular and plural in counted labels?** Recommended: the two form label, `'singular | plural'`, picked by `fillLabel`. Options: do nothing, which loses because a reply with one source is common and "Used 1 sources" is wrong on screen; two props per label (`sourceLabel`, `sourcesLabel`), which loses because it doubles seven props; titles reworded to need no plural ("Sources: 3"), which loses because it leaves the wording of the Nuxt UI docs. The cost of the recommendation: a label cannot contain a literal ` | `, languages with more than two forms are not covered, and on adoption Nuxt UI's `t()` has no plural, so the helper would move with the components.
+2. **`UChatChainOfThought` or `UChatSteps`?** Recommended: `UChatChainOfThought`, the name the pattern is known by. `UChatSteps` says what it shows and sits better next to `ChatReasoning`, but it loses that link and is close to Nuxt UI's `Stepper`. Do nothing is not an option, a name must be picked.
+3. **The scroll block: a composable, a component, or copies?** Recommended: the internal composable `useScrollBlock`, as its own commit first. Do nothing, three copies of the measuring code, loses for the reason given for `useAutoOpen`. A public `UChatOutput` component loses for now because it adds a component and an app.config key that nothing here asks for. The cost of the composable: the block's two class strings are repeated in three theme files.
 4. **`sources`, `suites`, `tests`, `frames`, and `name` on a suite and a test?** Recommended: yes. The lists are named for what they hold, by Decision 2 of Batch 1. `name` and not `text` on suites and tests, because the tool output then binds as it is, as `url` and `title` do for a source. `text` loses only on that; it is the word the other components use.
-5. **Should a chain with a failed step close by itself after the work?** Recommended: no, it stays open, by Decision 11 of Batch 1. The source closes it, and there is a case for that: the reply that follows usually explains the failure, and the title already counts it. Following the source loses because Task and Terminal would then disagree with their nearest relative.
-6. **Does Stack Trace start open?** Recommended: yes, `defaultOpen` true, as in the source's live demo. With the framework frames folded, the open body is the error and a few frames. Closed, as in the source's usage example, loses because the title truncates the error and the reader has to click to read what failed. The cost: a long history of failures takes more room.
-7. **Should Test Results open by itself when it is mounted with a failure?** Recommended: yes, as the source does (`defaultOpen={failed > 0}`). This differs from Task and Terminal, where a line mounted already failed follows `defaultOpen` and stays closed. The difference is deliberate: a failed test is the result the reader asked for, not an accident of the run. Following Batch 1 loses because every failed run in a reloaded chat would hide its failures.
-8. **Which frames are internal?** Recommended: text that contains `node_modules` or `node:`, as in the source's demo, with `frames` as the way out for any other rule. A `RegExp` or function prop loses for now: no Nuxt UI chat component takes one for a display rule, and `frames` already covers it.
+5. **Should a chain with a failed step close by itself after the work?** Recommended: no, it stays open, by Decision 11 of Batch 1. There is a case for closing it: the reply that follows usually explains the failure, and the title already counts it. Closing loses because Task and Terminal would then disagree with their nearest relative.
+6. **Does Stack Trace start open?** Recommended: yes, `defaultOpen` true. With the frames outside the app folded, the open body is the error and a few frames. Closed loses because the title truncates the error and the reader has to click to read what failed. The cost: a long history of failures takes more room.
+7. **Should Test Results open by itself when it is mounted with a failure?** Recommended: yes. This differs from Task and Terminal, where a line mounted already failed follows `defaultOpen` and stays closed. The difference is deliberate: a failed test is the result the reader asked for, not an accident of the run. Following Batch 1 loses because every failed run in a reloaded chat would hide its failures.
+8. **Which frames are internal?** Recommended: text that contains `node_modules` or `node:`, with `frames` as the way out for any other rule. A `RegExp` or function prop loses for now: no Nuxt UI chat component takes one for a display rule, and `frames` already covers it.
 9. **Build order.** Recommended: `useScrollBlock`, then the plural form of `fillLabel`, each its own commit, then Sources, Chain of Thought, Stack Trace, Test Results, so that each component only uses what is already merged.
 
 ### Decisions for the batch (2026-12-19)
@@ -1112,7 +1036,7 @@ The Vite section's list of our icon keys grows by these six.
 - **Stack Trace: the parser is a util.** `src/runtime/utils/stack.ts` exports `parseStack`, internal like `fillLabel`, with its own spec in `test/utils`. A frame is internal when its text matches `node_modules` or `node:` at a word boundary. A name is read as written, so `new Client` and `Object.<anonymous>` are names, and a Windows path keeps its drive letter. `line` and `column` are numbers.
 - **Stack Trace: one more theme key.** `internalList`, the `ol`. The design had the scrolling element be the list. A scrolling block gets `role="region"` while it scrolls, which on an `ol` would replace its list role, so the element that scrolls, `internalBody`, is a `div` around the list. The keys are `root`, `wrapper`, `message`, `frames`, `frame`, `internal`, `internalFrames`, `internalBody`, `internalList`, `internalFrame`.
 - **Stack Trace: frame text.** A frame with a function name is `frameLabel`, which can also use `{column}`. A frame with a file and no name is `file:line`. A frame with neither is its raw text. `frameTo` is only asked about the caller's frames, never the internal ones, and a frame's own `to` wins over it. That is replaced, see Fixes after the Batch 3 review: the place of a frame is now its suffix.
-- **Stack Trace: nothing to show.** With no `stack`, `message` or `frames` the line reads "Failed:" and is plain text. It is still rendered, because the caller chose to show a failure.
+- **Stack Trace: nothing to show.** With no `stack`, `message` or `frames` the line reads "Threw" and is plain text. It is still rendered, because the caller chose to show a failure.
 - **Stack Trace: the development check is tested.** Decision 2 for the batch. The README shows `toErrorText(error, dev)`, called as `toErrorText(error, import.meta.dev)`, under a warning. `test/readmeMappings.spec.ts` holds the same function, checks that the README shows it word for word, that the call passes `import.meta.dev`, that the warning comes before the code, and that with `dev` false the result holds the message and no frame.
 - **Stack Trace playground.** The Replay example runs two commands as `UChatTerminal` rows, and the second turns into a `UChatStackTrace` when it throws. The frame links example records the frame the reader followed. The disabled example carries the Static badge.
 - **Test Results: an internal `ScrollBlock`.** As first built, a small component written with `h()` in `src/runtime/utils/scrollBlock.ts` wrapped `useScrollBlock`, because a run has one error block per failed test, in a loop, and one composable call cannot follow each element. That is replaced, see Fixes after the Batch 3 review: each test is now an internal component, `ChatTestResultsTest.vue`, that calls the composable itself.
@@ -1122,7 +1046,7 @@ The Vite section's list of our icon keys grows by these six.
 - **Test Results: while it streams.** The title is `runningLabel` and the line is not in the error color, also when a failure has already arrived, as Terminal is not while its command runs. The line can open on that failure before the run ends.
 - **Test Results: edge cases.** `suite.tests` is optional in the type, because a suite that is still streaming in has none yet, and such a suite is plain text. A failed test with no `error` is plain text in the error color. The `error` of a test that did not fail is not shown. With no command the titles read "Running" and "Failed to run", and a run with no results reads "Ran 0 tests".
 - **Test Results: `failedLabel` and the status labels.** `failedLabel` is "Failed to run {command}", the Terminal's name for the same thing. The hidden status of a test is `testPassedLabel` and `testFailedLabel`, so the two never share a name.
-- **Test Results playground.** The Replay example reports the suites one by one, and a switch in the header makes the replayed run pass. Running and the failed command carry the Static badge: they have nothing to open.
+- **Test Results playground.** The Replay example reports the suites one by one, and a switch in that example makes the replayed run pass. Running and the failed command carry the Static badge: they have nothing to open.
 - **README examples, typechecked by hand.** Done on 2026-12-19, after the build, the way the Confirmation and Questionnaire examples were: every `vue` and `ts` code block of the Sources, Chain of Thought, Stack Trace and Test Results sections, nine in all, was copied unchanged into a fresh Nuxt 4.7.1 app with `@nuxt/ui` 4.13.3, `ai` 7.1.15, `@ai-sdk/vue` 4.0.205, TypeScript 6.0.3 and this package from its tarball, and `nuxt typecheck` passed. The only file there that is not from the README is `shared/utils/tools.ts`, which the server example imports. A deliberate type error in the server file and in the utility file was reported, so both are covered. The check is not automated: repeat it when one of those examples changes. What it found and what was changed in the README for it:
   - The Sources mapping failed. `message.parts.flatMap(part => ...)` returned a source part in one branch and `{ title, suffix }` in another, and TypeScript inferred the callback's type from the first branch alone. The callback is now annotated `(part): ChatSource[] =>`.
   - Three examples were not complete enough to be checked at all, and would have failed as written. The Sources and Test Results templates used `messages` and `status` without a `useChat()` call. The Stack Trace mapping was a single tag that used `part` with no slot around it, and is now a whole component with the `#part` slot and `isToolUIPart`. The Test Results example read `part.input?.command` and `part.output.suites` from an untyped message, where both are `unknown`; it now types the message with the `runTests` tool, and takes `streaming` from the `#part` slot in place of working it out from `status`.
@@ -1138,10 +1062,10 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
 - **Frames of the runtime are internal.** Only `node_modules` and `node:` marked a frame as internal, so `at Array.map (<anonymous>)`, `at JSON.parse (<anonymous>)`, `at new Promise (<anonymous>)`, `at async Promise.all (index 0)`, the `internal/process/task_queues.js` frames of Node before 16 and the `ext:core/...` frames of Deno were listed with the caller's own frames, with the file icon, and `frameTo` was asked for a link to each. A frame is now also internal when it has no file, ending in `(<anonymous>)`, `(native)` or `(index N)`, when its path starts with `internal/`, or when it mentions `ext:`. `at eval (<anonymous>:1:26)` has a place and stays with the caller's frames, and so does a path of the app that merely holds `internal`, as `src/internal/render.ts`. Two existing tests changed for it: the parser test that pinned `at async Promise.all (index 0)` as not internal now expects internal, and the component test that used that line as its example of a line that cannot be read now uses `Caused by: Error: y`.
 - **An error line that starts with "at " stays in the error.** The first line that started with `at `, after trimming, was taken for the first frame, so `new Error('line one\nat least 3 items are required')` lost the rest of its message to the frame list. V8 indents its frames, so the first frame is now the first line that is indented and starts with `at `. A stack whose indent was removed on the way, where no line is indented that way, is read as before, by the first line that starts with `at `: that keeps such stacks readable, at the price that an error line starting with "at " is still taken for a frame in them. No existing test changed.
 - **An eval frame is kept as its text.** `at evald (eval at <anonymous> (file:///x.mjs:13:7), <anonymous>:1:26)` was read with the file `eval at <anonymous> (file:///x.mjs:13:7), <anonymous>`, and its line read "evald in eval at ...". Such a frame holds two places, where the code was evaluated and where in the evaluated text it failed, and neither is a file a link can open. A place that starts with `eval at ` is now not read, so the frame is shown as V8 wrote it and `frameTo` gets it with no `file`.
-- **Sources: a relative address is a link only when it looks like one.** The scheme check read every address against a base, `new URL(url, 'http://localhost')`. That kept `javascript:` and the other schemes out, and let everything else in: `not a url`, `docs.astro.build/install` and a single space all resolved against the base and became links into the app, which open a page that is not there in a new tab. An address is now a link in two cases only: it starts with `/`, `./`, `../`, `?` or `#`, or it parses by itself, with no base, to `http:` or `https:`. Everything else is a plain line that shows its text. `//example.com/docs` starts with `/` and is linked, to the scheme of the page. `docs.astro.build/install` is not linked: the component does not guess a scheme for it. The spec now checks that `not a url` is not an `a`, which the earlier case missed by looking at its label alone, and has a row for each form, linked and not, with the `javascript:` forms that carry a leading space, tab, newline or control character.
+- **Sources: a relative address is a link only when it looks like one.** The scheme check read every address against a base, `new URL(url, 'http://localhost')`. That kept `javascript:` and the other schemes out, and let everything else in: `not a url`, `ui.nuxt.com/install` and a single space all resolved against the base and became links into the app, which open a page that is not there in a new tab. An address is now a link in two cases only: it starts with `/`, `./`, `../`, `?` or `#`, or it parses by itself, with no base, to `http:` or `https:`. Everything else is a plain line that shows its text. `//example.com/docs` starts with `/` and is linked, to the scheme of the page. `ui.nuxt.com/install` is not linked: the component does not guess a scheme for it. The spec now checks that `not a url` is not an `a`, which the earlier case missed by looking at its label alone, and has a row for each form, linked and not, with the `javascript:` forms that carry a leading space, tab, newline or control character.
 - **The Test Results mapping of the README is a function, and it is tested.** The example bound two expressions in the template: `:streaming="isToolStreaming(part, streaming)"` and `:error="part.state === 'output-error' || (part.state !== 'output-available' && !streaming)"`. Two states came out wrong. A run in `approval-requested` or `output-denied` read "Failed to run" once the chat was not streaming, which is every time the chat waits for the reader, the class of bug the Batch 2 review found in `confirmation()`. And `isToolStreaming` is false for `output-available`, so a `preliminary: true` output read "Ran 2 tests" while the run went on, against the mapping table above. The example now has a function `testResults(part, streaming)` that returns the props for each state, with a table of the states under it. `test/readmeMappings.spec.ts` holds the function word for word, checks its result for every state streaming and not, and mounts the component with it for the states that were wrong. The example was typechecked again in the fresh app of the note above.
 - **Every mapping function of the new README sections is pinned.** `test/readmeMappings.spec.ts` held `toErrorText` alone of the Batch 3 examples. It now also holds `testResults`, `getSources`, `isLastSource`, `getSteps` and `isThinking`, each word for word as the README shows it, with its cases. Writing the tests changed two of them. `getSteps` mapped `approval-requested` to a running step, which the chain shows as failed once the chat stops, and the chat stops exactly then, to wait for the reader: such a part is now a step that is not running, "Waiting to run ...", and an approval answered with no is "Denied ...". It also named a `dynamic-tool` part "dynamic-tool", from its `type`, and now takes the name from `getToolName` of `ai`. The Sources example had its condition, a long expression, in the template where no test could reach it: it is now the function `isLastSource(message, part)`. The same spec checks that each of these functions and each `##` and `###` heading is in the README once, after an edit of this batch pasted a part of the README in twice without any check noticing. The four examples were typechecked again in the fresh app.
-- **Chain of Thought renders nothing with no steps.** With an empty `steps` the component rendered a line that read "Finished 0 steps", so a message with no tool call got a chain. The source renders the chain only when it has steps, and `UChatSources` renders nothing with no sources. `UChatChainOfThought` now does the same: no steps, no element, whatever `streaming`, `text` and `defaultOpen` say. That includes the time before the first step: the "Working" line with a spinner and no steps is gone, and the chain appears, running and open, with its first step. What the reader sees before that is the indicator of `UChatMessages`, which is there for exactly this wait. Four tests changed for it: the snapshot of the component without steps is now empty, the case that pinned "Working" with no steps now pins that nothing is rendered, and two open state tests that mounted an empty chain as their starting point now start from one with steps.
+- **Chain of Thought renders nothing with no steps.** With an empty `steps` the component rendered a line that read "Finished 0 steps", so a message with no tool call got a chain. `UChatSources` renders nothing with no sources. `UChatChainOfThought` now does the same: no steps, no element, whatever `streaming`, `text` and `defaultOpen` say. That includes the time before the first step: the "Working" line with a spinner and no steps is gone, and the chain appears, running and open, with its first step. What the reader sees before that is the indicator of `UChatMessages`, which is there for exactly this wait. Four tests changed for it: the snapshot of the component without steps is now empty, the case that pinned "Working" with no steps now pins that nothing is rendered, and two open state tests that mounted an empty chain as their starting point now start from one with steps.
 - **Test Results has no render function: a test is an internal component.** Two things in `UChatTestResults` were written with `h()`: `TestRows`, a functional component inside the SFC that rendered the tests of a suite and the tests with no suite, and `ScrollBlock`, a component with runtime props in `utils/`. Nuxt UI keeps all markup in templates, and its internal parts are SFCs in `components/`. Both are replaced by one file, `src/runtime/components/ChatTestResultsTest.vue`: one test, as a `UChatTraceLine` with its error block, all in the template. It calls `useScrollBlock` for its own block, which is what `ScrollBlock` existed for, so that file is deleted. It follows `UDropdownMenuContent` of Nuxt UI: it takes the parent's theme as `ui` and the caller's classes as `uiOverride`, has no theme or app.config key of its own, and passes the `test-error` slot through. Like that component it is registered, as `UChatTestResultsTest`, because everything in `components/` is, and like it it is not documented as something to use by itself. The options considered:
   - `createReusableTemplate` of `@vueuse/core`, which is what Nuxt UI uses for repeated markup in one file. It loses here for one reason: `@vueuse/core` is a dependency of Nuxt UI and not of this package, the rule already recorded for `useVModel` in Questionnaire, and it would not have removed `ScrollBlock`, since a template that is reused still shares one `setup`. A port into nuxt/ui may fold the file back into `ChatTestResults.vue` with `createReusableTemplate` if the scroll block is solved another way there.
   - Writing the markup of a test twice in the template, once under a suite and once for loose tests. It loses to one component used twice, and it also keeps `ScrollBlock`.
@@ -1149,15 +1073,14 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
   - Doing nothing. It loses because the review is right that both would be rewritten on a move.
 
   The rendered HTML is the same but for the order of two attributes on the `pre`, `data-slot` and `dir`, which is the whole diff of the 26 snapshots.
-- **Differences from the source that were not written down.** Added to "Where these designs leave the source" of this batch: the detail of a step is body text and not a code block, the folded line is left out with no framework frames, the block of framework frames has a height and a scroll shadow, and where the name of a frame ends. The same list now also names what these fixes changed against the source: the limits of a stack, the wider rule for internal frames, suites keyed by name, a suite that holds its open state, and a chain with no steps.
 - **Tests for behavior that had none.** The review listed what no test covered. The parser cases, the link filter and the suite's toggle and focus got their tests with their fixes above. Added on top:
   - `rel` on a source that opens a new tab, `noopener` and `noreferrer`, which only the snapshots held, and that the `target` prop is followed.
   - The `ResizeObserver` path of `useScrollBlock`, which is what measures a block when a closed line opens and when the page gets narrower: with a stub observer the spec checks that the block is observed once mounted, that a resize alone, with no render, turns the tab stop on and off and tells the scroll shadow, that a block rendered later is observed and measured then, and that a removed block and an unmounted component stop being observed. `useScrollShadow` of Nuxt UI observes the same element, so the tests do not count observers: they look at `tabindex` and the `scroll` event, which only this composable produces. Four of them fail when its `observe` call is taken out.
   - `ChatTestResultsTest` by itself, in `test/components/ChatTestResultsTest.spec.ts`, in both projects: when it expands, the error as written, the `test-error` slot and what it is given, the classes of `ui` and `uiOverride`, and that each block measures itself. It takes the place of a spec for `ScrollBlock`, which no longer exists.
 
   Not covered: the branch of `useScrollBlock` for an environment with no `ResizeObserver` at all. Removing the global in a test also breaks `useScrollShadow`, which does not have that branch.
-- **A stack with more frames than are read says so.** After the limit of `MAX_FRAMES`, the frame list of `UChatStackTrace` ended with no sign that anything was missing. `parseStack` now also returns `omitted`, how many lines it left out, and the component ends the list with one plain line, after the line of framework frames: `moreLabel`, `'and {count} more frame | and {count} more frames'`, a counted label with the theme key `more` and the locale key `chatStackTrace.more`. The line is text only, not a link and not a button, since there is nothing behind it. A line past the limit is counted when it starts with `at ` once trimmed, the test the parser uses to tell a frame, and nothing else is done with it: it is not parsed, not kept, and not sorted into the caller's frames or the framework's, so the count is of both kinds together. As first written the count took every line that was not empty, so a `Caused by:` line and the lines of its message were counted as frames; that was corrected in the commit after Phase B. Such lines past the limit are now neither shown nor counted. The parser stays linear: the 100,000 frame case still runs under 100 ms with its count of 99,000 checked, and so do three 1 MB hostile lines past the limit. Frames given through the `frames` prop are all shown and have no such line, the limit being on the reading of `stack` alone. Three parser tests that compare the whole result gained `omitted: 0`, and the 28 snapshots of the component gained one `<!--v-if-->` each, where the line is not rendered.
-- **A suite is never mounted again to open it.** A suite's line had `:key` set to its index and its failure flag, with `defaultOpen` from the flag, so the first failure of a suite replaced the line with a new, open one. That lost more than the design recorded: the reader's toggle on that suite, the focus of a keyboard reader on its trigger, which fell back to `body`, and every test row under it. A preliminary output that turned the suite back to passing mounted it again, closed. `UChatTestResults` now holds one state per suite (`open`, `failed`, `toggled`) in a reactive map and passes `open` to the line, with the rule of `useAutoOpen`: a suite opens when it goes from passing to failed, nothing closes it by itself, and once the reader has opened or closed it, it stays as they left it, through later failures and flips. The map lives in the parent and not in a suite component that calls `useAutoOpen`, because that composable reports through the component's own `update:open` emit, and a suite has no emit to the caller. A suite's toggle is not emitted: `update:open` of the component is still the run's line alone. Suites are keyed by `suite.name`, as in the source, so a suite keeps its elements and its state when the list is reordered or another suite is added above it. Two suites with one name get a number after the name, in order, so each has a key and a state of its own. A state is kept when its suite leaves the list, so it is found again if a later output brings the suite back. The spec pins, in both projects: the same elements before and after the first failure, the toggle surviving it in both directions, the focus staying on the suite's trigger and on a test's trigger, the scroll position of an error block, the flip back to passing and a second failure, the reorder, and two suites with one name. Six of those fail on the code before the fix.
+- **A stack with more frames than are read says so.** After the limit of `MAX_FRAMES`, the frame list of `UChatStackTrace` ended with no sign that anything was missing. `parseStack` now also returns `omitted`, how many lines it left out, and the component ends the list with one plain line, after the line of frames outside the app: `moreLabel`, `'and {count} more frame | and {count} more frames'`, a counted label with the theme key `more` and the locale key `chatStackTrace.more`. The line is text only, not a link and not a button, since there is nothing behind it. A line past the limit is counted when it starts with `at ` once trimmed, the test the parser uses to tell a frame, and nothing else is done with it: it is not parsed, not kept, and not sorted into the caller's frames or the others, so the count is of both kinds together. As first written the count took every line that was not empty, so a `Caused by:` line and the lines of its message were counted as frames; that was corrected in the commit after Phase B. Such lines past the limit are now neither shown nor counted. The parser stays linear: the 100,000 frame case still runs under 100 ms with its count of 99,000 checked, and so do three 1 MB hostile lines past the limit. Frames given through the `frames` prop are all shown and have no such line, the limit being on the reading of `stack` alone. Three parser tests that compare the whole result gained `omitted: 0`, and the 28 snapshots of the component gained one `<!--v-if-->` each, where the line is not rendered.
+- **A suite is never mounted again to open it.** A suite's line had `:key` set to its index and its failure flag, with `defaultOpen` from the flag, so the first failure of a suite replaced the line with a new, open one. That lost more than the design recorded: the reader's toggle on that suite, the focus of a keyboard reader on its trigger, which fell back to `body`, and every test row under it. A preliminary output that turned the suite back to passing mounted it again, closed. `UChatTestResults` now holds one state per suite (`open`, `failed`, `toggled`) in a reactive map and passes `open` to the line, with the rule of `useAutoOpen`: a suite opens when it goes from passing to failed, nothing closes it by itself, and once the reader has opened or closed it, it stays as they left it, through later failures and flips. The map lives in the parent and not in a suite component that calls `useAutoOpen`, because that composable reports through the component's own `update:open` emit, and a suite has no emit to the caller. A suite's toggle is not emitted: `update:open` of the component is still the run's line alone. Suites are keyed by `suite.name`, so a suite keeps its elements and its state when the list is reordered or another suite is added above it. Two suites with one name get a number after the name, in order, so each has a key and a state of its own. A state is kept when its suite leaves the list, so it is found again if a later output brings the suite back. The spec pins, in both projects: the same elements before and after the first failure, the toggle surviving it in both directions, the focus staying on the suite's trigger and on a test's trigger, the scroll position of an error block, the flip back to passing and a second failure, the reorder, and two suites with one name. Six of those fail on the code before the fix.
 - **A suite stays open after it returns to passing.** Decided on 2026-12-19. When a preliminary output shows a suite with a failure and a later one shows it passing, the suite's line loses its error color and stays open. This follows the rule of `useAutoOpen` that nothing closes a line by itself when a failure opened it: the reader may be reading the tests under it, and a line that closes while it is being read is worse than one that is open with nothing wrong in it. It replaces what the first build did, where the suite was mounted again, closed, at that moment. The same holds for the run's line, which a failure opens and nothing closes. The reader can close either, and it then stays closed. The spec pins it in "stays open and mounted when a preliminary output flips a suite back to passing".
 - **`UChatTestResultsTest` is internal.** Decided on 2026-12-19. The file `ChatTestResultsTest.vue` is one test of `UChatTestResults`, and exists only for that component. It is registered, under the name `UChatTestResultsTest`, for one reason: it follows the pattern of `UDropdownMenuContent` in Nuxt UI, an internal part kept as an SFC in `components/`, and everything in that folder is registered. That a tag resolves does not make it part of the API:
   - It has no docs page and no playground page, and gets none.
@@ -1199,6 +1122,218 @@ The review read the branch at commit 51e3806. Its findings are fixed one per com
   - Doing nothing, no `title`. It loses to the request: a cut path could then not be read in full without following the link.
 
   What follows: `suffixTitle` is on the list of props a port has to settle with `ChatTool`, with `pending`, `statusLabel` and the others this line adds. It is not offered for anything but the whole form of a shortened suffix, and no other component of this package sets it.
+
+## Aligned with Nuxt UI
+
+Built on branch `feat/parity`, 2026-12-19 and 2026-12-20, under decision 13, Source of truth. Every component was compared with `@nuxt/ui` 4.13.3: the generated themes in `.nuxt/ui/` (`chat-tool.ts`, `chat-reasoning.ts`, `radio-group.ts`, `checkbox-group.ts`, `form-field.ts`, `kbd.ts`, `badge.ts`, `button.ts`), the components in `dist/runtime/components/` (`ChatTool.vue`, `ChatReasoning.vue`, `ChatMessages.vue`, `RadioGroup.vue`, `FormField.vue`), the `ProsePre` theme, and the docs pages of the same components. Where this section and an earlier one disagree, this section holds: the batches above are the record of how each component was first designed.
+
+Nothing in this section was seen in a browser by the agent that built it. Each visual claim is read from a theme file or pinned by a test, and each build ends with a list of what a person has to look at.
+
+### The line and the list, against ChatTool
+
+| Part | `ChatTool` 4.13.3 | `UChatTraceLine` |
+| --- | --- | --- |
+| Chevron | `icons.chevronDown`, `rotate-180` when open (`ChatTool.vue` line 66, `chat-tool.ts` lines 10 and 13) | The same. A down chevron needs no mirroring in a right to left page. |
+| Gap | `gap-1.5` on the trigger, no negative margin on an icon (`chat-tool.ts` line 5) | The same. |
+| Trigger | `group flex w-full min-w-0 items-center text-sm text-muted`, with no `cursor-pointer` and no `text-start` | The same. The whole row is the click target. |
+| Suffix | A child of the label, `text-dimmed ms-1` (`chat-tool.ts` line 12) | The same. A long `text` truncates the suffix away with it, which is recorded as a fix to propose for `ChatTool`. |
+| Body | `text-sm text-dimmed whitespace-pre-wrap`, with `pt-2` in the `inline` variant (`chat-tool.ts` lines 15 and 22) | The same for a body of text: flat, with no indent and no start border. A list or a line in a body is indented, see After the browser check. |
+| Actions | `flex items-center justify-end gap-1.5`, with `pt-2` in the `inline` variant, buttons at `size="xs"` (`ChatTool.vue` line 129) | The same. |
+| Variant | `inline` and `card`, default `inline` (`chat-tool.ts` lines 19 to 32) | The same, key for key, see below. |
+
+**The card is Nuxt UI's card.** `variant: 'inline' | 'card'`, default `'inline'`, is on `UChatTraceLine`, on `UChatTrace` and on every component built on the line. The classes are copied from the generated `chat-tool.ts`:
+
+| Key | `inline` | `card` |
+| --- | --- | --- |
+| `root` | | `rounded-md ring ring-default overflow-hidden outline-primary/25 has-focus-visible:outline-3 has-focus-visible:ring-primary` |
+| `trigger` | `rounded-sm outline-primary/25 focus-visible:outline-3` | `px-2 py-1 focus:outline-none` |
+| `trailingIcon` | | `ms-auto` |
+| `body` | `pt-2` | `border-t border-default p-2 max-h-[200px] overflow-y-auto focus:outline-none` |
+| `actions` | `pt-2` | `border-t border-default p-2` |
+
+`test/variant.spec.ts` compares these keys with `#build/ui/chat-tool`, so a change to the card upstream fails here.
+
+- **On the list.** `UChatTrace` passes its `variant` to the lines it renders from `items` and provides it to the lines in its default slot (`src/runtime/composables/useTraceVariant.ts`), as Nuxt UI provides the size of grouped fields. A line's own `variant` wins.
+- **Cards do not nest.** A line provides `inline` to its own body, so a line inside a card is inline unless it sets `variant="card"` itself.
+- **On the components.** Plan, Task, Terminal, Subagent, Sources, Chain of Thought, Stack Trace and Test Results pass `variant` to their header line. Queue passes it to its trace, so each of its two sections is a card. Confirmation is `card` while it waits and `inline` once answered, unless `variant` is set.
+- **`data-variant` is an internal hook.** The root of a line carries `data-variant="inline"` or `"card"`. `ChatTool` has no such attribute. It exists for one rule, the scroll block inside a card, below, and is not part of the API: nothing else may style or select on it, and a port into nuxt/ui may replace it with whatever `ChatTool` gains for the same purpose.
+
+### Scroll blocks, against ProsePre
+
+The blocks of `useScrollBlock`, which are the Terminal output, the error of a failed test and the folded frames of a stack, take the classes of Nuxt UI's `ProsePre`. They do not import it, because its theme only exists when prose is enabled.
+
+- **The block:** `overflow-hidden rounded-md border border-muted bg-muted`, with `outline-primary/25 has-focus-visible:outline-3 has-focus-visible:border-primary` for keyboard focus.
+- **The text inside:** `px-4 py-3 font-mono text-sm/6 text-default whitespace-pre-wrap wrap-break-word`, with the default scrollbar.
+- **Height.** At most 200px, `max-h-[200px]`, the limit of the card body of `ChatTool` and of the body of `ChatReasoning`. Inside a card the block has no limit of its own (`in-data-[variant=card]:max-h-none`), so the card body is the only scroll area.
+
+### Confirmation, against the approval flow of the ChatTool docs
+
+- **Waiting.** The `card` variant of the line: the title, the detail under it as the card body, then the actions row. The theme of `chatConfirmation` has no variants of its own.
+- **Buttons.** Approve first, then Deny as `color="neutral" variant="soft"`, both at `size="xs"`, as in "With approval flow".
+- **Answered.** A plain line in the same place. The docs example does the same: it drops `actions` and keeps the line.
+- **`description` is ours.** `ChatTool` has none. It is a paragraph in the card body, after the detail of the default slot and above the actions row, for `approval.requestReason`. Kept by the user's decision of 2026-12-19.
+
+### Questionnaire, against RadioGroup, CheckboxGroup, FormField, Kbd and Button
+
+| Part | Nuxt UI 4.13.3 | `UChatQuestionnaire` |
+| --- | --- | --- |
+| Option boxes | `variant="card"` of `URadioGroup` and `UCheckboxGroup` (`radio-group.ts` lines 79 to 84), `p-3.5` at `md` | That variant as it is, with no padding, gap or border of ours. |
+| Question title | The group's legend, `mb-1 block font-medium text-default` (`radio-group.ts` line 40) | The same legend. The `buttons` variant has no group, so its theme repeats those classes. |
+| Required message | `UFormField` renders the error with an id and gives the error color to the controls in it (`FormField.vue` line 88) | Each question is in a `UFormField` whose `error` is `requiredLabel` while the answer is missing. |
+| Shortcut key | `UKbd` | `UKbd` at the end of each option. |
+| Option buttons | `UButton` | `variant="buttons"`: `neutral` `outline` buttons in a wrapping row, the chosen one `solid` in the questionnaire's color. |
+| Action buttons | Primary first, secondary `neutral` `soft` (docs) | Previous at the start, `neutral` `soft`. Then Next or Submit, then Skip, `neutral` `soft`. |
+
+Nuxt UI has no questionnaire, so these are ours and have no counterpart to follow: one question at a time under a counter (`progressLabel`, `'Question {current} of {total}'`) with Previous and Next, the bound question (`v-model:item`, `defaultItem`), the free text input that is always shown under the options of a question with `other`, and the shortcut keys (`shortcuts: 'letters' | 'numbers'`), which are handled on the root so that they work only while focus is inside the questionnaire, are ignored while the reader types, and are exposed with `aria-keyshortcuts`. `defineShortcuts` of Nuxt UI is global and would take keys from the prompt field. Once answered, skipped or failed, every question shows and the counter goes. While the questions stream in the step view stays, see After the browser check.
+
+- **The required message has no live region.** `UFormField` has none. The controls get `aria-invalid` and `aria-describedby` pointing at the message, and focus moves to the first option of the question, so a screen reader hears the message with the control it lands on. This is consistent with No live region of our own.
+- **Unanswered options keep Nuxt UI's border** while the message shows. The error color changes the focus border and the checked state, and the text input gets the error ring.
+
+### The other components
+
+- **Subagent badges.** `UBadge` at its default shape and `md` size: the model `color="neutral" variant="soft"`, each tool `color="neutral" variant="outline"` with `font-mono`.
+- **Plan description.** Body text at the body's `text-sm`, with `mb-3 text-pretty`.
+- **Queue.** `defaultValue` is `['todo']`: To do open, Completed closed, as an accordion opens nothing that was not asked for.
+- **Stack Trace frames.** A frame reads its function name, with the place as the line's dimmed suffix, `frameSuffixLabel`, `'{file}:{line}'`. The path is cut to its last parts, with the whole place in `suffixTitle`.
+- **Sources rows.** A source with a title has the host of its address as the line's dimmed suffix, with a leading `www.` dropped. A `suffix` of the caller's replaces it, and a row with no title already shows the host.
+- **Default labels.** Reworded on 2026-12-20: `todoLabel` `'To do ({count})'`, `completedLabel` `'Completed ({count})'`, and on Stack Trace `failedLabel` `'Threw {error}'`, `internalLabel` `'{count} frame outside the app | {count} frames outside the app'`, `framesLabel` `'Frames outside the app'`.
+- **`theme.colors` is gone.** The option of the module and of the Vite plugin existed to write one class per color of the app. No theme does that any more, so it was removed with its docs and tests. `theme.transitions` is the only theme option.
+
+### The playground
+
+The playground is the review surface. It follows the Nuxt UI docs in shape and uses Nuxt UI components for everything around an example.
+
+- **Shell.** `UHeader` with the title and the color mode button, and under it `UPage` with a left `UPageAside` holding a vertical `UNavigationMenu` of the pages. On a small screen the same menu is in the header's drawer.
+- **Pages.** `UPageHeader` with a title and a one line description, then one `ExampleBlock` per example: a heading, the live preview in one bordered box that follows the site's color mode, and under it the code of the example.
+- **Code view.** The code under a preview is a whole example, script and template, and it is built from the page's own file so it cannot drift from what is rendered. `playground/examples.ts` reads each page with the TypeScript parser, and for each `ExampleBlock` keeps the markup between its tags and the page level statements that markup needs. A Vite plugin in the same file serves the result as `virtual:playground-examples`. The code sits in a collapsed `UCollapsible`, in a `pre`.
+- **Replay and Reset live inside each example.** An example that streams passes `@replay` and `:replaying` to its `ExampleBlock`, and one that takes an answer passes `@reset` and `:reset-disabled`. The block draws the button inside the preview, and the code view adds a plain `UButton` with the block's own expressions, the only lines of the shown code that are not read from the page as written. No page header holds a control. Each handler restarts its own example only. Reset and Replay mount a new component through a counter used as its `key`, and a Questionnaire replay stops as soon as the reader acts.
+- **A static example says so.** An example that cannot respond carries a Static badge with the reason.
+- **Color mode and color.** The playground keeps the reader's choice under its own key, `nuxt-agent-ui-color-mode`, and sets `ui.colors.neutral` to `neutral`.
+- **The conversation is Nuxt UI's.** In the first example of a page the question and the reply are `UChatMessage`: the question with `role="user" side="right" variant="soft"`, as `UChatMessages` renders a user message, and the reply with `role="assistant" side="left" variant="naked"`. On every page the reply is under the trace and shows whole at the moment the example stops playing, see After the browser check.
+- **The demo text is ours.** Written on 2026-12-20, one subject per page: Trace a dependency upgrade, Plan a blog moved to a CMS, Queue a CSV export, Task a sitemap, Terminal the checks and build of a Nuxt app, Subagent a nightly digest sent twice, Confirmation a dropped staging database, Sources setting up Nuxt UI, Chain of Thought a slow search, Stack Trace an invoice export that throws, Test Results an inventory module, Questionnaire a release. The README, the Vue playground, the prop docs and the test fixtures use the same subjects.
+- **One card example** closes the Terminal, Test Results and Stack Trace pages.
+
+### Forwarding, the color test and the editor setting
+
+- **Forwarding.** Every component built on the line passes the keys of its header line through its own `ui`, under the line's names (`trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body`, `actions`), and passes the `actions` slot and `variant`. The rows of a component get the same through one object key per row kind, so `ui.step` stays the root class and `ui.stepLine` holds the keys of that row's line. The keys are passed by one helper, `lineUi` in `src/runtime/utils/lineUi.ts`, and one shared test, `describeForwarding` in `test/forwarding.ts`, runs in every spec. Plan keeps `content` for its own block above the steps. Queue is a list of sections with no header line, so it has `sectionLine` and `itemLine`. This closed item 2 of Deferred.
+- **Color test.** `test/rawColors.spec.ts` reads every file under `src/` and fails on a palette class, a `--color-*` palette variable, a hex color or a color function. Every color goes through a Nuxt UI semantic token.
+- **README.** The Theme section gives the editor settings of Nuxt UI's Installation page for class completion inside `app.config.ts` theme strings.
+
+### After the browser check
+
+The branch was compared in a browser with the Nuxt UI docs on 2026-12-20. Each finding of that check is recorded here under its number, with what was done.
+
+- **F265, nested rows are indented.** With the flat body of `ChatTool`, the steps of a Plan or a Task, the rows of a Subagent, the suites and tests of Test Results (four levels) and the steps of a chain sat in the same column and the same muted color as their parent, so nothing read as nested. A `UChatTrace` in the body of a line now has `ps-5.5`, the width of the icon (`size-4`) plus the gap (`gap-1.5`), so its rows start under the parent's text. In a card the body's `p-2` equals the trigger's `px-2`, so the same indent lines up there. There is no guide line. A line that sits in a body with no list around it gets the same indent on its root, in the `inline` variant only. A body of text is not indented, as in `ChatTool`, and neither is anything else in a body: the prompt and the result of a Subagent, the message of a stack and a scroll block stay flat. A line provides "in a body" to what is under it and a list resets it (`src/runtime/composables/useTraceVariant.ts`), so each level is indented once, and the class is set on the server as on the client. The theme keys are the `nested` variant of `chatTrace` and of `chatTraceLine`. The reason is readability of structure, an accessibility reason under decision 13. Pinned by `test/components/ChatTrace.spec.ts`.
+- **F268, focus after Reset.** Reset disables its own button once the example is back, and the browser then drops focus to the body. `ExampleBlock` now moves focus to the first control of the example that can take it, after the new component has mounted: the line's trigger in a Confirmation, the first option group in a Questionnaire. Replay is left alone, because a Questionnaire replay stops as soon as the reader acts on the form. Pinned by `test/playground.spec.ts`. Corrected after the second browser check: the control is the first one inside the component that was reset, found as the root that is a named group while it waits, and not the first one of the example, which on the Confirmation page was the line above the card.
+- **F269, locked options that were not chosen.** They had `opacity-50` of ours. They now have nothing of ours and show Nuxt UI's own disabled state: `opacity-75` on the item of a disabled `URadioGroup` or `UCheckboxGroup` (`radio-group.ts`, `checkbox.ts`) and `disabled:opacity-75` on a `UButton`. A chosen option keeps `opacity-100`, so the answer of a locked question reads at full contrast. Pinned by `test/components/ChatQuestionnaire.spec.ts`.
+- **F270, the description of a Confirmation.** It was the first child of the actions row, so a request with a description and no detail had a trigger with no body, and the sentence shared a row with the buttons. As in "With approval flow" of the `ChatTool` docs, where what is asked about is the card body and the actions row holds the buttons alone, the description is now a paragraph in the body of the line, after the detail of the default slot, with `not-first:mt-2 text-pretty` and the body's own size and color. A description alone gives the line a body, so its trigger is a button and the card opens on it, by the rule that actions open the line. It is removed with the answer, as before, and the root still points to it with `aria-describedby`. Pinned by `test/components/ChatConfirmation.spec.ts`.
+- **F271, the body of a step of a chain has a height limit.** A step with a long `content` grew without end. Rendering a step with `UChatReasoning` itself was looked at first and does not fit, for these reasons read from `ChatReasoning.vue` 4.13.3: its title is fixed by the locale ("Thinking...", "Thought for 5 seconds"), so the text of a step, "Read the slow query log", could not show, nor its `suffix`. It has no error and no loading state, and a step has both. It cannot be a link, and a step can. It opens and closes by itself with `streaming` inside a chain that already does, so two lines would move at once. And the chain is for tool calls, as the README says: a `reasoning` part is still rendered by `UChatReasoning`, next to the chain. So the step keeps its line and takes what the body of `ChatReasoning` has: `max-h-[200px] overflow-y-auto` on the body, with `pt-2 text-sm text-dimmed whitespace-pre-wrap` already there, and the scroll shadow of `useScrollShadow`. The classes are the theme key `stepBody` of `chatChainOfThought`, with `in-data-[variant=card]:max-h-none` so that a card stays the only scroll area, and `ui.stepBody` or `ui.stepLine.body` changes them. Not taken from `ChatReasoning`: it follows its text to the newest line while it streams, and the content of a step arrives whole.
+  - **Where a body has a height limit.** In two places only: the body of a card, `max-h-[200px] overflow-y-auto` from `chat-tool.ts`, and the body of a step of a chain, `stepBody`. Every other inline body has none, as in `ChatTool`, and that includes the bodies that hold lists: a Plan, a Task, a Queue section, a Subagent and Test Results grow with their rows and never scroll. The body of a `UChatTraceLine` calls `useScrollBlock` with the option `whenContainer`, so it counts as scrolling only while its computed `overflow` makes it a scroll container. Only then is it a tab stop with `role="region"` named by the text of the line, by the rule already kept for the other scroll blocks, and only then, outside a card, does it show the scroll shadow, as `ChatReasoning`. A card body shows none, as `ChatTool`. As first built on 2026-12-20 the shadow style was bound to every inline body, and `useScrollShadow` gives a mask to any element whose content measures taller than its box, scroll container or not. That was corrected the same day: the style is bound only while the body scrolls.
+  - Pinned by `test/scrollScope.spec.ts`, which also reads every theme for a limit on a body, and by `test/components/ChatChainOfThought.spec.ts`, `test/components/ChatTraceLine.spec.ts` and `test/composables/useScrollBlock.spec.ts`.
+- **F273, a Questionnaire that streams in keeps the step view.** While `loading`, every question received so far showed as a disabled stack with no buttons, and the stack then collapsed to "Question 1 of 3" with its buttons, so the height jumped twice. `loading` now renders what the ready form renders: one question under the counter, and the actions row, with every control and every button disabled. The counter reads the questions that have come, "Question 1 of 2", then "of 3", and it appears with the second question, as a form of one question has none. Only answered, skipped and failed show every question, as the record of what was asked. Nothing is emitted while it loads, shortcuts are off, and the `buttons` variant has no actions row in either state unless it is `dismissible`. Pinned by `test/components/ChatQuestionnaire.spec.ts`.
+- **F266, one timing for the reply.** On the Sources page the reply streamed in word by word above the sources, and on the Chain of Thought page it showed one step before the example ended, while every other page showed it when its stream ended. Every page now does the same thing: while the first example plays there is no reply, and when it ends, at the moment Replay is enabled again, the reply shows whole, under the trace. Sources streams its sources one every 0.6 seconds and the reply follows them. The chain closes when its steps are done. The Replay of a Confirmation now stays disabled while the approved command runs, until the reply shows. Pinned for the ten pages that have a reply by `test/playground.spec.ts`.
+- **F300, a step body scrolled by 3px.** The body of the "Searched the web" step was 56px tall with 59px of content, well under the cap, so it showed a scrollbar and the fade and took Tab focus. The spill is the leading icon of the last row. `ChatTool` puts the icon, an inline block of 16px, in a `leading` box of 16px (`relative size-4 shrink-0`). An inline block sits on a line box with the line height of the text, 20px, on its baseline, so that line box starts at the top of the 16px box and ends about 3px under the 20px row. The overflow is invisible until the row is the last thing in a scroll container, which the step body now is. `leading` is now `relative flex size-4 shrink-0`: the icon is a flex item and makes no line box. This was found by reading the layout, not measured, since the agent has no browser: the numbers fit, 8px of `pt-2` plus two rows of 20px and a gap of 8px is 56, and the check after this build has to confirm it. The same spill is in `ChatTool`, where a row with an icon is the last thing in a card body that scrolls, and is listed under What a port has to settle. Pinned by `test/variant.spec.ts`.
+- **F301, the width of the Test Results examples.** They were `max-w-sm`, 384px at most, so a line of error text wrapped in the middle of a place such as `transfers.spec.ts:31:10`. They are now `max-w-xl`, 576px, as the Terminal examples, the other page whose examples hold code. Pinned by `test/playground.spec.ts`.
+- **F302, a disabled row.** The disabled Stack Trace row has full opacity, a default cursor and its chevron. That is what `ChatTool` 4.13.3 does, so nothing was changed. Read from `chat-tool.ts`: the trigger has `disabled:cursor-default disabled:hover:text-muted`, and `disabled:hover:text-error` in the error state, with no opacity and no `cursor-not-allowed`. Read from `ChatTool.vue`: `disabled` goes to the collapsible root, which disables the trigger button, and the chevron is rendered whenever there is content, lines 80 and after, with no test of `disabled`. The line has the same classes and the same rule for the chevron. Nuxt UI's general disabled style, `opacity-75` with `cursor-not-allowed`, is that of form controls and buttons and is not used here, because `ChatTool` sets its own. Pinned by "looks disabled as the trigger of ChatTool does" in `test/components/ChatTraceLine.spec.ts`, which compares the disabled classes with `#build/ui/chat-tool`.
+- **F303, the text of the steps of a Task is in one column.** A done step with no `icon` of its own had none, and a running step had none either, while a failed step had the error icon, so in one list some text started 22px before the rest. Every step now has an icon, by the rule the chain already had: a done step shows its own `icon`, or else the task's, which is `icons.success` by default. A running step shows the loading icon with the shimmer, and a failed step the error icon. Pinned by `test/components/ChatTask.spec.ts`.
+- **F304, the command of a Confirmation is monospace.** The detail of the playground example and of the README example was a `span`, so it took the sans serif of the body. "With approval flow" of the `ChatTool` docs writes the command as a `pre` in the default slot, and a `pre` is monospace by the base styles. Both examples now do the same. The component is unchanged: the default slot is the caller's, as in `ChatTool`, and its theme gives the body no font. Pinned by `test/playground.spec.ts`.
+- **F307, the color scheme of the playground page.** In dark mode `html` computed `color-scheme: normal`, so the scrollbar of the page was light on a dark page. Read from the generated `ui.css` of Nuxt UI 4.13.3: `scheme-light dark:scheme-dark` is applied to `body`, and the scrollbar of the page takes its scheme from `html`. Read from `src/templates.ts` of the v4 branch of Nuxt UI: the rule has moved to `html`, as `html { @apply scheme-light dark:scheme-dark; }` in `@layer base`, which is why the docs site computes `dark`. The playground's `main.css` now has that same rule. It is not in the package: the color scheme of the page is the app's and Nuxt UI's to set. Remove it once the installed Nuxt UI sets it on `html`. Pinned by `test/playground.spec.ts`.
+- **F309, `disabled` reaches the lines a component renders inside itself.** In the "Disabled" example of the Stack Trace the group "4 frames outside the app" still opened: `disabled` went to the outer line only. Every component that renders lines of its own was read for the same gap, and `disabled` now goes to each of those lines that opens: the group of frames outside the app of a Stack Trace, the steps of a Chain of Thought, the steps of a Plan (they open with the `step` slot), the rows of a Subagent given as `items`, and the suites and the tests of Test Results. A row of a Subagent that sets `disabled` itself keeps it. What was read and left: the steps of a Task and the items of Sources never open, a Terminal and a Confirmation have no inner line, and a Queue has no `disabled` prop, as its root is a list and not a line. What `disabled` does not reach, and why: a link stays a link, because an anchor has no disabled state, as a link in the body of a disabled `ChatTool`; and a line the caller composes in a slot is the caller's to disable, the rule already held for markup in the `actions` slot. The prop is passed down line by line and not provided to every descendant, so that rule holds. Pinned by `test/disabledScope.spec.ts`.
+
+Closed with no change:
+
+- **F263, the pointer cursor on a row that is a link.** A row with `to` is an anchor, and the pointer on an anchor is the default of the browser and of Nuxt UI's `ULink`. The trigger of a row that opens has no `cursor-pointer`, as `ChatTool` has none. Nothing here sets a cursor.
+- **F264, a row that cannot open is a `span`.** `ChatTool` renders a disabled button there. Kept, for accessibility: a disabled button announces a control that does nothing and puts it in the list of controls. See Kept differences.
+- **F267, the shortcut keys of a Questionnaire work only with focus inside it.** By design: the keys are handled on the root, so a letter typed in the prompt field or anywhere else on the page is not taken as an answer. See Questionnaire above.
+- **F272.** Not a finding about this repository: the check was given a wrong address for the page to compare with.
+- **The error block of a failed test starts at the edge of its test row, not under its text.** That is the rule of F265: only a list or a line in a body is indented, and anything else in a body stays flat, as the body of `ChatTool`. The error block is a box of text, so it is flat.
+- **F308, the name of the color mode button before hydration.** The HTML from the server names the button "Switch to dark mode" while dark mode is on, and the name is right once the page has hydrated. The playground has no button of its own: its header already holds `UColorModeButton`, with no props. Read from `ColorModeButton.vue` 4.13.3: the name is `isDark ? switchToLight : switchToDark`, and `isDark` is `mounted.value && colorMode.value === 'dark'`, so the server always writes the name for light mode. The same file in the v4 branch says why: "The resolved color mode is only known on the client, so the label matches the server until mounted." The mode is kept in the browser's storage, which the server cannot read. So this is Nuxt UI's own behavior and is left as it is. It has nothing to do with F307: the button sets a class on `html` and no color scheme. `test/playground.spec.ts` pins that the playground uses the button of Nuxt UI and nothing of its own.
+- **F305, no focus ring after a click with the mouse.** A trigger that is clicked takes focus and shows no ring, and shows it when focus comes from the keyboard. That is the browser's `:focus-visible` rule, and the rings here are `focus-visible:` classes, as in Nuxt UI. Nothing here decides it.
+- **F306, Reset where the trigger cannot take focus.** When the line of the component that was reset is a `span`, or its trigger is disabled, Reset puts focus on the first control inside that component that can take it, such as the Approve button. That is the rule of F268 as it was written: the first control inside the component, not its trigger as such.
+
+### What was reversed
+
+Each entry is something this repository once did and no longer does, with what it does now.
+
+| Was | Is | Why |
+| --- | --- | --- |
+| Decision 12, and the rule that the components follow another library's pages by default | Decision 13: Nuxt UI is the source of truth | The goal is adoption by Nuxt UI. |
+| A right chevron turning 90 degrees, mirrored in a right to left page | `ChatTool`'s down chevron turning 180 | Decision 6 stands as first written. |
+| `gap-2`, and `-ms-1` on an icon after the title | `gap-1.5`, no negative margin | `chat-tool.ts`. |
+| A trigger of `w-fit` with `cursor-pointer` and `text-start` | `w-full`, neither class | `chat-tool.ts`. |
+| A body with an indent and a start border | The flat body | `chat-tool.ts`. A nested list got an indent back on 2026-12-20, with no border, see After the browser check. |
+| The suffix as a sibling of the label, so that it survived truncation | The suffix inside the label | `ChatTool.vue`. The fix belongs upstream. |
+| `variant` on hold | Built, on the line, the list and the components | Decision 11. |
+| Scroll blocks as filled boxes with no border, `rounded-lg p-3`, 12px text, `wrap-anywhere`, a thin scrollbar and a limit of 256px | `ProsePre`'s border, radius, padding, text size and wrapping, a limit of 200px | The `ProsePre` theme and the card body of `ChatTool`. |
+| Terminal output that scrolled sideways | It wraps | `ProsePre` wraps. |
+| A waiting Confirmation drawn with an outline around a two column grid, a medium weight title, Deny first as an outline button at `size="sm"` | The `card` variant, the line's own title, Approve first, Deny `neutral` `soft`, `size="xs"` | "With approval flow" in the `ChatTool` docs. |
+| Questionnaire options with padding, a gap and an error border of ours, and one class per app color for the chosen button | The `card` variant of the groups as it is | `radio-group.ts`. |
+| A question title at `text-base` in `text-highlighted` | The group's legend | `radio-group.ts`. |
+| A required message in a paragraph of ours with `role="alert"` | `UFormField` | `FormField.vue`. |
+| A shortcut badge as a styled `kbd` of ours | `UKbd` | `kbd.ts`. |
+| The `buttons` variant drawn as option boxes | Plain `UButton`s, `neutral` `outline`, the chosen one `solid` | Decision 2 of Batch 2 stands as first written. |
+| Skip and Previous as `outline`, the main action last | `neutral` `soft`, the main action first of its group | The Nuxt UI docs. |
+| Every question shown at once, and "Other" as an option that reveals its input | One question at a time, the input always shown | Kept from the branch: Nuxt UI has no opinion, and a long form in a chat pushes the reply away. |
+| Subagent badges as pills with `py-0.5` | `UBadge` at its default shape | `badge.ts`. |
+| The Plan description at 15px | `text-sm` | The body of `ChatTool`. |
+| Queue with both sections open | `['todo']` | Decision 1 of Batch 1 stands as first written. |
+| A stack frame reading its name and place as one text in one color | The name, with the place as the dimmed suffix | The suffix of `ChatTool`. |
+| A source row as one text with the host after a divider | The host as the dimmed suffix | The suffix of `ChatTool`. |
+| The `theme.colors` option | Removed | No theme writes per-color classes. |
+| A docs page with an article structure of its own | The Nuxt UI component page | Decision 13. See Docs page format. |
+| Playground text, README examples and test fixtures taken from elsewhere, with the question and reply as plain paragraphs | Text of our own, `UChatMessage` for the question and the reply | Nothing copied remains. |
+| Default labels `'{count} to do'`, `'{count} completed'`, `'Failed: {error}'`, `'{count} framework frame'` | See The other components | Written in our own words. |
+| A credit in the README, a second name in its disclaimer, and a third party notice in LICENSE (decision 9) | Removed. The README still says the project is unofficial and not affiliated with Nuxt or NuxtLabs | Nothing copied remains, so there is nothing to credit. |
+| Playground pages as a grid in a forced light and a forced dark panel | One preview per example that follows the color mode | The Nuxt UI docs format. |
+| Deferred, item 2: `ui` not forwarded to the line | Closed, for every component | See Forwarding. |
+
+### Kept differences from Nuxt UI, each with its reason
+
+By decision 13 a difference needs a reason, accessibility or security. An addition that Nuxt UI has no counterpart for is listed after them.
+
+**Differences in what a shared part does.**
+
+| Difference | Reason |
+| --- | --- |
+| A list or a line in the body of a line is indented by `ps-5.5`. The body of `ChatTool` has no indent. | Accessibility, readability of structure: without it a child row sits in the same column and color as its parent, and up to four levels read as one flat list. A body of text stays flat. |
+| `leading` has `flex`, which `ChatTool` lacks. | Accessibility: without it the icon's line box spills 3px under its row, and a body that scrolls became a scroll area, with a tab stop, for content that fits. See F300. |
+| A row with nothing to open and no `to` is a `span`, where `ChatTool` renders a disabled button. | Accessibility: text that does nothing is not announced as an unavailable button and is not in the list of controls. |
+| `statusLabel`, a visually hidden status after the text of a Plan step, a todo and a test. | Accessibility: the status is otherwise carried by an icon and a color alone. |
+| `externalLabel`, visually hidden text on a link that opens a new tab. | Accessibility: the reader is told before the context changes. |
+| `dir="auto"` on the text and on the suffix of a line. | Accessibility: in a right to left page a left to right suffix such as "4 of 4 done" was reordered to "of 4 done 4". Each span takes the direction of its own text. |
+| A line that its actions opened closes again when the actions go, unless the reader toggled it. In `ChatTool` it stays open. | Accessibility: an answered line then reads the same right after the answer as on a fresh load, and nothing moves once the reader has toggled it. |
+| The reader's toggle wins for the life of a Task, Terminal or chain. `ChatReasoning` forgets it at the next run. | Accessibility: content that the reader opened or closed does not move again without them. |
+| Work that ends in failure opens the line and keeps it open. `ChatReasoning` has no error state and always closes. | Accessibility: the failure is not hidden behind a closed line that only color marks. |
+| When an answer removes a focused button of a Confirmation or locks a Questionnaire, focus moves to the line's trigger or to the root. | Accessibility: the keyboard reader's place in the page is not lost. |
+| A scroll block is a tab stop with `role="region"` and a name, only while it scrolls. | Accessibility: a keyboard reader can reach and scroll it, and a block that fits adds no tab stop. |
+| A locked Questionnaire keeps each chosen option at full contrast, `opacity-100`, while the options that were not chosen have Nuxt UI's disabled opacity, `opacity-75`. A disabled group of Nuxt UI dims every option alike. | Accessibility: the answer is what a locked question is read for, and it must stay readable. |
+| No live region on the required message of a Questionnaire, where a message of ours had `role="alert"`. | Not a difference from Nuxt UI but the lack of one: `UFormField` has none, and `aria-describedby` with the focus move carries the message. |
+| `UChatSources` links only `http:` and `https:` addresses and relative ones that start with `/`, `./`, `../`, `?` or `#`. | Security: the list comes from the model and its tools, and a `javascript:` address must not become a link. |
+| The stack parser reads a frame with no regular expression, skips a line over 2000 characters and reads at most 1000 frames. | Security: the stack is model and tool text read while rendering, on the server too, and a hostile line must not stall it. |
+| The README sends a stack to the client in development only. | Security: a stack shows file paths of the server. |
+| The root of a Questionnaire is a `div` with `role="group"`, not a `form`. | Accessibility: a named form is a landmark, and a chat would gain one for every question ever asked. |
+
+**Additions, with no counterpart in Nuxt UI.**
+
+| Addition | What it is for |
+| --- | --- |
+| `to`, `target` and `externalIcon` on the line | A row that is a link: a source, a file, a frame. |
+| `pending` on the line | Work that has not started. Plan steps need it. |
+| `suffixTitle` on the line | The whole form of a suffix that was shortened, for `UChatStackTrace` alone. |
+| `variant` on `UChatTrace` | One prop for every line of a list. |
+| `data-variant` on the root of a line | Internal, see above. |
+| `description` on `UChatConfirmation` | The reason an approval is asked for. |
+| `useAutoOpen`, `useScrollBlock`, `fillLabel` with two forms | Internal. See the batches. |
+
+Settings of an app's theme are not differences: the font, the neutral tint, the radius and the `primary` color all come from the app.
+
+### What a port has to settle
+
+- **The suffix and truncation.** Proposed for `ChatTool`: let the suffix survive a truncated label. The line takes it when `ChatTool` does.
+- **The leading box.** Proposed for `ChatTool`: `flex` on `leading`, so that an icon does not spill under its row. See F300.
+- **The props this line adds:** `pending`, `statusLabel`, `suffixTitle`, the link props, and `variant` on the list.
+- **`data-variant`.** Replace it with whatever `ChatTool` offers for a block that must know it is inside a card.
+- **Locale keys.** Every label prop has a key under Locale keys and in the tables of each batch. The defaults in those tables are the current ones.
 
 ## Vue without Nuxt
 
@@ -1360,7 +1495,7 @@ What this means here: this module targets Nuxt UI 4 and Reka UI, and under the p
 
 ### ChatTool on the v5 preview
 
-Compared with `ChatTool` 4.13.3, whose props `UChatTraceLine` mirrors:
+Compared with `ChatTool` 4.13.3, whose props `UChatTraceLine` uses:
 
 - **Unchanged props:** `text`, `suffix`, `icon`, `loading`, `loadingIcon`, `error`, `errorIcon`, `streaming`, `variant`, `chevron`, `chevronIcon`, `shimmer`, `actions`, `open`, `defaultOpen`, `disabled`, `ui`.
 - **`unmountOnHide` is gone.** Two props replace it. `hiddenUntilFound` (default `true`) keeps the closed panel in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. `keepMounted` (default `false`) keeps the closed panel in the page with `display: none`, and only matters with `hiddenUntilFound` false. With both false the closed panel is unmounted. So the v4 default, mounted while closed, becomes mounted and findable, and `unmountOnHide: true` becomes `hiddenUntilFound: false`.
@@ -1373,7 +1508,7 @@ Compared with `ChatTool` 4.13.3, whose props `UChatTraceLine` mirrors:
 
 ### The suffix truncation bug
 
-Not fixed. On both `v5-ui-sdk` (65281e8) and `v5` (1af2ed8) the `suffix` span is still a child of the `label` span in `ChatTool.vue`, and `label` is still `truncate` in the theme (`suffix` is `text-faint ms-1`), exactly as in 4.13.3. A long `text` still pushes the suffix past the ellipsis. Our layout, with `suffix` as a sibling after `label` (see "A suffix that survives truncation" above), stays a difference from Nuxt UI in v5, and is still worth proposing upstream.
+Not fixed. On both `v5-ui-sdk` (65281e8) and `v5` (1af2ed8) the `suffix` span is still a child of the `label` span in `ChatTool.vue`, and `label` is still `truncate` in the theme (`suffix` is `text-faint ms-1`), exactly as in 4.13.3. A long `text` still pushes the suffix past the ellipsis. Since 2026-12-19 our line has the same layout and the same bug, and the fix is still worth proposing upstream.
 
 ### What a v5 port would touch in this repository
 
@@ -1414,15 +1549,18 @@ Not fixed. On both `v5-ui-sdk` (65281e8) and `v5` (1af2ed8) the `suffix` span is
 3. **Component names.** Chat family naming, as Nuxt UI does for `ChatTool` and `ChatReasoning`: `UChatTrace`, `UChatTraceLine`, `UChatPlan`, with app.config keys `chatTrace`, `chatTraceLine`, `chatPlan`. The `agentUi.prefix` option renames the tags.
 4. **State API.** `ChatTool`'s booleans (`loading`, `error`, `streaming`) plus our `pending`, replacing the earlier single `status` prop.
 5. **reka-ui.** A peer dependency pinned to the exact version `@nuxt/ui` declares (`2.11.0` for 4.13.x), so one copy resolves. Bump it together with the Nuxt UI peer range.
-6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme), not the source: `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. The source uses a right chevron that turns down and `gap-2`.
+6. **Chevron and gap.** We follow `ChatTool` (Nuxt UI 4.13.3 theme): `icons.chevronDown` rotating 180 when open, `gap-1.5` between icon and title, and a `chevron: 'leading' | 'trailing'` prop. Changed on `feat/parity` on 2026-12-19 to a right chevron with `gap-2`, and restored the same day by decision 13: it stands as first written.
 7. **i18n.** Visible and announced strings are props with English defaults (`externalLabel`, `progressLabel`), because `useLocale` messages cannot be extended from outside Nuxt UI. See Locale keys for what adoption needs.
 8. **Vue without Nuxt.** Supported through the `nuxt-agent-ui/vite` plugin, used next to `@nuxt/ui/vite`. See Vue without Nuxt. This replaces the earlier decision that it was out of scope.
-9. **License.** Copyright (c) 2026 tekjava, plus the shadcn/ui MIT notice copied byte for byte from `LICENSE.md` in shadcn-ui/ui.
-10. **Docs page format.** Docs pages mirror the article structure of the shadcn/ui AI Elements docs, in a center column with an "On This Page" outline on the right, and are built with Nuxt UI components only. See Docs page format. This replaces the rule that a docs page follows the Nuxt UI component page.
+9. **License.** MIT, Copyright (c) 2026 tekjava. The third party notice the file once carried was removed on 2026-12-20, once nothing copied remained.
+10. **Docs page format.** A docs page follows the Nuxt UI component page and is built with Nuxt UI components only. See Docs page format. Another article structure was decided on 2026-12-19 and withdrawn the same day by decision 13.
+11. **`variant` on the line and the list.** Off hold on 2026-12-19. `UChatTraceLine` has `variant: 'inline' | 'card'`, the prop of `ChatTool`, default `inline`. The classes of both variants are those of the `variant` of Nuxt UI's `chat-tool` theme, key for key (`root`, `trigger`, `trailingIcon`, `body`, `actions`), and `test/variant.spec.ts` compares the two themes so that a change upstream fails here. A line with no `variant` takes the one its `UChatTrace` gives. A line in the body of another line is `inline` unless it asks for `card` itself, so a card never holds a card by accident.
+12. **Withdrawn.** Replaced on 2026-12-19 by decision 13. It named the pages of another library as what the components were compared with.
+13. **Source of truth.** Decided on 2026-12-19. Nuxt UI is the source of truth for look, behavior, prop vocabulary, theme tokens and component choice. Its Chat components (ChatTool, ChatReasoning, ChatMessage, ChatShimmer) come first, then its general components. A difference from Nuxt UI needs a recorded reason, either accessibility or security. No other library's text, code or class strings are used. This replaces decision 12. What was built under it on `feat/parity` was aligned with Nuxt UI before any merge, see Aligned with Nuxt UI. Research sources are Nuxt UI, Reka UI and the AI SDK docs only.
 
 ## Open questions
 
-1. **Overlap with ChatTool.** `UChatTraceLine` with a slot does much of what `UChatTool` does. Fine for a library that mirrors the source, but upstream may prefer extending `ChatTool`. Worth raising with the Nuxt UI team before proposing adoption.
+1. **Overlap with ChatTool.** `UChatTraceLine` with a slot does much of what `UChatTool` does. Upstream may prefer extending `ChatTool`, with `to`, `pending` and a list around it. Worth raising with the Nuxt UI team before proposing adoption.
 2. **Peer warnings.** `@nuxt/module-builder` 1.0.4 declares a TypeScript 5 peer while the official module starter installs TypeScript 6. The build passes. Revisit when module-builder updates its peer range.
 3. **Name collision.** If Nuxt UI ships its own `chatTrace` theme, our augmentation of `#build/ui` would declare the same export twice. The `prefix` option renames the tags but not the app.config key.
 
@@ -1432,6 +1570,6 @@ Known gaps, left out on purpose so the first components stay small. Each one is 
 
 1. **Items following Timeline's item pattern.** `Timeline` items carry `slot`, `class` and a per-item `ui`, and the component exposes each part as a slot (`indicator`, `title`, `description`) plus a dynamic `#[item.slot]-<part>` variant. `UChatTrace` items are line props plus `content`, with one `content` slot for all items. Per-item slots, `class` and `ui` are not built, so an item cannot yet render custom content of its own or be restyled alone.
 2. **`UChatPlan` and `UChatConfirmation` forwarding `ui` and slots to their line.** The plan's `ui` covers only its own keys (`root`, `content`, `steps`, `step`). The trigger, label, suffix and icons of the header line and of each step line can only be themed through `app.config.ts` `chatTraceLine`, which changes every line in the app. The plan also exposes only its `content` slot, not a slot per step. `UChatConfirmation` has the same gap, recorded after the Batch 2 review: of its `ui`, only `actions` reaches its line, so the trigger, the label and the icons of one confirmation cannot be themed per instance, only through `chatTraceLine` for every line.
-3. **Nuxt UI theme options.** `ui.theme.transitions` is passed to our theme files. `ui.theme.prefix` (a Tailwind class prefix) and `ui.theme.unstyled` are not applied, so an app using either gets unprefixed or still styled components from this module. `ui.theme.defaultVariants` has nothing to act on until a component has a `color` or `size` variant. The README states this limit.
+3. **Nuxt UI theme options.** `ui.theme.transitions` is passed to our theme files. `ui.theme.colors` is not, since 2026-12-20: no theme of this module writes a class per color. The one component with a `color` prop, `ChatQuestionnaire`, passes it to Nuxt UI's own components, which already have classes for every color of the app. The option `theme.colors` of the module and of the Vite plugin, and `resolveColors`, were removed with the per color classes of the chosen button.
 4. **Upstream `templates.ts` parity.** Nuxt UI's `src/templates.ts` runs every theme through `applyDefaultVariants`, `applyUnstyled` and `applyPrefixToObject`, imports themes from source in dev, and narrows the Tailwind sources under `experimental.componentDetection`. Ours writes the theme files, an index, the `@source` CSS file and the `#build/ui` type augmentation, and has the dev import (see Theme reload in dev), and nothing else. Item 3 is fixed by closing this gap, not by patching components.
 5. **Import paths for a move into Nuxt UI.** The components import Nuxt UI through its public package paths (`@nuxt/ui/utils/tv`, `@nuxt/ui/composables/useComponentProps`, `@nuxt/ui/components/Icon.vue`, types from `@nuxt/ui`) and their themes from `#build/agent-ui/<name>`. Inside Nuxt UI these become relative imports (`../utils/tv`, `./Icon.vue`, `../types`) and `#build/ui/<name>`, the icon defaults move from `src/icons.ts` to `src/theme/icons.ts`, and the string props take their defaults from `useLocale` (see Locale keys). The change is mechanical but has not been scripted or tried.

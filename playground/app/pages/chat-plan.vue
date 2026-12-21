@@ -2,10 +2,10 @@
 import type { ChatPlanStep } from 'nuxt-agent-ui'
 
 const titles = [
-  'Install @base-ui/react',
-  'Replace the Radix imports',
-  'Rename asChild to render',
-  'Run the type checker'
+  'Model the post type in the CMS',
+  'Import the Markdown posts',
+  'Point the blog pages at the CMS',
+  'Redirect the old addresses'
 ]
 
 function stepsAt(current: number): ChatPlanStep[] {
@@ -39,17 +39,17 @@ function replay() {
 onBeforeUnmount(() => clearInterval(timer))
 
 const failedSteps: ChatPlanStep[] = [
-  { text: 'Install @base-ui/react', status: 'done' },
-  { text: 'Replace the Radix imports', status: 'done' },
-  { text: 'Run the type checker', status: 'error', suffix: '3 errors' },
-  { text: 'Open a pull request', status: 'pending' }
+  { text: 'Model the post type in the CMS', status: 'done' },
+  { text: 'Import the Markdown posts', status: 'done' },
+  { text: 'Point the blog pages at the CMS', status: 'done' },
+  { text: 'Redirect the old addresses', status: 'error', suffix: '5 not found' }
 ]
 
-const darkModeSteps: ChatPlanStep[] = [
-  { text: 'Add a dark variant to the theme tokens', status: 'done' },
-  { text: 'Read the theme from a cookie on the server', status: 'pending' },
-  { text: 'Add a toggle to the settings page', status: 'pending' },
-  { text: 'Check contrast on the charts', status: 'pending', suffix: '6 charts' }
+const feedSteps: ChatPlanStep[] = [
+  { text: 'Add a route that lists the posts', status: 'done' },
+  { text: 'Write the title, date and summary of each post', status: 'pending' },
+  { text: 'Link the feed from the head of every page', status: 'pending' },
+  { text: 'Open the feed in a reader', status: 'pending' }
 ]
 </script>
 
@@ -57,66 +57,74 @@ const darkModeSteps: ChatPlanStep[] = [
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatPlan"
-      description="The steps the agent plans to take, and how far it has got. Both panels render the same markup, one forced light and one forced dark."
+      description="The steps the agent plans to take, and how far it has got."
       class="py-0 pb-6"
-    >
-      <template #links>
-        <UButton
-          label="Replay"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="subtle"
-          :disabled="streaming"
-          @click="replay"
-        />
-      </template>
-    </UPageHeader>
+    />
 
-    <ThemePanels>
-      <ExampleBlock title="Streaming">
-        <UChatTrace class="max-w-sm">
-          <UChatPlan text="Plan: migrate to Base UI" :steps="steps" :streaming="streaming" />
-        </UChatTrace>
+    <div class="flex flex-col gap-10">
+      <ExampleBlock title="Replay: the plan streams in, one step every 1.2 seconds, and the reply follows" :replaying="streaming" @replay="replay">
+        <div class="flex max-w-sm flex-col gap-4 text-sm">
+          <UChatMessage
+            id="question"
+            role="user"
+            side="right"
+            variant="soft"
+            :parts="[]"
+            content="Move the blog from Markdown files to the CMS."
+          />
+          <UChatTrace>
+            <UChatPlan text="Plan: move the blog to the CMS" :steps="steps" :streaming="streaming" />
+          </UChatTrace>
+          <UChatMessage
+            v-if="!streaming"
+            id="reply"
+            role="assistant"
+            side="left"
+            variant="naked"
+            :parts="[]"
+            content="All 42 posts are in the CMS, and each old address redirects to its new one."
+          />
+        </div>
       </ExampleBlock>
 
-      <ExampleBlock title="In progress">
+      <ExampleBlock title="Running: two steps done, the third in progress">
         <UChatTrace class="max-w-sm">
-          <UChatPlan text="Plan: migrate to Base UI" :steps="stepsAt(2)" streaming />
+          <UChatPlan text="Plan: move the blog to the CMS" :steps="stepsAt(2)" streaming />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Stopped: the running step shows as pending">
         <UChatTrace class="max-w-sm">
-          <UChatPlan text="Plan: migrate to Base UI" :steps="stepsAt(2)" />
+          <UChatPlan text="Plan: move the blog to the CMS" :steps="stepsAt(2)" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Failed step">
         <UChatTrace class="max-w-sm">
-          <UChatPlan text="Plan: migrate to Base UI" :steps="failedSteps" />
+          <UChatPlan text="Plan: move the blog to the CMS" :steps="failedSteps" />
         </UChatTrace>
       </ExampleBlock>
 
-      <ExampleBlock title="Details">
+      <ExampleBlock title="Details: a description above the steps">
         <UChatTrace class="max-w-sm">
           <UChatPlan
-            text="Plan: add dark mode"
-            content="Store the theme in a cookie so the server renders the right one and the page does not flash on load."
-            :steps="darkModeSteps"
+            text="Plan: add an RSS feed"
+            content="Build the feed with the site, so a reader gets new posts without any work on the server for each request."
+            :steps="feedSteps"
           />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Closed by default">
         <UChatTrace class="max-w-sm">
-          <UChatPlan text="Plan: migrate to Base UI" :steps="stepsAt(4)" :default-open="false" />
+          <UChatPlan text="Plan: move the blog to the CMS" :steps="stepsAt(4)" :default-open="false" />
         </UChatTrace>
       </ExampleBlock>
 
       <ExampleBlock title="Custom icons and leading chevron">
         <UChatTrace class="max-w-sm">
           <UChatPlan
-            text="Release checklist"
+            text="Plan: move the blog to the CMS"
             icon="i-lucide-list-checks"
             done-icon="i-lucide-check"
             running-icon="i-lucide-play"
@@ -130,11 +138,11 @@ const darkModeSteps: ChatPlanStep[] = [
 
       <ExampleBlock title="Inside a turn">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine text="Read components/ui/dialog.tsx" icon="i-lucide-file-text" />
-          <UChatPlan text="Plan: migrate to Base UI" :steps="stepsAt(1)" streaming />
-          <UChatTraceLine text="Ran pnpm add @base-ui/react" icon="i-lucide-terminal" suffix="3s">Done in 3.1s using pnpm v11.1.1</UChatTraceLine>
+          <UChatTraceLine text="Read content/blog/first-post.md" icon="i-lucide-file-text" />
+          <UChatPlan text="Plan: move the blog to the CMS" :steps="stepsAt(1)" streaming />
+          <UChatTraceLine text="Ran pnpm run import:posts" icon="i-lucide-terminal" />
         </UChatTrace>
       </ExampleBlock>
-    </ThemePanels>
+    </div>
   </div>
 </template>

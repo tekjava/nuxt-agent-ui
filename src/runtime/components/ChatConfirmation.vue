@@ -9,11 +9,15 @@ type ChatConfirmation = ComponentConfig<typeof theme, AppConfig, 'chatConfirmati
 
 export interface ChatConfirmationProps extends Pick<ChatTraceLineProps, 'suffix' | 'icon' | 'loading' | 'loadingIcon' | 'error' | 'errorIcon' | 'streaming' | 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer'> {
   /**
-   * The text of the request. Write the state into it: "Run rm -rf dist?", then "Ran rm -rf dist" or "Denied rm -rf dist".
+   * The visual style. Without it the request is a `card` while it waits, as in the approval flow of `ChatTool`, and takes the style of its list once it is answered.
+   */
+  variant?: ChatTraceLineProps['variant']
+  /**
+   * The text of the request. Write the state into it: "Run dropdb staging_copy?", then "Ran dropdb staging_copy" or "Denied dropdb staging_copy".
    */
   text?: string
   /**
-   * The text displayed next to the buttons while the request waits for an answer.
+   * The text displayed in the body, above the buttons, while the request waits for an answer.
    */
   description?: string
   /**
@@ -60,6 +64,7 @@ import { useEmitAsProps } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
+import { lineUi } from '../utils/lineUi'
 import UButton from '@nuxt/ui/components/Button.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -86,9 +91,7 @@ const appConfig = useAppConfig() as ChatConfirmation['AppConfig']
 const isWaiting = computed(() => props.approved === undefined && !props.loading && !props.error)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatConfirmation || {}) })({
-  waiting: isWaiting.value
-}))
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatConfirmation || {}) })())
 
 // The `actions` slot gets these too, so they hold the same rule as the buttons: one answer, and none while disabled
 function respond(approved: boolean) {
@@ -167,27 +170,28 @@ watch(isWaiting, async (waiting) => {
       :default-open="props.defaultOpen"
       :disabled="props.disabled"
       :unmount-on-hide="props.unmountOnHide"
+      :variant="props.variant ?? (isWaiting ? 'card' : undefined)"
       :chevron="props.chevron"
       :chevron-icon="props.chevronIcon"
       :shimmer="props.shimmer"
       :actions="resolvedActions"
-      :ui="{ actions: ui.actions({ class: props.ui?.actions }) }"
+      :ui="{ root: ui.line({ class: props.ui?.line }), ...lineUi(ui, props.ui) }"
       @update:open="listeners['onUpdate:open']"
     >
-      <template v-if="!!slots.default" #default="{ open: isOpen }">
+      <template v-if="!!slots.default || (isWaiting && hasDescription())" #default="{ open: isOpen }">
         <slot :open="isOpen" />
+        <p v-if="isWaiting && hasDescription()" :id="descriptionId" data-slot="description" :class="ui.description({ class: props.ui?.description })">
+          <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
+          <slot name="description">{{ props.description }}</slot>
+        </p>
       </template>
 
       <template v-if="isWaiting" #actions>
-        <p v-if="hasDescription()" :id="descriptionId" data-slot="description" :class="ui.description({ class: props.ui?.description })">
-          <slot name="description">
-            {{ props.description }}
+        <div data-slot="buttons" :class="ui.buttons({ class: props.ui?.buttons })">
+          <slot name="actions" :approve="approve" :deny="deny">
+            <UButton v-for="(action, index) in resolvedActions" :key="index" size="xs" v-bind="action" :class="ui.button({ class: [props.ui?.button, action.class] })" />
           </slot>
-        </p>
-
-        <slot name="actions" :approve="approve" :deny="deny">
-          <UButton v-for="(action, index) in resolvedActions" :key="index" size="xs" v-bind="action" />
-        </slot>
+        </div>
       </template>
     </UChatTraceLine>
   </div>

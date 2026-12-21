@@ -2,7 +2,7 @@
   <UPageGrid>
     <UPageCard
       title="ChatTrace"
-      description="The building block for reasoning, tool calls, sources and more."
+      description="A line for one thing the agent did, and the list that holds such lines."
       icon="i-lucide-list-tree"
       to="/chat-trace"
     />

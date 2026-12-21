@@ -8,10 +8,8 @@ export default defineConfig({
     vue(),
     ui(withAgentUi({
       ui: {
-        chatTraceLine: {
-          slots: {
-            suffix: 'font-mono text-xs'
-          }
+        colors: {
+          neutral: 'neutral'
         }
       }
     })),

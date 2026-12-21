@@ -1,3 +1,10 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 @import "nuxt-agent-ui";
+
+/* Nuxt UI sets this on `html` in its v4 branch. 4.13.3 sets it on `body`, which leaves the page scrollbar light in dark mode */
+@layer base {
+  html {
+    @apply scheme-light dark:scheme-dark;
+  }
+}

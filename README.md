@@ -3,7 +3,7 @@
 Agent interface components for [Nuxt UI](https://ui.nuxt.com): traces, plans and the other steps an agent takes inside a chat turn. Each component is built and themed like a native Nuxt UI component, so it follows your `app.config.ts` and your color mode.
 
 > [!WARNING]
-> This is an unofficial community project. It is not affiliated with, endorsed by or maintained by Nuxt, NuxtLabs or shadcn.
+> This is an unofficial community project. It is not affiliated with, endorsed by or maintained by Nuxt or NuxtLabs.
 
 - [Online playground](https://stackblitz.com/github/tekjava/nuxt-agent-ui?file=playground%2Fapp%2Fpages%2Fchat-plan.vue)
 
@@ -202,12 +202,12 @@ Both setups were tested from a packed tarball in a fresh `pnpm create vite --tem
 ```vue
 <template>
   <UChatTrace>
-    <UChatTraceLine text="Searched for useChat" icon="i-lucide-search" suffix="8 results" />
-    <UChatTraceLine text="Ran pnpm --version" icon="i-lucide-terminal">11.1.1</UChatTraceLine>
-    <UChatTraceLine text="Running pnpm build" icon="i-lucide-terminal" loading streaming />
-    <UChatTraceLine text="Failed to run pnpm lint" error />
-    <UChatTraceLine text="Run pnpm test" icon="i-lucide-circle" pending />
-    <UChatTraceLine text="Read the pnpm docs" icon="i-lucide-globe" to="https://pnpm.io" target="_blank" />
+    <UChatTraceLine text="Searched for useAsyncData" icon="i-lucide-search" suffix="17 matches" />
+    <UChatTraceLine text="Ran pnpm outdated nuxt" icon="i-lucide-terminal">nuxt  4.1.3  4.2.0</UChatTraceLine>
+    <UChatTraceLine text="Running pnpm up nuxt" icon="i-lucide-terminal" loading streaming />
+    <UChatTraceLine text="Could not run pnpm typecheck" error />
+    <UChatTraceLine text="Run pnpm build" icon="i-lucide-circle" pending />
+    <UChatTraceLine text="Read the upgrade guide" icon="i-lucide-globe" to="https://nuxt.com/docs/getting-started/upgrade" target="_blank" />
   </UChatTrace>
 </template>
 ```
@@ -225,31 +225,31 @@ The expanded content keeps line breaks (`whitespace-pre-wrap`, as in `UChatTool`
 import type { ChatPlanStep } from 'nuxt-agent-ui'
 
 const steps: ChatPlanStep[] = [
-  { text: 'Install the package', status: 'done' },
-  { text: 'Replace the imports', status: 'running' },
-  { text: 'Run the type checker', status: 'pending' }
+  { text: 'Export the posts as JSON', status: 'done' },
+  { text: 'Create the content types', status: 'running' },
+  { text: 'Import the posts', status: 'pending' }
 ]
 </script>
 
 <template>
   <UChatTrace>
-    <UChatPlan text="Plan: migrate the dialog" :steps="steps" streaming />
+    <UChatPlan text="Move the blog to the CMS" :steps="steps" streaming />
   </UChatTrace>
 </template>
 ```
 
 ### Queue
 
-`UChatQueue` is the agent's todo list in two sections, To do and Completed. Each todo is `pending`, `running` or `done`, and moves to Completed when it is done. A section with no todos is not rendered. To do starts open and Completed starts closed, also when Completed only appears later, with the first todo that is done. The open sections are an array of `'todo'` and `'completed'`, as on `UAccordion` with `type="multiple"`: set the first state with `default-value` (default `['todo']`), or control it with `v-model`. A todo with a `description` expands to show it.
+`UChatQueue` is the agent's todo list in two sections, To do and Completed. Each todo is `pending`, `running` or `done`, and moves to Completed when it is done. A section with no todos is not rendered. To do starts open and Completed starts closed. The open sections are an array of `'todo'` and `'completed'`, as on `UAccordion` with `type="multiple"`: set the first state with `default-value` (default `['todo']`), or control it with `v-model`. A todo with a `description` expands to show it.
 
 ```vue
 <script setup lang="ts">
 import type { ChatQueueItem } from 'nuxt-agent-ui'
 
 const items: ChatQueueItem[] = [
-  { text: 'Add a dark variant to the theme tokens', status: 'done' },
-  { text: 'Read the theme from a cookie', status: 'running' },
-  { text: 'Check contrast on the charts', status: 'pending', description: 'Six charts use the old palette.' }
+  { text: 'Add an Export button to the reports page', status: 'done' },
+  { text: 'Write the rows as CSV on the server', status: 'running' },
+  { text: 'Escape commas and quotes in the cells', status: 'pending', description: 'Customer names and notes can hold both.' }
 ]
 </script>
 
@@ -277,22 +277,22 @@ const todos = message.parts
 import type { ChatTaskStep } from 'nuxt-agent-ui'
 
 const steps: ChatTaskStep[] = [
-  { text: 'Searched for generateMetadata' },
-  { text: 'Read app/layout.tsx', icon: 'i-lucide-file-text' },
-  { text: 'Reading app/page.tsx', status: 'running' }
+  { text: 'Listed app/pages' },
+  { text: 'Read nuxt.config.ts', icon: 'i-lucide-file-text' },
+  { text: 'Creating server/routes/sitemap.xml.ts', status: 'running' }
 ]
 </script>
 
 <template>
   <UChatTrace>
-    <UChatTask text="Finding the project files" :steps="steps" streaming />
+    <UChatTask text="Adding a sitemap" :steps="steps" streaming />
   </UChatTrace>
 </template>
 ```
 
-The task takes its state from its steps. While a step is `running` it shows the loading icon and shimmers. When a step is `error` it shows the error icon and color. Otherwise it is done. A step is `done` unless it says otherwise, and can carry an `icon`, a `suffix` and a `to` link. Pass `streaming` to a task for as long as the agent works on that task, from before its first step until after its last, and not to the tasks it has finished: once it is false, a step still marked `running` is shown as failed, because a task has no pending state to fall back to.
+The task takes its state from its steps. While a step is `running` it shows the loading icon and shimmers. When a step is `error` it shows the error icon and color. Otherwise it is done. A step is `done` unless it says otherwise, and can carry an `icon`, a `suffix` and a `to` link. Every step has an icon, so their text is in one column: its own when it is done, or else the task's, the loading icon while it runs and the error icon when it failed. Pass `streaming` to a task for as long as the agent works on that task, from before its first step until after its last, and not to the tasks it has finished: once it is false, a step still marked `running` is shown as failed, because a task has no pending state to fall back to.
 
-Write `text` in the present tense while the task runs and in the past tense once it is done: "Finding the project files", then "Found the project files".
+Write `text` in the present tense while the task runs and in the past tense once it is done: "Adding a sitemap", then "Added a sitemap".
 
 A task opens when `streaming` starts and closes half a second after it ends, so a pause between two steps does not close it. A task that fails opens, if it was closed, and stays open. Once the reader opens or closes a task, it stays as they left it and no longer opens or closes by itself. These are the `auto-open` (default `true`) and `auto-close-delay` (default `500`, `0` to keep it open) props, with the same meaning as on Nuxt UI's `UChatReasoning`, apart from the two rules above. `default-open`, `open` and `update:open` work as on a trace line.
 
@@ -306,7 +306,7 @@ With the AI SDK, stream each task as a data part with its own `id`, for example 
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const output = ref('> acme-chat@0.1.0 test\n> vitest run')
+const output = ref('> field-notes@1.4.0 test\n> vitest run')
 const running = ref(true)
 const exitCode = ref<number>()
 
@@ -333,7 +333,7 @@ The text is built from `command` and the state:
 
 The last two also turn the line to the error color. The terminal icon stays in every state. `{command}` and `{code}` are replaced in the label props, and `text` replaces the built text altogether.
 
-The output is plain text in a block. Lines are not wrapped: a long line scrolls sideways inside the block, and the block scrolls down once it is taller than `max-h-64`. While the command runs the block follows the newest line of `output`, unless the reader has scrolled up. The block is `ui.output` and the scrolling text inside it is `ui.outputBody`, where a different `max-h-*` goes. The block can take keyboard focus only when it scrolls, and is then named by the `output-label` prop, "Output of {command}" with the command filled in. When a chat runs the same command more than once, pass each line its own `output-label`, for example `output-label="Output of {command}, run 2"`, so that every output region has a different name. ANSI colors are not interpreted. Use the default slot to render the output yourself: it sits inside the same block, so bind multi-line text instead of typing it in the template, where Vue collapses line breaks. The line does not expand until there is output.
+The output is plain text in a block. Long lines wrap, line breaks are kept, and the block scrolls once it is taller than 200px, the height limit of the card body of `UChatTool`. Inside a line with `variant="card"` the block has no height limit of its own, so the card body is the only scroll area. While the command runs the block follows the newest line of `output`, unless the reader has scrolled up. The block is `ui.output` and the scrolling text inside it is `ui.outputBody`, where a different `max-h-*` goes. The block can take keyboard focus only when it scrolls, and is then named by the `output-label` prop, "Output of {command}" with the command filled in. When a chat runs the same command more than once, pass each line its own `output-label`, for example `output-label="Output of {command}, run 2"`, so that every output region has a different name. ANSI colors are not interpreted. Use the default slot to render the output yourself: it sits inside the same block, so bind multi-line text instead of typing it in the template, where Vue collapses line breaks. The line does not expand until there is output.
 
 A terminal opens when the first output arrives while the command runs, and closes half a second after the command ends. Once the reader opens or closes it, it stays as they left it. A command that fails, with `error` or an exit code other than `0`, opens and stays open, even if it never printed anything while it ran. Use `auto-open`, `auto-close-delay` (`0` keeps it open), `default-open` and `open` as on `UChatTask`.
 
@@ -348,21 +348,21 @@ With the AI SDK, the command is a tool call and its result only arrives when the
 import type { ChatTraceItem } from 'nuxt-agent-ui'
 
 const items: ChatTraceItem[] = [
-  { text: 'Searched for cacheKey', icon: 'i-lucide-search', suffix: '3 results' },
-  { text: 'Read scripts/optimize-images.ts', icon: 'i-lucide-file-text' }
+  { text: 'Searched for sendDigest', icon: 'i-lucide-search', suffix: '2 matches' },
+  { text: 'Read server/tasks/digest.ts', icon: 'i-lucide-file-text' }
 ]
 </script>
 
 <template>
   <UChatTrace>
     <UChatSubagent
-      text="Ran the research agent"
-      suffix="48s"
-      model="anthropic/claude-sonnet-4.5"
-      :tools="['runCommand']"
-      prompt="Find out why image optimization reruns on every deploy."
+      text="Ran the log reader"
+      suffix="36s"
+      model="anthropic/claude-haiku-5-5"
+      :tools="['shell']"
+      prompt="Find out why the nightly digest reaches some people twice."
       :items="items"
-      result="The cache is keyed on the commit SHA."
+      result="One email goes out for each subscription."
     />
   </UChatTrace>
 </template>
@@ -370,7 +370,7 @@ const items: ChatTraceItem[] = [
 
 Every part is optional and they render in this order: `model` and `tools` as badges, `prompt`, the tool calls, `result`. The tool calls are `items`, the same items `UChatTrace` takes. Command rows go in the default slot as `UChatTerminal`, so their output gets the terminal block; `items` are for other tool calls, such as a search, a read or a fetch. The default slot is only that part of the body, not all of it, and receives `{ open }`. The `prompt`, `content` (the detail of an item) and `result` slots replace the matching text. To style the element around all four parts, use `ui.wrapper`.
 
-The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins the loading icon, `streaming` shimmers the text and `error` shows the error icon and color. While the subagent runs, set both `loading` and `streaming`. When it is done the icon is a check, or your `icon`. Write the state in `text` too: "Running", "Ran" or "Failed to run the research agent".
+The state props are those of `UChatTool` and `UChatTraceLine`: `loading` spins the loading icon, `streaming` shimmers the text and `error` shows the error icon and color. While the subagent runs, set both `loading` and `streaming`. When it is done the icon is a check, or your `icon`. Write the state in `text` too: "Running the log reader", "Ran the log reader" or "The log reader stopped".
 
 A subagent starts open and stays open, so its result remains visible. Pass `:default-open="false"` to start closed. The line does not expand until there is something to show.
 
@@ -378,7 +378,7 @@ With the AI SDK, a subagent is a tool whose `execute` is an async generator that
 
 ### Confirmation
 
-`UChatConfirmation` asks for a yes or no before a tool runs. While it waits it is a bordered prompt with an Approve and a Deny button. Once answered it is a plain trace line in the same place. The border is an outline drawn 8px outside the line, which takes no space, so the text does not move with the answer and stays aligned with the other lines of a trace; leave 8px of room around the trace if its parent clips overflow.
+`UChatConfirmation` asks for a yes or no before a tool runs. While it waits it is a card, the `card` variant of the line with the classes of `UChatTool`'s: the title, a body with the detail and the `description`, then a row with the Approve and Deny buttons. Once answered it is a plain trace line in the same place. Pass `variant` to choose the style yourself in both states.
 
 ```vue
 <script setup lang="ts">
@@ -390,13 +390,13 @@ const approved = ref<boolean>()
 <template>
   <UChatTrace>
     <UChatConfirmation
-      :text="approved === undefined ? 'Run rm -rf dist?' : approved ? 'Ran rm -rf dist' : 'Denied rm -rf dist'"
-      description="The command runs in this project."
+      :text="approved === undefined ? 'Run dropdb staging_copy?' : approved ? 'Ran dropdb staging_copy' : 'Denied dropdb staging_copy'"
+      description="This deletes the database and its data."
       icon="i-lucide-terminal"
       :approved="approved"
       @respond="approved = $event"
     >
-      <span>$ rm -rf dist</span>
+      <pre>$ dropdb staging_copy</pre>
     </UChatConfirmation>
   </UChatTrace>
 </template>
@@ -404,16 +404,16 @@ const approved = ref<boolean>()
 
 | State | Props | What shows |
 | --- | --- | --- |
-| Waiting | `approved` not set, no `loading`, no `error` | The border, `description` and the two buttons |
+| Waiting | `approved` not set, no `loading`, no `error` | The card, `description` and the two buttons |
 | Answered | `approved` is `true` | A plain line. Add `streaming` while the tool runs |
 | Denied | `approved` is `false` | A plain line, not in the error color |
 | Failed | `error` | The error icon and color, no buttons |
 
 The buttons emit `respond` with `true` or `false`. They are removed, not disabled, as soon as `approved` is set, so an answer cannot be changed. `loading` is for a request that is not ready or that the server decides by itself: the spinner, and no buttons. Write the state in `text`, as for `UChatTask`: the component does not change it.
 
-The default slot is the detail of the call, such as the command. The line opens to show it while it waits and closes again with the answer, unless the reader opened or closed it themselves. `description` sits next to the buttons and has a slot of the same name. `approve-label` and `deny-label` rename the buttons. `actions` replaces them with your own list of `UButton` props, and the `actions` slot replaces them with your own markup and receives `{ approve, deny }`. `disabled` disables the buttons and the line.
+The default slot is the detail of the call, such as the command. The line opens to show it while it waits and closes again with the answer, unless the reader opened or closed it themselves. `description` is in the body of the card, under the detail when there is one, and has a slot of the same name. A request with a `description` alone opens on it. `approve-label` and `deny-label` rename the buttons. `actions` replaces them with your own list of `UButton` props, and the `actions` slot replaces them with your own markup and receives `{ approve, deny }`. `disabled` disables the buttons and the line.
 
-The component has no live region of its own, as no Nuxt UI chat component has. Inside `UChatMessages`, which is a `role="log"`, the change of the line's `text` is what a screen reader hears when the answer arrives, for example "Denied rm -rf dist", which is why the text has to say what happened. Outside `UChatMessages`, put the chat in a live region of your own. If one of the buttons had the keyboard focus, the focus moves to the line.
+The component has no live region of its own, as no Nuxt UI chat component has. Inside `UChatMessages`, which is a `role="log"`, the change of the line's `text` is what a screen reader hears when the answer arrives, for example "Denied dropdb staging_copy", which is why the text has to say what happened. Outside `UChatMessages`, put the chat in a live region of your own. If one of the buttons had the keyboard focus, the focus moves to the line.
 
 With the AI SDK, ask for approval on the server with `toolApproval`, and answer from the `respond` event with `addToolApprovalResponse`. The id is the approval's, not the tool call's. `sendAutomaticallyWhen` continues the chat once the reader has answered.
 
@@ -491,7 +491,7 @@ Only `approval-requested` without `isAutomatic` shows the buttons. A call that i
 
 ### Questionnaire
 
-`UChatQuestionnaire` asks one or more questions with fixed options. The reader answers once, and the form then locks with the chosen options still marked.
+`UChatQuestionnaire` asks one or more questions with fixed options. Each option is a box with its radio or checkbox: the `card` variant of `URadioGroup` and `UCheckboxGroup`. The reader answers once, and the form then locks with the chosen options still marked.
 
 ```vue
 <script setup lang="ts">
@@ -499,16 +499,16 @@ import { ref } from 'vue'
 import type { ChatQuestionnaireAnswers, ChatQuestionnaireQuestion } from 'nuxt-agent-ui'
 
 const questions: ChatQuestionnaireQuestion[] = [{
-  name: 'approach',
-  text: 'How should I approach this refactor?',
-  options: ['Make the smallest safe change', 'Refactor one module at a time'],
+  name: 'version',
+  text: 'Which version number does this release get?',
+  options: ['A patch, 1.4.1', 'A minor, 1.5.0'],
   other: true
 }, {
-  name: 'context',
-  text: 'What should I read first?',
-  description: 'Select all that apply.',
+  name: 'sections',
+  text: 'Which sections go in the notes?',
+  description: 'Pick any number of them.',
   multiple: true,
-  options: [{ label: 'Source files', value: 'source' }, { label: 'Tests', value: 'tests' }]
+  options: [{ label: 'Fixes', value: 'fixes' }, { label: 'Upgrade steps', value: 'upgrade' }]
 }]
 
 const answers = ref<ChatQuestionnaireAnswers>({})
@@ -526,9 +526,15 @@ A question is `{ name, text, description?, options, multiple?, other?, required?
 | --- | --- | --- |
 | Default | `URadioGroup` | The option's `value`, or the string itself |
 | `multiple: true` | `UCheckboxGroup` | An array, in the order of the options |
-| `other: true` | A last option, "Other", with a `UInput` under the group | The typed text, in place of an option, or last in the array |
+| `other: true` | A `UInput` under the options, always shown | The typed text, in place of an option, or last in the array |
 
-The answers are one object keyed by question `name`, bound with `v-model` and passed to the `submit` event. Typing in the input chooses the Other option. An empty text is not an answer. Submit is disabled until every question has an answer, except those with `required: false`. A question left without an answer is absent from the answers, so a form whose questions are all optional can be submitted with nothing chosen, and `submit` then carries `{}`. `dismissible` adds a Skip button, which emits `dismiss`.
+The answers are one object keyed by question `name`, bound with `v-model` and passed to the `submit` event. There is no "Other" option: typing in the input is the answer. For a single choice, typing clears the chosen option and choosing an option clears the text. For a multiple choice the text is added to the chosen options. An empty text is not an answer. Submit stays enabled. With a required answer missing, a click on it sends nothing: it goes to the first question that lacks an answer, shows `required-label`, "Choose an answer to continue.", and puts the focus on that question's first option. While the message shows, the borders of that question's options and of its text input are in the error color. Every question is required except those with `required: false`.
+
+Several questions show one at a time, under a counter, "Question 1 of 3" (`progress-label`, with `{current}` and `{total}`). Previous shows after the first question, Next before the last, and Submit on the last. Next stays enabled too: on a required question with no answer it stays there and shows the same message. Moving puts the focus on the new question. Enter in the text input moves on, and submits on the last question. The question that shows is a question `name`: bind it with `v-model:item`, or set `default-item` to start elsewhere than on the first. Questions that are not shown stay in the page, hidden and inert. Once the form is locked every question shows, as a record of the answers.
+
+`shortcuts="letters"` or `shortcuts="numbers"` gives each enabled option of the question that shows a key, A to Z or 1 to 9, shown in a small badge at the end of the option. The key chooses the option, or toggles it in a multiple choice, and does not move on. Keys work while the focus is inside the questionnaire, not while the reader types in the text input, and not with Ctrl, Alt or the command key held. Each option names its key with `aria-keyshortcuts`. There are no keys once the form is locked or disabled, and none in the `buttons` variant.
+
+A question left without an answer is absent from the answers, so a form whose questions are all optional can be submitted with nothing chosen, and `submit` then carries `{}`. `dismissible` adds a Skip button, which emits `dismiss`.
 
 | State | Prop | What shows |
 | --- | --- | --- |
@@ -536,19 +542,19 @@ The answers are one object keyed by question `name`, bound with `v-model` and pa
 | Answered | `answered` | Locked controls, the chosen options marked and the others dimmed. `answered-label` is hidden text for screen readers |
 | Skipped | `dismissed` | Locked controls with nothing marked, whatever was chosen before, and "Skipped" |
 | Failed | `error` | Locked controls, and "The answer could not be sent" in the error color |
-| Streaming in | `loading` | The questions received so far, locked |
+| Streaming in | `loading` | The questions received so far, one at a time as when waiting, with the controls and the buttons disabled |
 
-In every state but waiting the controls are disabled and the buttons are removed, so an answer cannot be changed. A locked answer that is none of the options is shown as the typed answer, which is how an old message gets its Other text back from the stored answers alone. `disabled` disables everything without changing the state. Every text is a prop: `submit-label`, `dismiss-label`, `other-label`, `other-placeholder`, `answered-label`, `dismissed-label`, `error-label`. `color` and `size` go to the controls and the buttons. The `description` slot replaces a question's description, and the `actions` slot replaces the buttons and receives `{ submit, dismiss, valid }`.
+In every state but waiting the controls are disabled, and the buttons are removed, or disabled while the questions stream in, so an answer cannot be changed. A locked answer that is none of the options is shown as the typed answer, which is how an old message gets its typed text back from the stored answers alone. `disabled` disables everything without changing the state. Every text is a prop: `submit-label`, `previous-label`, `next-label`, `progress-label`, `required-label`, `dismiss-label`, `other-placeholder`, `other-label` (the name of the text input for screen readers), `answered-label`, `dismissed-label`, `error-label`. `color` and `size` go to the controls and the buttons. The `description` slot replaces a question's description, and the `actions` slot replaces the buttons and receives `{ submit, dismiss, valid }`.
 
 #### Answer on click
 
-`variant="buttons"` renders the options of one single choice question as buttons, and a click is the answer: `submit` is emitted at once, with no Submit button. After the answer the buttons are disabled and the chosen one stays filled. It applies to exactly one question with no `multiple` and no `other`. Anything else falls back to the form, so the variant can stay set whatever the model asks.
+`variant="buttons"` renders the options of one single choice question as buttons, and a click is the answer: `submit` is emitted at once, with no Submit button. They are neutral outline buttons of Nuxt UI, and a long label wraps. After the answer they are disabled and the chosen one is a solid button in `color`. It applies to exactly one question with no `multiple` and no `other`. Anything else falls back to the form, so the variant can stay set whatever the model asks.
 
 ```vue
 <template>
   <UChatQuestionnaire
     variant="buttons"
-    :questions="[{ name: 'timing', text: 'When should the work begin?', options: ['Start now', 'Next cycle'] }]"
+    :questions="[{ name: 'day', text: 'When does it ship?', options: ['Today', 'On Monday'] }]"
     :answered="answered"
     @submit="answered = true"
   />
@@ -684,8 +690,8 @@ When the last step of a message holds both a question and an approval, the chat 
 import type { ChatSource } from 'nuxt-agent-ui'
 
 const sources: ChatSource[] = [
-  { url: 'https://docs.astro.build/en/install-and-setup/', title: 'Install Astro' },
-  { url: 'https://pnpm.io/cli/create' }
+  { url: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt', title: 'Installation' },
+  { url: 'https://nuxt.com/docs/getting-started/styling' }
 ]
 </script>
 
@@ -704,7 +710,7 @@ A source is `{ url, title, suffix, icon }`, all optional. The component does the
 - Only `http:` and `https:` addresses become links, and relative ones that start with `/`, `./`, `../`, `?` or `#`. Other text, such as `docs.example.com/install` with no scheme, is shown as it is, not linked. The list comes from the model and its tools, so anything else, such as a `javascript:` address, is shown as text.
 - With no sources it renders nothing.
 
-The title is the `label` prop, `'Used {count} source | Used {count} sources'`: the first form is used for one source and the second otherwise. `text` replaces it. Links open in a new tab (`target`, default `_blank`) and say so to screen readers through `external-label`. The line starts closed; `default-open`, `open` and `update:open` work as on a trace line.
+The title is the `label` prop, `'Used {count} source | Used {count} sources'`: the first form is used for one source and the second otherwise. `text` replaces it. A source with a `title` has the host of its address as the suffix of its line, dimmed, with a leading `www.` dropped. A `suffix` of your own replaces the host. Links open in a new tab (`target`, default `_blank`) and say so to screen readers through `external-label`. The line starts closed; `default-open`, `open` and `update:open` work as on a trace line.
 
 With the AI SDK, the names are those of a `source-url` part, so the parts bind as they are. The server only sends sources when asked to: pass `sendSources: true` to `toUIMessageStream`. Render the component once per message, after the text:
 
@@ -753,9 +759,9 @@ The `#part` slot runs once per part, so the example renders the list at the last
 import type { ChatChainOfThoughtStep } from 'nuxt-agent-ui'
 
 const steps: ChatChainOfThoughtStep[] = [
-  { text: 'Read the build log for dpl_8Kx2', content: 'install    41s\ncompile    38s\nimages   3m 52s' },
-  { text: 'Searched the web for next.js image cache key', suffix: '2 results' },
-  { text: 'Searching the code for cacheKey', status: 'running' }
+  { text: 'Read the slow query log', content: 'GET /api/search   1840ms\n  read the term      2ms\n  select notes    1831ms' },
+  { text: 'Searched the web for postgres index on lower', suffix: '2 pages' },
+  { text: 'Searching the code for ilike', status: 'running' }
 ]
 </script>
 
@@ -782,7 +788,7 @@ With no steps it renders nothing, also while `streaming`: the chain appears with
 
 It differs from `UChatTask` in one rule: a chain goes on past a failed step. While `streaming` is true it reads as running whatever its steps say, and only once it is false does a failed step turn the line to the error color. As in a task, a step still `running` when `streaming` ends is shown as failed.
 
-It opens when `streaming` starts and closes half a second after it ends, unless a step failed, in which case it stays open. `auto-open`, `auto-close-delay`, `default-open`, `open` and `update:open` work as on `UChatTask`. Steps keep their own open state while the chain is closed.
+It opens when `streaming` starts and closes half a second after it ends, unless a step failed, in which case it stays open. `auto-open`, `auto-close-delay`, `default-open`, `open` and `update:open` work as on `UChatTask`. Steps keep their own open state while the chain is closed. The body of a step is at most 200px high and scrolls past that, with the scroll shadow of `UChatReasoning`. The theme key is `stepBody`.
 
 With the AI SDK, each tool part of a message is a step, and the chain runs from the first tool part until the reply text starts. A tool that waits for the reader's approval is a step that is not running, so it is not shown as failed when the chat stops to wait:
 
@@ -817,11 +823,11 @@ function isThinking(message: UIMessage, isLast: boolean, status: string) {
 
 ```vue
 <script setup lang="ts">
-const stack = `TypeError: Cannot read properties of undefined (reading 'email')
-    at seedUsers (prisma/seed.ts:27:34)
-    at main (prisma/seed.ts:51:9)
-    at Module._compile (node:internal/modules/cjs/loader:1554:14)
-    at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)`
+const stack = `TypeError: Cannot read properties of null (reading 'toFixed')
+    at formatTotal (server/utils/invoice.ts:42:23)
+    at exportInvoices (scripts/export-invoices.ts:18:15)
+    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)`
 </script>
 
 <template>
@@ -833,9 +839,9 @@ const stack = `TypeError: Cannot read properties of undefined (reading 'email')
 
 Pass the stack as text and the component reads it: the lines before the first `at ...` line are the error, and each later line is a frame. A frame is internal when it belongs to a dependency or to the runtime: it mentions `node_modules`, `node:` or `ext:`, its path starts with `internal/`, or it has no file, as `at Array.map (<anonymous>)` and `at async Promise.all (index 0)`. A line it cannot read is kept as it is. The stack is text from a tool, so the reading is bounded: at most 1000 frames are read, and a line longer than 2000 characters is kept as text and cut there. When frames were left out, the list ends with a line that counts them, the `more-label` prop, `'and {count} more frame | and {count} more frames'`. For a stack in another format, pass `message` and `frames` yourself: a frame is `{ text, name, file, line, column, internal, to }`.
 
-- The title is `failed-label`, `'Failed: {error}'`, with the first line of the error. `text` replaces it. The title truncates, which is why the body repeats the error in full.
-- A frame of yours reads as its function, the `frame-label` prop, `'{name}'`, with where it is as the suffix, `frame-suffix-label`, `'{file}:{line}'`. The suffix does not truncate, so the line number stays readable on a narrow chat, and a long path is cut to its last parts, `.../api/checkout.post.ts:12`, with the whole path as the `title` of the suffix, to read on hover. A frame with no function is named by its file. It is plain text unless you give it a target: return one from `frame-to`, for example ``:frame-to="frame => `vscode://file/${root}/${frame.file}:${frame.line}`"``, or set `to` on a frame.
-- The folded line counts the internal frames (`internal-label`) and opens onto them in a block that scrolls sideways.
+- The title is `failed-label`, `'Threw {error}'`, with the first line of the error. `text` replaces it. The title truncates, which is why the body repeats the error in full.
+- A frame of yours reads as its function, the `frame-label` prop, `'{name}'`, with where it is as the suffix, `frame-suffix-label`, `'{file}:{line}'`, dimmed as every suffix is, so a frame reads "formatTotal server/utils/invoice.ts:42". A long path is cut to its last parts, `.../api/checkout.post.ts:12`, with the whole path as the `title` of the suffix, to read on hover. A frame with no function is named by its file. It is plain text unless you give it a target: return one from `frame-to`, for example ``:frame-to="frame => `vscode://file/${root}/${frame.file}:${frame.line}`"``, or set `to` on a frame.
+- The folded line counts the internal frames (`internal-label`) and opens onto them in a block that wraps long frames and scrolls down.
 - It starts open (`default-open` is `true`), because a truncated title rarely says enough. `open` and `update:open` work as on a trace line.
 
 With the AI SDK, a tool that throws ends in the state `output-error`, and `errorText` goes in `stack`:
@@ -904,24 +910,24 @@ export default defineEventHandler(async (event) => {
 import type { ChatTestSuite } from 'nuxt-agent-ui'
 
 const suites: ChatTestSuite[] = [{
-  name: 'cart.test.ts',
+  name: 'stock.spec.ts',
   tests: [
-    { name: 'adds an item', status: 'passed' },
-    { name: 'removes an item', status: 'passed' }
+    { name: 'counts the units on hand', status: 'passed' },
+    { name: 'reserves units for an order', status: 'passed' }
   ]
 }, {
-  name: 'payment.test.ts',
+  name: 'reorder.spec.ts',
   tests: [
-    { name: 'charges the saved card', status: 'passed' },
-    { name: 'retries a declined card', status: 'failed', error: 'Expected 2 charge attempts, received 1' },
-    { name: 'refunds a charge', status: 'skipped' }
+    { name: 'suggests an order below the minimum', status: 'passed' },
+    { name: 'leaves out an item that is on order', status: 'failed', error: 'expected [ \'bolt-m6\' ] to deeply equal []' },
+    { name: 'groups the orders by supplier', status: 'skipped' }
   ]
 }]
 </script>
 
 <template>
   <UChatTrace>
-    <UChatTestResults command="pnpm test checkout" :suites="suites" />
+    <UChatTestResults command="pnpm test inventory" :suites="suites" />
   </UChatTrace>
 </template>
 ```
@@ -930,8 +936,8 @@ A test is `{ name, status, error, suffix }` with `status` one of `passed`, `fail
 
 | State | Title | Prop |
 | --- | --- | --- |
-| `streaming` | Running pnpm test checkout | `running-label` |
-| `error`: the tests could not be run | Failed to run pnpm test checkout | `failed-label` |
+| `streaming` | Running pnpm test inventory | `running-label` |
+| `error`: the tests could not be run | Failed to run pnpm test inventory | `failed-label` |
 | otherwise | Ran 5 tests, 1 failed, 1 skipped | `ran-label` |
 
 The counts are built from `count-label`, `failed-count-label` and `skipped-count-label`, and the last two are left out when they are zero. Each suite reads `'{name}, {counts}'` with its own counts (`suite-label`). `text` replaces the title. The run and a suite turn to the error color when one of their tests failed, and keep their icon.
@@ -1019,11 +1025,11 @@ const messages = shallowRef<Message[]>([{
     type: 'data-plan',
     id: 'plan',
     data: {
-      text: 'Plan: migrate the dialog',
+      text: 'Move the blog to the CMS',
       steps: [
-        { text: 'Install the package', status: 'done' },
-        { text: 'Replace the imports', status: 'running' },
-        { text: 'Run the type checker', status: 'pending' }
+        { text: 'Export the posts as JSON', status: 'done' },
+        { text: 'Create the content types', status: 'running' },
+        { text: 'Import the posts', status: 'pending' }
       ]
     }
   }]
@@ -1069,9 +1075,33 @@ export default defineAppConfig({
 })
 ```
 
+For Tailwind CSS class completion inside the theme strings of `app.config.ts` and the `ui` prop in VS Code, add the settings from Nuxt UI's Installation page to `.vscode/settings.json`:
+
+```json
+{
+  "tailwindCSS.classAttributes": ["class", "ui"],
+  "tailwindCSS.classFunctions": ["defineAppConfig"],
+  "editor.quickSuggestions": { "strings": "on" }
+}
+```
+
+A component built on a line passes the line's keys on from its own `ui`, so one instance can be themed without changing every line in the app: `trigger`, `leading`, `leadingIcon`, `chevronIcon`, `label`, `suffix`, `trailingIcon`, `content`, `body` and `actions` reach the header line of `UChatPlan`, `UChatTask`, `UChatTerminal`, `UChatSubagent`, `UChatConfirmation`, `UChatSources`, `UChatChainOfThought`, `UChatStackTrace` and `UChatTestResults`. `UChatPlan` keeps `content` for its own block above the steps. The rows take an object of the same keys: `stepLine` (Plan, Task, Chain of Thought), `itemLine` (Sources, Subagent, Queue), `sectionLine` (Queue), `frameLine` (Stack Trace), `suiteLine` and `testLine` (Test Results). Each of these components also has the line's `actions` slot, except `UChatQueue`, which has no header line, and `UChatPlan` has a `step` slot for the detail of each step.
+
+```vue
+<UChatTask
+  text="Added a sitemap"
+  :steps="steps"
+  :ui="{ label: 'font-medium', stepLine: { suffix: 'font-mono' } }"
+>
+  <template #actions>
+    <UButton label="Open the sitemap" size="xs" color="neutral" variant="outline" />
+  </template>
+</UChatTask>
+```
+
 ### Limitations
 
-Of the Nuxt UI `ui.theme` options in `nuxt.config.ts`, only `transitions` is applied to these components so far. `prefix` (a Tailwind class prefix) and `unstyled` are not applied yet. `colors` and `defaultVariants` have no effect because the components have no `color` or `size` variants.
+Of the Nuxt UI `ui.theme` options in `nuxt.config.ts`, `transitions` is applied to these components. A color the app adds under `ui.theme.colors` needs nothing from this module: `UChatQuestionnaire` passes its `color` to Nuxt UI's own components. `prefix` (a Tailwind class prefix) and `unstyled` are not applied yet. `defaultVariants` has no effect because the components have no `color` or `size` default of their own.
 
 ## Options
 
@@ -1117,10 +1147,6 @@ just check    # lint, typecheck, tests, module build and Vue playground build
 Both playgrounds reload when you edit a file in `src/theme`, with no restart.
 
 See [docs/CONVENTIONS.md](docs/CONVENTIONS.md) for naming, props, slots and theme rules.
-
-## Credits
-
-The component patterns are ported from the AI Elements of [shadcn/ui](https://ui.shadcn.com), which is MIT licensed. The components are built on [Nuxt UI](https://ui.nuxt.com).
 
 ## License
 

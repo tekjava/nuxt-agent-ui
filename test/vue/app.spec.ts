@@ -8,11 +8,11 @@ describe('plain Vue app', () => {
     const wrapper = await mountSuspended(App)
 
     expect(wrapper.findAll('[data-slot="label"]').map(label => label.text())).toEqual([
-      'Searched for useChat',
-      'Plan: migrate the dialog',
+      'Searched for useChat8 results',
+      'Move the blog to the CMS1 of 3 done',
       'Install the package',
       'Replace the imports',
-      'Run the type checker'
+      'Redirect the old addresses'
     ])
     expect(wrapper.find('[data-slot="suffix"]').text()).toBe('8 results')
     expect(iconName(wrapper, '[data-slot="step"] [data-slot="leadingIcon"]')).toBe('i-lucide-circle-check')

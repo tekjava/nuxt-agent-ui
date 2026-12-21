@@ -19,7 +19,7 @@ export interface ChatPlanStep {
   status: 'done' | 'running' | 'pending' | 'error'
 }
 
-export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer' | 'errorIcon'> {
+export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'shimmer' | 'errorIcon'> {
   /**
    * The text of the plan.
    */
@@ -97,7 +97,12 @@ export interface ChatPlanProps extends Pick<ChatTraceLineProps, 'open' | 'disabl
    */
   errorLabel?: string
   class?: any
-  ui?: ChatPlan['slots']
+  ui?: ChatPlan['slots'] & {
+    /**
+     * The `ui` of the line of each step.
+     */
+    stepLine?: ChatTraceLineProps['ui']
+  }
 }
 
 export interface ChatPlanEmits extends ChatTraceLineEmits {}
@@ -107,6 +112,14 @@ export interface ChatPlanSlots {
    * The content displayed above the steps.
    */
   content?(props?: {}): VNode[]
+  /**
+   * The detail of each step. With this slot every step opens onto it.
+   */
+  step?(props: { step: ChatPlanStep, index: number }): VNode[]
+  /**
+   * Buttons displayed under the plan, as the `actions` slot of `UChatTraceLine`.
+   */
+  actions?(props?: {}): VNode[]
 }
 </script>
 
@@ -117,6 +130,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { fillLabel } from '../utils/label'
+import { lineUi } from '../utils/lineUi'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
 
@@ -180,11 +194,13 @@ const lines = computed(() => (props.steps ?? []).map((step): ChatTraceLineProps 
     :default-open="props.defaultOpen"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
     v-bind="listeners"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui, ['content'])"
   >
     <template v-if="hasBody()" #default>
       <div v-if="hasContent()" data-slot="content" :class="ui.content({ class: props.ui?.content })">
@@ -197,11 +213,21 @@ const lines = computed(() => (props.steps ?? []).map((step): ChatTraceLineProps 
           v-for="(line, index) in lines"
           :key="index"
           v-bind="line"
+          :disabled="props.disabled"
           :shimmer="props.shimmer"
           data-slot="step"
           :class="ui.step({ class: props.ui?.step })"
-        />
+          :ui="props.ui?.stepLine"
+        >
+          <template v-if="slots.step" #default>
+            <slot name="step" :step="props.steps![index]!" :index="index" />
+          </template>
+        </UChatTraceLine>
       </UChatTrace>
+    </template>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
     </template>
   </UChatTraceLine>
 </template>

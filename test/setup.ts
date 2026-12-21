@@ -1,6 +1,7 @@
 import * as matchers from 'vitest-axe/matchers'
 import type { AxeMatchers } from 'vitest-axe/matchers'
-import { expect } from 'vitest'
+import { afterEach, expect } from 'vitest'
+import { enableAutoUnmount } from '@vue/test-utils'
 import { configureAxe } from 'vitest-axe'
 
 declare module 'vitest' {
@@ -19,3 +20,7 @@ configureAxe({
 })
 
 expect.extend(matchers)
+
+// A wrapper left mounted keeps its timers: the close of `useAutoOpen` then fired after the last test of a file,
+// and rendered into an environment that was already torn down
+enableAutoUnmount(afterEach)

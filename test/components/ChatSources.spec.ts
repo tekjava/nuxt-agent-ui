@@ -3,12 +3,13 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatSources from '../../src/runtime/components/ChatSources.vue'
 import type { ChatSource } from '../../src/runtime/components/ChatSources.vue'
-import { iconName, renderEach } from '../component-render'
+import { iconName, renderEach, labelText } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatSources', () => {
   const sources: ChatSource[] = [
-    { url: 'https://docs.astro.build/en/install-and-setup/', title: 'Install Astro' },
-    { url: 'https://www.npmjs.com/package/create-astro', title: 'create-astro' },
+    { url: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt', title: 'Installation' },
+    { url: 'https://www.npmjs.com/package/@nuxt/ui', title: '@nuxt/ui' },
     { url: 'https://pnpm.io/cli/create' }
   ]
 
@@ -77,6 +78,27 @@ describe('ChatSources', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
+  it('shows the host of a source as the suffix of its line, without a leading www, and leaves a suffix of the caller alone', async () => {
+    const wrapper = await mountSuspended(ChatSources, { props: { sources: [...sources, { url: '/docs/install', title: 'Install' }, { title: 'Quarterly report' }, { url: 'https://nuxt.com/blog', title: 'Blog', suffix: '3 min' }], defaultOpen: true } })
+    const items = wrapper.findAll('[data-slot="item"]')
+
+    expect(items.map(item => labelText(item))).toEqual(['Installation', '@nuxt/ui', 'pnpm.io', 'Install', 'Quarterly report', 'Blog'])
+    expect(items.map(item => item.find('[data-slot="suffix"]').exists() ? item.find('[data-slot="suffix"]').text() : undefined)).toEqual(['ui.nuxt.com', 'npmjs.com', undefined, undefined, undefined, '3 min'])
+    expect([...items[0]!.find('[data-slot="suffix"]').classes()].sort()).toEqual(['ms-1', 'text-dimmed'])
+  })
+
+  it('truncates the whole row of a source with a long host, the host being inside the label', async () => {
+    const host = 'a-very-long-subdomain.of-a-documentation-site.for-a-package.example-registry.dev'
+    const wrapper = await mountSuspended(ChatSources, { props: { sources: [{ url: `https://www.${host}/guide`, title: 'Getting started with the command line tool' }], defaultOpen: true } })
+    const item = wrapper.find('[data-slot="item"]')
+    const label = item.find('[data-slot="label"]')
+
+    expect(labelText(item)).toBe('Getting started with the command line tool')
+    expect(label.classes()).toContain('truncate')
+    expect(label.find('[data-slot="suffix"]').text()).toBe(host)
+    expect(item.find('[data-slot="trigger"]').classes()).toEqual(expect.arrayContaining(['w-full', 'min-w-0']))
+  })
+
   it('renders each source as a link that opens in a new tab and says so', async () => {
     const wrapper = await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } })
     const links = items(wrapper).map(item => item.find('[data-slot="trigger"]'))
@@ -99,19 +121,19 @@ describe('ChatSources', () => {
   it('falls back to the hostname for a source without a title', async () => {
     const wrapper = await mountSuspended(ChatSources, { props: { ...props, defaultOpen: true } })
 
-    expect(items(wrapper).map(item => item.find('[data-slot="label"]').text())).toEqual(['Install Astro', 'create-astro', 'pnpm.io'])
+    expect(items(wrapper).map(item => labelText(item))).toEqual(['Installation', '@nuxt/ui', 'pnpm.io'])
   })
 
   it('shows a url once, keeps the first, and counts what it shows', async () => {
     const wrapper = await mountSuspended(ChatSources, {
       props: {
         defaultOpen: true,
-        sources: [sources[0]!, sources[1]!, { url: sources[0]!.url, title: 'Install Astro again' }, sources[2]!]
+        sources: [sources[0]!, sources[1]!, { url: sources[0]!.url, title: 'Installation again' }, sources[2]!]
       }
     })
 
     expect(title(wrapper)).toBe('Used 3 sources')
-    expect(items(wrapper).map(item => item.find('[data-slot="label"]').text())).toEqual(['Install Astro', 'create-astro', 'pnpm.io'])
+    expect(items(wrapper).map(item => labelText(item))).toEqual(['Installation', '@nuxt/ui', 'pnpm.io'])
   })
 
   it('keeps every source that has no url', async () => {
@@ -135,7 +157,7 @@ describe('ChatSources', () => {
     expect(trigger.element.tagName).toBe('SPAN')
     expect(wrapper.find('a').exists()).toBe(false)
     expect(wrapper.html()).not.toContain('href')
-    expect(trigger.find('[data-slot="label"]').text()).toBe('Click me')
+    expect(labelText(trigger)).toBe('Click me')
   })
 
   it('shows the url itself when it has no title and cannot be read', async () => {
@@ -147,7 +169,7 @@ describe('ChatSources', () => {
 
   it.each([
     ['not a url'],
-    ['docs.astro.build/install'],
+    ['ui.nuxt.com/install'],
     ['www.example.com'],
     ['localhost:3000/docs'],
     ['install.html'],
@@ -204,7 +226,7 @@ describe('ChatSources', () => {
     const wrapper = await mountSuspended(ChatSources, { props: { sources: parts, defaultOpen: true } })
 
     expect(title(wrapper)).toBe('Used 3 sources')
-    expect(items(wrapper).map(item => item.find('[data-slot="label"]').text())).toEqual(['pnpm install', 'pnpm.io', 'Handbook'])
+    expect(items(wrapper).map(item => labelText(item))).toEqual(['pnpm install', 'pnpm.io', 'Handbook'])
     expect(items(wrapper).map(item => item.find('[data-slot="trigger"]').element.tagName)).toEqual(['A', 'A', 'SPAN'])
   })
 
@@ -262,7 +284,7 @@ describe('ChatSources', () => {
   })
 
   describe('repeats', () => {
-    const labels = (wrapper: any) => items(wrapper).map((item: any) => item.find('[data-slot="label"]').text())
+    const labels = (wrapper: any) => items(wrapper).map((item: any) => labelText(item))
 
     it.each([
       ['a trailing slash after the host', 'https://a.com', 'https://a.com/'],
@@ -297,4 +319,6 @@ describe('ChatSources', () => {
       expect(labels(wrapper)).toEqual(['not a url', 'Not a url', '/docs'])
     })
   })
+
+  describeForwarding(ChatSources, { props: { ...props, suffix: '3 pages', defaultOpen: true }, rows: { itemLine: '[data-slot="item"]' } })
 })

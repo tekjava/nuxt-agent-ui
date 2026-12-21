@@ -31,12 +31,12 @@ describe('custom prefix', () => {
   it('reads the plan icons from app.config, falling back to the module defaults', async () => {
     const wrapper = await mountSuspended(AgentChatPlan, {
       props: {
-        text: 'Plan: migrate to Base UI',
+        text: 'Move the blog to the CMS',
         streaming: true,
         steps: [
-          { text: 'Install @base-ui/react', status: 'done' },
-          { text: 'Replace the Radix imports', status: 'running' },
-          { text: 'Run the type checker', status: 'pending' }
+          { text: 'Export the posts as JSON', status: 'done' },
+          { text: 'Create the content types', status: 'running' },
+          { text: 'Redirect the old addresses', status: 'pending' }
         ]
       }
     })

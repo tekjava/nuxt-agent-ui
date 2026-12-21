@@ -5,9 +5,10 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTerminal from '../../src/runtime/components/ChatTerminal.vue'
 import { iconName, renderEach } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatTerminal', () => {
-  const output = '> acme-chat@0.1.0 lint\n> eslint .'
+  const output = '> field-notes@1.4.0 lint\n> eslint .'
 
   const props = {
     command: 'pnpm lint',
@@ -145,15 +146,17 @@ describe('ChatTerminal', () => {
     expect(wrapper.find('[data-slot="body"]').element.textContent).toBe(output)
   })
 
-  it('does not wrap the output and scrolls it both ways inside the block', async () => {
+  it('wraps a long line of output, keeps its line breaks and scrolls down inside the block', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { command: props.command, output: `${'x'.repeat(400)}\nshort`, defaultOpen: true } })
     const classes = wrapper.find('[data-slot="outputBody"]').classes()
 
-    expect(classes).toContain('whitespace-pre')
+    expect(classes).toContain('whitespace-pre-wrap')
+    expect(classes).toContain('wrap-break-word')
+    expect(classes).not.toContain('wrap-anywhere')
     expect(classes).toContain('overflow-auto')
-    expect(classes).toContain('max-h-64')
-    expect(classes).not.toContain('whitespace-pre-wrap')
-    expect(classes).not.toContain('wrap-break-word')
+    expect(classes).toEqual(expect.arrayContaining(['max-h-[200px]', 'in-data-[variant=card]:max-h-none', 'text-sm/6']))
+    expect(classes.filter(name => name.includes('scrollbar'))).toEqual([])
+    expect(classes).not.toContain('whitespace-pre')
     expect(wrapper.find('[data-slot="outputBody"]').element.textContent).toBe(`${'x'.repeat(400)}\nshort`)
   })
 
@@ -396,16 +399,29 @@ describe('ChatTerminal', () => {
     })
   })
 
-  it('keeps the border on the block and the scrolling and its mask on the text inside', async () => {
-    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true, ui: { output: 'rounded-lg', outputBody: 'max-h-32' } } })
+  it('marks a card so that a block in its body has no height limit and the card body is the only scroll area', async () => {
+    const inline = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true } })
+    const card = await mountSuspended(ChatTerminal, { props: { ...props, variant: 'card', defaultOpen: true } })
+
+    expect(inline.find('[data-slot="root"]').attributes('data-variant')).toBe('inline')
+    expect(card.find('[data-slot="root"]').attributes('data-variant')).toBe('card')
+    expect(card.find('[data-slot="body"]').classes()).toEqual(expect.arrayContaining(['max-h-[200px]', 'overflow-y-auto']))
+  })
+
+  it('gives the block the border, fill, corners and padding of the code block of Nuxt UI, and keeps the scrolling on the text inside', async () => {
+    const wrapper = await mountSuspended(ChatTerminal, { props: { ...props, defaultOpen: true, ui: { outputBody: 'max-h-32' } } })
     const block = wrapper.find('[data-slot="output"]')
     const text = wrapper.find('[data-slot="outputBody"]')
 
     expect(block.element.tagName).toBe('DIV')
     expect(text.element.parentElement).toBe(block.element)
-    expect(block.classes()).toEqual(expect.arrayContaining(['border', 'border-muted', 'bg-muted', 'overflow-hidden', 'rounded-lg']))
+    expect(block.classes()).toEqual(expect.arrayContaining(['border', 'border-muted', 'bg-muted', 'overflow-hidden', 'rounded-md']))
+    expect(block.classes()).not.toContain('rounded-lg')
+    expect(block.classes().some(name => name.includes('ring'))).toBe(false)
+    expect(block.classes()).toEqual(expect.arrayContaining(['outline-primary/25', 'has-focus-visible:outline-3', 'has-focus-visible:border-primary']))
     expect(block.classes()).not.toContain('overflow-auto')
-    expect(text.classes()).toEqual(expect.arrayContaining(['overflow-auto', 'max-h-32', 'font-mono']))
+    expect(text.classes()).toEqual(expect.arrayContaining(['overflow-auto', 'max-h-32', 'font-mono', 'px-4', 'py-3']))
+    expect(text.classes()).not.toContain('p-3')
     expect(text.classes().some(name => name.startsWith('border') || name.startsWith('bg-') || name.startsWith('rounded'))).toBe(false)
     expect(block.attributes('style')).toBeUndefined()
   })
@@ -721,6 +737,25 @@ describe('ChatTerminal', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
+  // No test unmounts its wrapper: the setup does, after each test. Left mounted, this close fired after the file ended
+  describe('a wrapper left mounted when its test ends', () => {
+    let left: Awaited<ReturnType<typeof mountSuspended<typeof ChatTerminal>>>
+
+    it('ends the command with the close of 500 ms waiting, on real timers', async () => {
+      left = await mountSuspended(ChatTerminal, { props: { ...props, streaming: true } })
+
+      await left.setProps({ streaming: false, exitCode: 0 })
+
+      expect(state(left)).toBe('open')
+    })
+
+    it('is unmounted by the setup, so the close never fires', async () => {
+      await new Promise(resolve => setTimeout(resolve, 600))
+
+      expect(left.emitted('update:open') ?? []).not.toContainEqual([false])
+    })
+  })
+
   it('renders no text without command or text', async () => {
     const wrapper = await mountSuspended(ChatTerminal, { props: { output } })
 
@@ -732,4 +767,6 @@ describe('ChatTerminal', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describeForwarding(ChatTerminal, { props: { ...props, suffix: '2s', open: true } })
 })

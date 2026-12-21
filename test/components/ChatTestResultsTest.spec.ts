@@ -9,9 +9,9 @@ import type { ChatTest, ChatTestSuite } from '../../src/runtime/components/ChatT
 // The internal part of `UChatTestResults`, by itself: what its parent hands it and what it does with it
 describe('ChatTestResultsTest', () => {
   const ui = tv({ extend: theme })()
-  const failed: ChatTest = { name: 'charges the card once', status: 'failed', error: 'Expected 1 charge\nReceived 2' }
-  const passed: ChatTest = { name: 'adds an item', status: 'passed' }
-  const suite: ChatTestSuite = { name: 'payment.test.ts', tests: [failed] }
+  const failed: ChatTest = { name: 'orders an item once', status: 'failed', error: 'expected 1 order\nreceived 2' }
+  const passed: ChatTest = { name: 'counts the units on hand', status: 'passed' }
+  const suite: ChatTestSuite = { name: 'reorder.spec.ts', tests: [failed] }
 
   const propsOf = (test: ChatTest, extra: object = {}) => ({ test, line: { text: test.name, error: test.status === 'failed', defaultOpen: true }, testErrorLabel: `Error of ${test.name}`, ui, ...extra })
 
@@ -24,7 +24,7 @@ describe('ChatTestResultsTest', () => {
     const wrapper = await mountSuspended(ChatTestResultsTest, { props: propsOf(passed) })
 
     expect(wrapper.attributes('data-slot')).toBe('test')
-    expect(wrapper.find('[data-slot="label"]').text()).toBe('adds an item')
+    expect(wrapper.find('[data-slot="label"]').text()).toBe('counts the units on hand')
   })
 
   it('does not expand for a test that passed, or failed with no error', async () => {
@@ -44,7 +44,7 @@ describe('ChatTestResultsTest', () => {
 
     expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('BUTTON')
     expect(block.element.tagName).toBe('PRE')
-    expect(block.element.textContent).toBe('Expected 1 charge\nReceived 2')
+    expect(block.element.textContent).toBe('expected 1 order\nreceived 2')
     expect(block.attributes('dir')).toBe('ltr')
   })
 
@@ -62,7 +62,7 @@ describe('ChatTestResultsTest', () => {
     })
 
     expect(wrapper.find('[data-slot="testErrorBody"] code').text()).toBe('custom')
-    expect(wrapper.find('[data-slot="testErrorBody"]').text()).not.toContain('Expected 1 charge')
+    expect(wrapper.find('[data-slot="testErrorBody"]').text()).not.toContain('expected 1 order')
     expect(given[0]).toEqual({ test: failed, suite })
   })
 
@@ -75,11 +75,11 @@ describe('ChatTestResultsTest', () => {
   })
 
   it('takes the classes of the theme it is given, and the caller\'s on top', async () => {
-    const wrapper = await mountSuspended(ChatTestResultsTest, { props: propsOf(failed, { uiOverride: { test: 'ps-1', testError: 'rounded-lg', testErrorBody: 'max-h-40' } }) })
+    const wrapper = await mountSuspended(ChatTestResultsTest, { props: propsOf(failed, { uiOverride: { test: 'ps-1', testError: 'rounded-xl', testErrorBody: 'max-h-40' } }) })
 
     expect(wrapper.classes()).toContain('ps-1')
-    expect(wrapper.find('[data-slot="testError"]').classes()).toContain('rounded-lg')
-    expect(wrapper.find('[data-slot="testError"]').classes()).not.toContain('rounded-md')
+    expect(wrapper.find('[data-slot="testError"]').classes()).toContain('rounded-xl')
+    expect(wrapper.find('[data-slot="testError"]').classes()).not.toContain('rounded-lg')
     expect(wrapper.find('[data-slot="testErrorBody"]').classes()).toContain('max-h-40')
     expect(wrapper.find('[data-slot="testErrorBody"]').classes()).not.toContain('max-h-64')
   })
@@ -97,7 +97,7 @@ describe('ChatTestResultsTest', () => {
 
     expect(block().attributes('tabindex')).toBe('0')
     expect(block().attributes('role')).toBe('region')
-    expect(block().attributes('aria-label')).toBe('Error of charges the card once')
+    expect(block().attributes('aria-label')).toBe('Error of orders an item once')
   })
 
   it('measures each block by itself: one that scrolls next to one that does not', async () => {

@@ -13,7 +13,7 @@ function sendAutomaticallyWhen({ messages }: { messages: UIMessage[] }) {
 }
 
 const question = { type: 'tool-askUser', toolCallId: 'call-1', input: { questions: [] } }
-const command = { type: 'tool-runCommand', toolCallId: 'call-2', input: { command: 'rm -rf dist' } }
+const command = { type: 'tool-runCommand', toolCallId: 'call-2', input: { command: 'dropdb staging_copy' } }
 
 const asked = { ...question, state: 'input-available' }
 const answered = { ...question, state: 'output-available', output: { answers: { approach: 'Rewrite it' } } }

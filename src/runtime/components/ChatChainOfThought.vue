@@ -27,7 +27,7 @@ export interface ChatChainOfThoughtStep extends Pick<ChatTraceLineProps, 'icon' 
   content?: string
 }
 
-export interface ChatChainOfThoughtProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer' | 'loadingIcon' | 'errorIcon'>, Pick<AutoOpenProps, 'autoOpen' | 'autoCloseDelay'> {
+export interface ChatChainOfThoughtProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'shimmer' | 'loadingIcon' | 'errorIcon'>, Pick<AutoOpenProps, 'autoOpen' | 'autoCloseDelay'> {
   /**
    * The steps the agent has taken so far, in order.
    */
@@ -69,7 +69,12 @@ export interface ChatChainOfThoughtProps extends Pick<ChatTraceLineProps, 'open'
    */
   icon?: IconProps['name']
   class?: any
-  ui?: ChatChainOfThought['slots']
+  ui?: ChatChainOfThought['slots'] & {
+    /**
+     * The `ui` of the line of each step.
+     */
+    stepLine?: ChatTraceLineProps['ui']
+  }
 }
 
 export interface ChatChainOfThoughtEmits extends ChatTraceLineEmits {}
@@ -79,6 +84,10 @@ export interface ChatChainOfThoughtSlots {
    * Render the detail of each step that has a `content`.
    */
   content?(props: { step: ChatChainOfThoughtStep, index: number }): VNode[]
+  /**
+   * Buttons displayed under the line, as the `actions` slot of `UChatTraceLine`.
+   */
+  actions?(props?: {}): VNode[]
 }
 </script>
 
@@ -89,6 +98,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
+import { lineUi } from '../utils/lineUi'
 import { fillLabel } from '../utils/label'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
@@ -106,7 +116,7 @@ const _props = withDefaults(defineProps<ChatChainOfThoughtProps>(), {
   failedLabel: 'Finished {count} step, {failed} failed | Finished {count} steps, {failed} failed'
 })
 const emits = defineEmits<ChatChainOfThoughtEmits>()
-defineSlots<ChatChainOfThoughtSlots>()
+const slots = defineSlots<ChatChainOfThoughtSlots>()
 
 const props = useComponentProps('chatChainOfThought', _props)
 const listeners = useEmitAsProps(emits)
@@ -166,10 +176,12 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value =
     :open="open"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui)"
     @update:open="onUpdateOpen"
   >
     <template #default>
@@ -178,11 +190,13 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value =
           v-for="(line, index) in lines"
           :key="index"
           v-bind="line"
+          :disabled="props.disabled"
           :chevron="props.chevron"
           :chevron-icon="props.chevronIcon"
           :shimmer="props.shimmer"
           data-slot="step"
           :class="ui.step({ class: props.ui?.step })"
+          :ui="{ ...props.ui?.stepLine, body: ui.stepBody({ class: [props.ui?.stepBody, props.ui?.stepLine?.body] }) }"
         >
           <template v-if="props.steps![index]!.content !== undefined" #default>
             <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
@@ -190,6 +204,10 @@ const { open, onUpdateOpen } = useAutoOpen(props, () => isRunning.value, value =
           </template>
         </UChatTraceLine>
       </UChatTrace>
+    </template>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
     </template>
   </UChatTraceLine>
 </template>

@@ -3,23 +3,24 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTask from '../../src/runtime/components/ChatTask.vue'
 import type { ChatTaskStep } from '../../src/runtime/components/ChatTask.vue'
-import { iconName, renderEach } from '../component-render'
+import { iconName, renderEach, labelText } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatTask', () => {
   const done: ChatTaskStep[] = [
-    { text: 'Searched for generateMetadata' },
-    { text: 'Read app/layout.tsx', icon: 'i-lucide-file-text', suffix: '48 lines' },
-    { text: 'Read app/page.tsx', to: '/files/app/page.tsx' }
+    { text: 'Listed app/pages' },
+    { text: 'Read nuxt.config.ts', icon: 'i-lucide-file-text', suffix: '48 lines' },
+    { text: 'Read public/robots.txt', to: '/files/public/robots.txt' }
   ]
 
   const running: ChatTaskStep[] = [
-    { text: 'Searched for generateMetadata', status: 'done' },
-    { text: 'Reading app/layout.tsx', status: 'running' }
+    { text: 'Listed app/pages', status: 'done' },
+    { text: 'Reading nuxt.config.ts', status: 'running' }
   ]
 
   const failed: ChatTaskStep[] = [
-    { text: 'Edited app/layout.tsx', status: 'done' },
-    { text: 'Failed to edit app/page.tsx', status: 'error' }
+    { text: 'Edited nuxt.config.ts', status: 'done' },
+    { text: 'Could not edit public/robots.txt', status: 'error' }
   ]
 
   const props = {
@@ -55,7 +56,7 @@ describe('ChatTask', () => {
   it('lists one line per step', async () => {
     const wrapper = await mountSuspended(ChatTask, { props: { ...props, defaultOpen: true } })
 
-    expect(wrapper.findAll('[data-slot="step"]').map(step => step.find('[data-slot="label"]').text())).toEqual(done.map(step => step.text))
+    expect(wrapper.findAll('[data-slot="step"]').map(step => labelText(step))).toEqual(done.map(step => step.text))
   })
 
   it('renders a step with to as a link and passes its icon and suffix', async () => {
@@ -63,10 +64,25 @@ describe('ChatTask', () => {
     const steps = wrapper.findAll('[data-slot="step"]')
 
     expect(steps[2]!.find('[data-slot="trigger"]').element.tagName).toBe('A')
-    expect(steps[2]!.find('[data-slot="trigger"]').attributes('href')).toBe('/files/app/page.tsx')
+    expect(steps[2]!.find('[data-slot="trigger"]').attributes('href')).toBe('/files/public/robots.txt')
     expect(iconName(steps[1]!, '[data-slot="leadingIcon"]')).toBe('i-lucide-file-text')
     expect(steps[1]!.find('[data-slot="suffix"]').text()).toBe('48 lines')
-    expect(steps[0]!.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+    expect(iconName(steps[0]!, '[data-slot="leadingIcon"]')).toBe('i-lucide-circle-check')
+  })
+
+  it('gives every step an icon, so the text of the steps is in one column: done, running and failed', async () => {
+    const steps = [{ text: 'Listed app/pages' }, { text: 'Read nuxt.config.ts', icon: 'i-lucide-file-text' }, { text: 'Could not read public/robots.txt', status: 'error' as const }, { text: 'Reading server/routes', status: 'running' as const }]
+    const streaming = await mountSuspended(ChatTask, { props: { text: 'Looking at the routes', steps, streaming: true, icon: 'i-lucide-check', defaultOpen: true } })
+    const names = (wrapper: typeof streaming) => wrapper.findAll('[data-slot="step"]').map(step => iconName(step, '[data-slot="leadingIcon"]'))
+
+    expect(names(streaming)).toEqual(['i-lucide-check', 'i-lucide-file-text', 'i-lucide-circle-x', 'i-lucide-loader-circle'])
+    expect(streaming.findAll('[data-slot="step"]')[3]!.find('[data-slot="leadingIcon"]').classes()).toContain('animate-spin')
+
+    // Stopped: the step left running reads as failed, and still has an icon
+    const stopped = await mountSuspended(ChatTask, { props: { text: 'Looking at the routes', steps, defaultOpen: true } })
+
+    expect(names(stopped)).toEqual(['i-lucide-circle-check', 'i-lucide-file-text', 'i-lucide-circle-x', 'i-lucide-circle-x'])
+    expect(stopped.findAll('[data-slot="step"]').every(step => step.find('[data-slot="leading"]').exists())).toBe(true)
   })
 
   it('is done and closed when every step is done', async () => {
@@ -85,7 +101,7 @@ describe('ChatTask', () => {
     expect(icon(wrapper)).toBe('i-lucide-loader-circle')
     expect(leading.classes()).toContain('animate-spin')
     expect(wrapper.find('[data-slot="trigger"] [data-slot="base"]').text()).toBe('Finding the project files')
-    expect(wrapper.find('[data-slot="step"] [data-slot="base"]').text()).toBe('Reading app/layout.tsx')
+    expect(wrapper.find('[data-slot="step"] [data-slot="base"]').text()).toBe('Reading nuxt.config.ts')
   })
 
   it('shows a step left running as failed once streaming stopped', async () => {
@@ -127,15 +143,15 @@ describe('ChatTask', () => {
   })
 
   it('stays closed through the next step when the reader closed it during the first', async () => {
-    const first: ChatTaskStep[] = [{ text: 'Reading app/layout.tsx', status: 'running' }]
-    const second: ChatTaskStep[] = [{ text: 'Read app/layout.tsx' }, { text: 'Reading app/page.tsx', status: 'running' }]
+    const first: ChatTaskStep[] = [{ text: 'Reading nuxt.config.ts', status: 'running' }]
+    const second: ChatTaskStep[] = [{ text: 'Read nuxt.config.ts' }, { text: 'Editing public/robots.txt', status: 'running' }]
     const wrapper = await mountSuspended(ChatTask, { props: { text: 'Finding the project files', steps: first, streaming: true } })
 
     await wrapper.find('[data-slot="trigger"]').trigger('click')
 
     expect(state(wrapper)).toBe('closed')
 
-    await wrapper.setProps({ steps: [{ text: 'Read app/layout.tsx' }] })
+    await wrapper.setProps({ steps: [{ text: 'Read nuxt.config.ts' }] })
     await wrapper.setProps({ steps: second })
 
     expect(state(wrapper)).toBe('closed')
@@ -433,4 +449,6 @@ describe('ChatTask', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describeForwarding(ChatTask, { props: { ...props, suffix: '3 steps', open: true }, rows: { stepLine: '[data-slot="step"]' } })
 })

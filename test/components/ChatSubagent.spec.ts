@@ -6,21 +6,22 @@ import ChatSubagent from '../../src/runtime/components/ChatSubagent.vue'
 import ChatTerminal from '../../src/runtime/components/ChatTerminal.vue'
 import type { ChatTraceItem } from '../../src/runtime/components/ChatTrace.vue'
 import { iconName, renderEach } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatSubagent', () => {
   const items: ChatTraceItem[] = [
-    { text: 'Ran grep -rn cacheKey scripts', icon: 'i-lucide-terminal', content: 'scripts/optimize-images.ts:14:  const cacheKey = process.env.COMMIT_SHA' },
+    { text: 'Ran grep -rn sendDigest server', icon: 'i-lucide-terminal', content: 'server/tasks/digest.ts:21:  await sendDigest(row.email, row.topic)' },
     { text: 'Ran ls public/images | wc -l', icon: 'i-lucide-terminal' }
   ]
 
   const props = {
-    text: 'Ran the research agent',
+    text: 'Ran the log reader',
     items,
     result: 'The cache is keyed on the commit SHA.'
   }
 
   const details = {
-    model: 'anthropic/claude-sonnet-4.5',
+    model: 'anthropic/claude-haiku-5-5',
     tools: ['runCommand', 'readFile'],
     prompt: 'Find out why image optimization reruns on every deploy.'
   }
@@ -34,12 +35,12 @@ describe('ChatSubagent', () => {
     ['with text, items and result', { props }],
     ['with suffix', { props: { ...props, suffix: '48s' } }],
     ['with model, tools and prompt', { props: { ...props, ...details } }],
-    ['with loading and streaming', { props: { text: 'Running the research agent', items, loading: true, streaming: true } }],
-    ['with error', { props: { text: 'Failed to run the research agent', items, error: true } }],
+    ['with loading and streaming', { props: { text: 'Running the log reader', items, loading: true, streaming: true } }],
+    ['with error', { props: { text: 'The log reader stopped', items, error: true } }],
     ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-bot' } }],
-    ['with loadingIcon', { props: { text: 'Running the research agent', loading: true, loadingIcon: 'i-lucide-loader' } }],
-    ['with errorIcon', { props: { text: 'Failed to run the research agent', error: true, errorIcon: 'i-lucide-circle-alert' } }],
+    ['with loadingIcon', { props: { text: 'Running the log reader', loading: true, loadingIcon: 'i-lucide-loader' } }],
+    ['with errorIcon', { props: { text: 'The log reader stopped', error: true, errorIcon: 'i-lucide-circle-alert' } }],
     ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
     ['with only a result', { props: { text: props.text, result: props.result } }],
     ['without content', { props: { text: props.text } }],
@@ -67,7 +68,7 @@ describe('ChatSubagent', () => {
     const content = wrapper.find(inner)
 
     expect(Array.from(content.element.children).map(child => child.getAttribute('data-slot'))).toEqual(['badges', 'prompt', 'items', 'result'])
-    expect(content.find('[data-slot="badges"]').text()).toContain('anthropic/claude-sonnet-4.5')
+    expect(content.find('[data-slot="badges"]').text()).toContain('anthropic/claude-haiku-5-5')
     expect(content.find('[data-slot="badges"]').text()).toContain('runCommand')
     expect(content.find('[data-slot="badges"]').text()).toContain('readFile')
     expect(content.find('[data-slot="badges"]').element.children).toHaveLength(3)
@@ -97,6 +98,21 @@ describe('ChatSubagent', () => {
     expect(tool!.classList.contains('font-mono')).toBe(true)
   })
 
+  it('renders the model and the tools as badges of Nuxt UI at their default size, the model filled and the tools outlined', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: props.text, model: details.model, tools: ['runCommand'] } })
+    const [model, tool] = Array.from(wrapper.find('[data-slot="badges"]').element.children).map(badge => Array.from(badge.classList))
+
+    for (const classes of [model!, tool!]) {
+      expect(classes).toEqual(expect.arrayContaining(['text-xs', 'font-medium', 'rounded-md', 'px-2', 'py-1']))
+      expect(classes.filter(name => ['rounded-full', 'py-0.5'].includes(name))).toEqual([])
+    }
+
+    expect(model!).toContain('bg-elevated')
+    expect(model!.some(name => name.startsWith('ring'))).toBe(false)
+    expect(tool!).not.toContain('bg-elevated')
+    expect(tool!).toEqual(expect.arrayContaining(['ring', 'ring-accented']))
+  })
+
   it('shows the check icon when done', async () => {
     const wrapper = await mountSuspended(ChatSubagent, { props })
 
@@ -105,27 +121,27 @@ describe('ChatSubagent', () => {
   })
 
   it('spins the loading icon while loading and shimmers while streaming', async () => {
-    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the research agent', items, loading: true, streaming: true } })
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the log reader', items, loading: true, streaming: true } })
 
     expect(icon(wrapper)).toBe('i-lucide-loader-circle')
     expect(wrapper.find('[data-slot="trigger"] [data-slot="leadingIcon"]').classes()).toContain('animate-spin')
-    expect(wrapper.find('[data-slot="trigger"]').find('[data-slot="base"]').text()).toBe('Running the research agent')
+    expect(wrapper.find('[data-slot="trigger"]').find('[data-slot="base"]').text()).toBe('Running the log reader')
 
-    await wrapper.setProps({ text: 'Ran the research agent', loading: false, streaming: false })
+    await wrapper.setProps({ text: 'Ran the log reader', loading: false, streaming: false })
 
     expect(icon(wrapper)).toBe('i-lucide-circle-check')
     expect(wrapper.find('[data-slot="base"]').exists()).toBe(false)
   })
 
   it('shows the error icon and color on error', async () => {
-    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Failed to run the research agent', items, error: true } })
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'The log reader stopped', items, error: true } })
 
     expect(icon(wrapper)).toBe('i-lucide-circle-x')
     expect(wrapper.find('[data-slot="trigger"]').classes()).toContain('text-error')
   })
 
   it('stays open when the run ends', async () => {
-    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the research agent', items, loading: true, streaming: true } })
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the log reader', items, loading: true, streaming: true } })
 
     await wrapper.setProps({ loading: false, streaming: false, result: props.result })
 
@@ -134,7 +150,7 @@ describe('ChatSubagent', () => {
   })
 
   it('is a plain line until there is something to show', async () => {
-    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the research agent', loading: true } })
+    const wrapper = await mountSuspended(ChatSubagent, { props: { text: 'Running the log reader', loading: true } })
 
     expect(wrapper.find('[data-slot="trigger"]').element.tagName).toBe('SPAN')
     expect(wrapper.find(inner).exists()).toBe(false)
@@ -163,7 +179,7 @@ describe('ChatSubagent', () => {
       slots: { content: ({ item, index }: { item: ChatTraceItem, index: number }) => `${index}: ${item.text}` }
     })
 
-    expect(wrapper.find('[data-slot="items"] [data-slot="body"]').text()).toBe('0: Ran grep -rn cacheKey scripts')
+    expect(wrapper.find('[data-slot="items"] [data-slot="body"]').text()).toBe('0: Ran grep -rn sendDigest server')
   })
 
   it('replaces the items with the default slot', async () => {
@@ -258,5 +274,17 @@ describe('ChatSubagent', () => {
     const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, ...details } })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  describeForwarding(ChatSubagent, { props: { ...props, suffix: '48s', defaultOpen: true }, rows: { itemLine: '[data-slot="items"] > [data-slot="root"]' } })
+
+  it('applies the ui of an item over ui.itemLine', async () => {
+    const wrapper = await mountSuspended(ChatSubagent, { props: { ...props, defaultOpen: true, items: [{ text: 'Read a file', ui: { label: 'own-label' } }, { text: 'Searched' }], ui: { itemLine: { label: 'row-label', trigger: 'row-trigger' } } } })
+    const labels = wrapper.findAll('[data-slot="items"] [data-slot="label"]')
+
+    expect(labels[0]!.classes()).toContain('own-label')
+    expect(labels[0]!.classes()).not.toContain('row-label')
+    expect(labels[1]!.classes()).toContain('row-label')
+    expect(wrapper.findAll('.row-trigger')).toHaveLength(2)
   })
 })

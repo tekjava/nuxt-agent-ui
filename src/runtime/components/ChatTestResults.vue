@@ -31,7 +31,7 @@ export interface ChatTestSuite {
   tests?: ChatTest[]
 }
 
-export interface ChatTestResultsProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer'> {
+export interface ChatTestResultsProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'shimmer'> {
   /**
    * The suites of the run, each with its tests.
    */
@@ -154,7 +154,16 @@ export interface ChatTestResultsProps extends Pick<ChatTraceLineProps, 'open' | 
    */
   testErrorLabel?: string
   class?: any
-  ui?: ChatTestResults['slots']
+  ui?: ChatTestResults['slots'] & {
+    /**
+     * The `ui` of the line of each suite.
+     */
+    suiteLine?: ChatTraceLineProps['ui']
+    /**
+     * The `ui` of the line of each test.
+     */
+    testLine?: ChatTraceLineProps['ui']
+  }
 }
 
 export interface ChatTestResultsEmits extends ChatTraceLineEmits {}
@@ -164,6 +173,10 @@ export interface ChatTestResultsSlots {
    * Render the error of each failed test that has an `error`.
    */
   'test-error'?(props: { test: ChatTest, suite?: ChatTestSuite }): VNode[]
+  /**
+   * Buttons displayed under the line, as the `actions` slot of `UChatTraceLine`.
+   */
+  'actions'?(props?: {}): VNode[]
 }
 </script>
 
@@ -175,6 +188,7 @@ import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
 import { fillLabel } from '../utils/label'
+import { lineUi } from '../utils/lineUi'
 import UChatTestResultsTest from './ChatTestResultsTest.vue'
 import UChatTrace from './ChatTrace.vue'
 import UChatTraceLine from './ChatTraceLine.vue'
@@ -318,7 +332,7 @@ function getTestProps(test: ChatTest, suite?: ChatTestSuite) {
   return {
     test,
     suite,
-    line: { ...getTestLine(test), unmountOnHide: props.unmountOnHide, chevron: props.chevron, chevronIcon: props.chevronIcon },
+    line: { ...getTestLine(test), disabled: props.disabled, unmountOnHide: props.unmountOnHide, chevron: props.chevron, chevronIcon: props.chevronIcon, ui: props.ui?.testLine },
     testErrorLabel: fillLabel(props.testErrorLabel, { name: test.name }),
     ui: ui.value,
     uiOverride: props.ui
@@ -350,10 +364,12 @@ const { open, onUpdateOpen } = useAutoOpen({
     :open="open"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui)"
     @update:open="onUpdateOpen"
   >
     <template v-if="hasResults" #default>
@@ -363,11 +379,13 @@ const { open, onUpdateOpen } = useAutoOpen({
           :key="key"
           v-bind="line"
           :open="isSuiteOpen(key)"
+          :disabled="props.disabled"
           :unmount-on-hide="props.unmountOnHide"
           :chevron="props.chevron"
           :chevron-icon="props.chevronIcon"
           data-slot="suite"
           :class="ui.suite({ class: props.ui?.suite })"
+          :ui="props.ui?.suiteLine"
           @update:open="setSuiteOpen(key, $event)"
         >
           <template v-if="suite.tests?.length" #default>
@@ -387,6 +405,10 @@ const { open, onUpdateOpen } = useAutoOpen({
           </template>
         </UChatTestResultsTest>
       </UChatTrace>
+    </template>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
     </template>
   </UChatTraceLine>
 </template>

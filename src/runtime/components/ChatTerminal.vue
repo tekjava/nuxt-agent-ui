@@ -8,7 +8,7 @@ import type { AutoOpenProps } from '../composables/useAutoOpen'
 
 type ChatTerminal = ComponentConfig<typeof theme, AppConfig, 'chatTerminal'>
 
-export interface ChatTerminalProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'chevron' | 'chevronIcon' | 'shimmer'>, Pick<AutoOpenProps, 'autoOpen' | 'autoCloseDelay'> {
+export interface ChatTerminalProps extends Pick<ChatTraceLineProps, 'open' | 'defaultOpen' | 'disabled' | 'unmountOnHide' | 'variant' | 'chevron' | 'chevronIcon' | 'shimmer'>, Pick<AutoOpenProps, 'autoOpen' | 'autoCloseDelay'> {
   /**
    * The command, placed into the text through the label props.
    */
@@ -82,6 +82,10 @@ export interface ChatTerminalSlots {
    * The output of the command.
    */
   default?(props?: {}): VNode[]
+  /**
+   * Buttons displayed under the line, as the `actions` slot of `UChatTraceLine`.
+   */
+  actions?(props?: {}): VNode[]
 }
 </script>
 
@@ -94,6 +98,7 @@ import { tv } from '@nuxt/ui/utils/tv'
 import { useAutoOpen } from '../composables/useAutoOpen'
 import { useScrollBlock } from '../composables/useScrollBlock'
 import { fillLabel } from '../utils/label'
+import { lineUi } from '../utils/lineUi'
 import UChatTraceLine from './ChatTraceLine.vue'
 
 const _props = withDefaults(defineProps<ChatTerminalProps>(), {
@@ -184,10 +189,12 @@ watch([() => props.output, () => props.streaming], ([output, streaming], [previo
     :open="open"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
+    :variant="props.variant"
     :chevron="props.chevron"
     :chevron-icon="props.chevronIcon"
     :shimmer="props.shimmer"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :ui="lineUi(ui, props.ui)"
     @update:open="onUpdateOpen"
   >
     <template v-if="hasOutput()" #default>
@@ -195,6 +202,10 @@ watch([() => props.output, () => props.streaming], ([output, streaming], [previo
         <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
         <pre ref="outputRef" data-slot="outputBody" dir="ltr" v-bind="scrollAttrs" :class="ui.outputBody({ class: props.ui?.outputBody })" :style="scrollShadowStyle"><slot>{{ props.output }}</slot></pre>
       </div>
+    </template>
+
+    <template v-if="slots.actions" #actions>
+      <slot name="actions" />
     </template>
   </UChatTraceLine>
 </template>

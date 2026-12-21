@@ -53,6 +53,11 @@ export interface ChatTraceLineProps extends Pick<CollapsibleRootProps, 'defaultO
    */
   streaming?: boolean
   /**
+   * The visual style, as on `ChatTool`. A line in a `UChatTrace` takes the list's `variant` when it has none, and a line in the body of another line is `inline`.
+   * @defaultValue 'inline'
+   */
+  variant?: ChatTraceLine['variants']['variant']
+  /**
    * Whether the work the line reports has not started yet.
    * @defaultValue false
    */
@@ -112,7 +117,7 @@ export interface ChatTraceLineSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, toRef, useTemplateRef, watch } from 'vue'
+import { computed, ref, shallowRef, toRef, useTemplateRef, watch } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent, Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
@@ -122,6 +127,8 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import ULink from '@nuxt/ui/components/Link.vue'
 import UChatShimmer from '@nuxt/ui/components/ChatShimmer.vue'
+import { useScrollBlock } from '../composables/useScrollBlock'
+import { injectTraceNested, injectTraceVariant, provideTraceNested, provideTraceVariant } from '../composables/useTraceVariant'
 
 defineOptions({ inheritAttrs: false })
 
@@ -143,8 +150,19 @@ const props = useComponentProps('chatTraceLine', _props)
 
 const appConfig = useAppConfig() as ChatTraceLine['AppConfig']
 
+const traceVariant = injectTraceVariant()
+const resolvedVariant = computed(() => props.variant ?? traceVariant?.value)
+// A line in the body of this one is inline, so a card never holds a card
+provideTraceVariant(shallowRef('inline'))
+
+// A line or a list in the body of this one is indented under its text. A list takes the indent for the lines in it
+const nested = injectTraceNested()
+provideTraceNested(true)
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTraceLine || {}) })({
+  variant: resolvedVariant.value,
+  nested,
   chevron: props.chevron,
   loading: props.loading,
   error: props.error && !props.loading,
@@ -183,6 +201,12 @@ watch(() => !!props.actions?.length, (value) => {
 
 const triggerRef = useTemplateRef<{ $el?: HTMLElement }>('triggerRef')
 
+// Only a body that its theme makes a scroll container scrolls: the body of a card, as in `ChatTool`, and the body of a step
+// of a chain. It is then a tab stop, and outside a card it has the scroll shadow of the body of `ChatReasoning`.
+// Every other body has no limit, and gets neither
+const bodyRef = useTemplateRef<HTMLElement>('bodyRef')
+const { style: scrollShadowStyle, attrs: scrollAttrs, isScrollable: isBodyScrollable } = useScrollBlock(bodyRef, () => props.text ?? '', { whenContainer: true })
+
 defineExpose({
   triggerRef: toRef(() => triggerRef.value?.$el)
 })
@@ -218,6 +242,7 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
     data-slot="root"
+    :data-variant="resolvedVariant ?? 'inline'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     v-bind="omitUnsafeAttrs($attrs)"
     @update:open="setOpen"
@@ -243,13 +268,13 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
         />
       </span>
 
-      <span data-slot="label" :class="ui.label({ class: props.ui?.label })">
+      <span data-slot="label" dir="auto" :class="ui.label({ class: props.ui?.label })">
         <UChatShimmer v-if="props.streaming && props.text" :text="props.text" v-bind="props.shimmer" />
         <template v-else>{{ props.text }}</template>
+        <span v-if="props.suffix" data-slot="suffix" dir="auto" :title="props.suffixTitle" :class="ui.suffix({ class: props.ui?.suffix })">{{ props.suffix }}</span>
       </span>
 
       <span v-if="props.statusLabel" data-slot="statusLabel" :class="ui.statusLabel({ class: props.ui?.statusLabel })">{{ ` ${props.statusLabel}` }}</span>
-      <span v-if="props.suffix" data-slot="suffix" :title="props.suffixTitle" :class="ui.suffix({ class: props.ui?.suffix })">{{ props.suffix }}</span>
       <span v-if="isExternal() && props.externalLabel" data-slot="externalLabel" :class="ui.externalLabel({ class: props.ui?.externalLabel })">{{ ` ${props.externalLabel}` }}</span>
 
       <UIcon
@@ -268,7 +293,13 @@ const externalIconName = computed(() => props.externalIcon || appConfig.ui.icons
     </Primitive>
 
     <CollapsibleContent v-if="hasContent()" data-slot="content" :class="ui.content({ class: props.ui?.content })">
-      <div data-slot="body" :class="ui.body({ class: props.ui?.body })">
+      <div
+        ref="bodyRef"
+        data-slot="body"
+        v-bind="scrollAttrs"
+        :class="ui.body({ class: props.ui?.body })"
+        :style="isBodyScrollable && resolvedVariant !== 'card' ? scrollShadowStyle : undefined"
+      >
         <slot :open="isOpen" />
       </div>
     </CollapsibleContent>

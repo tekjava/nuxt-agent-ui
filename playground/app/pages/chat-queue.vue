@@ -2,10 +2,10 @@
 import type { ChatQueueItem, ChatQueueSection } from 'nuxt-agent-ui'
 
 const titles = [
-  'Add a dark variant to the theme tokens',
-  'Read the theme from a cookie',
-  'Add a toggle to the settings page',
-  'Check contrast on the charts'
+  'Add an Export button to the reports toolbar',
+  'Build the CSV on the server',
+  'Send a large report in pieces',
+  'Name the file after the report and the date'
 ]
 
 function itemsAt(current: number): ChatQueueItem[] {
@@ -41,11 +41,17 @@ onBeforeUnmount(() => clearInterval(timer))
 const open = ref<ChatQueueSection[]>(['completed'])
 
 const describedItems: ChatQueueItem[] = [
-  { text: 'Write the migration guide', status: 'done', description: 'Cover the renamed props and the new data attributes.' },
-  { text: 'Add a changeset', status: 'done' },
-  { text: 'Fix the focus ring on the select trigger', status: 'pending', description: 'It is clipped by overflow-hidden on the field.' },
-  { text: 'Update the registry snapshots', status: 'pending' },
-  { text: 'Add tests for the combobox', status: 'pending', description: 'Typing, clearing and keyboard selection.', suffix: '3 cases' }
+  { text: 'Write the release note', status: 'done', description: 'Say which columns are exported, and in what order.' },
+  { text: 'Add an entry to the changelog', status: 'done' },
+  { text: 'Quote the cells that hold a comma', status: 'pending', description: 'A customer name with a comma splits its row in two today.' },
+  { text: 'Update the help page of the reports', status: 'pending' },
+  { text: 'Add tests for an empty report', status: 'pending', description: 'No rows, one row, and a row with empty cells.' }
+]
+
+const usageItems: ChatQueueItem[] = [
+  { text: 'Update the help page of the reports', status: 'pending' },
+  { text: 'Add tests for an empty report', status: 'pending' },
+  { text: 'Add an entry to the changelog', status: 'done' }
 ]
 </script>
 
@@ -53,27 +59,35 @@ const describedItems: ChatQueueItem[] = [
   <div class="flex flex-col gap-6">
     <UPageHeader
       title="ChatQueue"
-      description="The agent's todo list, split into what is left and what is done. Both panels render the same markup, one forced light and one forced dark."
+      description="The agent's todo list, split into what is left and what is done."
       class="py-0 pb-6"
-    >
-      <template #links>
-        <UButton
-          label="Replay"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="subtle"
-          :disabled="streaming"
-          @click="replay"
-        />
-      </template>
-    </UPageHeader>
+    />
 
-    <ThemePanels>
-      <ExampleBlock title="Streaming">
-        <UChatQueue :items="items" :streaming="streaming" class="max-w-sm" />
+    <div class="flex flex-col gap-10">
+      <ExampleBlock title="Replay: a todo is finished every 1.4 seconds and moves to Completed, and the reply follows" :replaying="streaming" @replay="replay">
+        <div class="flex max-w-sm flex-col gap-4 text-sm">
+          <UChatMessage
+            id="question"
+            role="user"
+            side="right"
+            variant="soft"
+            :parts="[]"
+            content="Add a CSV export to the reports page."
+          />
+          <UChatQueue :items="items" :streaming="streaming" />
+          <UChatMessage
+            v-if="!streaming"
+            id="reply"
+            role="assistant"
+            side="left"
+            variant="naked"
+            :parts="[]"
+            content="The export is in. Every report has the button in its toolbar."
+          />
+        </div>
       </ExampleBlock>
 
-      <ExampleBlock title="In progress">
+      <ExampleBlock title="Running: one todo done, the second in progress">
         <UChatQueue :items="itemsAt(1)" streaming class="max-w-sm" />
       </ExampleBlock>
 
@@ -81,12 +95,12 @@ const describedItems: ChatQueueItem[] = [
         <UChatQueue :items="itemsAt(1)" class="max-w-sm" />
       </ExampleBlock>
 
-      <ExampleBlock title="Descriptions">
-        <UChatQueue :items="describedItems" class="max-w-sm" />
+      <ExampleBlock title="default-value: both sections start open">
+        <UChatQueue :items="usageItems" :default-value="['todo', 'completed']" class="max-w-sm" />
       </ExampleBlock>
 
-      <ExampleBlock title="default-value: both sections start open">
-        <UChatQueue :items="describedItems" :default-value="['todo', 'completed']" class="max-w-sm" />
+      <ExampleBlock title="Descriptions: a todo with a description opens to show it">
+        <UChatQueue :items="describedItems" class="max-w-sm" />
       </ExampleBlock>
 
       <ExampleBlock :title="`v-model: ${open.length ? open.join(', ') : 'none'} open`">
@@ -123,11 +137,11 @@ const describedItems: ChatQueueItem[] = [
 
       <ExampleBlock title="Inside a turn">
         <UChatTrace class="max-w-sm">
-          <UChatTraceLine text="Read app/settings/page.tsx" icon="i-lucide-file-text" />
+          <UChatTraceLine text="Read app/pages/reports/index.vue" icon="i-lucide-file-text" />
           <UChatQueue :items="itemsAt(2)" streaming />
-          <UChatTraceLine text="Ran pnpm test" icon="i-lucide-terminal" suffix="9s">15 tests passed</UChatTraceLine>
+          <UChatTraceLine text="Ran pnpm test" icon="i-lucide-terminal" />
         </UChatTrace>
       </ExampleBlock>
-    </ThemePanels>
+    </div>
   </div>
 </template>

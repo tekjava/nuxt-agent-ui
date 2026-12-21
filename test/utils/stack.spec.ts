@@ -3,8 +3,8 @@ import { MAX_FRAMES, MAX_FRAME_LENGTH, parseStack, shortenPath } from '../../src
 
 describe('parseStack', () => {
   const stack = `TypeError: Cannot read properties of undefined (reading 'email')
-    at seedUsers (prisma/seed.ts:27:34)
-    at main (prisma/seed.ts:51:9)
+    at formatTotal (server/utils/invoice.ts:27:34)
+    at main (server/utils/invoice.ts:51:9)
     at Module._compile (node:internal/modules/cjs/loader:1554:14)
     at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)`
 
@@ -13,7 +13,7 @@ describe('parseStack', () => {
   })
 
   it('reads the name, file, line and column of each frame', () => {
-    expect(parseStack(stack).frames[0]).toEqual({ text: 'at seedUsers (prisma/seed.ts:27:34)', name: 'seedUsers', file: 'prisma/seed.ts', line: 27, column: 34, internal: false })
+    expect(parseStack(stack).frames[0]).toEqual({ text: 'at formatTotal (server/utils/invoice.ts:27:34)', name: 'formatTotal', file: 'server/utils/invoice.ts', line: 27, column: 34, internal: false })
   })
 
   it('marks the frames of node_modules and of node itself as internal', () => {
@@ -38,7 +38,7 @@ describe('parseStack', () => {
   })
 
   it.each([
-    'at seedUsers (prisma/seed.ts:27:34)',
+    'at formatTotal (server/utils/invoice.ts:27:34)',
     'at render (src/internal/render.ts:3:1)',
     'at next (src/index 0.ts:3:1)',
     'at native (src/native.ts:3:1)',
@@ -64,10 +64,10 @@ describe('parseStack', () => {
   })
 
   it('reads names with spaces and dots, and a Windows path', () => {
-    const { frames } = parseStack('Error: x\n    at new Client (src/client.ts:3:5)\n    at async Promise.all (index 0)\n    at Object.<anonymous> (C:\\app\\src\\payment.test.ts:58:22)')
+    const { frames } = parseStack('Error: x\n    at new Client (src/client.ts:3:5)\n    at async Promise.all (index 0)\n    at Object.<anonymous> (C:\\app\\src\\reorder.spec.ts:58:22)')
 
     expect(frames[0]).toMatchObject({ name: 'new Client', file: 'src/client.ts', line: 3 })
-    expect(frames[2]).toMatchObject({ name: 'Object.<anonymous>', file: 'C:\\app\\src\\payment.test.ts', line: 58, column: 22 })
+    expect(frames[2]).toMatchObject({ name: 'Object.<anonymous>', file: 'C:\\app\\src\\reorder.spec.ts', line: 58, column: 22 })
   })
 
   it('keeps a line it cannot read as a frame with only its text', () => {
@@ -282,7 +282,7 @@ describe('parseStack', () => {
 
 describe('shortenPath', () => {
   it.each([
-    ['prisma/seed.ts', 'prisma/seed.ts'],
+    ['server/utils/invoice.ts', 'server/utils/invoice.ts'],
     ['file:///app/server.mjs', 'file:///app/server.mjs'],
     ['src/runtime/components/ChatTestResults.vue', '.../components/ChatTestResults.vue'],
     ['file:///home/deploy/apps/storefront/.output/server/chunks/routes/api/checkout.post.mjs', '.../chunks/routes/api/checkout.post.mjs'],

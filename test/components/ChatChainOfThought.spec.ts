@@ -4,24 +4,25 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatChainOfThought from '../../src/runtime/components/ChatChainOfThought.vue'
 import type { ChatChainOfThoughtStep } from '../../src/runtime/components/ChatChainOfThought.vue'
-import { iconName, renderEach } from '../component-render'
+import { iconName, renderEach, labelText } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatChainOfThought', () => {
   const done: ChatChainOfThoughtStep[] = [
-    { text: 'Read the build log for dpl_8Kx2', content: 'install    41s\ncompile    38s\nimages   3m 52s' },
-    { text: 'Searched the web for next.js image cache key', suffix: '2 results', icon: 'i-lucide-search' },
+    { text: 'Read the slow query log', content: 'GET /api/search   1840ms\n  select notes    1831ms' },
+    { text: 'Searched the web for postgres index on lower', suffix: '2 results', icon: 'i-lucide-search' },
     { text: 'Read the Image component docs', to: 'https://nextjs.org/docs/app/api-reference/components/image', target: '_blank' }
   ]
 
   const running: ChatChainOfThoughtStep[] = [
-    { text: 'Read the build log for dpl_8Kx2', status: 'done' },
-    { text: 'Searching the web for next.js image cache key', status: 'running' }
+    { text: 'Read the slow query log', status: 'done' },
+    { text: 'Searching the web for postgres index on lower', status: 'running' }
   ]
 
   const failed: ChatChainOfThoughtStep[] = [
-    { text: 'Read the build log for dpl_8Kx2' },
-    { text: 'Failed to search the web for next.js image cache key', status: 'error', content: 'Request timed out' },
-    { text: 'Searched the code for cacheKey' }
+    { text: 'Read the slow query log' },
+    { text: 'Failed to search the web for postgres index on lower', status: 'error', content: 'Request timed out' },
+    { text: 'Searched the code for ilike' }
   ]
 
   const props = { steps: done }
@@ -105,7 +106,7 @@ describe('ChatChainOfThought', () => {
       expect(wrapper.find('[data-slot="trigger"] [data-slot="base"]').text()).toBe('Working')
       expect(iconName(steps[0]!, '[data-slot="leadingIcon"]')).toBe('i-lucide-circle-check')
       expect(iconName(steps[1]!, '[data-slot="leadingIcon"]')).toBe('i-lucide-loader-circle')
-      expect(steps[1]!.find('[data-slot="base"]').text()).toBe('Searching the web for next.js image cache key')
+      expect(steps[1]!.find('[data-slot="base"]').text()).toBe('Searching the web for postgres index on lower')
     })
 
     it.each([
@@ -178,7 +179,7 @@ describe('ChatChainOfThought', () => {
     it('lists one line per step', async () => {
       const wrapper = await mountSuspended(ChatChainOfThought, { props: { ...props, defaultOpen: true } })
 
-      expect(wrapper.findAll('[data-slot="step"]').map(step => step.find('[data-slot="label"]').text())).toEqual(done.map(step => step.text))
+      expect(wrapper.findAll('[data-slot="step"]').map(step => labelText(step))).toEqual(done.map(step => step.text))
     })
 
     it('makes a step with content a button that opens onto it', async () => {
@@ -193,6 +194,42 @@ describe('ChatChainOfThought', () => {
       expect(step.attributes('data-state')).toBe('open')
       expect(step.find('[data-slot="body"]').text()).toBe(done[0]!.content)
       expect(wrapper.emitted('update:open')).toBeUndefined()
+    })
+
+    it('caps the body of a step at the 200px of the body of ChatReasoning, and not inside a card', async () => {
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: [{ text: 'Read the slow query log', content: 'GET /api/search 1840ms', defaultOpen: true }], defaultOpen: true } })
+      const [body, stepBody] = wrapper.findAll('[data-slot="body"]')
+
+      expect(stepBody!.classes()).toEqual(expect.arrayContaining(['max-h-[200px]', 'overflow-y-auto', 'pt-2', 'text-sm', 'text-dimmed', 'whitespace-pre-wrap', 'in-data-[variant=card]:max-h-none']))
+      expect(body!.classes()).not.toContain('max-h-[200px]')
+    })
+
+    it('makes the body of a step a named tab stop while it scrolls, as the other scroll blocks', async () => {
+      const wrapper = await mountSuspended(ChatChainOfThought, { attachTo: document.body, props: { steps: [{ text: 'Read the slow query log', content: 'one', defaultOpen: true }], defaultOpen: true } })
+      const stepBody = wrapper.findAll('[data-slot="body"]')[1]!
+
+      expect(stepBody.attributes('tabindex')).toBeUndefined()
+
+      ;(stepBody.element as HTMLElement).style.overflowY = 'auto'
+      Object.defineProperty(stepBody.element, 'scrollHeight', { configurable: true, get: () => 500 })
+      Object.defineProperty(stepBody.element, 'clientHeight', { configurable: true, get: () => 200 })
+      await wrapper.setProps({ steps: [{ text: 'Read the slow query log', content: 'one\ntwo', defaultOpen: true }] })
+      await new Promise(resolve => setTimeout(resolve, 0))
+
+      expect(stepBody.attributes('tabindex')).toBe('0')
+      expect(stepBody.attributes('role')).toBe('region')
+      expect(stepBody.attributes('aria-label')).toBe('Read the slow query log')
+      expect(stepBody.attributes('style')).toContain('mask-image')
+
+      wrapper.unmount()
+    })
+
+    it('lets ui.stepBody and ui.stepLine.body change the cap', async () => {
+      const wrapper = await mountSuspended(ChatChainOfThought, { props: { steps: [{ text: 'Read the slow query log', content: 'one', defaultOpen: true }], defaultOpen: true, ui: { stepBody: 'max-h-40', stepLine: { body: 'text-xs' } } } })
+      const stepBody = wrapper.findAll('[data-slot="body"]')[1]!
+
+      expect(stepBody.classes()).toEqual(expect.arrayContaining(['max-h-40', 'text-xs']))
+      expect(stepBody.classes()).not.toContain('max-h-[200px]')
     })
 
     it('opens a step with defaultOpen from the start', async () => {
@@ -422,4 +459,6 @@ describe('ChatChainOfThought', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describeForwarding(ChatChainOfThought, { props: { ...props, suffix: '4s', open: true }, rows: { stepLine: '[data-slot="step"]' } })
 })

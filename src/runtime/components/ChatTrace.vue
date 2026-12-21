@@ -24,6 +24,10 @@ export interface ChatTraceProps {
    * The lines to display. Use the default slot to compose `ChatTraceLine` components yourself.
    */
   items?: ChatTraceItem[]
+  /**
+   * The visual style of the lines in the list that have no `variant` of their own. Without it the lines keep the style they would have outside the list.
+   */
+  variant?: ChatTraceLineProps['variant']
   class?: any
   ui?: ChatTrace['slots']
 }
@@ -38,12 +42,13 @@ export interface ChatTraceSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
 import { tv } from '@nuxt/ui/utils/tv'
 import UChatTraceLine from './ChatTraceLine.vue'
+import { injectTraceNested, injectTraceVariant, provideTraceNested, provideTraceVariant } from '../composables/useTraceVariant'
 
 const _props = withDefaults(defineProps<ChatTraceProps>(), {
   as: 'div'
@@ -54,8 +59,15 @@ const props = useComponentProps('chatTrace', _props)
 
 const appConfig = useAppConfig() as ChatTrace['AppConfig']
 
+const inherited = injectTraceVariant()
+provideTraceVariant(toRef(() => props.variant ?? inherited?.value))
+
+// A list in the body of a line is indented once, and the lines in it are not indented again
+const nested = injectTraceNested()
+provideTraceNested(false)
+
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTrace || {}) })())
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.chatTrace || {}) })({ nested }))
 
 function getLineProps(item: ChatTraceItem): ChatTraceLineProps {
   const { content: _content, ...line } = item

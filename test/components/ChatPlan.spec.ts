@@ -4,24 +4,26 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatPlan from '../../src/runtime/components/ChatPlan.vue'
 import type { ChatPlanStep } from '../../src/runtime/components/ChatPlan.vue'
+import { h } from 'vue'
 import { iconName, renderEach } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatPlan', () => {
   const steps: ChatPlanStep[] = [
-    { text: 'Install @base-ui/react', status: 'done' },
-    { text: 'Replace the Radix imports', status: 'done' },
-    { text: 'Rename asChild to render', status: 'running' },
-    { text: 'Run the type checker', status: 'pending' }
+    { text: 'Export the posts as JSON', status: 'done' },
+    { text: 'Create the content types', status: 'done' },
+    { text: 'Import the posts', status: 'running' },
+    { text: 'Redirect the old addresses', status: 'pending' }
   ]
 
   const failed: ChatPlanStep[] = [
-    { text: 'Install @base-ui/react', status: 'done' },
-    { text: 'Replace the Radix imports', status: 'error' },
-    { text: 'Run the type checker', status: 'pending' }
+    { text: 'Export the posts as JSON', status: 'done' },
+    { text: 'Create the content types', status: 'error' },
+    { text: 'Redirect the old addresses', status: 'pending' }
   ]
 
   const props = {
-    text: 'Plan: migrate to Base UI',
+    text: 'Move the blog to the CMS',
     steps
   }
 
@@ -34,7 +36,7 @@ describe('ChatPlan', () => {
     ['with suffix', { props: { ...props, suffix: 'Half way' } }],
     ['with progressLabel', { props: { ...props, progressLabel: '{done} sur {total}' } }],
     ['with content', { props: { ...props, content: 'Move one component at a time so the app keeps building.' } }],
-    ['with step suffix', { props: { text: props.text, steps: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }] } }],
+    ['with step suffix', { props: { text: props.text, steps: [{ text: 'Redirect the old addresses', status: 'done' as const, suffix: '14s' }] } }],
     ['with a failed step', { props: { text: props.text, steps: failed } }],
     ['with defaultOpen false', { props: { ...props, defaultOpen: false } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-list-checks' } }],
@@ -182,6 +184,9 @@ describe('ChatPlan', () => {
 
     expect(content.tagName).toBe('DIV')
     expect(content.getAttribute('data-slot')).toBe('content')
+    // The description has the size of the body of the line, which is that of ChatTool
+    expect(Array.from(content.classList).filter(name => /^(?:text|leading)-(?:\[|xs|sm|base|lg)/.test(name))).toEqual([])
+    expect(body.classes()).toContain('text-sm')
     expect(content.textContent).toBe('Move one component at a time.')
     expect(body.find('[data-slot="steps"]').exists()).toBe(true)
   })
@@ -216,5 +221,25 @@ describe('ChatPlan', () => {
     const wrapper = await mountSuspended(ChatPlan, { props: { text: props.text, steps: [...steps, { text: 'Publish', status: 'error' }], streaming: true, content: 'Move one component at a time.' } })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  // `content` is the plan's own block above the steps, so the line's key of that name is not passed on
+  describeForwarding(ChatPlan, { props: { ...props, suffix: '2 of 4' }, omit: ['content'], rows: { stepLine: '[data-slot="step"]' } })
+
+  it('renders the step slot as the detail of each step, which then opens', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props, slots: { step: ({ step, index }: { step: ChatPlanStep, index: number }) => h('span', { 'data-test': 'detail' }, `${index + 1}. ${step.status}`) } })
+    const rows = wrapper.findAll('[data-slot="step"]')
+
+    expect(rows.every(row => row.find('[data-slot="trigger"]').element.tagName === 'BUTTON')).toBe(true)
+
+    await rows[2]!.find('[data-slot="trigger"]').trigger('click')
+
+    expect(rows[2]!.find('[data-test="detail"]').text()).toBe('3. running')
+  })
+
+  it('leaves the steps as plain lines without the step slot', async () => {
+    const wrapper = await mountSuspended(ChatPlan, { props })
+
+    expect(wrapper.findAll('[data-slot="step"] [data-slot="trigger"]').some(trigger => trigger.element.tagName === 'BUTTON')).toBe(false)
   })
 })

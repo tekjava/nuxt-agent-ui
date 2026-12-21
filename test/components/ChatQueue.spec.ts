@@ -5,6 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatQueue from '../../src/runtime/components/ChatQueue.vue'
 import type { ChatQueueItem, ChatQueueSection } from '../../src/runtime/components/ChatQueue.vue'
 import { iconName, renderEach } from '../component-render'
+import { describeForwarding } from '../forwarding'
 
 describe('ChatQueue', () => {
   const items: ChatQueueItem[] = [
@@ -32,7 +33,7 @@ describe('ChatQueue', () => {
     ['with an empty defaultValue', { props: { ...props, defaultValue: [] } }],
     ['with defaultValue for Completed only', { props: { ...props, defaultValue: ['completed' as const] } }],
     ['with modelValue', { props: { ...props, modelValue: ['completed' as const] } }],
-    ['with item suffix', { props: { items: [{ text: 'Run the type checker', status: 'done' as const, suffix: '14s' }], defaultValue: both } }],
+    ['with item suffix', { props: { items: [{ text: 'Redirect the old addresses', status: 'done' as const, suffix: '14s' }], defaultValue: both } }],
     ['with section icons', { props: { ...props, todoIcon: 'i-lucide-list', completedIcon: 'i-lucide-check-check' } }],
     ['with item icons', { props: { ...props, streaming: true, defaultValue: both, pendingIcon: 'i-lucide-minus', runningIcon: 'i-lucide-play', doneIcon: 'i-lucide-check' } }],
     ['with chevron leading', { props: { ...props, chevron: 'leading' as const } }],
@@ -49,8 +50,8 @@ describe('ChatQueue', () => {
     const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both } })
 
     expect(wrapper.findAll('[data-slot="section"]')).toHaveLength(2)
-    expect(section(wrapper, 'todo').find('[data-slot="label"]').text()).toBe('3 to do')
-    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('1 completed')
+    expect(section(wrapper, 'todo').find('[data-slot="label"]').text()).toBe('To do (3)')
+    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('Completed (1)')
     expect(section(wrapper, 'todo').findAll('[data-slot="item"]')).toHaveLength(3)
     expect(section(wrapper, 'completed').findAll('[data-slot="item"]')).toHaveLength(1)
   })
@@ -73,14 +74,14 @@ describe('ChatQueue', () => {
   })
 
   it('emits update:modelValue with the open sections, To do first', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props })
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: both } })
 
     await section(wrapper, 'completed').find('[data-slot="trigger"]').trigger('click')
     await section(wrapper, 'todo').find('[data-slot="trigger"]').trigger('click')
     await section(wrapper, 'todo').find('[data-slot="trigger"]').trigger('click')
 
-    expect(wrapper.emitted('update:modelValue')).toEqual([[['todo', 'completed']], [['completed']], [['todo', 'completed']]])
-    expect(states(wrapper)).toEqual(['open', 'open'])
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['todo']], [[]], [['todo']]])
+    expect(states(wrapper)).toEqual(['open', 'closed'])
   })
 
   it('is controlled by modelValue', async () => {
@@ -116,9 +117,26 @@ describe('ChatQueue', () => {
     expect(section(wrapper, 'completed').attributes('data-state')).toBe('open')
   })
 
-  it('keeps Completed closed when it appears after mount', async () => {
+  it('keeps Completed closed when it appears after mount, and opens it when defaultValue names it', async () => {
     const pending = items.map(item => ({ ...item, status: 'pending' as const }))
     const wrapper = await mountSuspended(ChatQueue, { props: { items: pending, streaming: true } })
+
+    expect(section(wrapper, 'completed').exists()).toBe(false)
+
+    await wrapper.setProps({ items: [{ ...pending[0]!, status: 'done' as const }, ...pending.slice(1)] })
+
+    expect(states(wrapper)).toEqual(['open', 'closed'])
+
+    const named = await mountSuspended(ChatQueue, { props: { items: pending, streaming: true, defaultValue: both } })
+
+    await named.setProps({ items: [{ ...pending[0]!, status: 'done' as const }, ...pending.slice(1)] })
+
+    expect(states(named)).toEqual(['open', 'open'])
+  })
+
+  it('keeps Completed closed when it appears after mount and defaultValue leaves it out', async () => {
+    const pending = items.map(item => ({ ...item, status: 'pending' as const }))
+    const wrapper = await mountSuspended(ChatQueue, { props: { items: pending, streaming: true, defaultValue: ['todo'] } })
 
     expect(section(wrapper, 'completed').exists()).toBe(false)
 
@@ -129,7 +147,7 @@ describe('ChatQueue', () => {
   })
 
   it('keeps Completed closed when every todo is done and To do goes away', async () => {
-    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true } })
+    const wrapper = await mountSuspended(ChatQueue, { props: { ...props, streaming: true, defaultValue: ['todo'] } })
 
     await wrapper.setProps({ items: items.map(item => ({ ...item, status: 'done' as const })), streaming: false })
 
@@ -211,8 +229,8 @@ describe('ChatQueue', () => {
   })
 
   it('keeps the todos in the DOM while a section is closed, and removes them with unmountOnHide', async () => {
-    const kept = await mountSuspended(ChatQueue, { props })
-    const removed = await mountSuspended(ChatQueue, { props: { ...props, unmountOnHide: true } })
+    const kept = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: ['todo'] } })
+    const removed = await mountSuspended(ChatQueue, { props: { ...props, defaultValue: ['todo'], unmountOnHide: true } })
 
     expect(section(kept, 'completed').findAll('[data-slot="item"]')).toHaveLength(1)
     expect(section(removed, 'completed').findAll('[data-slot="item"]')).toHaveLength(0)
@@ -230,7 +248,7 @@ describe('ChatQueue', () => {
     await wrapper.setProps({ items: items.map(item => ({ ...item, status: 'done' as const })) })
 
     expect(section(wrapper, 'todo').exists()).toBe(false)
-    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('4 completed')
+    expect(section(wrapper, 'completed').find('[data-slot="label"]').text()).toBe('Completed (4)')
     expect(section(wrapper, 'completed').findAll('[data-slot="item"]')).toHaveLength(4)
   })
 
@@ -281,4 +299,17 @@ describe('ChatQueue', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  // The queue is a list of sections with no line of its own, so it has no header keys and no actions slot
+  it('is inline by default and gives variant to its section lines, whose items stay inline', async () => {
+    const items = [{ text: 'Redirect the old addresses', status: 'done' as const }, { text: 'Write the tests', status: 'pending' as const }]
+    const inline = await mountSuspended(ChatQueue, { props: { items, defaultValue: ['todo', 'completed'] } })
+    const card = await mountSuspended(ChatQueue, { props: { items, variant: 'card', defaultValue: ['todo', 'completed'] } })
+
+    expect(inline.findAll('.ring')).toHaveLength(0)
+    expect(card.findAll('.ring')).toHaveLength(2)
+    expect(card.findAll('[data-slot="section"]').every(section => section.classes().includes('ring'))).toBe(true)
+  })
+
+  describeForwarding(ChatQueue, { props, header: false, rows: { sectionLine: '[data-slot="section"]', itemLine: '[data-slot="item"]' } })
 })

@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import ui from '@nuxt/ui/vite'
 import agentUi, { withAgentUi } from './src/vite'
+import { playgroundExamples } from './playground/examples'
 
 const setupFiles = fileURLToPath(new URL('test/setup.ts', import.meta.url))
 
@@ -18,6 +19,8 @@ export default defineConfig({
     projects: [
       await defineVitestProject({
         extends: true,
+        // The playground pages are mounted to test their Replay buttons, and their code view reads this module
+        plugins: [playgroundExamples(fileURLToPath(new URL('playground/app/pages', import.meta.url)))],
         test: {
           name: 'nuxt',
           dir: './test',
